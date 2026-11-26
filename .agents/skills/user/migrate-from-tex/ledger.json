@@ -28,7 +28,8 @@
       "texLabel": "section: extensionality and class-comprehension",
       "texLine": 29,
       "page": "qXziFfOtBIPkW76NlKMHb",
-      "status": "migrated"
+      "status": "migrated",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -36,7 +37,8 @@
       "texLabel": "section: cartesian product",
       "texLine": 310,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -44,7 +46,8 @@
       "texLabel": "section: relations and functions",
       "texLine": 451,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -52,7 +55,8 @@
       "texLabel": "section: equivalence relations",
       "texLine": 512,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -60,7 +64,8 @@
       "texLabel": "section: injections surjections and bijections",
       "texLine": 577,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -68,7 +73,8 @@
       "texLabel": "section: composition images and function values",
       "texLine": 632,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -76,7 +82,8 @@
       "texLabel": "section: the schroder-bernstein theorem",
       "texLine": 704,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -84,7 +91,8 @@
       "texLabel": "section: ordering",
       "texLine": 740,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -92,7 +100,8 @@
       "texLabel": "section: power classes",
       "texLine": 1093,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "chapter",
@@ -108,7 +117,8 @@
       "texLabel": "section: peano arithmetic",
       "texLine": 1229,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -116,7 +126,8 @@
       "texLabel": "section: successor inductive classes and n",
       "texLine": 1262,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -124,7 +135,8 @@
       "texLabel": "section: consistency of pa",
       "texLine": 1339,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -132,7 +144,8 @@
       "texLabel": "section: primitive recursion",
       "texLine": 1484,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -140,7 +153,8 @@
       "texLabel": "section: iteration via primitive recursion",
       "texLine": 1520,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -148,7 +162,8 @@
       "texLabel": "section: finiteness and dedekind infinity",
       "texLine": 1591,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "chapter",
@@ -164,7 +179,8 @@
       "texLabel": "section: ordinals and the class ordinals",
       "texLine": 1632,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -172,7 +188,8 @@
       "texLabel": "section: finite ordinals and omega",
       "texLine": 1756,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -180,7 +197,8 @@
       "texLabel": "section: comparability of ordinals",
       "texLine": 1843,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -188,7 +206,8 @@
       "texLabel": "section: global well-ordering from limitation of size",
       "texLine": 1919,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -196,7 +215,8 @@
       "texLabel": "section: union-form recursion and the cumulative hierarchy",
       "texLine": 1978,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -204,7 +224,8 @@
       "texLabel": "section: three-clause recursion",
       "texLine": 2043,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -212,7 +233,8 @@
       "texLabel": "section: transfinite iteration and the cumulative hierarchy",
       "texLine": 2089,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -220,7 +242,8 @@
       "texLabel": "section: restriction-form recursion",
       "texLine": 2166,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -228,7 +251,8 @@
       "texLabel": "section: representation of well-ordered sets",
       "texLine": 2383,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -236,7 +260,8 @@
       "texLabel": "section: global well-orderings and global choice",
       "texLine": 2398,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -244,7 +269,8 @@
       "texLabel": "section: set-level choice and maximal principles",
       "texLine": 2496,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "part",
@@ -267,7 +293,8 @@
       "texLabel": null,
       "texLine": 2629,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -275,7 +302,8 @@
       "texLabel": null,
       "texLine": 2958,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "section",
@@ -283,7 +311,8 @@
       "texLabel": "section: proofs",
       "texLine": 3064,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     },
     {
       "kind": "part",
@@ -306,7 +335,8 @@
       "texLabel": null,
       "texLine": 3136,
       "page": null,
-      "status": "pending"
+      "status": "pending",
+      "reviewed": false
     }
   ],
   "labels": {
@@ -356,9 +386,7 @@
       "status": "migrated"
     },
     "remark: on the term universe": {
-      "notebook": "OOmU2-javcTjXeumC1sWZ",
-      "statement": "R_fnjxzINbpc9JcfE6Baq",
-      "status": "migrated"
+      "status": "skipped"
     },
     "definition: indexed union and intersection": {
       "notebook": "OOmU2-javcTjXeumC1sWZ",
@@ -498,11 +526,6 @@
     }
   },
   "deviations": [
-    {
-      "section": "section: extensionality and class-comprehension",
-      "texLine": 116,
-      "what": "The em dash in running text is written without the spaces that surround --- in the source, so that a spaced em dash becomes “—” with the adjacent words closed up. This occurs at lines 116, 134, 292. Em dashes that already had no surrounding spaces are only converted to the em-dash character."
-    },
     {
       "section": "section: extensionality and class-comprehension",
       "texLine": 219,
@@ -646,5 +669,6 @@
         "assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean": "34dbe9c4ca9bbe512d59e644b7081a414d6de0a9f66f6dfbca7b64634048c705"
       }
     }
-  }
+  },
+  "questions": []
 }

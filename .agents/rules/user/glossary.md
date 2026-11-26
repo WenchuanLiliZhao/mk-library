@@ -30,13 +30,13 @@ A trusted axiom is a constant listed in `assets/lean/trusted-axioms.txt`, on whi
 
 ### workspace module
 
-A workspace module is one of the three Lean modules that hold the primitives of the theory and the conventions of its logical setup, `Primitives.lean`, `IsElement.lean`, and `MemImpliesIsElement.lean`, and that concern the whole workspace rather than any theory-node. Enacted in `.agents/rules/user/theory-node.md` § Pairing. It carries the header marker `mklib:link workspace`, and no page comment names it. It is not a module of the first section, although that section explains it.
+A workspace module is one of the three Lean modules that hold the primitives of the theory and the conventions of its logical setup, `Primitives.lean`, `IsElement.lean`, and `MemImpliesIsElement.lean`, and that concern the whole workspace rather than any theory-node. Enacted in `.agents/rules/user/theory-node.md` § Pairing. It carries the header marker `mklib:link workspace`, and no page comment names it.
 
 ## Mathematical terms
 
 ### element
 
-An element is a class that is a member of some class; \(\mathfrak{M}(x)\) abbreviates \(\exists Y\,(x \in Y)\). Stated in the opening paragraphs of the page `OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb`, not in a theory-node, and formalized in the workspace module `assets/lean/MkLib/IsElement.lean`; macro `\IsElement`. The word set is used as a synonym.
+An element is a class that is a member of some class; \(\mathfrak{M}(x)\) abbreviates \(\exists Y\,(x \in Y)\). Defined in the workspace module `assets/lean/MkLib/IsElement.lean`, not in a theory-node; macro `\IsElement`. The word set is used as a synonym.
 
 ### universal class
 

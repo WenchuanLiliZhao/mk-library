@@ -127,12 +127,15 @@ def manuscript_text():
     axiom = add("\\begin{axiom}[Extensionality]")
     add("\\label{axiom: fidelity}")
     add("Two classes.")
+    add("$$")
+    add("x = y")
+    add("$$")
     add("\\end{axiom}")
     add("\\begin{lemma}")
     add("\\label{lemma: fidelity proof}")
-    add("Claim.")
+    add("Claim\\footnote{A note.}.")
     proof = add("\\begin{proof}")
-    add("Because.\\qedstep")
+    add("Because \\ref{axiom: fidelity}, \\ref{remark: fidelity skipped}, and \\ref{para: fidelity titled}.\\qedstep")
     add("\\end{proof}")
     add("\\end{lemma}")
     add("% mk-tex:example-verification")
@@ -140,11 +143,24 @@ def manuscript_text():
     add("% status: verified")
     add("% lean: lean/MkTex/Verifications/Ex.lean")
     add("% ---")
+    add("% mk-tex:link lean=lean/MkTex/Verifications/Ex.lean")
     add("\\begin{example}[Sample]")
     add("\\label{example: fidelity}")
-    add("An example.")
+    add("An example, by \\ref{axiom: fidelity}.")
+    add("$$")
+    add("z")
+    add("$$")
+    add("\\begin{proof}")
+    add("Shown.")
+    add("\\end{proof}")
     add("\\end{example}")
+    add("% mk-tex:link lean=lean/MkTex/RemarkOnly.lean")
+    add("\\begin{remark}")
+    add("\\label{remark: fidelity skipped}")
+    add("A remark\\footnote{Left out.}.")
+    add("\\end{remark}")
     add("\\begin{para}[A title]")
+    add("\\label{para: fidelity titled}")
     add("Text.")
     add("\\end{para}")
     add("See \\ref{axiom: fidelity}.")
@@ -162,7 +178,10 @@ def manuscript_text():
     add("% mk-tex:link lean=lean/MkTex/FidOther.lean")
     theorem = add("\\begin{theorem}[Right Name]")
     add("\\label{theorem: broken}")
-    add("Text.")
+    add("Text \\ref{axiom: broken extra}\\footnote{f}.")
+    add("$$")
+    add("q")
+    add("$$")
     bad_proof = add("\\begin{proof}")
     add("Step.\\qedstep\\qedstep")
     add("\\end{proof}")
@@ -170,23 +189,22 @@ def manuscript_text():
     add("\\begin{axiom}[Extra]")
     add("\\label{axiom: broken extra}")
     add("\\end{axiom}")
-    add("\\begin{note}")
+    note = add("\\begin{note}")
     add("\\label{note: broken missing}")
     add("Absent from the page.")
     add("\\end{note}")
+    add("\\begin{remark}")
+    add("\\label{remark: broken skipped}")
+    add("\\begin{proof}")
+    add("A proof of a skipped statement.")
+    add("\\end{proof}")
+    add("\\end{remark}")
     add("$$")
     add("a")
     add("$$")
-    add("$$")
-    add("b")
-    add("$$")
     add("\\ref{theorem: broken}")
-    add("\\ref{axiom: broken extra}")
     add("\\begin{para}[One]")
     add("\\end{para}")
-    add("\\begin{para}[Two]")
-    add("\\end{para}")
-    add("\\footnote{a}\\footnote{b}")
     reorder = add("\\section{Reorder}")
     add("\\label{section: reorder}")
     add("\\begin{axiom}[Alpha]")
@@ -203,6 +221,19 @@ def manuscript_text():
     add("\\label{axiom: comments}")
     add("A comment may change.")
     add("\\end{axiom}")
+    extra = add("\\section{Extra}")
+    add("\\label{section: extra}")
+    add("\\begin{remark}")
+    add("\\label{remark: extra skipped}")
+    add("Only a remark.")
+    add("\\end{remark}")
+    empty = add("\\section{Empty}")
+    add("\\label{section: empty}")
+    add("Only prose here.")
+    add("\\begin{remark}")
+    add("\\label{remark: empty skipped}")
+    add("Only a remark.")
+    add("\\end{remark}")
     marks = {
         "fidelity": fidelity,
         "axiom": axiom,
@@ -213,6 +244,9 @@ def manuscript_text():
         "bad_proof": bad_proof,
         "reorder": reorder,
         "comments": comments,
+        "extra": extra,
+        "empty": empty,
+        "note": note,
     }
     return "\n".join(lines) + "\n", marks
 
@@ -288,7 +322,8 @@ def build_ids():
         "StExOk", "StExOos", "StExBad", "StOosBad", "StExThm", "StMissRef", "StReserved",
         "StWas", "StLean", "StHash", "StMissMod", "StDiffer", "StStale",         "StGone", "StStill",
         "StListed",
-        "PgFidelity", "PgBroken", "PgReorder", "PgComments",
+        "PgFidelity", "PgBroken", "PgReorder", "PgComments", "PgExtra", "PgEmpty",
+        "StExtraLem", "StWeird",
         "StFidAx", "StFidLem", "StFidEx", "StBrThm", "StBrExtra", "StBrAx", "StReAlpha", "StReBeta", "StCom",
     ]
     ids = {name: ident(name) for name in prefixes}
@@ -517,15 +552,15 @@ def build_full(ids):
         "PgFidelity",
         "Fidelity",
         doc(
-            para(text("Hello.")),
+            para(),
             statement(
                 "axiom",
                 ids["StFidAx"],
                 "Extensionality",
-                [para(text("Two classes."))],
+                [para(text("Two classes.")), {"type": "blockMath", "attrs": {"latex": "x = y"}}],
                 comments=["mklib:link lean=assets/lean/MkLib/FidGood.lean"],
             ),
-            statement("lemma", ids["StFidLem"], "", [para(text("Claim."))]),
+            statement("lemma", ids["StFidLem"], "", [para(text("Claim"), {"type": "footnote", "attrs": {"text": "A note."}}, text("."))]),
             {
                 "type": "environment",
                 "attrs": {"kind": "proof"},
@@ -534,24 +569,15 @@ def build_full(ids):
                     {
                         "type": "paragraph",
                         "content": [
-                            text("Because."),
+                            text("Because "),
+                            ref(ids["StFidAx"], "number"),
+                            text(", “fidelity skipped”, and “A title”."),
                             {"type": "qed", "attrs": {"kind": "step"}},
                             {"type": "qed", "attrs": {"kind": "end"}},
                         ],
                     },
                 ],
             },
-            statement(
-                "example",
-                ids["StFidEx"],
-                "Sample",
-                [para(text("An example."))],
-                comments=["mklib:example-verification status=verified lean=assets/lean/MkLib/Verifications/Ex.lean"],
-            ),
-            {"type": "heading", "attrs": {"level": 2}, "content": [text("A title")]},
-            para(text("See "), ref(ids["StFidAx"], "number"), text(".")),
-            {"type": "blockMath", "attrs": {"latex": "x = y"}},
-            para(text("Note"), {"type": "footnote", "attrs": {"text": "A note."}}),
         ),
     )
     add_page(
@@ -575,11 +601,29 @@ def build_full(ids):
                 ],
             },
             statement("remark", ids["StBrExtra"], "Extra", [para(text("Extra."))]),
+            {
+                "type": "environment",
+                "attrs": {"kind": "proof"},
+                "content": [
+                    {"type": "environmentHead"},
+                    {"type": "paragraph", "content": [text("A proof of a skipped statement."), {"type": "qed", "attrs": {"kind": "end"}}]},
+                ],
+            },
             {"type": "heading", "attrs": {"level": 2}, "content": [text("One")]},
             para(text("See "), ref(ids["StBrThm"], "number"), text(".")),
             {"type": "blockMath", "attrs": {"latex": "a"}},
+            para(),
         ),
     )
+    add_page(
+        "PgExtra",
+        "Extra",
+        doc(
+            statement("lemma", ids["StExtraLem"], "Extra", [para(text("Not in the section."))]),
+            {"type": "heading", "attrs": {"level": 2}, "content": [text("A heading")]},
+        ),
+    )
+    add_page("PgEmpty", "Empty", doc(para()))
     add_page(
         "PgComments",
         "Comments",
@@ -739,7 +783,9 @@ def build_full(ids):
             {"kind": "section", "title": "Fidelity", "texLabel": "section: fidelity", "texLine": FIDELITY["fidelity"], "page": ids["PgFidelity"], "status": "migrated"},
             {"kind": "section", "title": "Broken", "texLabel": "section: broken", "texLine": FIDELITY["broken"], "page": ids["PgBroken"], "status": "migrated"},
             {"kind": "section", "title": "Reorder", "texLabel": "section: reorder", "texLine": FIDELITY["reorder"], "page": ids["PgReorder"], "status": "migrated"},
-            {"kind": "section", "title": "Comments", "texLabel": "section: comments", "texLine": FIDELITY["comments"], "page": ids["PgComments"], "status": "migrated"},
+            {"kind": "section", "title": "Comments", "texLabel": "section: comments", "texLine": FIDELITY["comments"], "page": ids["PgComments"], "status": "migrated", "reviewed": True},
+            {"kind": "section", "title": "Extra", "texLabel": "section: extra", "texLine": FIDELITY["extra"], "page": ids["PgExtra"], "status": "migrated", "reviewed": False},
+            {"kind": "section", "title": "Empty", "texLabel": "section: empty", "texLine": FIDELITY["empty"], "page": ids["PgEmpty"], "status": "migrated", "reviewed": False},
             {"kind": "chapter", "title": "Extensionality", "texLabel": "chapter: extensionality", "texLine": 2, "page": ids["PgGood"], "status": "migrated"},
             {"kind": "section", "title": "Primitives", "texLabel": "section: page link", "texLine": 3, "page": ids["PgLink"], "status": "migrated"},
             {"kind": "section", "title": "Missing", "texLabel": "section: missing", "texLine": 4, "page": ids["PgNotReal"], "status": "migrated"},
@@ -758,7 +804,13 @@ def build_full(ids):
             "axiom: reserved-ref": {"notebook": nb, "statement": ids["StReserved"], "status": "reserved"},
             "axiom: fidelity": {"notebook": nb, "statement": ids["StFidAx"], "status": "migrated"},
             "lemma: fidelity proof": {"notebook": nb, "statement": ids["StFidLem"], "status": "migrated"},
-            "example: fidelity": {"notebook": nb, "statement": ids["StFidEx"], "status": "migrated"},
+            "example: fidelity": {"status": "skipped"},
+            "remark: fidelity skipped": {"status": "skipped"},
+            "remark: broken skipped": {"status": "skipped"},
+            "remark: extra skipped": {"status": "skipped"},
+            "remark: empty skipped": {"status": "skipped"},
+            "remark: present skipped": {"notebook": nb, "statement": ids["StListed"], "status": "skipped"},
+            "axiom: weird": {"notebook": nb, "statement": ids["StWeird"], "status": "maybe"},
             "theorem: broken": {"notebook": nb, "statement": ids["StBrThm"], "status": "migrated"},
             "axiom: broken extra": {"notebook": nb, "statement": ids["StBrAx"], "status": "reserved"},
             "axiom: reorder alpha": {"notebook": nb, "statement": ids["StReAlpha"], "status": "migrated"},
@@ -766,6 +818,11 @@ def build_full(ids):
             "axiom: comments": {"notebook": nb, "statement": ids["StCom"], "status": "migrated"},
         },
         "modules": module_entries,
+        "questions": [
+            {"section": "section: broken", "texLine": FIDELITY["theorem"], "question": "Should the theorem keep its old name?", "status": "open"},
+            {"section": "section: broken", "texLine": FIDELITY["note"], "question": "Is the note needed?", "status": "resolved", "answer": "No."},
+            {"question": "A malformed entry."},
+        ],
         "deviations": [
             {
                 "section": "section: broken",
@@ -886,7 +943,32 @@ def main():
         unreviewed = [f for f in rec_findings if f["check"] == "coverage-unreviewed"]
         expect(len(unreviewed) == 9 and any(ids["StFidAx"] in f["message"] for f in unreviewed) and any(ids["StCom"] in f["message"] for f in unreviewed), "coverage-unreviewed", "migrated linked theory-nodes without a review", str(len(unreviewed)))
         err_names = sorted(f["check"] for f in rec_findings if f["severity"] == "error")
-        expect(err_names == ["label", "module-marker", "module-marker", "module-marker", "module-path", "outline", "pending-migrated"], "reconcile", "error set", str(err_names))
+        expect(err_names == ["label", "label", "module-marker", "module-marker", "module-marker", "module-path", "outline", "pending-migrated", "question"], "reconcile", "error set", str(err_names))
+        expect(rsev("label", "axiom: weird") == "error", "label", "an unknown label status is an error", rsev("label", "axiom: weird"))
+        expect(rsev("skipped-present", "remark: present skipped") == "warning", "skipped-present", "a skipped label whose statement is on a page", rsev("skipped-present", "remark: present skipped"))
+        expect(rsev("skipped-present", "remark: fidelity skipped") == "absent", "skipped-present", "a skipped label without a statement id", "no finding")
+        expect(rsev("label", "example: fidelity") == "absent", "label", "status skipped is valid", "no finding")
+        open_hits = [f for f in rec_findings if f["check"] == "question-open"]
+        expect(len(open_hits) == 1 and "old name" in open_hits[0]["message"] and open_hits[0]["where"] == "questions[0]", "question-open", "one open question, the resolved one is silent", str(len(open_hits)))
+        expect(rsev("question", "questions[2]") == "error", "question", "a malformed question entry", rsev("question", "questions[2]"))
+        unreviewed_info = [f for f in rec_findings if f["check"] == "outline-unreviewed"]
+        expect(
+            len(unreviewed_info) == 1
+            and unreviewed_info[0]["severity"] == "info"
+            and "section: fidelity" in unreviewed_info[0]["message"]
+            and "section: extra" in unreviewed_info[0]["message"]
+            and "section: comments" not in unreviewed_info[0]["message"],
+            "outline-unreviewed",
+            "unreviewed migrated sections are listed, reviewed ones are not",
+            unreviewed_info[0]["message"][:60] if unreviewed_info else "absent",
+        )
+        ready = [f for f in rec_findings if f["check"] == "cleanup-ready"]
+        expect(
+            len(ready) == 1 and ready[0]["message"].startswith("cleanup-ready: no (") and "questions open" in ready[0]["message"] and "modules pending" in ready[0]["message"],
+            "cleanup-ready",
+            "an unfinished migration lists its reasons",
+            ready[0]["message"][:60] if ready else "absent",
+        )
 
     rec_text = run([sys.executable, str(reconcile(FIX))], FIX, editor=False)
     expect(rec_text.returncode == 1 and "error (" in rec_text.stdout and "warning (" in rec_text.stdout and "info (" in rec_text.stdout, "reconcile", "text report grouped by severity", f"exit {rec_text.returncode}")
@@ -898,7 +980,7 @@ def main():
     expect(clean_rec_error is None and clean_rec.returncode == 0, "exit", "reconcile clean ledger", f"exit {clean_rec.returncode}" + (f" ({clean_rec_error})" if clean_rec_error else ""))
     if clean_rec_payload:
         kinds = [(f["severity"], f["check"]) for f in clean_rec_payload["findings"]]
-        expect(kinds == [("warning", "coverage-unreviewed"), ("info", "outline-counts")], "reconcile", "clean ledger warns that the linked node is unreviewed", str(kinds))
+        expect(kinds == [("warning", "coverage-unreviewed"), ("info", "cleanup-ready"), ("info", "outline-counts"), ("info", "outline-unreviewed")], "reconcile", "clean ledger warns that the linked node is unreviewed", str(kinds))
 
     def section_run(label):
         return run([sys.executable, str(reconcile(FIX)), "--ledger", str(FIX / ".agents/skills/user/migrate-from-tex/ledger.json"), "--section", label, "--json"], FIX, editor=False)
@@ -918,15 +1000,21 @@ def main():
             hits = [f for f in broken_payload["findings"] if f["check"] == check_name and token in f"{f['where']} {f['message']}" and f["severity"] == severity]
             return "present" if hits else "absent"
         expect(bsev("fidelity-statement", "no statement on the page", "error") == "present", "fidelity-statement", "missing statement", bsev("fidelity-statement", "no statement on the page", "error"))
-        expect(bsev("fidelity-statement", "extra", "error") == "present", "fidelity-statement", "extra statement", bsev("fidelity-statement", "extra", "error"))
+        expect(bsev("fidelity-statement", "the page holds only theory-nodes", "error") == "present", "fidelity-statement", "a statement of another kind on the page", bsev("fidelity-statement", "the page holds only theory-nodes", "error"))
+        expect(bsev("fidelity-statement", "not skipped", "error") == "present", "fidelity-statement", "a left-out statement that is not skipped", bsev("fidelity-statement", "not skipped", "error"))
+        expect(bsev("fidelity-statement", "remark: broken skipped", "error") == "absent", "fidelity-statement", "a skipped left-out statement is silent", "no finding")
+        expect(bsev("fidelity-proof", "no theory-node of the section has", "error") == "present", "fidelity-proof", "a proof of a skipped statement", bsev("fidelity-proof", "no theory-node of the section has", "error"))
+        extra_blocks = sorted(f["where"] for f in broken_payload["findings"] if f["check"] == "fidelity-extra")
+        expect(extra_blocks == ["block 0", "block 5", "block 6", "block 7"], "fidelity-extra", "paragraph, heading, paragraph, and blockMath at top level", str(extra_blocks))
+        expect("block 8" not in extra_blocks, "fidelity-extra", "an empty paragraph is allowed", "allowed")
         expect(bsev("fidelity-statement", "named", "info") == "present", "fidelity-statement", "wrong name covered by a deviation", bsev("fidelity-statement", "named", "info"))
         expect(bsev("fidelity-proof", "kind end", "error") == "present", "fidelity-proof", "proof does not end with qed end", bsev("fidelity-proof", "kind end", "error"))
         expect(bsev("fidelity-proof", "qedstep", "error") == "present", "fidelity-proof", "qedstep count differs", bsev("fidelity-proof", "qedstep", "error"))
-        expect(bsev("fidelity-link", "not a statement", "error") == "present", "fidelity-link", "link above a non-node", bsev("fidelity-link", "not a statement", "error"))
+        expect(bsev("fidelity-link", "left-out paragraph", "info") == "present", "fidelity-link", "link above a left-out paragraph", bsev("fidelity-link", "left-out paragraph", "info"))
         expect(bsev("fidelity-link", "FidOther", "info") == "present", "fidelity-link", "link mismatch covered by a deviation", bsev("fidelity-link", "FidOther", "info"))
         expect(bsev("fidelity-count", "display formula", "error") == "present", "fidelity-count", "display formula count", bsev("fidelity-count", "display formula", "error"))
-        expect(bsev("fidelity-count", "Statement references", "error") == "present", "fidelity-count", "statementRef count and order", bsev("fidelity-count", "Statement references", "error"))
-        expect(bsev("fidelity-count", "titled paragraph", "error") == "present", "fidelity-count", "titled paragraph count", bsev("fidelity-count", "titled paragraph", "error"))
+        expect(bsev("fidelity-count", "References to theory-nodes", "error") == "present", "fidelity-count", "statementRef count and order inside theory-nodes", bsev("fidelity-count", "References to theory-nodes", "error"))
+        expect(bsev("fidelity-count", "titled paragraph", "error") == "absent", "fidelity-count", "titled paragraphs are no longer counted", "no finding")
         expect(bsev("fidelity-count", "footnote", "error") == "present", "fidelity-count", "footnote count", bsev("fidelity-count", "footnote", "error"))
         expect(bsev("fidelity-lean", "outside comments", "error") == "present", "fidelity-lean", "a declaration differs", bsev("fidelity-lean", "outside comments", "error"))
         expect(bsev("fidelity-lean", "FidString.lean", "error") == "present", "fidelity-lean", "a -- inside a string is code", bsev("fidelity-lean", "FidString.lean", "error"))
@@ -948,10 +1036,96 @@ def main():
         expect("reordered" in reorder_payload["findings"][0]["message"], "fidelity-statement", "reorder message", reorder_payload["findings"][0]["message"])
     unknown = section_run("section: no-such")
     expect(unknown.returncode == 2, "exit", "unknown section label", f"exit {unknown.returncode}")
+    extra_sec = section_run("section: extra")
+    extra_payload, extra_error = findings_of(extra_sec)
+    expect(extra_error is None and extra_sec.returncode == 1, "exit", "section without a theory-node and a non-empty page", f"exit {extra_sec.returncode}")
+    if extra_payload:
+        checks = sorted((f["check"], f["where"]) for f in extra_payload["findings"])
+        expect(("fidelity-extra", "body") in checks, "fidelity-extra", "the page of a section without a theory-node must be empty", str(checks))
+        expect(any(c == "fidelity-statement" and "StExtraLem" in w for c, w in checks), "fidelity-statement", "extra statement", str(checks))
+    empty_sec = section_run("section: empty")
+    empty_payload, empty_error = findings_of(empty_sec)
+    expect(empty_error is None and empty_sec.returncode == 0 and empty_payload["findings"] == [], "exit", "section without a theory-node and an empty page", f"exit {empty_sec.returncode}")
     pending = section_run("section: later")
     expect(pending.returncode == 2, "exit", "unmigrated section label", f"exit {pending.returncode}")
 
-    review_ledger = Path("/tmp/mklib-check-review-ledger.json")
+    def ledger_run(ledger_path, *extra):
+        return run([sys.executable, str(reconcile(FIX)), "--ledger", str(ledger_path), *extra], FIX, editor=False)
+
+    question_ledger = FIX.parent / "question-ledger.json"
+    shutil.copy(FIX / ".agents/skills/user/migrate-from-tex/ledger.json", question_ledger)
+    before = question_ledger.read_text(encoding="utf-8")
+    listing = ledger_run(question_ledger, "--review-list")
+    expect(listing.returncode == 0 and question_ledger.read_text(encoding="utf-8") == before, "review-list", "exit 0 and the ledger is not written", f"exit {listing.returncode}")
+    out = listing.stdout
+    expect("Broken [section: broken]" in out and "reviewed: no" in out and "reviewed: yes" in out, "review-list", "title, label, and reviewed state", "present" if "Broken [section: broken]" in out else out[:80])
+    expect("The theorem name on this line was changed on purpose." in out, "review-list", "deviations with their TeX line", "present")
+    expect("[0] line" in out and "old name" in out and "Is the note needed?" not in out, "review-list", "open questions only", "present")
+    expect(out.index("Fidelity [section: fidelity]") < out.index("Broken [section: broken]") < out.index("Empty [section: empty]"), "review-list", "manuscript order", "ordered")
+    one_section = ledger_run(question_ledger, "--review-list", "section: comments")
+    expect(one_section.returncode == 0 and "Comments [section: comments]" in one_section.stdout and "Broken" not in one_section.stdout, "review-list", "one section", f"exit {one_section.returncode}")
+    bad_list = ledger_run(question_ledger, "--review-list", "section: later")
+    expect(bad_list.returncode == 2, "exit", "review list of an unmigrated section", f"exit {bad_list.returncode}")
+    resolved = ledger_run(question_ledger, "--resolve-question", "0", "--answer", "Keep the new name.")
+    saved_question = json.loads(question_ledger.read_text(encoding="utf-8"))["questions"][0]
+    expect(resolved.returncode == 0 and saved_question["status"] == "resolved" and saved_question["answer"] == "Keep the new name.", "resolve-question", "an open question is resolved", f"exit {resolved.returncode}")
+    expect(question_ledger.read_text(encoding="utf-8").endswith("}\n") and '\n  "questions": [' in question_ledger.read_text(encoding="utf-8"), "resolve-question", "two-space JSON with a trailing newline", "formatted")
+    again_resolved = ledger_run(question_ledger, "--resolve-question", "0", "--answer", "Twice.")
+    expect(again_resolved.returncode == 2, "exit", "a resolved question cannot be resolved again", f"exit {again_resolved.returncode}")
+    bad_index = ledger_run(question_ledger, "--resolve-question", "9", "--answer", "Nothing.")
+    expect(bad_index.returncode == 2, "exit", "resolve a question that does not exist", f"exit {bad_index.returncode}")
+    no_answer = ledger_run(question_ledger, "--resolve-question", "1")
+    expect(no_answer.returncode == 2, "exit", "resolve without an answer", f"exit {no_answer.returncode}")
+    after_resolve = ledger_run(question_ledger, "--json")
+    after_payload, _after_error = findings_of(after_resolve)
+    expect(after_payload is not None and not any(f["check"] == "question-open" for f in after_payload["findings"]), "question-open", "a resolved question is no longer reported", "none")
+    marked = ledger_run(question_ledger, "--mark-reviewed", "section: fidelity")
+    marked_outline = json.loads(question_ledger.read_text(encoding="utf-8"))["outline"]
+    expect(marked.returncode == 0 and any(item.get("texLabel") == "section: fidelity" and item.get("reviewed") is True for item in marked_outline), "mark-reviewed", "a migrated section is marked reviewed", f"exit {marked.returncode}")
+    after_mark = ledger_run(question_ledger, "--json")
+    after_mark_payload, _mark_error = findings_of(after_mark)
+    if after_mark_payload:
+        info = [f["message"] for f in after_mark_payload["findings"] if f["check"] == "outline-unreviewed"]
+        expect(info and "section: fidelity" not in info[0] and "section: broken" in info[0], "outline-unreviewed", "a section marked reviewed leaves the list", info[0][:60] if info else "absent")
+    for label, case in (("chapter: extensionality", "mark a chapter reviewed"), ("section: later", "mark an unmigrated section reviewed"), ("section: no-such", "mark an unknown label reviewed")):
+        refused = ledger_run(question_ledger, "--mark-reviewed", label)
+        expect(refused.returncode == 2, "exit", case, f"exit {refused.returncode}")
+
+    fid_anchor = f"{ids['NbFixture']}/{ids['StFidAx']}"
+    ledger_run(question_ledger, "--record-review", fid_anchor, "--verdict", "fail", "--finding", "The body omits the converse.")
+    failed_list = ledger_run(question_ledger, "--review-list", "section: fidelity")
+    expect(
+        failed_list.returncode == 0 and fid_anchor in failed_list.stdout and "axiom: fidelity (failed)" in failed_list.stdout and "- The body omits the converse." in failed_list.stdout,
+        "review-list",
+        "a failed coverage review with its findings",
+        "present" if fid_anchor in failed_list.stdout else failed_list.stdout[:120],
+    )
+    data = json.loads(question_ledger.read_text(encoding="utf-8"))
+    data["reviews"][fid_anchor]["verdict"] = "pass"
+    data["reviews"][fid_anchor]["statementSha256"] = "0" * 64
+    question_ledger.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    stale_list = ledger_run(question_ledger, "--review-list", "section: fidelity")
+    expect("(stale: the statement changed)" in stale_list.stdout, "review-list", "a stale coverage review says what changed", "present" if "stale" in stale_list.stdout else stale_list.stdout[:120])
+
+    ready_ledger = FIX.parent / "ready-ledger.json"
+    shutil.copy(CLEAN / ".agents/skills/user/migrate-from-tex/ledger.json", ready_ledger)
+    clean_script = CLEAN / ".agents/skills/user/migrate-from-tex/scripts/reconcile.py"
+
+    def clean_run(*extra):
+        return run([sys.executable, str(clean_script), "--ledger", str(ready_ledger), *extra], CLEAN, editor=False)
+
+    not_ready = findings_of(clean_run("--json"))[0]
+    expect(not_ready is not None and any(f["check"] == "cleanup-ready" and "sections not reviewed" in f["message"] and "without a coverage review" in f["message"] for f in not_ready["findings"]), "cleanup-ready", "an unreviewed section and an unreviewed node block cleanup", "no")
+    clean_ledger = json.loads(ready_ledger.read_text(encoding="utf-8"))
+    clean_anchor = next(f"{info['notebook']}/{info['statement']}" for info in clean_ledger["labels"].values())
+    clean_run("--record-review", clean_anchor, "--verdict", "pass")
+    clean_run("--mark-reviewed", "section: opening")
+    ready_run = clean_run("--json")
+    ready_payload, _ready_error = findings_of(ready_run)
+    ready_messages = [f["message"] for f in (ready_payload or {"findings": []})["findings"] if f["check"] == "cleanup-ready"]
+    expect(ready_run.returncode == 0 and ready_messages == ["cleanup-ready: yes"], "cleanup-ready", "a finished migration", str(ready_messages))
+
+    review_ledger = FIX.parent / "review-ledger.json"
     shutil.copy(FIX / ".agents/skills/user/migrate-from-tex/ledger.json", review_ledger)
     anchor = f"{ids['NbFixture']}/{ids['StGood']}"
     recorded = run([sys.executable, str(reconcile(FIX)), "--ledger", str(review_ledger), "--record-review", anchor, "--verdict", "pass"], FIX, editor=False)

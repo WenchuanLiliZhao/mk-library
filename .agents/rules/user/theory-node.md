@@ -33,7 +33,7 @@ Each theory-node pairs with one or more Lean modules under `assets/lean/MkLib/`,
 
 The barrel `MkLib.lean`, workspace modules, companion API files, and verification modules are not paired. `lean-link.md` states the markers they carry instead.
 
-The workspace modules are a closed list: `assets/lean/MkLib/Primitives.lean`, `assets/lean/MkLib/IsElement.lean`, and `assets/lean/MkLib/MemImpliesIsElement.lean`. They hold the primitives of the theory and the conventions of its logical setup, and they concern the whole workspace rather than any theory-node: every notebook may rely on them, and their header names the workspace itself. Prose may explain them, as the opening paragraphs of the first section do, but such an explanation is not a link, and no page comment names them. A change to them is a review item of `lean-trusted-base.md`. Adding a module to this list needs the approval of the human, and the library check holds a copy of the list that is changed in the same change.
+The workspace modules are a closed list: `assets/lean/MkLib/Primitives.lean`, `assets/lean/MkLib/IsElement.lean`, and `assets/lean/MkLib/MemImpliesIsElement.lean`. They hold the primitives of the theory and the conventions of its logical setup, and they concern the whole workspace rather than any theory-node: every notebook may rely on them, and their header names the workspace itself. Prose may explain them, but such an explanation is not a link, and no page comment names them. A change to them is a review item of `lean-trusted-base.md`. Adding a module to this list needs the approval of the human, and the library check holds a copy of the list that is changed in the same change.
 
 ### Bundling
 

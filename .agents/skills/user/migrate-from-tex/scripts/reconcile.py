@@ -6,6 +6,9 @@
     python3 .agents/skills/user/migrate-from-tex/scripts/reconcile.py --ledger PATH
     python3 .agents/skills/user/migrate-from-tex/scripts/reconcile.py --section "<section label>"
     python3 .agents/skills/user/migrate-from-tex/scripts/reconcile.py --record-review <nb>/<sid> --verdict pass|fail [--finding TEXT]
+    python3 .agents/skills/user/migrate-from-tex/scripts/reconcile.py --resolve-question <index> --answer "<text>"
+    python3 .agents/skills/user/migrate-from-tex/scripts/reconcile.py --mark-reviewed "<section label>"
+    python3 .agents/skills/user/migrate-from-tex/scripts/reconcile.py --review-list ["<section label>"]
 
 The ledger defaults to ../ledger.json beside this scripts directory. The live
 inventory comes from library-check's check.py --json. Exit 0 when there is no
@@ -28,8 +31,6 @@ from pathlib import Path
 THEORY_KINDS = {"axiom", "definition", "theorem", "lemma", "corollary"}
 STATEMENT_KINDS = THEORY_KINDS | {"notation", "remark", "example", "note"}
 LINK_RE = re.compile(r"^mklib:link lean=(\S+)$")
-EX_VER_RE = re.compile(r"^mklib:example-verification status=verified lean=(\S+)$")
-EX_OOS_RE = re.compile(r"^mklib:example-verification status=out-of-scope reason=(.+)$")
 SEVERITY_RANK = {"error": 0, "warning": 1, "info": 2}
 ENV_TOKEN = re.compile(r"\\(begin|end)\{([A-Za-z*]+)\}")
 LABEL_TOKEN = re.compile(r"\\label\{([^}]*)\}")
@@ -265,18 +266,6 @@ def link_paths_of(node) -> list[str]:
     return paths
 
 
-def verification_comments_of(node) -> list[str]:
-    attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
-    comments = attrs.get("comments") if isinstance(attrs, dict) else None
-    found = []
-    if not isinstance(comments, list):
-        return found
-    for comment in comments:
-        if isinstance(comment, str) and (EX_VER_RE.fullmatch(comment) or EX_OOS_RE.fullmatch(comment)):
-            found.append(comment)
-    return found
-
-
 def iter_nodes(node):
     if not isinstance(node, dict):
         return
@@ -393,31 +382,6 @@ def links_in_comments(comment_lines):
     return paths
 
 
-def verification_in_comments(comment_lines):
-    fields = None
-    for line in comment_lines:
-        body = comment_body(line) or ""
-        if body.startswith("mk-tex:example-verification"):
-            fields = {}
-            continue
-        if fields is None or body in ("", "---"):
-            continue
-        if ":" in body:
-            key, value = body.split(":", 1)
-            fields[key.strip()] = value.strip()
-    return fields
-
-
-def expected_verification(fields):
-    status = (fields or {}).get("status", "")
-    if status == "verified":
-        lean = fields.get("lean", "")
-        return f"mklib:example-verification status=verified lean={tex_path_to_new(lean)}"
-    if status == "out-of-scope":
-        return f"mklib:example-verification status=out-of-scope reason={fields.get('reason', '')}"
-    return None
-
-
 def line_of(text: str, pos: int, base: int) -> int:
     return base + text.count("\n", 0, pos)
 
@@ -488,21 +452,45 @@ def section_bounds(tex: str, start_line: int):
     return body, start_line
 
 
+def label_environments(tex: str) -> dict:
+    """Map each \\label of the manuscript to the innermost statement, para, or upara that declares it."""
+    spans = [span for span in match_environments(tex) if span["name"] in STATEMENT_KINDS or span["name"] in ("para", "upara")]
+    found = {}
+    for match in LABEL_TOKEN.finditer(tex):
+        label = match.group(1).strip()
+        enclosing = [span for span in spans if span["content_start"] <= match.start() < span["inner_end"]]
+        if not enclosing:
+            continue
+        innermost = max(enclosing, key=lambda span: span["start"])
+        found.setdefault(label, innermost["name"])
+    return found
+
+
 def parse_section_tex(body: str, base_line: int):
     lines = body.splitlines()
     spans = match_environments(body)
-    statements = []
+    top_statements = []
     for span in spans:
         if span["name"] not in STATEMENT_KINDS:
             continue
         if any(other["start"] < span["start"] and other["end"] > span["end"] and other["name"] in STATEMENT_KINDS for other in spans):
             continue
+        top_statements.append(span)
+    statements = []
+    left_out = []
+    for span in top_statements:
         name, _after = parse_bracket_name(body, span["content_start"])
         inner = body[span["content_start"]:span["inner_end"]]
         label = None
         label_match = LABEL_TOKEN.search(inner)
         if label_match:
             label = label_match.group(1).strip()
+        begin_line_index = body.count("\n", 0, span["start"])
+        comments = preceding_comments(lines, begin_line_index)
+        line = line_of(body, span["start"], base_line)
+        if span["name"] not in THEORY_KINDS:
+            left_out.append({"kind": span["name"], "label": label, "line": line})
+            continue
         proofs = []
         for other in spans:
             if other["name"] != "proof":
@@ -510,20 +498,22 @@ def parse_section_tex(body: str, base_line: int):
             if other["start"] >= span["start"] and other["end"] <= span["end"]:
                 proof_body = body[other["content_start"]:other["inner_end"]]
                 proofs.append({"line": line_of(body, other["start"], base_line), "steps": len(re.findall(r"\\qedstep\b", proof_body))})
-        begin_line_index = body.count("\n", 0, span["start"])
-        comments = preceding_comments(lines, begin_line_index)
+        plain = strip_tex_comments(inner)
         statements.append(
             {
                 "kind": span["name"],
                 "name": normalize_tex_name(name),
                 "label": label,
-                "line": line_of(body, span["start"], base_line),
+                "line": line,
                 "links": links_in_comments(comments),
-                "verification": verification_in_comments(comments),
                 "proofs": proofs,
+                "display": len(re.findall(r"\$\$(?:(?!\$\$).)*\$\$", plain, flags=re.S)),
+                "footnotes": len(re.findall(r"\\footnote\b", plain)),
+                "refs": [match.group(1).strip() for match in REF_TOKEN.finditer(plain)],
             }
         )
     statements.sort(key=lambda item: item["line"])
+    left_out.sort(key=lambda item: item["line"])
     opening = None
     for span in spans:
         if span["name"] not in ("para", "upara"):
@@ -534,20 +524,20 @@ def parse_section_tex(body: str, base_line: int):
             "links": links_in_comments(preceding_comments(lines, begin_line_index)),
         }
         break
-    stray_links = []
-    statement_lines = {item["line"] for item in statements}
+    left_out_links = []
     opening_line = opening["line"] if opening else None
     for span in spans:
         if span["name"] in STATEMENT_KINDS:
+            continue
+        if any(other["start"] < span["start"] and other["end"] > span["end"] and other["name"] in THEORY_KINDS for other in spans):
             continue
         begin_line = line_of(body, span["start"], base_line)
         if begin_line == opening_line:
             continue
         begin_line_index = body.count("\n", 0, span["start"])
         links = links_in_comments(preceding_comments(lines, begin_line_index))
-        if links and begin_line not in statement_lines:
-            stray_links.append({"line": begin_line, "links": links, "kind": span["name"]})
-    loose_links = []
+        if links:
+            left_out_links.append({"line": begin_line, "links": links, "kind": span["name"]})
     for index, line in enumerate(lines):
         body_text = comment_body(line) or ""
         if not re.fullmatch(r"mk-tex:link\s+lean=\S+", body_text):
@@ -556,28 +546,13 @@ def parse_section_tex(body: str, base_line: int):
         while cursor < len(lines) and comment_body(lines[cursor]) is not None:
             cursor += 1
         target = lines[cursor] if cursor < len(lines) else ""
-        begin = re.search(r"\\begin\{([A-Za-z*]+)\}", target)
-        if begin is None:
-            loose_links.append({"line": base_line + index, "links": links_in_comments([line]), "kind": "text"})
-    titled = 0
-    for span in spans:
-        if span["name"] not in ("para", "upara"):
-            continue
-        title, _pos = parse_bracket_name(body, span["content_start"])
-        if title.strip():
-            titled += 1
-    plain = strip_tex_comments(body)
-    display = len(re.findall(r"\$\$(?:(?!\$\$).)*\$\$", plain, flags=re.S))
-    footnotes = len(re.findall(r"\\footnote\b", plain))
-    refs = [(match.group(1).strip(), line_of(plain, match.start(), base_line)) for match in REF_TOKEN.finditer(plain)]
+        if re.search(r"\\begin\{([A-Za-z*]+)\}", target) is None:
+            left_out_links.append({"line": base_line + index, "links": links_in_comments([line]), "kind": "text"})
     return {
         "statements": statements,
+        "left_out": left_out,
         "opening": opening,
-        "stray_links": stray_links + loose_links,
-        "titled": titled,
-        "display": display,
-        "footnotes": footnotes,
-        "refs": refs,
+        "left_out_links": left_out_links,
     }
 
 
@@ -605,6 +580,20 @@ def qed_report(environment):
     return ended, steps
 
 
+def is_empty_paragraph(node) -> bool:
+    for child in node.get("content") or []:
+        if not isinstance(child, dict):
+            continue
+        if child.get("type") == "text" and not str(child.get("text", "")).strip():
+            continue
+        return False
+    return True
+
+
+def write_ledger(ledger_path: Path, ledger) -> None:
+    ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def count_nodes(doc, node_type):
     return sum(1 for node in iter_nodes(doc) if node.get("type") == node_type)
 
@@ -618,18 +607,6 @@ def statement_refs_in(doc):
         target = attrs.get("target")
         refs.append(target if isinstance(target, str) else "")
     return refs
-
-
-def headings_in(doc):
-    count = 0
-    for node in iter_nodes(doc):
-        if node.get("type") != "heading":
-            continue
-        attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
-        level = attrs.get("level", 2)
-        if level == 2:
-            count += 1
-    return count
 
 
 def deviation_cover(deviations, section_label):
@@ -701,6 +678,7 @@ def check_fidelity(root: Path, ledger, section_label: str):
         return None, f"section line {start} is outside the manuscript"
     body, base = bounded
     parsed = parse_section_tex(body, base)
+    label_envs = label_environments(tex)
     doc, page_path, error = load_page_doc(root, notebook_id, page_id)
     if error:
         return None, f"page {notebook_id}/{page_id} {error}"
@@ -710,7 +688,6 @@ def check_fidelity(root: Path, ledger, section_label: str):
         page_file = page_path.as_posix()
     tex_file = tex_rel
     blocks = page_blocks(doc)
-    page_statements = [node for node in blocks if isinstance(node, dict) and node.get("type") == "statement"]
     tex_statements = parsed["statements"]
 
     def expected_id(statement):
@@ -722,13 +699,42 @@ def check_fidelity(root: Path, ledger, section_label: str):
             return info["statement"]
         return None
 
-    tex_keys = []
-    for statement in tex_statements:
-        tex_keys.append((statement["kind"], statement["name"], expected_id(statement)))
+    def block_kind(node):
+        attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
+        return attrs.get("kind") or ""
+
+    page_statements = []
+    for index, node in enumerate(blocks):
+        if not isinstance(node, dict) or node.get("type") != "statement":
+            continue
+        if block_kind(node) in THEORY_KINDS:
+            page_statements.append(node)
+            continue
+        attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
+        emit_fidelity(
+            findings, "error", "fidelity-statement", page_file, f"block {index}",
+            f"Block {index} is a statement of kind {block_kind(node) or '(none)'} ({attrs.get('id') or 'no id'}); the page holds only theory-nodes.",
+            None, None, dev_lines, dev_modules,
+        )
+
+    for item in parsed["left_out"]:
+        label = item.get("label")
+        if not label:
+            continue
+        info = labels.get(label)
+        status = info.get("status") if isinstance(info, dict) else None
+        if status != "skipped":
+            emit_fidelity(
+                findings, "error", "fidelity-statement", tex_file, f"line {item['line']}",
+                f"The left-out {item['kind']} {label} has ledger status {status or '(absent)'}, not skipped.",
+                item["line"], None, dev_lines, dev_modules,
+            )
+
+    tex_keys = [(statement["kind"], statement["name"], expected_id(statement)) for statement in tex_statements]
     page_keys = []
     for node in page_statements:
         attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
-        page_keys.append((attrs.get("kind") or "", statement_plain_name(node), attrs.get("id") if isinstance(attrs.get("id"), str) else ""))
+        page_keys.append((block_kind(node), statement_plain_name(node), attrs.get("id") if isinstance(attrs.get("id"), str) else ""))
     if tex_keys != page_keys:
         def sort_key(item):
             return tuple("" if part is None else part for part in item)
@@ -745,17 +751,17 @@ def check_fidelity(root: Path, ledger, section_label: str):
                 node = page_statements[index]
                 attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
                 where = f"line {tex_statement['line']}"
-                if (attrs.get("kind") or "") != tex_statement["kind"]:
+                if block_kind(node) != tex_statement["kind"]:
                     emit_fidelity(
                         findings, "error", "fidelity-statement", tex_file, where,
-                        f"Statement {index + 1} has kind {attrs.get('kind') or '(none)'} on the page and kind {tex_statement['kind']} in the TeX.",
+                        f"Theory-node {index + 1} has kind {block_kind(node) or '(none)'} on the page and kind {tex_statement['kind']} in the TeX.",
                         tex_statement["line"], None, dev_lines, dev_modules,
                     )
                 page_name = statement_plain_name(node)
                 if page_name != tex_statement["name"]:
                     emit_fidelity(
                         findings, "error", "fidelity-statement", tex_file, where,
-                        f"Statement {index + 1} is named {page_name!r} on the page and {tex_statement['name']!r} in the TeX.",
+                        f"Theory-node {index + 1} is named {page_name!r} on the page and {tex_statement['name']!r} in the TeX.",
                         tex_statement["line"], None, dev_lines, dev_modules,
                     )
                 wanted = expected_id(tex_statement)
@@ -776,13 +782,37 @@ def check_fidelity(root: Path, ledger, section_label: str):
                 attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
                 emit_fidelity(
                     findings, "error", "fidelity-statement", page_file, attrs.get("id") or "",
-                    f"The page has an extra {attrs.get('kind') or 'statement'} {attrs.get('id') or '(empty)'} that the section lacks.",
+                    f"The page has an extra {block_kind(node) or 'statement'} {attrs.get('id') or '(empty)'} that the section lacks.",
                     None, None, dev_lines, dev_modules,
                 )
 
+    non_empty = []
+    for index, block in enumerate(blocks):
+        if not isinstance(block, dict):
+            continue
+        kind = block.get("type")
+        if kind == "statement" or (kind == "environment" and block_kind(block) == "proof"):
+            non_empty.append(index)
+            continue
+        if kind == "paragraph" and is_empty_paragraph(block):
+            continue
+        non_empty.append(index)
+        shown = f"{kind} of kind {block_kind(block)}" if kind == "environment" else kind
+        emit_fidelity(
+            findings, "error", "fidelity-extra", page_file, f"block {index}",
+            f"Block {index} is a {shown}; a node-only page holds only theory-nodes, their proofs, and empty paragraphs.",
+            None, None, dev_lines, dev_modules,
+        )
+    if not tex_statements and non_empty:
+        emit_fidelity(
+            findings, "error", "fidelity-extra", page_file, "body",
+            f"The section has no theory-node, so the page body must be empty; blocks {', '.join(str(index) for index in non_empty)} stand on it.",
+            None, None, dev_lines, dev_modules,
+        )
+
     page_by_id = {}
     for index, node in enumerate(blocks):
-        if not isinstance(node, dict) or node.get("type") != "statement":
+        if not isinstance(node, dict) or node.get("type") != "statement" or block_kind(node) not in THEORY_KINDS:
             continue
         attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
         sid = attrs.get("id")
@@ -828,11 +858,10 @@ def check_fidelity(root: Path, ledger, section_label: str):
     for index, block in enumerate(blocks):
         if index in used_proofs or not isinstance(block, dict) or block.get("type") != "environment":
             continue
-        attrs = block.get("attrs") if isinstance(block.get("attrs"), dict) else {}
-        if attrs.get("kind") == "proof":
+        if block_kind(block) == "proof":
             emit_fidelity(
                 findings, "error", "fidelity-proof", page_file, f"block {index}",
-                "The page has a proof environment that the section does not.",
+                "The page has a proof environment that no theory-node of the section has.",
                 None, None, dev_lines, dev_modules,
             )
 
@@ -857,16 +886,14 @@ def check_fidelity(root: Path, ledger, section_label: str):
                         None, None, dev_lines, dev_modules,
                     )
     elif opening and opening["links"]:
-        emit_fidelity(
-            findings, "error", "fidelity-link", tex_file, f"line {opening['line']}",
-            f"Link lines {', '.join(opening['links'])} stand above a paragraph, which is not a statement.",
-            opening["line"], None, dev_lines, dev_modules,
+        add(
+            findings, "info", "fidelity-link", tex_file, f"line {opening['line']}",
+            f"Link lines {', '.join(opening['links'])} stand above a left-out paragraph; they are not transcribed.",
         )
-    for stray in parsed["stray_links"]:
-        emit_fidelity(
-            findings, "error", "fidelity-link", tex_file, f"line {stray['line']}",
-            f"Link lines {', '.join(stray['links'])} stand above a {stray['kind']}, which is not a statement.",
-            stray["line"], None, dev_lines, dev_modules,
+    for item in parsed["left_out_links"]:
+        add(
+            findings, "info", "fidelity-link", tex_file, f"line {item['line']}",
+            f"Link lines {', '.join(item['links'])} stand above a left-out {item['kind']}; they are not transcribed.",
         )
     for statement in tex_statements:
         wanted_links = [tex_path_to_new(path) for path in statement["links"]]
@@ -875,44 +902,63 @@ def check_fidelity(root: Path, ledger, section_label: str):
         if wanted_links != got_links:
             emit_fidelity(
                 findings, "error", "fidelity-link", tex_file, f"line {statement['line']}",
-                f"Statement {statement.get('label') or statement['kind']} links {wanted_links or '(none)'} in the TeX and {got_links or '(none)'} on the page.",
+                f"Theory-node {statement.get('label') or statement['kind']} links {wanted_links or '(none)'} in the TeX and {got_links or '(none)'} on the page.",
                 statement["line"], None, dev_lines, dev_modules,
             )
-        if statement["verification"] is not None:
-            expected = expected_verification(statement["verification"])
-            got = verification_comments_of(node[1]) if node else []
-            if expected is None or got != [expected]:
-                emit_fidelity(
-                    findings, "error", "fidelity-link", tex_file, f"line {statement['line']}",
-                    f"The example-verification above {statement.get('label') or statement['kind']} is {got or '(none)'} on the page and {expected or '(unreadable)'} in the TeX.",
-                    statement["line"], None, dev_lines, dev_modules,
-                )
 
-    if count_nodes(doc, "blockMath") != parsed["display"]:
+    node_blocks = []
+    for block in blocks:
+        if not isinstance(block, dict):
+            continue
+        if block.get("type") == "statement" and block_kind(block) in THEORY_KINDS:
+            node_blocks.append(block)
+        elif block.get("type") == "environment" and block_kind(block) == "proof":
+            node_blocks.append(block)
+
+    def count_in_nodes(node_type):
+        return sum(count_nodes(block, node_type) for block in node_blocks)
+
+    tex_display = sum(statement["display"] for statement in tex_statements)
+    if count_in_nodes("blockMath") != tex_display:
         emit_fidelity(
             findings, "error", "fidelity-count", tex_file, section_label,
-            f"The section has {parsed['display']} display formula(s) and the page has {count_nodes(doc, 'blockMath')} blockMath node(s).",
+            f"The theory-nodes of the section have {tex_display} display formula(s) and those of the page have {count_in_nodes('blockMath')} blockMath node(s).",
             base, None, dev_lines, dev_modules,
         )
-    statement_labels = set(labels)
-    tex_refs = [labels[label]["statement"] for label, _line in parsed["refs"] if label in statement_labels and isinstance(labels[label], dict) and isinstance(labels[label].get("statement"), str)]
-    page_refs = statement_refs_in(doc)
+    tex_footnotes = sum(statement["footnotes"] for statement in tex_statements)
+    if count_in_nodes("footnote") != tex_footnotes:
+        emit_fidelity(
+            findings, "error", "fidelity-count", tex_file, section_label,
+            f"The theory-nodes of the section have {tex_footnotes} footnote(s) and those of the page have {count_in_nodes('footnote')} footnote node(s).",
+            base, None, dev_lines, dev_modules,
+        )
+
+    def expected_ref(label):
+        info = labels.get(label)
+        status = info.get("status") if isinstance(info, dict) else None
+        if status == "skipped":
+            return None
+        env = label_envs.get(label)
+        statement_id = info.get("statement") if isinstance(info, dict) and isinstance(info.get("statement"), str) else None
+        if env in THEORY_KINDS:
+            return statement_id or f"(no id for {label})"
+        if env is None and statement_id and status in ("migrated", "reserved"):
+            return statement_id
+        return None
+
+    tex_refs = []
+    for statement in tex_statements:
+        for label in statement["refs"]:
+            target = expected_ref(label)
+            if target is not None:
+                tex_refs.append(target)
+    page_refs = []
+    for block in node_blocks:
+        page_refs.extend(statement_refs_in(block))
     if tex_refs != page_refs:
         emit_fidelity(
             findings, "error", "fidelity-count", tex_file, section_label,
-            f"Statement references are {tex_refs or '(none)'} in the TeX and {page_refs or '(none)'} on the page.",
-            base, None, dev_lines, dev_modules,
-        )
-    if headings_in(doc) != parsed["titled"]:
-        emit_fidelity(
-            findings, "error", "fidelity-count", tex_file, section_label,
-            f"The section has {parsed['titled']} titled paragraph(s) and the page has {headings_in(doc)} level-2 heading(s).",
-            base, None, dev_lines, dev_modules,
-        )
-    if count_nodes(doc, "footnote") != parsed["footnotes"]:
-        emit_fidelity(
-            findings, "error", "fidelity-count", tex_file, section_label,
-            f"The section has {parsed['footnotes']} footnote(s) and the page has {count_nodes(doc, 'footnote')} footnote node(s).",
+            f"References to theory-nodes are {tex_refs or '(none)'} in the TeX and {page_refs or '(none)'} on the page.",
             base, None, dev_lines, dev_modules,
         )
 
@@ -1001,32 +1047,65 @@ def lean_code_only(text: str) -> str:
     return " ".join("".join(out).split())
 
 
-def coverage_warnings(root: Path, ledger, ledger_file):
-    findings = []
+def notebook_nodes(root: Path, ledger, extra_notebooks=()) -> dict:
+    """Live statement nodes keyed by (notebook id, statement id), for every notebook the ledger or the inventory names."""
     labels = ledger.get("labels") if isinstance(ledger.get("labels"), dict) else {}
     reviews = ledger.get("reviews") if isinstance(ledger.get("reviews"), dict) else {}
-    nodes = {}
-    notebooks = set()
+    notebooks = set(extra_notebooks)
     for info in labels.values():
         if isinstance(info, dict) and isinstance(info.get("notebook"), str):
             notebooks.add(info["notebook"])
     for key in reviews:
         if isinstance(key, str) and "/" in key:
             notebooks.add(key.split("/", 1)[0])
+    for item in ledger.get("outline") or []:
+        if isinstance(item, dict) and item.get("kind") == "part" and isinstance(item.get("notebook"), str):
+            notebooks.add(item["notebook"])
+    nodes = {}
     for notebook_id in notebooks:
         for sid, node in load_notebook_statements(root, notebook_id).items():
             nodes[(notebook_id, sid)] = node
+    return nodes
+
+
+def node_kind(node) -> str:
+    attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
+    kind = attrs.get("kind")
+    return kind if isinstance(kind, str) else ""
+
+
+def review_changes(root: Path, review, node) -> list:
+    """What changed since a coverage review: the statement, the set of linked modules, or a module path."""
+    changes = []
+    if review.get("statementSha256") != statement_sha256(node):
+        changes.append("the statement")
+    live_paths = link_paths_of(node)
+    recorded = review.get("modules") if isinstance(review.get("modules"), dict) else {}
+    if set(recorded) != set(live_paths):
+        changes.append("the set of linked modules")
+    else:
+        for path, digest in recorded.items():
+            file = root / path
+            if not file.is_file() or not isinstance(digest, str) or sha256(file).lower() != digest.lower():
+                changes.append(path)
+    return changes
+
+
+def coverage_warnings(root: Path, ledger, ledger_file, nodes=None):
+    findings = []
+    labels = ledger.get("labels") if isinstance(ledger.get("labels"), dict) else {}
+    reviews = ledger.get("reviews") if isinstance(ledger.get("reviews"), dict) else {}
+    if nodes is None:
+        nodes = notebook_nodes(root, ledger)
     for label, info in labels.items():
         if not isinstance(info, dict) or info.get("status") != "migrated":
-            continue
-        if label_kind(label) not in THEORY_KINDS:
             continue
         notebook_id = info.get("notebook")
         sid = info.get("statement")
         if not isinstance(notebook_id, str) or not isinstance(sid, str):
             continue
         node = nodes.get((notebook_id, sid))
-        if node is None or not link_paths_of(node):
+        if node is None or node_kind(node) not in THEORY_KINDS or not link_paths_of(node):
             continue
         anchor = f"{notebook_id}/{sid}"
         review = reviews.get(anchor)
@@ -1037,18 +1116,7 @@ def coverage_warnings(root: Path, ledger, ledger_file):
             listed = review.get("findings") if isinstance(review.get("findings"), list) else []
             text = "; ".join(str(item) for item in listed) or "(no findings recorded)"
             add(findings, "warning", "coverage-open", ledger_file, anchor, f"The coverage review of {anchor} failed: {text}.")
-        changes = []
-        if review.get("statementSha256") != statement_sha256(node):
-            changes.append("the statement")
-        live_paths = link_paths_of(node)
-        recorded = review.get("modules") if isinstance(review.get("modules"), dict) else {}
-        if set(recorded) != set(live_paths):
-            changes.append("the set of linked modules")
-        else:
-            for path, digest in recorded.items():
-                file = root / path
-                if not file.is_file() or not isinstance(digest, str) or sha256(file).lower() != digest.lower():
-                    changes.append(path)
+        changes = review_changes(root, review, node)
         if changes:
             add(findings, "warning", "coverage-stale", ledger_file, anchor, f"The coverage review of {anchor} is stale: {', '.join(changes)} changed.")
     for key in reviews:
@@ -1058,6 +1126,212 @@ def coverage_warnings(root: Path, ledger, ledger_file):
         if (notebook_id, sid) not in nodes:
             add(findings, "warning", "coverage-orphan", ledger_file, key, f"The coverage review {key} names a statement that is not in the workspace.")
     return findings
+
+
+def question_list(ledger):
+    questions = ledger.get("questions")
+    return questions if isinstance(questions, list) else []
+
+
+def question_warnings(ledger, ledger_file):
+    findings = []
+    questions = ledger.get("questions")
+    if questions is not None and not isinstance(questions, list):
+        add(findings, "error", "question", ledger_file, "questions", "The ledger questions entry is not a list.")
+        return findings
+    for index, item in enumerate(question_list(ledger)):
+        where = f"questions[{index}]"
+        if not isinstance(item, dict) or not isinstance(item.get("question"), str) or item.get("status") not in ("open", "resolved"):
+            add(findings, "error", "question", ledger_file, where, f"Question {index} is not an object with a question and a status open or resolved.")
+            continue
+        if item["status"] == "resolved" and not isinstance(item.get("answer"), str):
+            add(findings, "error", "question", ledger_file, where, f"Question {index} is resolved but has no answer.")
+            continue
+        if item["status"] == "open":
+            section = item.get("section") or "(no section)"
+            line = item.get("texLine")
+            at = f" line {line}" if isinstance(line, int) else ""
+            add(findings, "warning", "question-open", ledger_file, where, f"Open question {index} ({section}{at}): {item['question']}")
+    return findings
+
+
+def migrated_sections(ledger):
+    """Migrated section entries of the outline, in manuscript order, with their notebook id."""
+    found = []
+    notebook_id = None
+    for item in ledger.get("outline") or []:
+        if not isinstance(item, dict):
+            continue
+        if item.get("kind") == "part":
+            notebook_id = item.get("notebook") if isinstance(item.get("notebook"), str) else None
+            continue
+        if item.get("kind") == "section" and item.get("status") == "migrated":
+            found.append((item, notebook_id))
+    return found
+
+
+def cleanup_reasons(root: Path, ledger, nodes, live_modules) -> list:
+    """Reasons the migration is not finished, following SKILL.md section Cleanup."""
+    reasons = []
+    outline = [item for item in ledger.get("outline") or [] if isinstance(item, dict)]
+    unmigrated = []
+    for item in outline:
+        if item.get("kind") == "part":
+            if not isinstance(item.get("notebook"), str):
+                unmigrated.append(item.get("texLabel") or item.get("title") or "(part)")
+        elif item.get("status") != "migrated":
+            unmigrated.append(item.get("texLabel") or item.get("title") or "(entry)")
+    if unmigrated:
+        reasons.append(f"{len(unmigrated)} outline entries not migrated")
+    unreviewed = [item for item in outline if item.get("kind") == "section" and item.get("reviewed") is not True]
+    if unreviewed:
+        reasons.append(f"{len(unreviewed)} sections not reviewed")
+    modules = ledger.get("modules") if isinstance(ledger.get("modules"), dict) else {}
+    pending = {norm(module["path"]) for module in modules.values() if isinstance(module, dict) and module.get("marker") == "pending" and isinstance(module.get("path"), str)}
+    pending.update(norm(path) for path, record in live_modules.items() if isinstance(record, dict) and record.get("kind") == "pending")
+    if pending:
+        reasons.append(f"{len(pending)} modules pending")
+    labels = ledger.get("labels") if isinstance(ledger.get("labels"), dict) else {}
+    unused = 0
+    for info in labels.values():
+        if not isinstance(info, dict) or info.get("status") != "reserved":
+            continue
+        key = (info.get("notebook"), info.get("statement"))
+        if key not in nodes:
+            unused += 1
+    if unused:
+        reasons.append(f"{unused} reserved ids unused")
+    open_questions = sum(1 for item in question_list(ledger) if isinstance(item, dict) and item.get("status") == "open")
+    if open_questions:
+        reasons.append(f"{open_questions} questions open")
+    reviews = ledger.get("reviews") if isinstance(ledger.get("reviews"), dict) else {}
+    missing = failed = stale = 0
+    for (notebook_id, sid), node in nodes.items():
+        if node_kind(node) not in THEORY_KINDS or not link_paths_of(node):
+            continue
+        review = reviews.get(f"{notebook_id}/{sid}")
+        if not isinstance(review, dict):
+            missing += 1
+        elif review.get("verdict") != "pass":
+            failed += 1
+        elif review_changes(root, review, node):
+            stale += 1
+    if missing:
+        reasons.append(f"{missing} linked theory-nodes without a coverage review")
+    if failed:
+        reasons.append(f"{failed} coverage reviews failed")
+    if stale:
+        reasons.append(f"{stale} coverage reviews stale")
+    return reasons
+
+
+def resolve_question(ledger_path: Path, ledger, index_text: str, answer):
+    if answer is None or not answer.strip():
+        return 2, "setup error: --resolve-question needs a non-empty --answer"
+    try:
+        index = int(index_text)
+    except ValueError:
+        return 2, f"setup error: question index {index_text} is not an integer"
+    questions = ledger.get("questions")
+    if not isinstance(questions, list) or index < 0 or index >= len(questions):
+        return 2, f"setup error: there is no question {index}"
+    item = questions[index]
+    if not isinstance(item, dict):
+        return 2, f"setup error: question {index} is not an object"
+    if item.get("status") == "resolved":
+        return 2, f"setup error: question {index} is already resolved"
+    item["status"] = "resolved"
+    item["answer"] = answer
+    write_ledger(ledger_path, ledger)
+    print(json.dumps({"index": index, **item}, ensure_ascii=False, indent=2))
+    return 0, None
+
+
+def mark_reviewed(ledger_path: Path, ledger, section_label: str):
+    for item, _notebook_id in migrated_sections(ledger):
+        if item.get("texLabel") == section_label:
+            item["reviewed"] = True
+            write_ledger(ledger_path, ledger)
+            print(f"Section {section_label} is marked reviewed.")
+            return 0, None
+    return 2, f"setup error: {section_label} is not a migrated section"
+
+
+def review_list(root: Path, ledger, section_label=None):
+    sections = migrated_sections(ledger)
+    if section_label is not None:
+        sections = [(item, notebook_id) for item, notebook_id in sections if item.get("texLabel") == section_label]
+        if not sections:
+            return 2, f"setup error: {section_label} is not a migrated section"
+    deviations = [item for item in ledger.get("deviations") or [] if isinstance(item, dict)]
+    reviews = ledger.get("reviews") if isinstance(ledger.get("reviews"), dict) else {}
+    questions = question_list(ledger)
+    lines = []
+    for item, notebook_id in sections:
+        label = item.get("texLabel")
+        page_id = item.get("page")
+        lines.append(f"{item.get('title') or '(untitled)'} [{label}]")
+        lines.append(f"  page: {notebook_id or '(no notebook)'}/{page_id}")
+        lines.append(f"  reviewed: {'yes' if item.get('reviewed') is True else 'no'}")
+        own = [entry for entry in deviations if entry.get("section") == label]
+        if own:
+            lines.append("  deviations:")
+            for entry in own:
+                at = f"line {entry['texLine']}" if isinstance(entry.get("texLine"), int) else "no line"
+                module = f" (module {entry['module']})" if isinstance(entry.get("module"), str) else ""
+                lines.append(f"    {at}{module}: {entry.get('what', '')}")
+        else:
+            lines.append("  deviations: none")
+        page_nodes = {}
+        if isinstance(notebook_id, str) and isinstance(page_id, str):
+            doc, _path, error = load_page_doc(root, notebook_id, page_id)
+            if not error:
+                for node in iter_nodes(doc):
+                    if node.get("type") != "statement":
+                        continue
+                    attrs = node.get("attrs") if isinstance(node.get("attrs"), dict) else {}
+                    if isinstance(attrs.get("id"), str) and attrs["id"]:
+                        page_nodes[attrs["id"]] = node
+        flagged = []
+        for anchor, review in reviews.items():
+            if not isinstance(review, dict) or not isinstance(anchor, str) or "/" not in anchor:
+                continue
+            review_notebook, sid = anchor.split("/", 1)
+            if review_notebook != notebook_id or sid not in page_nodes:
+                continue
+            states = []
+            if review.get("verdict") != "pass":
+                states.append("failed")
+            changes = review_changes(root, review, page_nodes[sid])
+            if changes:
+                states.append("stale: " + ", ".join(changes) + " changed")
+            if states:
+                flagged.append((anchor, review, states))
+        if flagged:
+            lines.append("  coverage reviews failed or stale:")
+            for anchor, review, states in flagged:
+                lines.append(f"    {anchor} {review.get('label') or '(no label)'} ({'; '.join(states)})")
+                for finding in review.get("findings") or []:
+                    lines.append(f"      - {finding}")
+        else:
+            lines.append("  coverage reviews failed or stale: none")
+        open_items = [
+            (index, question)
+            for index, question in enumerate(questions)
+            if isinstance(question, dict) and question.get("section") == label and question.get("status") == "open"
+        ]
+        if open_items:
+            lines.append("  open questions:")
+            for index, question in open_items:
+                at = f"line {question['texLine']}" if isinstance(question.get("texLine"), int) else "no line"
+                lines.append(f"    [{index}] {at}: {question.get('question', '')}")
+        else:
+            lines.append("  open questions: none")
+        lines.append("")
+    if not sections:
+        lines.append("No section is migrated.")
+    print("\n".join(lines).rstrip("\n"))
+    return 0, None
 
 
 def record_review(root: Path, ledger_path: Path, ledger, anchor: str, verdict: str, finding_text):
@@ -1097,7 +1371,7 @@ def record_review(root: Path, ledger_path: Path, ledger, anchor: str, verdict: s
         reviews = {}
         ledger["reviews"] = reviews
     reviews[anchor] = entry
-    ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_ledger(ledger_path, ledger)
     print(json.dumps(entry, ensure_ascii=False, indent=2))
     return 0, None
 
@@ -1219,6 +1493,25 @@ def reconcile(ledger, inventory, ledger_file):
                     where,
                     f"Reserved label {where} (statement {shown}) is not yet used.",
                 )
+        elif status == "skipped":
+            if live is not None:
+                add(
+                    findings,
+                    "warning",
+                    "skipped-present",
+                    ledger_file,
+                    where,
+                    f"Label {where} is skipped, but statement {sid} is present in notebook {notebook_id}; a skipped label has no statement id.",
+                )
+        else:
+            add(
+                findings,
+                "error",
+                "label",
+                ledger_file,
+                where,
+                f"Label {where} has status {status!r}; the status is reserved, migrated, or skipped.",
+            )
 
     repo = source.get("repo") if isinstance(source.get("repo"), str) else ""
     commit = source.get("commit") if isinstance(source.get("commit"), str) else ""
@@ -1370,7 +1663,24 @@ def reconcile(ledger, inventory, ledger_file):
     else:
         add(findings, "info", "source-commit", ledger_file, "source.commit", "The ledger has no source.repo, so HEAD was not compared.")
 
-    findings.extend(coverage_warnings(workspace_root(), ledger, ledger_file))
+    root = workspace_root()
+    inventory_notebooks = [item["id"] for item in inventory.get("notebooks") or [] if isinstance(item, dict) and isinstance(item.get("id"), str)]
+    nodes = notebook_nodes(root, ledger, inventory_notebooks)
+    findings.extend(coverage_warnings(root, ledger, ledger_file, nodes))
+    findings.extend(question_warnings(ledger, ledger_file))
+    unreviewed = [item.get("texLabel") or "(no label)" for item, _notebook_id in migrated_sections(ledger) if item.get("reviewed") is not True]
+    if unreviewed:
+        add(
+            findings,
+            "info",
+            "outline-unreviewed",
+            ledger_file,
+            "outline",
+            f"{len(unreviewed)} migrated section(s) not yet reviewed by the human: {', '.join(unreviewed)}.",
+        )
+    reasons = cleanup_reasons(root, ledger, nodes, live_modules)
+    verdict = "yes" if not reasons else f"no ({'; '.join(reasons)})"
+    add(findings, "info", "cleanup-ready", ledger_file, "", f"cleanup-ready: {verdict}")
     findings.sort(key=lambda item: (SEVERITY_RANK.get(item["severity"], 9), str(item["check"]), item["file"], item["where"], item["message"]))
     return findings
 
@@ -1401,7 +1711,25 @@ def run(argv=None):
     parser.add_argument("--record-review", default=None, help="notebook/statement anchor to record a coverage review for")
     parser.add_argument("--verdict", choices=("pass", "fail"), default=None)
     parser.add_argument("--finding", action="append", default=[], help="one coverage finding; repeat for several")
+    parser.add_argument("--resolve-question", default=None, help="index of the question in ledger questions to resolve")
+    parser.add_argument("--answer", default=None, help="the answer of the human, with --resolve-question")
+    parser.add_argument("--mark-reviewed", default=None, help="section label that the human has reviewed")
+    parser.add_argument("--review-list", nargs="?", const="", default=None, help="print the review list, of every migrated section or of one")
     args = parser.parse_args(argv)
+    commands = [
+        name
+        for name, value in (
+            ("--section", args.section),
+            ("--record-review", args.record_review),
+            ("--resolve-question", args.resolve_question),
+            ("--mark-reviewed", args.mark_reviewed),
+            ("--review-list", args.review_list),
+        )
+        if value is not None
+    ]
+    if len(commands) > 1:
+        print(f"setup error: {' and '.join(commands)} are separate commands", file=sys.stderr)
+        return 2
 
     root = workspace_root()
     if not root.is_dir():
@@ -1412,6 +1740,19 @@ def run(argv=None):
     if error is not None:
         print(f"setup error: {ledger_path} {error}", file=sys.stderr)
         return 2
+    if args.answer is not None and args.resolve_question is None:
+        print("setup error: --answer is used with --resolve-question", file=sys.stderr)
+        return 2
+    if args.resolve_question is not None or args.mark_reviewed is not None or args.review_list is not None:
+        if args.resolve_question is not None:
+            code, message = resolve_question(ledger_path, ledger, args.resolve_question, args.answer)
+        elif args.mark_reviewed is not None:
+            code, message = mark_reviewed(ledger_path, ledger, args.mark_reviewed)
+        else:
+            code, message = review_list(root, ledger, args.review_list or None)
+        if message:
+            print(message, file=sys.stderr)
+        return code
     if args.record_review or args.verdict:
         if not args.record_review or not args.verdict:
             print("setup error: --record-review and --verdict are used together", file=sys.stderr)
