@@ -65,13 +65,13 @@ A new notebook is written in this shape. `created` and `updated` are UTC instant
       "solution": "Solution"
     },
     "voices": {
-      "theorem": "italic",
+      "theorem": "normal",
       "definition": "normal",
       "axiom": "normal",
       "notation": "normal",
-      "proposition": "italic",
-      "corollary": "italic",
-      "lemma": "italic",
+      "proposition": "normal",
+      "corollary": "normal",
+      "lemma": "normal",
       "problem": "normal",
       "example": "normal",
       "note": "normal",
@@ -81,7 +81,7 @@ A new notebook is written in this shape. `created` and `updated` are UTC instant
     },
     "faces": {
       "proof": { "titleItalic": true, "titleBold": false, "body": "normal" },
-      "paragraph": { "titleItalic": true, "titleBold": true, "body": "normal" }
+      "paragraph": { "titleItalic": false, "titleBold": true, "body": "normal" }
     },
     "environments": [],
     "forms": [],

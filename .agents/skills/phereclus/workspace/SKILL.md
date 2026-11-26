@@ -63,13 +63,13 @@ The editor owns `.agents/skills/phereclus/` and `.agents/rules/phereclus/`, and 
       "solution": "Solution"
     },
     "voices": {
-      "theorem": "italic",
+      "theorem": "normal",
       "definition": "normal",
       "axiom": "normal",
       "notation": "normal",
-      "proposition": "italic",
-      "corollary": "italic",
-      "lemma": "italic",
+      "proposition": "normal",
+      "corollary": "normal",
+      "lemma": "normal",
       "problem": "normal",
       "example": "normal",
       "note": "normal",
@@ -79,7 +79,7 @@ The editor owns `.agents/skills/phereclus/` and `.agents/rules/phereclus/`, and 
     },
     "faces": {
       "proof": { "titleItalic": true, "titleBold": false, "body": "normal" },
-      "paragraph": { "titleItalic": true, "titleBold": true, "body": "normal" }
+      "paragraph": { "titleItalic": false, "titleBold": true, "body": "normal" }
     },
     "environments": [],
     "forms": [],
@@ -89,7 +89,7 @@ The editor owns `.agents/skills/phereclus/` and `.agents/rules/phereclus/`, and 
 }
 ```
 
-A counter is `{ "relation": "book" }`, `{ "relation": "page" }`, `{ "relation": "sub" }`, or `{ "relation": "share", "with": "<kind>" }`. `notation.words` is the word of each preset statement. `notation.voices` is the body of each preset statement, `normal` or `italic`. A missing voice is the voice that kind starts with: theorem, proposition, lemma, and corollary are italic, and the others are normal. A statement the workspace adds carries `body`, and a missing body is normal. `notation.environments` lists those statements, each `{ "id", "label", "description", "counter", "body" }`, and `id` is the `kind` stored on the statement. `notation.faces` is the face of Proof and of Paragraph. Each face is `titleItalic`, `titleBold`, and `body`. Proof starts with an italic title, a title that is not bold, and a normal body. Paragraph starts with a title that is italic and bold, and a normal body. A missing face is that start. `notation.forms` lists unnumbered environments added beside Proof and Paragraph, each `{ "id", "label", "description", "titleItalic", "titleBold", "body" }`. A missing face key on one of those is Proof's start. `notation.macros` lists formula commands, each `{ "name", "arguments", "definition", "description" }`: `name` is letters with no backslash, and `arguments` is an integer from 0 to 9. `notation.lists.enumerate` is the label of each ordered-list depth, and `font` (`upright`, `bold`, or `italic`) is present only when one is set. A notebook file may carry `statements` and `notation`. The notebook skill states that those keys are not applied.
+A counter is `{ "relation": "book" }`, `{ "relation": "page" }`, `{ "relation": "sub" }`, or `{ "relation": "share", "with": "<kind>" }`. `notation.words` is the word of each preset statement. `notation.voices` is the body of each preset statement, `normal` or `italic`. A missing voice is normal. A statement the workspace adds carries `body`, and a missing body is normal. `notation.environments` lists those statements, each `{ "id", "label", "description", "counter", "body" }`, and `id` is the `kind` stored on the statement. `notation.faces` is the face of Proof and of Paragraph. Each face is `titleItalic`, `titleBold`, and `body`. Proof starts with an italic title, a title that is not bold, and a normal body. Paragraph starts with a bold title in the voice of the sheet, and a normal body. A missing face is that start. `notation.forms` lists unnumbered environments added beside Proof and Paragraph, each `{ "id", "label", "description", "titleItalic", "titleBold", "body" }`. A missing face key on one of those is Proof's start. `notation.macros` lists formula commands, each `{ "name", "arguments", "definition", "description" }`: `name` is letters with no backslash, and `arguments` is an integer from 0 to 9. `notation.lists.enumerate` is the label of each ordered-list depth, and `font` (`upright`, `bold`, or `italic`) is present only when one is set. A notebook file may carry `statements` and `notation`. The notebook skill states that those keys are not applied.
 
 ## Notebooks and ids
 
