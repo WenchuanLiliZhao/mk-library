@@ -1,0 +1,48 @@
+---
+name: lean-audit
+description: Audits the Lean modules of assets/lean against the statement style of lean-workflow.md (statement size, let in a proposition, missing iff' lemmas, reuse of private lemmas, sorry and TODO residue) and produces a classified report, read-only. Use it after a pair is complete, when a section is finished, or when the human asks for a style audit of Lean.
+---
+
+# Lean audit
+
+The audit reads `assets/lean/MkLib/` and reports departures from `.agents/rules/user/lean-workflow.md`. It never edits a Lean file: restyling committed modules is forbidden, and the remedy for an old finding is a decision of the human.
+
+## Workflow
+
+1. Run the script from the workspace root:
+   ```bash
+   bash .agents/skills/user/lean-audit/scripts/audit.sh
+   ```
+2. Remove false positives by reading the lines around each finding.
+   - Section 2 (`let`): only a `let` in a definition body or a statement type is a finding. A `let` inside a tactic proof, after `:= by`, is allowed.
+   - Section 4 (long statements): the measure is approximate; confirm it by reading the declaration.
+   - Section 5 (`private`): a private declaration is a finding only when a later file duplicates it. Search `assets/lean/MkLib/` for its name or the shape of its statement.
+3. A file is old when `git log -1 -- <file>` shows a commit from before the current session, and new otherwise.
+4. Put every confirmed finding in exactly one tier and write the report.
+
+## Tiers
+
+| Tier | Meaning | Action |
+| --- | --- | --- |
+| A, new-file violation | A finding in a new or uncommitted file | Fix it in the current session, before the commit |
+| B, old and recorded | A finding in a committed module with no effect downstream | Record it only |
+| C, companion candidate | A private or missing API of a committed module that newer files duplicate or need | Propose a companion file `<OldModule>Api.lean`; the human decides |
+
+`sorry` and `TODO(review)` are always tier A, whatever the age of the file.
+
+## Report
+
+```markdown
+# Lean audit — <date>
+
+## Tier A — must fix now
+- <file>:<line> — <finding> — <suggested fix>
+
+## Tier B — recorded only
+- <file>:<line> — <finding>
+
+## Tier C — companion candidates (human decision)
+- <old module> — <private lemma or missing iff'> — needed in <newer files> — propose <OldModule>Api.lean
+```
+
+The agreement of links is not part of this audit; the library check verifies it.

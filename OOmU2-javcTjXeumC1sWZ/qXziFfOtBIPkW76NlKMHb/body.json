@@ -1,0 +1,2881 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "MK is a "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "single-sorted"
+          },
+          {
+            "type": "text",
+            "text": " theory of classes. There is only one sort of object: every variable ranges over a "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "class"
+          },
+          {
+            "type": "text",
+            "text": ", understood as a collection of objects. The sole non-logical primitive of the theory (beyond the identity predicate of the underlying logic) is the binary "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "membership relation"
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\in"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". We write "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x \\in Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " to mean that the class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " belongs to the class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", or that "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is a member of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Against this language we introduce a few abbreviations that will be used constantly. We write "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\subseteq Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " as shorthand for"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\forall x\\,(x \\in X \\implies x \\in Y),"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "and say that "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is a "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "subclass"
+          },
+          {
+            "type": "text",
+            "text": " of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", or equivalently that "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is a "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "superclass"
+          },
+          {
+            "type": "text",
+            "text": " of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". We write "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\subsetneq Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " for"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "X \\subseteq Y \\land X \\ne Y,"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "and say that "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is a "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "proper subclass"
+          },
+          {
+            "type": "text",
+            "text": " of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " (equivalently, "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is a "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "proper superclass"
+          },
+          {
+            "type": "text",
+            "text": " of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": ")."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is called an "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "element"
+          },
+          {
+            "type": "text",
+            "text": " (or a "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "set"
+          },
+          {
+            "type": "text",
+            "text": ") when it belongs to some class. We write "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\IsElement(x)"
+            }
+          },
+          {
+            "type": "text",
+            "text": " for this predicate:"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\IsElement(x) \\iff \\exists Y\\,(x \\in Y)."
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A class that is not an element is called a "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "proper class"
+          },
+          {
+            "type": "text",
+            "text": ". Membership on the left is only intended for elements: whenever "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x \\in Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", one has "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\IsElement(x)"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". This is a standing convention of the logical setup rather than an axiom of MK itself."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/Extensionality.lean"
+          ],
+          "kind": "axiom",
+          "id": "r6EE4cfKP7k44hdw8BAdY"
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Extensionality"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If two classes consist of exactly the same elements, then they are identical. In symbols:"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\forall X \\forall Y ((\\forall z\\,(z \\in X \\Leftrightarrow z \\in Y)) \\implies X = Y)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The converse,"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\forall X \\forall Y \\forall z\\, (X = Y \\implies (z \\in X \\Leftrightarrow z \\in Y)),"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "is guaranteed by the general logical principle that identical objects satisfy the same formulas, not by this axiom itself."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean"
+          ],
+          "kind": "axiom",
+          "id": "RdYkk6KGYNgYBEl6KlcPc"
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Schema of Class-Comprehension"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a formula whose variables are among "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v_0, \\ldots, v_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (not every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " need actually occur free in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Then, for any "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_1, \\ldots, x_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", there exists class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that consists of all sets "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that satisfies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(x, x_1, \\ldots, x_n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In symbols,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\forall x_1 \\ldots \\forall x_n \\exists Y \\forall x (x \\in Y \\iff (\\phi(x, x_1, \\ldots, x_n) \\land \\IsElement(x) ))."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ComprehensionUniqueness.lean"
+          ],
+          "kind": "lemma",
+          "id": "_wmx2OeeJxN8eJRCQu08V"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are classes such that"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\forall x\\, (x \\in X \\iff (\\phi(x, x_1, \\ldots, x_n) \\land \\IsElement(x)))"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "and"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\forall x\\, (x \\in Y \\iff (\\phi(x, x_1, \\ldots, x_n) \\land \\IsElement(x))),"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "for fixed "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and parameters "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_1, \\ldots, x_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X = Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\in X\n\\iff \\phi(x, x_1, \\ldots, x_n) \\land \\IsElement(x)\n\\iff x \\in Y."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\forall x\\, (x \\in X \\Leftrightarrow x \\in Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and the axiom of extensionality ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "r6EE4cfKP7k44hdw8BAdY",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X = Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "We use the "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "class-builder notation"
+          },
+          {
+            "type": "text",
+            "text": " "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{x : \\phi(x, x_1, \\ldots, x_n)}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " to denote the class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " produced by the schema above, namely,"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "u \\in \\Class{x : \\phi(x, x_1, \\ldots, x_n)} \\iff (\\phi(u, x_1, \\ldots, x_n) \\land \\IsElement(u))."
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "By "
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "_wmx2OeeJxN8eJRCQu08V",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is unique, so the notation is unambiguous. When "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\phi"
+            }
+          },
+          {
+            "type": "text",
+            "text": " has no parameters (i.e., "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "n = 0"
+            }
+          },
+          {
+            "type": "text",
+            "text": ") we simply write "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{x : \\phi(x)}"
+            }
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Finite-enumeration notations such as "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{a_1, \\ldots, a_k}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " (for any fixed "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "k"
+            }
+          },
+          {
+            "type": "text",
+            "text": ") abbreviate "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{x : x = a_1 \\lor \\cdots \\lor x = a_k}"
+            }
+          },
+          {
+            "type": "text",
+            "text": "; e.g. "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{a, b}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is the case "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "k = 2"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". Notations such as "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{a_1, a_2, \\ldots}"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", with no fixed final term, are sometimes used informally, but only as a stand-in for some formula "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\phi"
+            }
+          },
+          {
+            "type": "text",
+            "text": " we have not bothered to write out—an infinite disjunction "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x = a_1 \\lor x = a_2 \\lor \\cdots"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is not itself a formula, since formulas are finite strings of symbols, so infinite enumeration is not formally permitted."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/RussellClassNotElement.lean"
+          ],
+          "kind": "lemma",
+          "id": "B8x8pQw9WOprnXZtgWo2I"
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Russell’s Paradox"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R := \\Class{x : x \\notin x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", i.e., apply the schema of class-comprehension ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "RdYkk6KGYNgYBEl6KlcPc",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(x) := x \\notin x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not an element:"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\lnot \\IsElement(R)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By construction, for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\in R \\iff (x \\notin x \\land \\IsElement(x))."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Instantiating at "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x := R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "R \\in R \\iff (R \\notin R \\land \\IsElement(R))."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose toward a contradiction that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(R)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The right-hand side then reduces to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R \\notin R"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R \\in R \\iff R \\notin R"
+                }
+              },
+              {
+                "type": "text",
+                "text": "—which is impossible, since either side of the biconditional forces the negation of the other. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(R)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " must be false. (This is exactly why the schema restricts membership in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to elements: naive, unrestricted comprehension would let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " range as a member of itself and reinstate the paradox.)"
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean"
+          ],
+          "kind": "lemma",
+          "id": "voriq57zCz9HEJhIgaru_"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "There is a class with no members."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Apply the schema of class-comprehension ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "RdYkk6KGYNgYBEl6KlcPc",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(x) := x \\ne x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We obtain a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\in X \\iff ((x \\ne x) \\land \\IsElement(x)),"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "whose right-hand side is false. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has no members."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean"
+          ],
+          "kind": "definition",
+          "id": "E1tuCGtBjDGq6lvpZRtpW"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "voriq57zCz9HEJhIgaru_",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "_wmx2OeeJxN8eJRCQu08V",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (applied to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(x) := x \\ne x"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), there is a unique class with no members. We define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "empty class"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\emptyset := \\Class{x : x \\ne x}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClassSubclass.lean"
+          ],
+          "kind": "lemma",
+          "id": "sQdPaFoxMiT0ImFhVrvls"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By definition ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "E1tuCGtBjDGq6lvpZRtpW",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\ne x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "); since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\ne x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is never true, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has no members. Hence for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the implication "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\emptyset \\implies x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " holds vacuously, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/UniversalClass.lean"
+          ],
+          "kind": "definition",
+          "id": "l9IKbI1G_qv0xIpsEn4ca"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By the schema of class-comprehension ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "RdYkk6KGYNgYBEl6KlcPc",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), we define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "universal class"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as the class of all elements; i.e.,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Universe := \\Class{x : \\IsElement(x)}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/UniversalClassSuperclass.lean"
+          ],
+          "kind": "lemma",
+          "id": "vJ4jBto9LMb1xSuiKPhEY"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Membership on the left is only intended for elements, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By definition ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "l9IKbI1G_qv0xIpsEn4ca",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " consists of exactly the elements, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "class-valued expression"
+          },
+          {
+            "type": "text",
+            "text": " is an expression whose value is a class determined by a formula with parameters. More precisely, suppose "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x, v_1, \\ldots, v_n"
+            }
+          },
+          {
+            "type": "text",
+            "text": " are variables and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\phi(x, v_1, \\ldots, v_n)"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is a formula in which these variables may occur free. The class-valued expression "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "E(v_1, \\ldots, v_n)"
+            }
+          },
+          {
+            "type": "text",
+            "text": " defined by "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\phi"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is the notation satisfying"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "E(v_1, \\ldots, v_n) := \\Class{x : \\phi(x, v_1, \\ldots, v_n)},"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "or equivalently"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "x \\in E(v_1, \\ldots, v_n) \\iff \\bigl(\\phi(x, v_1, \\ldots, v_n) \\land \\IsElement(x)\\bigr)."
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Thus "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\phi"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is the defining formula of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "E"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "E"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is the class-valued notation determined by "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\phi"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". It is not a new term of the formal language, but a convenient abbreviation whose occurrences can be eliminated in favor of the defining formula. The indexed unions and intersections that follow are the first systematic use of this device; ordinary binary operations such as "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\cap Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " will appear as special cases."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean"
+          ],
+          "kind": "definition",
+          "id": "R3BAvLKYucuNUYr-hbqSV"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a formula with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " free, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "E(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class-valued expression (see “Class-valued expressions”). We define:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "the "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "union of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "E(X)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": " over those "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": " satisfying "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\phi(X)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " by"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\bigcup_{\\phi(X)} E(X) := \\Class{x : \\exists X\\,(\\phi(X) \\land x \\in E(X))};"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "the "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "intersection of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "E(X)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": " over those "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": " satisfying "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\phi(X)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " by"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\bigcap_{\\phi(X)} E(X) := \\Class{x : \\forall X\\,(\\phi(X) \\implies x \\in E(X))}."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Several common notations are special cases of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\bigcup_{\\phi(X)} E(X)"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\bigcap_{\\phi(X)} E(X)"
+            }
+          },
+          {
+            "type": "text",
+            "text": ":"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "When "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\phi(X) := X \\in I"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " for a fixed class "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "I"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": ", we write "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\bigcup_{X \\in I} E(X)"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " and "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\bigcap_{X \\in I} E(X)"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " (or rename the bound variable, e.g. "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\bigcup_{i \\in I} E(i)"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "); this is the familiar notation for a class "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "E"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " indexed by "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "I"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "When furthermore "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "E"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " is the identity ("
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "E(X) := X"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "), we drop "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "E"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " and the bound variable, writing"
+                  }
+                ]
+              },
+              {
+                "type": "blockMath",
+                "attrs": {
+                  "latex": "\\bigcup \\mathcal{A} := \\bigcup_{X \\in \\mathcal{A}} X, \\qquad \\bigcap \\mathcal{A} := \\bigcap_{X \\in \\mathcal{A}} X"
+                }
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "for the union and intersection of the members of a class "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\mathcal{A}"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Applying this to a finite enumeration "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\mathcal{A} = \\Class{X_1, \\ldots, X_k}"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " gives finite union and intersection,"
+                  }
+                ]
+              },
+              {
+                "type": "blockMath",
+                "attrs": {
+                  "latex": "X_1 \\cup \\cdots \\cup X_k := \\bigcup \\Class{X_1, \\ldots, X_k}, \\qquad X_1 \\cap \\cdots \\cap X_k := \\bigcap \\Class{X_1, \\ldots, X_k};"
+                }
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "for "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "k = 2"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " this unwinds to the familiar binary operations,"
+                  }
+                ]
+              },
+              {
+                "type": "blockMath",
+                "attrs": {
+                  "latex": "x \\in X \\cup Y \\iff x \\in X \\lor x \\in Y, \\qquad x \\in X \\cap Y \\iff x \\in X \\land x \\in Y."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/Complement.lean"
+          ],
+          "kind": "definition",
+          "id": "Av1yaKQHjnV0bbYrfxDhv"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are classes, we define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "complement of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "Y \\setminus X := \\Class{x \\in Y : x \\notin X}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Here "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x \\in Y : \\psi(x)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the usual abbreviation for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x : x \\in Y \\land \\psi(x)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y = \\Universe"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", the complement of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " in "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Universe"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is called the "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "absolute complement"
+          },
+          {
+            "type": "text",
+            "text": " of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", written"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "X^\\complement := \\Universe \\setminus X,"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "so that "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x \\in X^\\complement \\iff \\IsElement(x) \\land x \\notin X"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". Since "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y \\setminus X = \\Class{x \\in Y : x \\notin X}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and, for "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x \\in Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\IsElement(x)"
+            }
+          },
+          {
+            "type": "text",
+            "text": " always holds, the relative complement is recovered from the absolute one by "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y \\setminus X = Y \\cap X^\\complement"
+            }
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/DeMorgan.lean"
+          ],
+          "kind": "lemma",
+          "id": "UIYpvh4IfxvDVPruDNJH9"
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "De Morgan’s Laws"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "E(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be as in "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "R3BAvLKYucuNUYr-hbqSV",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class. Then:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "If some class satisfies "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\phi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "Y \\setminus \\bigcup_{\\phi(X)} E(X) = \\bigcap_{\\phi(X)} \\bigl(Y \\setminus E(X)\\bigr)."
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Always,"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "Y \\setminus \\bigcap_{\\phi(X)} E(X) = \\bigcup_{\\phi(X)} \\bigl(Y \\setminus E(X)\\bigr)."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We prove (i). For every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\nx \\in Y \\setminus \\bigcup_{\\phi(X)} E(X)\n&\\iff x \\in Y \\land x \\notin \\bigcup_{\\phi(X)} E(X) \\\\\n&\\iff x \\in Y \\land \\lnot \\exists X\\, (\\phi(X) \\land x \\in E(X)) \\\\\n&\\iff x \\in Y \\land \\forall X\\, (\\phi(X) \\implies x \\notin E(X)) \\\\\n&\\iff \\forall X\\, (\\phi(X) \\implies (x \\in Y \\land x \\notin E(X))) \\\\\n&\\iff x \\in \\bigcap_{\\phi(X)} \\bigl(Y \\setminus E(X)\\bigr).\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The fourth step’s left-to-right direction needs no hypothesis. For the converse, from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\forall X\\,(\\phi(X) \\implies (x \\in Y \\land x \\notin E(X)))"
+                }
+              },
+              {
+                "type": "text",
+                "text": " we always recover "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\forall X\\,(\\phi(X) \\implies x \\notin E(X))"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; to also recover the outer "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " we instantiate at some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X_0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(X_0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "—exactly the hypothesis of (i). "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We prove (ii). For every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\nx \\in Y \\setminus \\bigcap_{\\phi(X)} E(X)\n&\\iff x \\in Y \\land x \\notin \\bigcap_{\\phi(X)} E(X) \\\\\n&\\iff x \\in Y \\land \\lnot \\forall X\\, (\\phi(X) \\implies x \\in E(X)) \\\\\n&\\iff x \\in Y \\land \\exists X\\, (\\phi(X) \\land x \\notin E(X)) \\\\\n&\\iff \\exists X\\, (\\phi(X) \\land x \\in Y \\land x \\notin E(X)) \\\\\n&\\iff x \\in \\bigcup_{\\phi(X)} \\bigl(Y \\setminus E(X)\\bigr).\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Here no existence hypothesis is needed: since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " does not mention "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it may be freely distributed into, or factored out of, the existential quantifier."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

@@ -1,0 +1,650 @@
+{
+  "version": 1,
+  "source": {
+    "repo": "/Users/wenchuanzhao/Desktop/my-projects/submodules/foundations-of-mathematics/repo",
+    "tex": "outputs/skeletons/foundations-skeleton.tex",
+    "lean": "lean",
+    "commit": "a087ca935e8ced1d55a2bf055fad4741dadacbec"
+  },
+  "outline": [
+    {
+      "kind": "part",
+      "title": "Morse--Kelley Set Theory as Metalanguage",
+      "texLabel": "part: morse-kelley set theory as metalanguage",
+      "texLine": 20,
+      "notebook": "OOmU2-javcTjXeumC1sWZ"
+    },
+    {
+      "kind": "chapter",
+      "title": "Fundamentals",
+      "texLabel": "chapter: fundamentals",
+      "texLine": 24,
+      "page": "A0QWG3Z06uLcuOKIM5Jq_",
+      "status": "migrated"
+    },
+    {
+      "kind": "section",
+      "title": "Extensionality and Class-Comprehension",
+      "texLabel": "section: extensionality and class-comprehension",
+      "texLine": 29,
+      "page": "qXziFfOtBIPkW76NlKMHb",
+      "status": "migrated"
+    },
+    {
+      "kind": "section",
+      "title": "Cartesian product",
+      "texLabel": "section: cartesian product",
+      "texLine": 310,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Relations and Functions",
+      "texLabel": "section: relations and functions",
+      "texLine": 451,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Equivalence Relations",
+      "texLabel": "section: equivalence relations",
+      "texLine": 512,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Injections, Surjections, and Bijections",
+      "texLabel": "section: injections surjections and bijections",
+      "texLine": 577,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Composition, images, and function values",
+      "texLabel": "section: composition images and function values",
+      "texLine": 632,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "The Schröder--Bernstein theorem",
+      "texLabel": "section: the schroder-bernstein theorem",
+      "texLine": 704,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Ordering",
+      "texLabel": "section: ordering",
+      "texLine": 740,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Power classes",
+      "texLabel": "section: power classes",
+      "texLine": 1093,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "chapter",
+      "title": "Natural Numbers",
+      "texLabel": "chapter: natural numbers",
+      "texLine": 1225,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Peano Arithmetic",
+      "texLabel": "section: peano arithmetic",
+      "texLine": 1229,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Successor, inductive classes, and $\\mathbb{N}$",
+      "texLabel": "section: successor inductive classes and n",
+      "texLine": 1262,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Consistency of Peano Arithmetic",
+      "texLabel": "section: consistency of pa",
+      "texLine": 1339,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Primitive Recursion",
+      "texLabel": "section: primitive recursion",
+      "texLine": 1484,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Iteration via Primitive Recursion",
+      "texLabel": "section: iteration via primitive recursion",
+      "texLine": 1520,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Finiteness and Dedekind Infinity",
+      "texLabel": "section: finiteness and dedekind infinity",
+      "texLine": 1591,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "chapter",
+      "title": "Ordinal Numbers",
+      "texLabel": "chapter: ordinal numbers",
+      "texLine": 1628,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Ordinals and the class $\\Ordinals$",
+      "texLabel": "section: ordinals and the class ordinals",
+      "texLine": 1632,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Finite ordinals and $\\omega = \\mathbb{N}$",
+      "texLabel": "section: finite ordinals and omega",
+      "texLine": 1756,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Comparability of Ordinals",
+      "texLabel": "section: comparability of ordinals",
+      "texLine": 1843,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Global Well-Ordering via Limitation of Size",
+      "texLabel": "section: global well-ordering from limitation of size",
+      "texLine": 1919,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Union-Form Recursion and the Cumulative Hierarchy",
+      "texLabel": "section: union-form recursion and the cumulative hierarchy",
+      "texLine": 1978,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Three-Clause Recursion",
+      "texLabel": "section: three-clause recursion",
+      "texLine": 2043,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Transfinite Iteration and the Cumulative Hierarchy",
+      "texLabel": "section: transfinite iteration and the cumulative hierarchy",
+      "texLine": 2089,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Restriction-Form Recursion",
+      "texLabel": "section: restriction-form recursion",
+      "texLine": 2166,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Representation of Well-Ordered Sets",
+      "texLabel": "section: representation of well-ordered sets",
+      "texLine": 2383,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Global Well-Orderings and Global Choice",
+      "texLabel": "section: global well-orderings and global choice",
+      "texLine": 2398,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Set-Level Choice and Maximal Principles",
+      "texLabel": "section: set-level choice and maximal principles",
+      "texLine": 2496,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "part",
+      "title": "Introduction to Metamathematics",
+      "texLabel": "part: introduction to metamathematics",
+      "texLine": 2621,
+      "notebook": null
+    },
+    {
+      "kind": "chapter",
+      "title": "Formal Systems",
+      "texLabel": "chapter: formal systems",
+      "texLine": 2625,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "First-order predicate languages",
+      "texLabel": null,
+      "texLine": 2629,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Logical axioms and rules",
+      "texLabel": null,
+      "texLine": 2958,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "Proofs",
+      "texLabel": "section: proofs",
+      "texLine": 3064,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "part",
+      "title": "Model Theory",
+      "texLabel": "part: model theory",
+      "texLine": 3126,
+      "notebook": null
+    },
+    {
+      "kind": "chapter",
+      "title": "Models",
+      "texLabel": "chapter: models",
+      "texLine": 3130,
+      "page": null,
+      "status": "pending"
+    },
+    {
+      "kind": "section",
+      "title": "From translations to models",
+      "texLabel": null,
+      "texLine": 3136,
+      "page": null,
+      "status": "pending"
+    }
+  ],
+  "labels": {
+    "axiom: extensionality": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "r6EE4cfKP7k44hdw8BAdY",
+      "status": "migrated"
+    },
+    "axiom: schema of class-comprehension": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "RdYkk6KGYNgYBEl6KlcPc",
+      "status": "migrated"
+    },
+    "lemma: comprehension uniqueness": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "_wmx2OeeJxN8eJRCQu08V",
+      "status": "migrated"
+    },
+    "lemma: russell class not element": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "B8x8pQw9WOprnXZtgWo2I",
+      "status": "migrated"
+    },
+    "lemma: empty class exists": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "voriq57zCz9HEJhIgaru_",
+      "status": "migrated"
+    },
+    "definition: empty class": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "E1tuCGtBjDGq6lvpZRtpW",
+      "status": "migrated"
+    },
+    "lemma: empty class subclass of everything": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "sQdPaFoxMiT0ImFhVrvls",
+      "status": "migrated"
+    },
+    "definition: universal class": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "l9IKbI1G_qv0xIpsEn4ca",
+      "status": "migrated"
+    },
+    "lemma: universal class superclass of everything": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "vJ4jBto9LMb1xSuiKPhEY",
+      "status": "migrated"
+    },
+    "remark: on the term universe": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "R_fnjxzINbpc9JcfE6Baq",
+      "status": "migrated"
+    },
+    "definition: indexed union and intersection": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "R3BAvLKYucuNUYr-hbqSV",
+      "status": "migrated"
+    },
+    "definition: complement": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "Av1yaKQHjnV0bbYrfxDhv",
+      "status": "migrated"
+    },
+    "lemma: de morgan": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "UIYpvh4IfxvDVPruDNJH9",
+      "status": "migrated"
+    },
+    "axiom: limitation of size": {
+      "notebook": "OOmU2-javcTjXeumC1sWZ",
+      "statement": "0LStg56B_Ji9LkvpphkgA",
+      "status": "reserved"
+    }
+  },
+  "modules": {
+    "lean/MkTex/Primitives.lean": {
+      "path": "assets/lean/MkLib/Primitives.lean",
+      "marker": "workspace",
+      "label": "section: extensionality and class-comprehension",
+      "sourceSha256": "da074f57cf56606423521211bb1b629fd4d8ebe0ffca5824cb2d7acb56d868bb"
+    },
+    "lean/MkTex/IsElement.lean": {
+      "path": "assets/lean/MkLib/IsElement.lean",
+      "marker": "workspace",
+      "label": "section: extensionality and class-comprehension",
+      "sourceSha256": "f036f44c26ae7897e0fea12e61fde24ae3f0908029f2c26a1494df0d04f096df"
+    },
+    "lean/MkTex/MemImpliesIsElement.lean": {
+      "path": "assets/lean/MkLib/MemImpliesIsElement.lean",
+      "marker": "workspace",
+      "label": "section: extensionality and class-comprehension",
+      "sourceSha256": "3aaae22c0ee57fd42f8fb91afb07baa0530a2832cc91a56ff7f62287c8a08dd8"
+    },
+    "lean/MkTex/SetTheory/Axioms/Extensionality.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Axioms/Extensionality.lean",
+      "marker": "node",
+      "label": "axiom: extensionality",
+      "sourceSha256": "e6b88d954159ceaf9c60676e08377516bb6cc347ad99ba979ef28d74d65be326"
+    },
+    "lean/MkTex/SetTheory/Axioms/SchemaOfClassComprehension.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean",
+      "marker": "node",
+      "label": "axiom: schema of class-comprehension",
+      "sourceSha256": "7d04c533d7d06bf33acd6708ef1a58640ba8549a31a71340475d789070d19ea1"
+    },
+    "lean/MkTex/SetTheory/Theorems/ComprehensionUniqueness.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Theorems/ComprehensionUniqueness.lean",
+      "marker": "node",
+      "label": "lemma: comprehension uniqueness",
+      "sourceSha256": "34eebdbc5106ca1dc57f5b1a735f0ff6cbe40dea59b95120a5b9daeb732bc8f9"
+    },
+    "lean/MkTex/SetTheory/Theorems/RussellClassNotElement.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Theorems/RussellClassNotElement.lean",
+      "marker": "node",
+      "label": "lemma: russell class not element",
+      "sourceSha256": "5c6c9e3add217623f3cdf1608a3c00469679e4e01851d002fc969a5ef0729571"
+    },
+    "lean/MkTex/SetTheory/Theorems/EmptyClassExists.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean",
+      "marker": "node",
+      "label": "lemma: empty class exists",
+      "sourceSha256": "692d66f9c3a545a67b633faee1a88e21baeaa7b3cefa338486dd43c972a1e294"
+    },
+    "lean/MkTex/SetTheory/Definitions/Classes/EmptyClass.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean",
+      "marker": "node",
+      "label": "definition: empty class",
+      "sourceSha256": "5fa8fdc41f1675fc7293eb15e773c175d7793c4c636b2400cd3a2421115d6dcc"
+    },
+    "lean/MkTex/SetTheory/Definitions/Classes/EmptyClassSubclass.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClassSubclass.lean",
+      "marker": "node",
+      "label": "lemma: empty class subclass of everything",
+      "sourceSha256": "07a9e6633658591b201bb1214b5a7deb9504449a4e23fcc8557826d6ad59b9f6"
+    },
+    "lean/MkTex/SetTheory/Definitions/Classes/UniversalClass.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/UniversalClass.lean",
+      "marker": "node",
+      "label": "definition: universal class",
+      "sourceSha256": "b313f330d611499fce601f44ddecc24e5bac96d4eade6c51e427e92067a17cc6"
+    },
+    "lean/MkTex/SetTheory/Definitions/Classes/UniversalClassSuperclass.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/UniversalClassSuperclass.lean",
+      "marker": "node",
+      "label": "lemma: universal class superclass of everything",
+      "sourceSha256": "e12d806d0b84a2108ff3dad579fdc9e30eb044194d3b609c4a4c36135dbf65af"
+    },
+    "lean/MkTex/SetTheory/Definitions/Classes/IndexedUnion.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean",
+      "marker": "node",
+      "label": "definition: indexed union and intersection",
+      "sourceSha256": "450445e74310713ab8e67f631d50e923a43e13add31b470e6ab9a52c4a227f14"
+    },
+    "lean/MkTex/SetTheory/Definitions/Classes/IndexedIntersection.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean",
+      "marker": "node",
+      "label": "definition: indexed union and intersection",
+      "sourceSha256": "58ae5fb991cfb39c1c6cd249d21f4e41319a02e100c6eb5e5b805eaa66344e49"
+    },
+    "lean/MkTex/SetTheory/Definitions/Classes/Complement.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/Complement.lean",
+      "marker": "node",
+      "label": "definition: complement",
+      "sourceSha256": "328e4b6e01eaabfe9e4ae4cd974de90de4b5ed3cca91e4532a0c0de014f3820a"
+    },
+    "lean/MkTex/SetTheory/Theorems/DeMorgan.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Theorems/DeMorgan.lean",
+      "marker": "node",
+      "label": "lemma: de morgan",
+      "sourceSha256": "8e4333f11a15753ec0d527705dfed7daa397513e4cf9c0109d6624e71cc045ca"
+    },
+    "lean/MkTex/SetTheory/Axioms/Pairing.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Axioms/Pairing.lean",
+      "marker": "pending",
+      "label": "axiom: pairing",
+      "sourceSha256": "1997ffba89b2b6f5a3698c929cc18f8d6b9f8bc057731f1b0a797d24dcefe268"
+    },
+    "lean/MkTex/SetTheory/Definitions/PairsAndProducts/PairClass.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/PairClass.lean",
+      "marker": "pending",
+      "label": "definition: unordered pair class",
+      "sourceSha256": "596df8f487a473f626cf1cb8374f9b222fa27d68ce4763735b4da22308fff6ec"
+    },
+    "lean/MkTex/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean",
+      "marker": "pending",
+      "label": "definition: ordered pair",
+      "sourceSha256": "eb4b4b39f3582d7518aefe94623eb5dcbbef92b26c82a58209a6f8fddfd7731e"
+    }
+  },
+  "deviations": [
+    {
+      "section": "section: extensionality and class-comprehension",
+      "texLine": 116,
+      "what": "The em dash in running text is written without the spaces that surround --- in the source, so that a spaced em dash becomes “—” with the adjacent words closed up. This occurs at lines 116, 134, 292. Em dashes that already had no surrounding spaces are only converted to the em-dash character."
+    },
+    {
+      "section": "section: extensionality and class-comprehension",
+      "texLine": 219,
+      "what": "The cross-reference (\\ref{para: class-valued expressions}) points at a titled paragraph, which becomes a heading and cannot be a statementRef. It is transcribed as the text (see “Class-valued expressions”), with the parentheses kept and the word “see” added."
+    },
+    {
+      "section": "section: extensionality and class-comprehension",
+      "texLine": null,
+      "what": "lean/MkTex/SetTheory/Definitions/Classes/IndexedIntersection.lean imports OrderedPair, which belongs to the next section and is not used in the file. The import was kept; Pairing, PairClass, and OrderedPair were migrated ahead of their section with pending markers. The human decides whether the import is removed."
+    },
+    {
+      "section": "section: extensionality and class-comprehension",
+      "texLine": 33,
+      "what": "Lines 33–36 are not transcribed: the TeX comment “Not 1:1 with Lean—one continuous prose block; the lean= lines cover the split modules.” and the three % mk-tex:link lines for Primitives, IsElement, and MemImpliesIsElement. By decision of the human, these modules are the workspace modules of theory-node.md: they concern the whole workspace rather than any theory-node, carry the header marker mklib:link workspace, and no page comment links them."
+    },
+    {
+      "section": "section: extensionality and class-comprehension",
+      "texLine": 65,
+      "what": "By decision of the human, after the coverage review of axiom: extensionality, the axiom is corrected on the page. Line 65 “Two classes are identical if and only if they consist of exactly the same elements.” becomes “If two classes consist of exactly the same elements, then they are identical.”, because the axiom states one direction and the following paragraph assigns the converse to the logic of identity. Line 67 \\forall X \\forall Y \\forall z ((z \\in X \\Leftrightarrow z \\in Y) \\implies X = Y) becomes \\forall X \\forall Y ((\\forall z\\,(z \\in X \\Leftrightarrow z \\in Y)) \\implies X = Y), because the source binds z over the implication, whereas the Lean axiom extensionality quantifies z inside the antecedent. The source is not edited."
+    }
+  ],
+  "reviews": {
+    "OOmU2-javcTjXeumC1sWZ/RdYkk6KGYNgYBEl6KlcPc": {
+      "label": "axiom: schema of class-comprehension",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "adfbec2a4fc926ece64de245395f23fe04f64d6eb1633170f0cdc80b0fdb7974",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean": "1137178c2bf65479d169764c054d4d29453942fd4f3acad1ed26b4e2c84689c1"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/_wmx2OeeJxN8eJRCQu08V": {
+      "label": "lemma: comprehension uniqueness",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "fa62a11712c6a6808a4b2332e4613eae07382ccc2981aace71e50479396a176a",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Theorems/ComprehensionUniqueness.lean": "868774cb1a13c26c0b652a5842c06a294a7915dc47662a7009225fbcce4631dd"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/B8x8pQw9WOprnXZtgWo2I": {
+      "label": "lemma: russell class not element",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "91fb46250a6e6337caf36774bc00a9a9f4dd0a8d1a9a8e9c3ac70f9c4ad070a1",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Theorems/RussellClassNotElement.lean": "33632b8a369437e59232b1428c3f462d20f341747b2d4da2b9dfece307940230"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/voriq57zCz9HEJhIgaru_": {
+      "label": "lemma: empty class exists",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "e1c87cd13e0de3f162ffdc73a87f527229dc1bdc0cbc886abff140fdfa35ac0f",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean": "88ff871f746cbef897b817f8ca71939881855ce4a2c81f740fc6fc5d0280cf18"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/sQdPaFoxMiT0ImFhVrvls": {
+      "label": "lemma: empty class subclass of everything",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "2690baf9bf6edeacf3d147ee3ac0a0d770134eb20fa4fe6dc2983ab4d02b9eaa",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClassSubclass.lean": "b5eeb657734060daf90fd3db56f6787a30e9d45417870393669f349623e929c0"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/l9IKbI1G_qv0xIpsEn4ca": {
+      "label": "definition: universal class",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "2ee0de5f48c327c5e33233fbf17236b58839c0ec01e9de7c9f84ef58bb5e666e",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/UniversalClass.lean": "7431a23ca2447d7024ee613b08aa0acf2b2fd077fabdd93e42b23b5c37169b04"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/vJ4jBto9LMb1xSuiKPhEY": {
+      "label": "lemma: universal class superclass of everything",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "0f7716a50879636d79e9e688bc34cf18c09343d336ae9cc7952aef03627ff6b3",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/UniversalClassSuperclass.lean": "b1778d83f1a9b1185f32832d89196a15d1d8ea91560e5719eb22522782554a5b"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/R3BAvLKYucuNUYr-hbqSV": {
+      "label": "definition: indexed union and intersection",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "112e28b0e7510d0fcdd12b3faf7c1b54d86000763e9b6b58dd3e1113b7588191",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean": "8b55562303d588660e3bd333412d30f24ce09e3387fbeefe7747baec8ee2f5c9",
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean": "a157dbda7a43b531a7efed500ac7ef6770f2bd688fd8067aa3d3edf02d916b2b"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/Av1yaKQHjnV0bbYrfxDhv": {
+      "label": "definition: complement",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "9b5c2f13b74f19655cc1746e6a75364837e4ae2dbf5621e09117f933656152cc",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/Complement.lean": "a4d2850d2c5da946f9e60b4884fb1cf2706474fbbd53f0524ccd543a7f5e3993"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/UIYpvh4IfxvDVPruDNJH9": {
+      "label": "lemma: de morgan",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T05:57:34Z",
+      "statementSha256": "e072be7f3a25f64cd10221ec7b782f682720dec458617f31768653edac38b7fb",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Theorems/DeMorgan.lean": "823d2a4a65bf3ef571407d212e18323f6f0e8757a3864d926f17abbe641ccb71"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/r6EE4cfKP7k44hdw8BAdY": {
+      "label": "axiom: extensionality",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T06:15:14Z",
+      "statementSha256": "e48ccbceb2ade13440077763784e5aa4623e2796c12612baec18f790b52bcf80",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Axioms/Extensionality.lean": "832af8e5885d07ff15100211c38ee0fba06c6b7fd0b7708f238e9e5f0aa08333"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/E1tuCGtBjDGq6lvpZRtpW": {
+      "label": "definition: empty class",
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-26T06:15:49Z",
+      "statementSha256": "b5b83eed5016ee29dc0116f7c2e1a20599686de361ad785cc69ae02ecef65728",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean": "34dbe9c4ca9bbe512d59e644b7081a414d6de0a9f66f6dfbca7b64634048c705"
+      }
+    }
+  }
+}
