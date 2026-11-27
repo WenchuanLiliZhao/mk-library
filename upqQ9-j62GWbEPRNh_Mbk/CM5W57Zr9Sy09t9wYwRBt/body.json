@@ -2624,27 +2624,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The class "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathcal S"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is nonempty, since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Sigma \\in \\mathcal S"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". The set of all "
+                "text": "The set of all "
               },
               {
                 "type": "text",
@@ -4571,27 +4551,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The class "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathcal F"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is nonempty, since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Sigma \\in \\mathcal F"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". The set of all "
+                "text": "The set of all "
               },
               {
                 "type": "text",
@@ -5426,67 +5386,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The class "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathcal C"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is nonempty, since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathbb N \\times \\Sigma \\in \\mathcal C"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". By induction on "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "k"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", for each "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "k \\le m"
-                }
-              },
-              {
-                "type": "text",
-                "text": " there is a unique string "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "w"
-                }
-              },
-              {
-                "type": "text",
-                "text": " with "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{k, w} \\in \\bigcap \\mathcal C"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". We write "
+                "text": "We write "
               },
               {
                 "type": "inlineMath",
@@ -5854,27 +5754,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The class "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathcal G"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is nonempty, since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\TermClass \\times \\VariableSymbolClass \\times \\FormulaClass \\in \\mathcal G"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". A term "
+                "text": "A term "
               },
               {
                 "type": "inlineMath",

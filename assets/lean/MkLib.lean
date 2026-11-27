@@ -8,7 +8,6 @@ import MkLib.MemImpliesIsElement
 import MkLib.SetTheory.Axioms.Extensionality
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
 import MkLib.SetTheory.Theorems.RussellClassNotElement
-import MkLib.SetTheory.Theorems.ComprehensionUniqueness
 import MkLib.SetTheory.Theorems.EmptyClassExists
 import MkLib.SetTheory.Definitions.Classes.EmptyClass
 import MkLib.SetTheory.Definitions.Classes.EmptyClassSubclass

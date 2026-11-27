@@ -76,66 +76,6 @@
             "attrs": {
               "latex": "\\Class{x,y} := \\Class{w : w = x \\lor w = y}."
             }
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "This is the instance of class-builder notation ("
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "RdYkk6KGYNgYBEl6KlcPc",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": ") with parameters "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\phi(w, x, y) := w = x \\lor w = y"
-                }
-              },
-              {
-                "type": "text",
-                "text": "; it agrees with the finite-enumeration abbreviation "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Class{x,y}"
-                }
-              },
-              {
-                "type": "text",
-                "text": " from Section 1."
-              }
-            ]
           }
         ]
       },
@@ -186,7 +126,7 @@
               },
               {
                 "type": "text",
-                "text": " are elements, then every class with the same members as "
+                "text": " are sets, then every class with the same members as "
               },
               {
                 "type": "inlineMath",
@@ -196,7 +136,7 @@
               },
               {
                 "type": "text",
-                "text": " is itself an element. In symbols,"
+                "text": " is itself a set. In symbols,"
               }
             ]
           },
@@ -361,7 +301,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "By the corollary to the axiom of pairing ("
+                "text": "By "
               },
               {
                 "type": "statementRef",
@@ -372,7 +312,7 @@
               },
               {
                 "type": "text",
-                "text": "), "
+                "text": ", we have "
               },
               {
                 "type": "inlineMath",
@@ -382,7 +322,7 @@
               },
               {
                 "type": "text",
-                "text": ". Since "
+                "text": " is a set. Since "
               },
               {
                 "type": "inlineMath",
@@ -427,7 +367,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement(\\Tuple{x,y})"
+                  "latex": "\\IsElement( \\Class{ \\Class{x}, \\Class{x,y} } )"
                 }
               },
               {
@@ -618,6 +558,12 @@
               {
                 "type": "text",
                 "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
               }
             ]
           },
@@ -730,27 +676,7 @@
               },
               {
                 "type": "text",
-                "text": " (since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x \\in \\Class{x} = \\Class{x'}"
-                }
-              },
-              {
-                "type": "text",
-                "text": " gives "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x = x'"
-                }
-              },
-              {
-                "type": "text",
-                "text": "). Also "
+                "text": ". Also "
               },
               {
                 "type": "inlineMath",
@@ -845,17 +771,47 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Class{x,y} = \\Class{x',y'}"
+                  "latex": "\\Class{x,y} = \\Class{x'}"
                 }
               },
               {
                 "type": "text",
-                "text": " and comparing members yields "
+                "text": ", so "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y = y'"
+                  "latex": "\\Tuple{x,y} = \\Class{\\Class{x'}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x',y'} \\in \\Class{\\Class{x'}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", whence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x',y'} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y' = y"
                 }
               },
               {
@@ -875,17 +831,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y \\in \\Class{x,y}"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x' \\in \\Class{x',y'}"
+                  "latex": "y \\in \\Class{x',y'}"
                 }
               },
               {
@@ -895,12 +841,62 @@
               {
                 "type": "inlineMath",
                 "attrs": {
+                  "latex": "y = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
                   "latex": "y = y'"
                 }
               },
               {
                 "type": "text",
-                "text": " by the same two-element argument."
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", whence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x',y'} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y' = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           },

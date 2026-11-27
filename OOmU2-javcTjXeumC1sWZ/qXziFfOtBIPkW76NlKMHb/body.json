@@ -129,7 +129,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Against this language we introduce a few meta-level abbreviations that will be used constantly. We write "
+            "text": "We introduce a few meta-level abbreviations that will be used constantly. We write "
           },
           {
             "type": "inlineMath",
@@ -278,7 +278,7 @@
           },
           {
             "type": "text",
-            "text": " (equivalently, "
+            "text": ", or, equivalently, "
           },
           {
             "type": "inlineMath",
@@ -311,16 +311,7 @@
           },
           {
             "type": "text",
-            "text": ")."
-          }
-        ]
-      },
-      {
-        "type": "paragraph",
-        "content": [
-          {
-            "type": "text",
-            "text": "✏️"
+            "text": "."
           }
         ]
       },
@@ -339,20 +330,7 @@
           },
           {
             "type": "text",
-            "text": " is called an "
-          },
-          {
-            "type": "text",
-            "marks": [
-              {
-                "type": "italic"
-              }
-            ],
-            "text": "element"
-          },
-          {
-            "type": "text",
-            "text": " (or a "
+            "text": " is called a "
           },
           {
             "type": "text",
@@ -365,7 +343,7 @@
           },
           {
             "type": "text",
-            "text": ") if and only if it belongs to some class. We write "
+            "text": " if and only if it an element of some class. We write "
           },
           {
             "type": "inlineMath",
@@ -390,7 +368,7 @@
         "content": [
           {
             "type": "text",
-            "text": "A class that is not an element is called a "
+            "text": "A class that is not a set is called a "
           },
           {
             "type": "text",
@@ -566,195 +544,6 @@
         ]
       },
       {
-        "type": "statement",
-        "attrs": {
-          "comments": [
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ComprehensionUniqueness.lean"
-          ],
-          "kind": "lemma",
-          "id": "_wmx2OeeJxN8eJRCQu08V",
-          "aliases": [
-            "comprehension uniqueness"
-          ]
-        },
-        "content": [
-          {
-            "type": "statementName"
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "If "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "X"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "Y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " are classes such that"
-              }
-            ]
-          },
-          {
-            "type": "blockMath",
-            "attrs": {
-              "latex": "\\forall x\\, (x \\in X \\iff (\\phi(x, x_1, \\ldots, x_n) \\land \\IsElement(x)))"
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "and"
-              }
-            ]
-          },
-          {
-            "type": "blockMath",
-            "attrs": {
-              "latex": "\\forall x\\, (x \\in Y \\iff (\\phi(x, x_1, \\ldots, x_n) \\land \\IsElement(x))),"
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "for fixed "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\phi"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and parameters "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x_1, \\ldots, x_n"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", then "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "X = Y"
-                }
-              },
-              {
-                "type": "text",
-                "text": "."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "environment",
-        "attrs": {
-          "kind": "proof"
-        },
-        "content": [
-          {
-            "type": "environmentHead"
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "For every class "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x"
-                }
-              },
-              {
-                "type": "text",
-                "text": ","
-              }
-            ]
-          },
-          {
-            "type": "blockMath",
-            "attrs": {
-              "latex": "x \\in X\n\\iff \\phi(x, x_1, \\ldots, x_n) \\land \\IsElement(x)\n\\iff x \\in Y."
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Thus "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\forall x\\, (x \\in X \\Leftrightarrow x \\in Y)"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", and the axiom of extensionality ("
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "r6EE4cfKP7k44hdw8BAdY",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": ") gives "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "X = Y"
-                }
-              },
-              {
-                "type": "text",
-                "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
         "type": "paragraph",
         "content": [
           {
@@ -812,7 +601,7 @@
           {
             "type": "statementRef",
             "attrs": {
-              "target": "_wmx2OeeJxN8eJRCQu08V",
+              "target": "r6EE4cfKP7k44hdw8BAdY",
               "form": "full"
             }
           },
@@ -1181,135 +970,7 @@
         "type": "statement",
         "attrs": {
           "comments": [
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean"
-          ],
-          "kind": "lemma",
-          "id": "voriq57zCz9HEJhIgaru_",
-          "aliases": [
-            "empty class exists"
-          ]
-        },
-        "content": [
-          {
-            "type": "statementName"
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "There is a class with no members."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "environment",
-        "attrs": {
-          "kind": "proof"
-        },
-        "content": [
-          {
-            "type": "environmentHead"
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "Apply the schema of class-comprehension ("
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "RdYkk6KGYNgYBEl6KlcPc",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": ") with "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "n = 0"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\phi(x) := x \\ne x"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". We obtain a class "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "X"
-                }
-              },
-              {
-                "type": "text",
-                "text": " such that for every "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x"
-                }
-              },
-              {
-                "type": "text",
-                "text": ","
-              }
-            ]
-          },
-          {
-            "type": "blockMath",
-            "attrs": {
-              "latex": "x \\in X \\iff ((x \\ne x) \\land \\IsElement(x)),"
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "whose right-hand side is false. Hence "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "X"
-                }
-              },
-              {
-                "type": "text",
-                "text": " has no members."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "statement",
-        "attrs": {
-          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean",
             "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean"
           ],
           "kind": "definition",
@@ -1327,39 +988,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "By "
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "voriq57zCz9HEJhIgaru_",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "_wmx2OeeJxN8eJRCQu08V",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": " (applied to "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\phi(x) := x \\ne x"
-                }
-              },
-              {
-                "type": "text",
-                "text": "), there is a unique class with no members. We define the "
+                "text": "We define the "
               },
               {
                 "type": "text",
@@ -1579,18 +1208,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "By the schema of class-comprehension ("
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "RdYkk6KGYNgYBEl6KlcPc",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": "), we define the "
+                "text": "We define the "
               },
               {
                 "type": "text",
@@ -1954,7 +1572,7 @@
               },
               {
                 "type": "text",
-                "text": " be a class-valued expression (see “Class-valued expressions”). We define:"
+                "text": " be a class-valued expression. We define:"
               }
             ]
           },

@@ -48,9 +48,13 @@ The body of a theory-node fully expresses the main declaration of every module i
 | The main declaration of each linked module | Proof scripts and tactics |
 | Side conditions that belong to the claim, such as `\IsElement(x)` in comprehension | Helper lemmas in the same module |
 | | Encoding details of Lean |
-| | A lead-in of a definition that justifies it by citing earlier theory-nodes, such as the existence and uniqueness that license it |
+| | A lead-in of a definition that justifies the defining clause by citing an earlier theory-node |
 
-The node and the main declaration are the same mathematical claim, and the agreement holds in both directions: everything the main declarations state is recoverable from the body, and everything the body claims, apart from such a lead-in, is stated by a main declaration of a linked module. A lead-in counts as one only when each claim in it is attributed by a `statementRef` to an earlier theory-node. When they diverge, fix the side that is wrong before a link is added or kept, and say which side it was. No tool decides coverage; it is decided by reading, and the human has the last word.
+The node and the main declaration are the same mathematical claim, and the agreement holds in both directions: everything the main declarations state is recoverable from the body, apart from an existence module attached as the next subsection states, and everything the body claims, apart from such a lead-in, is stated by a main declaration of a linked module. A lead-in counts as one only when each claim in it is attributed by a `statementRef` to an earlier theory-node. When they diverge, fix the side that is wrong before a link is added or kept, and say which side it was. No tool decides coverage; it is decided by reading, and the human has the last word.
+
+### Existence that licenses a definition
+
+A definition is often licensed by an existence proof, such as an application of class-comprehension that produces the class being named. Unless the necessity of that proof is itself under discussion, the proof is not written in the definition, and it is not a separate theory-node. The Lean module that carries the proof is paired with the definition. The definition's comments include one `mklib:link lean=…` for that module, and the module's header names the definition, as `lean-link.md` states. This attachment is not bundling: the existence module is not a second claim of the node. The body states the defining equation or biconditional. It does not restate the existence claim, and that claim is not part of the coverage agreement above. When the necessity of the existence proof is under discussion, the proof is its own theory-node, it stands before the definition, and its module is linked from that node.
 
 ## Order follows Lean dependencies
 

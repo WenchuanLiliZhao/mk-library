@@ -541,27 +541,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The class "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathcal A"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is nonempty, since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\FormulaClass \\in \\mathcal A"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". The set of all "
+                "text": "The set of all "
               },
               {
                 "type": "text",
@@ -911,27 +891,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The class "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathcal K"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is nonempty, since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\FormulaClass \\in \\mathcal K"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". The set of all "
+                "text": "The set of all "
               },
               {
                 "type": "text",

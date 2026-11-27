@@ -2527,9 +2527,10 @@
       "label": "definition: empty class",
       "verdict": "pass",
       "findings": [],
-      "reviewed": "2026-11-26T06:15:49Z",
-      "statementSha256": "b5b83eed5016ee29dc0116f7c2e1a20599686de361ad785cc69ae02ecef65728",
+      "reviewed": "2026-11-27T07:40:24Z",
+      "statementSha256": "2be4beabb12ad6a9af4b180ce62bf71e8993d82293b2b60b7d3b7f473970a8fe",
       "modules": {
+        "assets/lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean": "3b8e2f3620f1fc23f30c79470fe20a558c35b3fa373360c3addc061cc028af09",
         "assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean": "34dbe9c4ca9bbe512d59e644b7081a414d6de0a9f66f6dfbca7b64634048c705"
       }
     },

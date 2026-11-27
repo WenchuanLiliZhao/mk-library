@@ -109,7 +109,7 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "doing"
+                        "text": "✅"
                       }
                     ]
                   }
@@ -146,7 +146,13 @@
                 "type": "tableCell",
                 "content": [
                   {
-                    "type": "paragraph"
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "👀"
+                      }
+                    ]
                   }
                 ]
               },

@@ -1695,58 +1695,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "For each "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "n \\in \\mathbb{N}"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", Lemma "
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "BCPpy0JdIskZSys_Q8V2V",
-                  "form": "number"
-                }
-              },
-              {
-                "type": "text",
-                "text": " yields some "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "y \\in \\mathbb{N}"
-                }
-              },
-              {
-                "type": "text",
-                "text": " with "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathrm{Add}_m(n,y)"
-                }
-              },
-              {
-                "type": "text",
-                "text": "; an easy induction on the construction above shows that this "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is unique. We define "
+                "text": "We define "
               },
               {
                 "type": "inlineMath",
@@ -1756,12 +1705,22 @@
               },
               {
                 "type": "text",
-                "text": " to be that unique "
+                "text": " to be the unique "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y"
+                  "latex": "y \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Add}_m(n,y)"
                 }
               },
               {
@@ -2054,37 +2013,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "As for addition, each "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "n \\in \\mathbb{N}"
-                }
-              },
-              {
-                "type": "text",
-                "text": " admits a unique "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " with "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathrm{Mul}_m(n,y)"
-                }
-              },
-              {
-                "type": "text",
-                "text": "; we define "
+                "text": "We define "
               },
               {
                 "type": "inlineMath",
@@ -2094,12 +2023,22 @@
               },
               {
                 "type": "text",
-                "text": " to be that "
+                "text": " to be the unique "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y"
+                  "latex": "y \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Mul}_m(n,y)"
                 }
               },
               {
