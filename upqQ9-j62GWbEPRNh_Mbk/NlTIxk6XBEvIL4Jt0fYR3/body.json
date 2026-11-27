@@ -1,0 +1,1291 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "oQbPwZoe2DiERkMu9xVZd",
+          "aliases": [
+            "proof"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\subseteq \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "proof from ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of length ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p \\in \\FormulaClass^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and, writing "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p = \\Tuple{\\varphi_1, \\ldots, \\varphi_n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le k \\le n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " one of the following holds:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi_k \\in \\LogicalAxiomClass"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi_k \\in \\Gamma"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "there exist "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "i, j \\in \\mathbb{N}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " with "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "1 \\le i < k"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "1 \\le j < k"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " such that "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{\\varphi_i, \\varphi_j, \\varphi_k} \\in \\ModusPonensClass"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "there exists "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "i \\in \\mathbb{N}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " with "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "1 \\le i < k"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " such that "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{\\varphi_i, \\varphi_k} \\in \\GeneralizationClass"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The "
+              },
+              {
+                "type": "text",
+                "text": "last formula",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "77WmDQTanatEQQyWNSntp",
+          "aliases": [
+            "provability"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\subseteq \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\Gamma, \\varphi}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element whenever "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\subseteq \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\vdash \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff there exist "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a proof from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of length "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " whose last formula is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\vdash \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset \\vdash \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The "
+              },
+              {
+                "type": "text",
+                "text": "consequence relation",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathord{\\vdash} := \\Class{\\Tuple{\\Gamma, \\varphi} : \\Gamma \\subseteq \\FormulaClass \\land \\varphi \\in \\FormulaClass \\land \\Gamma \\vdash \\varphi}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "dEW7csjKHebaz4rfDoiSY",
+          "aliases": [
+            "consistency"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\subseteq \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "inconsistent",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " iff there exists "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Gamma \\vdash \\varphi \\qquad\\text{and}\\qquad \\Gamma \\vdash \\neg\\varphi."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "consistent",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " iff it is not inconsistent."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "lemma",
+          "id": "Jt36bfB0ckFAVM1Y155VW",
+          "aliases": [
+            "proves every formula"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\subseteq \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is inconsistent if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\vdash \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\vdash \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, since it contains every atomic formula by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "uGfdn7PEE1nVv_9H2RKJE",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\StringOf{\\neg\\varphi} \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by the same definition, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\vdash \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\vdash \\neg\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is inconsistent by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "dEW7csjKHebaz4rfDoiSY",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Conversely, suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is inconsistent. Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\psi \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfy "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\vdash \\psi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\vdash \\neg\\psi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p = \\Tuple{\\alpha_1, \\ldots, \\alpha_m}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a proof from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of length "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with last formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\psi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "q = \\Tuple{\\beta_1, \\ldots, \\beta_n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a proof from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of length "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with last formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\StringOf{\\neg\\psi}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", as in "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "oQbPwZoe2DiERkMu9xVZd",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "77WmDQTanatEQQyWNSntp",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Set"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\n\\gamma_1 &:= \\StringOf{\\neg\\psi \\Rightarrow (\\neg\\varphi \\Rightarrow \\neg\\psi)}, \\\\\n\\gamma_2 &:= \\StringOf{\\neg\\varphi \\Rightarrow \\neg\\psi}, \\\\\n\\gamma_3 &:= \\StringOf{(\\neg\\varphi \\Rightarrow \\neg\\psi) \\Rightarrow (\\psi \\Rightarrow \\varphi)}, \\\\\n\\gamma_4 &:= \\StringOf{\\psi \\Rightarrow \\varphi}, \\\\\n\\gamma_5 &:= \\varphi,\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s = \\Tuple{\\alpha_1, \\ldots, \\alpha_m, \\beta_1, \\ldots, \\beta_n, \\gamma_1, \\gamma_2, \\gamma_3, \\gamma_4, \\gamma_5}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s \\in \\FormulaClass^{m+n+5}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le k \\le m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-th formula of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfies "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "oQbPwZoe2DiERkMu9xVZd",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " because "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " does. For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le k \\le n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "(m+k)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-th formula of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfies it because "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "q"
+                }
+              },
+              {
+                "type": "text",
+                "text": " does, the earlier indices from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "q"
+                }
+              },
+              {
+                "type": "text",
+                "text": " being shifted by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\LogicalAxiomClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by weakening in "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "EZjkEnFe5F3hN8h8JTrCn",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma_3"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\LogicalAxiomClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by converse contraposition. Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\beta_n, \\gamma_1, \\gamma_2} \\in \\ModusPonensClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\gamma_2, \\gamma_3, \\gamma_4} \\in \\ModusPonensClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\alpha_m, \\gamma_4, \\gamma_5} \\in \\ModusPonensClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a proof from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of length "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m+n+5"
+                }
+              },
+              {
+                "type": "text",
+                "text": " whose last formula is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Gamma \\vdash \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

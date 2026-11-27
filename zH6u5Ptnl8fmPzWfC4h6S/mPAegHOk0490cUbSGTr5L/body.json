@@ -1,0 +1,2543 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "LZSFPRvGQpiS4ocWt22ZW",
+          "aliases": [
+            "translation"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A "
+              },
+              {
+                "type": "text",
+                "text": "translation",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T \\subseteq \\mathscr L \\times \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; equivalently, a relation from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\sigma \\in \\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the "
+              },
+              {
+                "type": "text",
+                "text": "slice",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathcal T_\\sigma := \\Class{z : \\Tuple{\\sigma, z} \\in \\mathcal T}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We require of the slices:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "If "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "c"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a constant symbol, then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathcal T_c"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " has exactly one member. We write "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "c^{\\mathcal T}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for that member, so that "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{c, c^{\\mathcal T}} \\in \\mathcal T"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "If "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place function symbol, then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathcal T_F \\subseteq \\Universe^{n+1}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "F^{\\mathcal T} := \\mathcal T_F"
+                    }
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "is a function "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Universe^n \\to \\Universe"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "If "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "P"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place predicate symbol, then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathcal T_P \\subseteq \\Universe^n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "P^{\\mathcal T} := \\mathcal T_P."
+                    }
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\sigma^{\\mathcal T}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c^{\\mathcal T}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F^{\\mathcal T}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P^{\\mathcal T}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " when the kind of the symbol need not be displayed."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "FibpnpkbbT86pfRsLRFT5",
+          "aliases": [
+            "term value under a translation"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a translation of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t(v_0, \\ldots, v_n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a term, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_0, \\ldots, x_n \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The "
+              },
+              {
+                "type": "text",
+                "text": "value of ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": " at ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_0, \\ldots, x_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with respect to ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", written "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t^{\\mathcal T}[x_0, \\ldots, x_n]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t[x_0, \\ldots, x_n]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " when "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is understood, is"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t^{\\mathcal T}[x_0, \\ldots, x_n] := x_m"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t = v_m"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for some "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m \\in \\Class{0, \\ldots, n}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t^{\\mathcal T}[x_0, \\ldots, x_n] := t^{\\mathcal T}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a constant symbol;"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t = \\StringOf{F(t_1, \\ldots, t_k)}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for some "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "k \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", some "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "k"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place function symbol "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and some terms "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t_1, \\ldots, t_k"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "t^{\\mathcal T}[x_0, \\ldots, x_n] := F^{\\mathcal T}\\bigl(t_1^{\\mathcal T}[x_0, \\ldots, x_n], \\ldots, t_k^{\\mathcal T}[x_0, \\ldots, x_n]\\bigr)."
+                    }
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has no variables, the value does not depend on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_0, \\ldots, x_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; we write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t^{\\mathcal T}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for that common value."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "8j6_Ex9DzlZHNBoFARPpw",
+          "aliases": [
+            "generators",
+            "carrier"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a translation of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The class of "
+              },
+              {
+                "type": "text",
+                "text": "generators",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "G_{\\mathcal T} := \\left\\{ x \\ \\middle|\\\n\\begin{array}{@{}l@{}}\n\\text{for some integer } n \\ge 1, \\text{ some } n\\text{-place predicate symbol } P, \\\\\n\\text{and some } x_1, \\ldots, x_n,\\ \\Tuple{x_1, \\ldots, x_n} \\in P^{\\mathcal T} \\text{ and } x = x_i \\text{ for some } i\n\\end{array}\n\\right\\}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The "
+              },
+              {
+                "type": "text",
+                "text": "carrier generated by ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\nA_{\\mathcal T} :={} &\\Class{t^{\\mathcal T} : \\text{$t$ a term with no variables}} \\\\\n&\\cup \\Class{t^{\\mathcal T}[x_0, \\ldots, x_n] : n \\in \\mathbb N,\\ t(v_0, \\ldots, v_n),\\ x_0, \\ldots, x_n \\in G_{\\mathcal T}}.\n\\end{aligned}"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "4YrD2F_Z3jdbO9Ipxn5-2",
+          "aliases": [
+            "sentence"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A "
+              },
+              {
+                "type": "text",
+                "text": "sentence",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a formula in which no variable is free."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "71rCCYYltQtqb2G7pkwmr",
+          "aliases": [
+            "class pair"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the "
+              },
+              {
+                "type": "text",
+                "text": "class pair",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Classpair{X, Y} := (\\Class{0} \\times X) \\cup (\\Class{1} \\times Y)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The components are the slices at the two tags:"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "X = \\Class{x : \\Tuple{0, x} \\in \\Classpair{X, Y}}, \\qquad Y = \\Class{y : \\Tuple{1, y} \\in \\Classpair{X, Y}}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "iSQkNWkWYwdyjhgPvznLa",
+          "aliases": [
+            "structure"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A "
+              },
+              {
+                "type": "text",
+                "text": "structure",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a class pair "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A = \\Classpair{A, \\mathcal I}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in which "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a nonempty class, called the "
+              },
+              {
+                "type": "text",
+                "text": "universe",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal I"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " whose slices, read off as in "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "LZSFPRvGQpiS4ocWt22ZW",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and written "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\sigma^{\\mathfrak A}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", satisfy:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "c^{\\mathfrak A} \\in A"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every constant symbol "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "c"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F^{\\mathfrak A} : A^n \\to A"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place function symbol "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "P^{\\mathfrak A} \\subseteq A^n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place predicate symbol "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "P"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The structure is a "
+              },
+              {
+                "type": "text",
+                "text": "set structure",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, and a "
+              },
+              {
+                "type": "text",
+                "text": "class structure",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " otherwise."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "7ESxPAiJfWIA9FnpSqneB",
+          "aliases": [
+            "induced structure"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a translation of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " whose carrier "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_{\\mathcal T}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty. For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-place function symbol "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", put"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "E_F := \\Class{\\Tuple{F, \\Tuple{x_1, \\ldots, x_n, y}} \\in \\mathcal T : \\Tuple{x_1, \\ldots, x_n} \\notin A_{\\mathcal T}^n}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The "
+              },
+              {
+                "type": "text",
+                "text": "structure induced by ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the class pair"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathfrak A_{\\mathcal T} := \\Classpair{A_{\\mathcal T}, \\mathcal I_{\\mathcal T}}, \\qquad \\mathcal I_{\\mathcal T} := \\mathcal T \\setminus \\bigcup_{F \\in \\FunctionSymbolClass} E_F."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The slices of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal I_{\\mathcal T}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\n(\\mathcal I_{\\mathcal T})_c &= \\mathcal T_c, \\\\\n(\\mathcal I_{\\mathcal T})_P &= \\mathcal T_P, \\\\\n(\\mathcal I_{\\mathcal T})_F &= \\Class{\\Tuple{x_1, \\ldots, x_n, y} \\in \\mathcal T_F : \\Tuple{x_1, \\ldots, x_n} \\in A_{\\mathcal T}^n}.\n\\end{aligned}"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "3Iu92hzR7AaMiSDPn5KZq",
+          "aliases": [
+            "assignment"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a nonempty class. An "
+              },
+              {
+                "type": "text",
+                "text": "assignment",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(s) \\in \\mathbb N"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(s) \\subseteq A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i \\in \\Dom(s)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " we write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s(i)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The assignment "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "text": "covers",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " a string "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Class{i \\in \\mathbb N : v_i \\text{ is a variable of } \\varphi} \\subseteq \\Dom(s)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i \\in \\Dom(s)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "s[i \\mapsto a] := \\bigl(s \\setminus \\Class{\\Tuple{i, s_i}}\\bigr) \\cup \\Class{\\Tuple{i, a}}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "S6dEhyJ-ytCZeb8HOb45d",
+          "aliases": [
+            "term value in a structure",
+            "satisfaction"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A = \\Classpair{A, \\mathcal I}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a structure for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a term, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be an assignment in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " covering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The "
+              },
+              {
+                "type": "text",
+                "text": "value",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v_i^{\\mathfrak A}[s] := s_i"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t = v_i"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "c^{\\mathfrak A}[s] := c^{\\mathfrak A}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a constant symbol "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "c"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t = \\StringOf{F(t_1, \\ldots, t_k)}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for some "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "k \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", some "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "k"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place function symbol "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and some terms "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t_1, \\ldots, t_k"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\StringOf{F(t_1, \\ldots, t_k)}^{\\mathfrak A}[s] := F^{\\mathfrak A}\\bigl(t_1^{\\mathfrak A}[s], \\ldots, t_k^{\\mathfrak A}[s]\\bigr)."
+                    }
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{depth}(\\varphi)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for the number of occurrences of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{\\neg}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{\\land}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{\\forall}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". With "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ranging over assignments in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " covering the displayed formula, let"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\nE :={} &\\Class{\\Tuple{\\StringOf{t_1 = t_2}, s} : t_1^{\\mathfrak A}[s] = t_2^{\\mathfrak A}[s]} \\\\\n&\\cup \\Class{\\Tuple{\\StringOf{P(t_1, \\ldots, t_k)}, s} : \\Tuple{t_1^{\\mathfrak A}[s], \\ldots, t_k^{\\mathfrak A}[s]} \\in P^{\\mathfrak A}}.\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a relation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R \\subseteq \\mathbb N \\times \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "j \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", put"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\nN_j &:= \\Class{\\Tuple{\\StringOf{\\neg \\psi}, s} : \\mathrm{depth}(\\StringOf{\\neg \\psi}) = j,\\ \\Tuple{\\psi, s} \\notin R_{\\mathrm{depth}(\\psi)}}, \\\\[0.4em]\nC_j &:= \\left\\{ \\Tuple{\\StringOf{(\\psi \\land \\chi)}, s} \\ \\middle|\\\n\\begin{array}{@{}l@{}}\n\\mathrm{depth}(\\StringOf{(\\psi \\land \\chi)}) = j, \\\\\n\\Tuple{\\psi, s} \\in R_{\\mathrm{depth}(\\psi)},\\ \\Tuple{\\chi, s} \\in R_{\\mathrm{depth}(\\chi)}\n\\end{array}\n\\right\\}, \\\\[0.4em]\nQ_j &:= \\left\\{ \\Tuple{\\StringOf{\\forall v_i \\psi}, s} \\ \\middle|\\\n\\begin{array}{@{}l@{}}\n\\mathrm{depth}(\\StringOf{\\forall v_i \\psi}) = j, \\\\\n\\forall a \\in A\\,(\\Tuple{\\psi, s[i \\mapsto a]} \\in R_{\\mathrm{depth}(\\psi)})\n\\end{array}\n\\right\\}.\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A relation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R \\subseteq \\mathbb N \\times \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an "
+              },
+              {
+                "type": "text",
+                "text": "approximation to depth ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R_0 = E"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R_j = N_j \\cup C_j \\cup Q_j"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "j"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le j \\le k"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The "
+              },
+              {
+                "type": "text",
+                "text": "satisfaction class",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\SatisfactionClass(\\mathfrak A) := \\Class{z : \\text{$z \\in R_k$ for some $k \\in \\mathbb N$ and some approximation $R$ to depth $k$}}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "lgyXiU80rS__RjTrm9uHV",
+          "aliases": [
+            "models"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a structure for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A \\models \\varphi[s]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\varphi, s} \\in \\SatisfactionClass(\\mathfrak A)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and, for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " a sentence, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A \\models \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A \\models \\varphi[s]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some assignment "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in the universe of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " covering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a translation whose carrier is nonempty, we write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T \\models \\varphi[s]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T \\models \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A_{\\mathcal T} \\models \\varphi[s]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A_{\\mathcal T} \\models \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The "
+              },
+              {
+                "type": "text",
+                "text": "satisfaction relation",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathord{\\models} := \\Class{\\Tuple{\\mathfrak A, \\Tuple{\\varphi, s}} : \\text{$\\mathfrak A$ is a set structure for $\\mathscr L$ and } \\Tuple{\\varphi, s} \\in \\SatisfactionClass(\\mathfrak A)}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "OoMAHpIhUjdhIvBPDQDtR",
+          "aliases": [
+            "object theory",
+            "model of a theory"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "An "
+              },
+              {
+                "type": "text",
+                "text": "object theory",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of sentences of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", called the "
+              },
+              {
+                "type": "text",
+                "text": "axioms",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of the theory. For a structure "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " we write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A \\models \\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A \\models \\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". A translation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal T"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "model",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if its carrier is nonempty and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathfrak A_{\\mathcal T} \\models \\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a theorem of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\MK"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2055 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Recursion/WellOrderRecursionApproximation.lean"
+          ],
+          "kind": "definition",
+          "id": "9SuRS5Es5hz4pVDYb7me6",
+          "aliases": [
+            "well-order recursion approximation"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a strict well-ordering on a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an "
+              },
+              {
+                "type": "text",
+                "text": "approximation",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with step "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "h"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a function and a relation from "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Universe"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Dom(h)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is downward closed: if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "b \\in \\Dom(h)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Seg_\\prec(b) \\subseteq \\Dom(h)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "a \\in \\Dom(h)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", the restriction "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "h \\restriction_{\\Seg_\\prec(a)}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a set, and"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "h(a) = G\\bigl(h \\restriction_{\\Seg_\\prec(a)}\\bigr)."
+                    }
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We say that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "set-like",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Seg_\\prec(a))"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/WellOrderRecursion.lean"
+          ],
+          "kind": "theorem",
+          "id": "WsW9YUAfqSR8ajsFk5mIq",
+          "aliases": [
+            "well-order recursion"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a strict well-ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is set-like and well-founded, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class function. Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the union of the graphs of all approximations along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with step "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(F) = X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "F(a) = G\\bigl(F \\restriction_{\\Seg_\\prec(a)}\\bigr)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Moreover, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the unique "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfying this recursion scheme."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Existence is proved by well-founded induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", building an approximation at each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a"
+                }
+              },
+              {
+                "type": "text",
+                "text": " from approximations below "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Seg_\\prec(a)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and taking the union class. Agreement of approximations on their common domain yields functionality of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; the recursion equation follows from the approximation clause and restriction agreement; uniqueness is another well-founded induction."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/TransfiniteRecursion.lean"
+          ],
+          "kind": "theorem",
+          "id": "pciSauD-66JZJwP5vwqVh",
+          "aliases": [
+            "transfinite recursion"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Restriction-form transfinite recursion"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class function. There is a unique class function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that, for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "F(\\alpha) = G\\bigl(F \\restriction_{\\alpha}\\bigr),"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "where "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is identified with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Seg_\\in(\\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " inside "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Specialize "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "WsW9YUAfqSR8ajsFk5mIq",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X := \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec := \\in_{\\Ordinals}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", verifying set-likeness via "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Seg_\\in(\\alpha) = \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/RestrictionRecoversThreeClause.lean"
+          ],
+          "kind": "theorem",
+          "id": "unDvYzI9YQHTkZ5VXFsof",
+          "aliases": [
+            "restriction recovers three-clause"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a set and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h,f : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Package "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "(c,h,f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " into a single total step "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on restrictions by cases on the domain: empty domain maps to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; successor domains apply "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " at the previous value; limit domains apply "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to the range of the restriction. The unique restriction-form solution "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for this "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "pciSauD-66JZJwP5vwqVh",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") satisfies the three-clause equations of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "mbew0Ch5LbAiiJ35iKbPk",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Specializing further to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h = g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x) = \\bigcup x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " recovers "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "oGAToEpO-u4Aw7CDf3Bvh",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The packaged "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Apply restriction-form recursion and verify the three clauses by cases on whether the domain of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F\\restriction_{\\alpha}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is empty, a successor, or a limit. The union-form recovery is the indicated specialization of the packaging."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ThreeClauseDoesNotImplyRestriction.lean"
+          ],
+          "kind": "theorem",
+          "id": "XRO-GUu5H62I2KNYooUhH",
+          "aliases": [
+            "three-clause does not imply restriction"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "There exists "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that the unique restriction-form solution "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "pciSauD-66JZJwP5vwqVh",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") does not satisfy the three-clause equations of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "mbew0Ch5LbAiiJ35iKbPk",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for any parameters "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " send a restriction "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(p) = 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " otherwise. The resulting "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " obeys "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F(0) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F(1) = 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F(\\alpha) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\geq 2"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "(c,h,f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " realized the three-clause equations on this "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c = F(0) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h(0) = F(1) = 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", whence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F(3) = h(F(2)) = h(0) = 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; but "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F(3) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", a contradiction. Thus no such parameters exist."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/CartesianPowersOfOrdinalsDisjoint.lean"
+          ],
+          "kind": "lemma",
+          "id": "RgiUJu-uoSHo2Cz0VDRTM",
+          "aliases": [
+            "cartesian powers of ordinals disjoint"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\ne n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Ordinals^{\\Successor(m)} \\cap \\Ordinals^{\\Successor(n)} = \\emptyset."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Equivalently: for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k, \\ell \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\ell \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\ne \\ell"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Ordinals^{k} \\cap \\Ordinals^{\\ell} = \\emptyset."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hence if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\alpha_1, \\ldots, \\alpha_k} = \\Tuple{\\beta_1, \\ldots, \\beta_\\ell}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k, \\ell \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\ell \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha_i, \\beta_j \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for each indicated index, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k = \\ell"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha_i = \\beta_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le i \\le k"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "xliqbX6u5CoDsRcEWREdH",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^{\\Successor(0)} = \\Ordinals^1 = \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^{\\Successor(m)} = \\Ordinals^m \\times \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " whenever "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We prove the first displayed claim by induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^{\\Successor(n)} = \\Ordinals^n \\times \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^{\\Successor(0)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal, and every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^{\\Successor(n)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordered pair. "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "CiKvFE3-8NKr3stMe9IMS",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^{\\Successor(0)} \\cap \\Ordinals^{\\Successor(n)} = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = \\Successor(m')"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and assume the claim holds for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne \\Successor(m')"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the previous paragraph (with the two exponents swapped) gives the result. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = \\Successor(n')"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "UliaAPVw5fj5zp8OtqQdK",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m' \\ne n'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Ordinals^{\\Successor(m)} \\cap \\Ordinals^{\\Successor(n)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = \\Tuple{x', \\alpha} = \\Tuple{y', \\beta}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha, \\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in \\Ordinals^{\\Successor(m')}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y' \\in \\Ordinals^{\\Successor(n')}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "gHorWmKjASAXHQqQtCnIR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha = \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in \\Ordinals^{\\Successor(m')} \\cap \\Ordinals^{\\Successor(n')}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", against the inductive hypothesis. "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the equivalent form: if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k = \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for a unique "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", by Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "_rKAz3dCBLAu_jgMiPAxj",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "UliaAPVw5fj5zp8OtqQdK",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; likewise "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\ell = \\Successor(n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\ne \\ell"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\ne n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^k \\cap \\Ordinals^\\ell = \\Ordinals^{\\Successor(m)} \\cap \\Ordinals^{\\Successor(n)} = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Thus if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Ordinals^k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then this "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is unique. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\alpha_1, \\ldots, \\alpha_k} = \\Tuple{\\beta_1, \\ldots, \\beta_\\ell}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as in the statement, then the two sides lie in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^\\ell"
+                }
+              },
+              {
+                "type": "text",
+                "text": " respectively, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k = \\ell"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; then finitely many applications of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "gHorWmKjASAXHQqQtCnIR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " give "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha_i = \\beta_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le i \\le k"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

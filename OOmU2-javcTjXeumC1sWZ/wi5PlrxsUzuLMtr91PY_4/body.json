@@ -1,0 +1,658 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationFrom.lean"
+          ],
+          "kind": "definition",
+          "id": "UznC42IVS3ACdSpsO2euB",
+          "aliases": [
+            "relation from"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we say that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "relation from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "R \\subseteq X \\times Y."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X = Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we call "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " a "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationDomain.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationRange.lean"
+          ],
+          "kind": "definition",
+          "id": "LCcTukIxlCB2hm2RBleyy",
+          "aliases": [
+            "relation domain",
+            "relation range"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "we define the "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "domain"
+                      },
+                      {
+                        "type": "text",
+                        "text": " of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " by"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\Dom(R) := \\Class{x : \\exists y\\,(\\Tuple{x,y} \\in R)};"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "we define the "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "range"
+                      },
+                      {
+                        "type": "text",
+                        "text": " of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " by"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\Ran(R) := \\Class{y : \\exists x\\,(\\Tuple{x,y} \\in R)}."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationInverse.lean"
+          ],
+          "kind": "definition",
+          "id": "SJHChPYHrrRlpOnTdGDyg",
+          "aliases": [
+            "relation inverse"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "inverse relation"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R^{-1}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "R^{-1} := \\Class{\\Tuple{y,x} : \\Tuple{x,y} \\in R}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/Function.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean"
+          ],
+          "kind": "definition",
+          "id": "xb7TC0zg412LM4xFAO0pa",
+          "aliases": [
+            "function",
+            "function from"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A class "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "function"
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff, for all "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "y'"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{x,y} \\in f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{x,y'} \\in f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "y = y'"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "For classes "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", we say that "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "function from "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": " to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", written "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f : X \\to Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", iff "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a relation from "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "UznC42IVS3ACdSpsO2euB",
+                          "form": "full",
+                          "snapshot": [
+                            {
+                              "text": "Definition I.3.1"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "), "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a function, and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Dom(f) = X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

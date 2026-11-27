@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Recursion/RecursionClosedClass.lean"
+          ],
+          "kind": "definition",
+          "id": "l2VmMXC57SO3yMuwuwLD4",
+          "aliases": [
+            "recursion closed class"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be classes, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\mathbb{N} \\times X \\times Y \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be functions. A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "H \\subseteq \\mathbb{N} \\times X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "recursion-closed",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " (with respect to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") iff:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "H"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a relation from "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathbb{N} \\times X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for all "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x \\in X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", we have "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{\\Tuple{0, x}, f(x)} \\in H"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for all "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\in \\mathbb{N}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x \\in X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "y \\in Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{\\Tuple{n, x}, y} \\in H"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\Tuple{\\Tuple{\\Successor(n), x}, g(n, x, y)} \\in H."
+                    }
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/PrimitiveRecursion.lean"
+          ],
+          "kind": "theorem",
+          "id": "yv7b2chTSeraMeXN_Qo36",
+          "aliases": [
+            "primitive recursion"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Primitive Recursion"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be classes, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\mathbb{N} \\times X \\times Y \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be functions. Then there exists a unique function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h : \\mathbb{N} \\times X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "h(0, x) = f(x)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "h(\\Successor(n), x) = g(n, x, h(n, x))"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as the intersection of all recursion-closed classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "H \\subseteq (\\mathbb{N} \\times X) \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "l2VmMXC57SO3yMuwuwLD4",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} \\times X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is recursion-closed, so the intersection is nonempty. One shows that this intersection is itself recursion-closed, functional (each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "(n,x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has a unique output "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), and satisfies (i)–(ii); uniqueness follows because any function satisfying (i)–(ii) is recursion-closed and hence contains every pair of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

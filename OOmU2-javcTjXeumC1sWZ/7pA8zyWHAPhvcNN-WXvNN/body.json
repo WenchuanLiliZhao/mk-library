@@ -1,0 +1,831 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Recursion/TransfiniteIterationOfClassFunction.lean"
+          ],
+          "kind": "definition",
+          "id": "soH3xM9X-8yA2DAqieTKj",
+          "aliases": [
+            "transfinite iteration of class function"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a set. By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "mbew0Ch5LbAiiJ35iKbPk",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c := x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h := g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(y) := \\bigcup y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", there exists a unique class function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(F) = \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(0) = x"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(\\Successor(\\alpha)) = g\\bigl(F(\\alpha)\\bigr)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha \\in \\Ordinals"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(\\lambda) = \\bigcup_{\\beta \\in \\lambda} F(\\beta)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every limit ordinal "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\lambda"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g^\\alpha(x) := F(\\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Ordinals/VonNeumannHierarchy.lean"
+          ],
+          "kind": "definition",
+          "id": "cq-0H9f7y8o6gzWD8LAxr",
+          "aliases": [
+            "von neumann hierarchy"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(y) := \\Power{y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x := \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "soH3xM9X-8yA2DAqieTKj",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann_\\alpha := g^\\alpha(x) = \\mathcal{P}^\\alpha(\\emptyset)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\VonNeumann_0 = \\emptyset"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\VonNeumann_{\\Successor(\\alpha)} = \\Power{\\VonNeumann_\\alpha}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha \\in \\Ordinals"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\VonNeumann_\\lambda = \\bigcup_{\\beta \\in \\lambda} \\VonNeumann_\\beta"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every limit ordinal "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\lambda"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Write"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\VonNeumann := \\bigcup_{\\alpha \\in \\Ordinals} \\VonNeumann_\\alpha."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the "
+              },
+              {
+                "type": "text",
+                "text": "von Neumann hierarchy",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " (also called the "
+              },
+              {
+                "type": "text",
+                "text": "von Neumann universe",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/VonNeumannCoversUniverse.lean"
+          ],
+          "kind": "lemma",
+          "id": "HwDdMJHyRy4D6_x8LZiZ_",
+          "aliases": [
+            "von neumann covers universe"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if the Axiom of Foundation ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "byK6x1tksk-RJqEctOa4I",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") holds."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") Assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a nonempty class and pick "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Universe = \\VonNeumann"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", there is a least ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\VonNeumann_{\\Successor(\\alpha)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Among members of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\cap \\VonNeumann_{\\Successor(\\alpha)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " choose one of least rank; any "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "w"
+                }
+              },
+              {
+                "type": "text",
+                "text": " belonging both to that member and to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " would have strictly smaller rank, a contradiction. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has a member disjoint from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", which is Foundation."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Leftarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") Assume Foundation, equivalently "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-induction. Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", assume every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann_\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha := \\bigcup \\Class{\\beta \\in \\Ordinals : y \\in \\VonNeumann_\\beta \\text{ for all } y \\in x}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "(the supremum of the ranks of members of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\subseteq \\VonNeumann_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\in \\Power{\\VonNeumann_\\alpha} = \\VonNeumann_{\\Successor(\\alpha)} \\subseteq \\VonNeumann;"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe \\subseteq \\VonNeumann"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For the reverse inclusion, each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " consists of elements, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann_\\alpha \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

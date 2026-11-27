@@ -1,5 +1,5 @@
 /-
-  mklib:link pending=definition: ordered pair
+  mklib:link node=OOmU2-javcTjXeumC1sWZ/TcfTr_mHzRtbcgSCUOBIF
 -/
 
 import MkLib.SetTheory.Axioms.Extensionality

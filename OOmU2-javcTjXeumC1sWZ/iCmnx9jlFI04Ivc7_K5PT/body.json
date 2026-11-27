@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ThreeClauseTransfiniteRecursion.lean"
+          ],
+          "kind": "theorem",
+          "id": "mbew0Ch5LbAiiJ35iKbPk",
+          "aliases": [
+            "three-clause transfinite recursion"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Three-clause transfinite recursion"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a set and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h,f : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". There exists a unique class function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(F) = \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(0) = c"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(\\Successor(\\alpha)) = h\\bigl(F(\\alpha)\\bigr)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha \\in \\Ordinals"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(\\lambda) = f\\bigl(F[\\lambda]\\bigr)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every limit ordinal "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\lambda"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", where "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F[\\lambda] := \\Ran\\bigl(F\\restriction_{\\lambda}\\bigr)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Package "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "(c,h,f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " into a single restriction-step "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and obtain "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by the restriction schema on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; verify the three clauses by cases on the domain of the restriction. Uniqueness is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-induction. "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "oGAToEpO-u4Aw7CDf3Bvh",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the special case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h = g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x) = \\bigcup x"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

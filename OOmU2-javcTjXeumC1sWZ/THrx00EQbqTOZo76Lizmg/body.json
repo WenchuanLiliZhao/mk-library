@@ -1,0 +1,899 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrdinalsAreComparable.lean"
+          ],
+          "kind": "theorem",
+          "id": "7GxHC8tAURR4wbE7RCY_S",
+          "aliases": [
+            "ordinals are comparable"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all ordinals "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", exactly one of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha = \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " holds."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Argue by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Given "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\subseteq \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " properly, comparability of proper subsets yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\not\\subseteq \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", pick "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\alpha \\setminus \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and apply the inductive hypothesis to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/BuraliForti.lean"
+          ],
+          "kind": "theorem",
+          "id": "PdIaAQkH_Q7L99O7jdWqe",
+          "aliases": [
+            "burali-forti"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Burali–Forti"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not a set: "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg\\IsElement(\\Ordinals)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Ordinals)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "AlwlWhTQ-Db4vx-ogYUnx",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is transitive. Every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "vJp12brIF8fKhG_rqHmmS",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The relation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_{\\Ordinals}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict total ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "7GxHC8tAURR4wbE7RCY_S",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is well-founded by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_{\\Ordinals}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "y6II74Kzya1S2XJnF10f6",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is well ordered by membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal. But then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by the definition of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", contradicting "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "4IzmunnRKkv8dZDIsfPEu",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/NoOrdinalIsomorphicToInitialSegment.lean"
+          ],
+          "kind": "lemma",
+          "id": "sy3zXmakiZ9ad3CRf1nqe",
+          "aliases": [
+            "no ordinal isomorphic to initial segment"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are ordinals with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not order-isomorphic to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Seg_\\in(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " relative to membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For ordinals, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Seg_\\in(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " relative to membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " coincides with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; i.e.,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Class{x \\in \\alpha : x \\in \\beta} = \\beta,"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\subseteq \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by transitivity of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". So it is enough to show that no order isomorphism "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : \\alpha \\to \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " exists. Suppose toward a contradiction that some ordinal is order-isomorphic to one of its members. Let"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "S := \\Class{\\gamma \\in \\Ordinals : \\exists \\delta\\,(\\delta \\in \\gamma \\land \\text{$\\gamma$ is order-isomorphic to $\\delta$ under membership})}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By hypothesis "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty. "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "y6II74Kzya1S2XJnF10f6",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " supplies an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-minimal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; fix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\delta \\in \\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and an order isomorphism "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\gamma \\to \\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Restricting "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields an order isomorphism from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " onto "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g[\\delta]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\delta \\subsetneq \\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g[\\delta] \\subsetneq \\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; as both are ordinals, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g[\\delta] \\in \\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is order-isomorphic to one of its members, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\delta \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Minimality of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " forces "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma \\in \\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma = \\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The first alternative with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\delta \\in \\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " contradicts asymmetry of membership on ordinals; the second gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\delta \\in \\delta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", contradicting "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "4IzmunnRKkv8dZDIsfPEu",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

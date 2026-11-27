@@ -1,0 +1,1485 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/NaturalNumberClassIsTransitive.lean"
+          ],
+          "kind": "lemma",
+          "id": "8qlaq-6pTrtbLTjWZIpBe",
+          "aliases": [
+            "natural number class is transitive"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n, x \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "BCPpy0JdIskZSys_Q8V2V",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", prove that every element of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " belongs to every inductive class; then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Wh-aeAba-ybaLptPccCeG",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The base "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is vacuous; for the successor step, membership in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is either membership in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or equality with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and both cases are handled by the inductive hypothesis and the definition of an inductive class."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/TrichotomyForNaturalNumbers.lean"
+          ],
+          "kind": "lemma",
+          "id": "0KPUkVAI7zRY-mfSVix3J",
+          "aliases": [
+            "trichotomy for natural numbers"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", exactly one of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " holds. Equivalently:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m \\in n \\lor m = n \\lor n \\in m"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m \\in n \\implies m \\neq n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m \\in n \\implies n \\notin m"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m = n \\implies n \\notin m"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Clause (i) is proved by induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", using the structure of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "M4kJ5pIGwZst2MuxPP_Yz",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Clauses (ii)–(iv) follow from "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Hc8m73YH9gQ3NOGm3P-XR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " would give "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " would give "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by transitivity and extensionality, again forcing "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/NaturalNumbersAreWellOrdered.lean"
+          ],
+          "kind": "lemma",
+          "id": "eRkU_TABslc5u6tqN2FeA",
+          "aliases": [
+            "natural numbers are well-ordered"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is well ordered by membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "btSmaew3KjmovZcGe_KfJ",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "That "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_{\\mathbb{N}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering follows from "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Hc8m73YH9gQ3NOGm3P-XR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (asymmetry) and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "cT81Ydw9MeLU7C_xKKiEv",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (transitivity). Strict totality is "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "0KPUkVAI7zRY-mfSVix3J",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", clause (i). For well-foundedness, given nonempty "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\subseteq \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", pick "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and apply "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-induction (epsilon-induction) along membership below "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", using trichotomy to exclude non-minimal candidates; this yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with no "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " strictly below "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " under "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_{\\mathbb{N}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Ordinals/FiniteOrdinal.lean"
+          ],
+          "kind": "definition",
+          "id": "Q18-r053hW2qa3lXSa-IW",
+          "aliases": [
+            "finite ordinal"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "An ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "finite",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not a limit ordinal, and every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not a limit ordinal."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We define"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\omega := \\Class{\\alpha \\in \\Ordinals : \\alpha \\text{ is finite}}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EachFiniteOrdinalIsNaturalNumber.lean"
+          ],
+          "kind": "theorem",
+          "id": "qcF_ZraF7kJ57rSP0QgeR",
+          "aliases": [
+            "each finite ordinal is natural number"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Every finite ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a natural number: if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not a limit ordinal, and every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not a limit ordinal, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " mean “if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is finite, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ".” By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "3GRW8Fnk2DU5rBb-50zDn",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it suffices to show that, for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is finite, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a successor ordinal, write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha = \\Successor(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; finiteness of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and transitivity of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " imply that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is finite, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha = \\Successor(\\beta) \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a limit ordinal, this contradicts finiteness of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OmegaEqualsNaturalNumbers.lean"
+          ],
+          "kind": "theorem",
+          "id": "hUAXPNTCQ4dUkrM-IvcHi",
+          "aliases": [
+            "omega equals natural numbers"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega = \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} \\subseteq \\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "fqJiSOnkHSSZdwi4CBxKp",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") and is not a limit ordinal—either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "—and every element of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is likewise a non-limit natural number, by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "8qlaq-6pTrtbLTjWZIpBe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega \\subseteq \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "qcF_ZraF7kJ57rSP0QgeR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " applies to every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OmegaIsAnOrdinal.lean"
+          ],
+          "kind": "theorem",
+          "id": "x5aer4lh6tAk06G3VX45C",
+          "aliases": [
+            "omega is an ordinal"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal; hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\mathbb{N})"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Wh-aeAba-ybaLptPccCeG",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Transitivity is "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "8qlaq-6pTrtbLTjWZIpBe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and well orderedness by membership is "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "eRkU_TABslc5u6tqN2FeA",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hUAXPNTCQ4dUkrM-IvcHi",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega = \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

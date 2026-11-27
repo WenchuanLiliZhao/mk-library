@@ -1,0 +1,1966 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/Foundation.lean"
+          ],
+          "kind": "axiom",
+          "id": "byK6x1tksk-RJqEctOa4I",
+          "aliases": [
+            "foundation"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Foundation"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Every nonempty class has a member disjoint from it. In symbols,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\forall x\\,\\bigl(x \\neq \\emptyset \\implies \\exists y\\,(y \\in x \\land \\forall w\\,(w \\in y \\implies w \\notin x))\\bigr)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/PowerClass.lean"
+          ],
+          "kind": "definition",
+          "id": "WTqCnw-4kpqtmeMFhAIEN",
+          "aliases": [
+            "power class"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the "
+              },
+              {
+                "type": "text",
+                "text": "power class",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", written "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", is the class of all elements that are subclasses of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; i.e.,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Power{X} := \\Class{S : S \\subseteq X \\land \\IsElement(S)}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We call "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " a "
+              },
+              {
+                "type": "text",
+                "text": "power set",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " when "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Power{X})"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/PowerSet.lean"
+          ],
+          "kind": "axiom",
+          "id": "PrXrQ9g_fJjG35EFTiO2M",
+          "aliases": [
+            "power set"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Power Set"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y = \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element. In symbols,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\IsElement(X) \\implies \\forall Y\\,(Y = \\Power{X} \\implies \\IsElement(Y))."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In particular, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Power{X})"
+                }
+              },
+              {
+                "type": "text",
+                "text": " whenever "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/LimitationOfSize.lean"
+          ],
+          "kind": "axiom",
+          "id": "0LStg56B_Ji9LkvpphkgA",
+          "aliases": [
+            "limitation of size"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Limitation of Size"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\neg\\IsElement(C) \\iff \\Universe \\Embedto C."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/Replacement.lean"
+          ],
+          "kind": "theorem",
+          "id": "itaWBRfchuDTLw646QO2y",
+          "aliases": [
+            "replacement"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Replacement"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a function. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Dom(F))"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Ran(F))"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose toward a contradiction that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(F)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not an element. By the Axiom of Limitation of Size ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "0LStg56B_Ji9LkvpphkgA",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), there exists an injective "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I : \\Universe \\to \\Ran(F)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "G := \\Class{\\Tuple{v,a} : \\exists y\\,(\\Tuple{v,y} \\in I \\land \\Tuple{a,y} \\in F)}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the value "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I(v)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(F)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so the class"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Class{a \\in \\Dom(F) : \\Tuple{a,I(v)} \\in F}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "is a subclass of the set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(F)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and is nonempty; choose one such "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a_v"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G(v) := a_v"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G : \\Universe \\to \\Dom(F)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v \\neq v'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I(v) \\neq I(v')"
+                }
+              },
+              {
+                "type": "text",
+                "text": " because "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G(v) = G(v') = a"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I(v) = F(a) = I(v')"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", a contradiction. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe \\Embedto \\Dom(F)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "0LStg56B_Ji9LkvpphkgA",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(F)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a proper class, contradicting "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Dom(F))"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/SubsetOfElement.lean"
+          ],
+          "kind": "theorem",
+          "id": "Zm3s6EQrOf5O5ObFoYzS8",
+          "aliases": [
+            "subset of element"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Subset Theorem"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we show "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\emptyset)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " directly from the Axiom of Limitation of Size ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "0LStg56B_Ji9LkvpphkgA",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), using only "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Suppose toward a contradiction that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not an element. Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe \\Embedto \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so there is an injective function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I"
+                }
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\in \\Universe = \\Dom(I)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,y} \\in I"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in \\Ran(I) \\subseteq \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", a contradiction. So "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\emptyset)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Otherwise pick "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and let"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\chi := \\Class{\\Tuple{x,y} : x \\in X \\land \\bigl((x \\in S \\land y = x) \\lor (x \\notin S \\land y = a)\\bigr)}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", exactly one of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " holds, and the corresponding disjunct pins down a unique "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\chi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfies clause (i) of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "xb7TC0zg412LM4xFAO0pa",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and is a function, with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(\\chi) = X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(\\chi) = S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " contributes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = x \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to the range, and every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " arises this way; no pair contributes a value outside "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the replacement theorem ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "itaWBRfchuDTLw646QO2y",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/PowerOfSubclass.lean"
+          ],
+          "kind": "lemma",
+          "id": "JbIkCa2yV7sgXBTbnv7cS",
+          "aliases": [
+            "power of subclass"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\subseteq Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X} \\subseteq \\Power{Y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\in \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\subseteq Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", transitivity of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\subseteq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\in \\Power{Y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/PowerIsIdenticalIffUniverse.lean"
+          ],
+          "kind": "lemma",
+          "id": "pGS7izSa_HTQx_XE1fWvr",
+          "aliases": [
+            "power is identical iff universe"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Power{X} = X \\iff X = \\Universe."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Leftarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (each member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element, hence lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Power{\\Universe}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Conversely, if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\in \\Power{\\Universe}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{\\Universe} = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") Assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X} = X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". First, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(z)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Next, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-induction: if every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(z)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Power{X} = X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by extensionality."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/CantorTheorem.lean"
+          ],
+          "kind": "theorem",
+          "id": "xq4IgDWGGDlIcrlEFkIWu",
+          "aliases": [
+            "cantor theorem"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Cantor"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X} \\not\\Embedto X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; i.e., there is no injective "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\Power{X} \\to X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The map "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "e : X \\to \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " given by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "e(x) := \\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective: for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Class{x})"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by pairing, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} \\in \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} = \\Class{y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Class{y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", whence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\Embedto \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose toward a contradiction that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\Power{X} \\to X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective. By the Schröder–Bernstein theorem, there exists a bijection "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define the "
+              },
+              {
+                "type": "text",
+                "text": "diagonal class",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "D := \\Class{x \\in X : x \\notin f(x)}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "D \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By the subset theorem ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Zm3s6EQrOf5O5ObFoYzS8",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(D)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "D \\in \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is surjective onto "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", choose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(a) = D"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Now "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in D"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\notin f(a) = D"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", a contradiction. Hence no such "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " exists."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

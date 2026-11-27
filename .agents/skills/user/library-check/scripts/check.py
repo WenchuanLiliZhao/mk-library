@@ -583,9 +583,14 @@ def check_ids(findings, statements):
 
 def check_refs(findings, refs, statements, reserved, migration):
     present = {}
+    owners = {}
     for statement in statements:
         if statement["id"]:
             present.setdefault(statement["notebook"], set()).add(statement["id"])
+            owners.setdefault(statement["id"], set()).add(statement["notebook"])
+    reserved_notebooks = {}
+    for notebook_id, sid in reserved:
+        reserved_notebooks.setdefault(sid, set()).add(notebook_id)
     for ref in refs:
         target = ref["target"]
         notebook_ids = present.get(ref["notebook"], set())
@@ -599,6 +604,28 @@ def check_refs(findings, refs, statements, reserved, migration):
                 ref["file"],
                 ref["where"],
                 f"The statementRef target {target} is reserved in the migration ledger and is not yet a statement.",
+            )
+            continue
+        others = sorted(owners.get(target, set()) - {ref["notebook"]}) if target else []
+        if others:
+            add(
+                findings,
+                "warning",
+                3,
+                ref["file"],
+                ref["where"],
+                f"The statementRef target {target} names a statement in notebook {', '.join(others)}, not in this notebook.",
+            )
+            continue
+        if migration and target and reserved_notebooks.get(target) and ref["notebook"] not in reserved_notebooks[target]:
+            shown = ", ".join(sorted(reserved_notebooks[target]))
+            add(
+                findings,
+                "warning",
+                3,
+                ref["file"],
+                ref["where"],
+                f"The statementRef target {target} is reserved in notebook {shown} and is not yet a statement in this notebook.",
             )
             continue
         shown = target if target else "(empty)"

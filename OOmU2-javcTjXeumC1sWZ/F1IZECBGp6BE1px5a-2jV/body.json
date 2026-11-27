@@ -1,0 +1,1814 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/PairClass.lean"
+          ],
+          "kind": "definition",
+          "id": "GU1NtziOAP7wWInBNWMJy",
+          "aliases": [
+            "pair class"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "unordered pair"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Class{x,y} := \\Class{w : w = x \\lor w = y}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "This is the instance of class-builder notation ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "RdYkk6KGYNgYBEl6KlcPc",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") with parameters "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(w, x, y) := w = x \\lor w = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; it agrees with the finite-enumeration abbreviation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " from Section 1."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/Pairing.lean"
+          ],
+          "kind": "axiom",
+          "id": "p-1guJW9nfu6_rfCliCO2",
+          "aliases": [
+            "pairing"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Pairing"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are elements, then every class with the same members as "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is itself an element. In symbols,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\IsElement(x) \\land \\IsElement(y) \\implies \\forall X\\,\\Bigl(\\forall w\\,\\bigl(w \\in X \\iff w \\in \\Class{x,y}\\bigr) \\implies \\IsElement(X)\\Bigr)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean"
+          ],
+          "kind": "definition",
+          "id": "TcfTr_mHzRtbcgSCUOBIF",
+          "aliases": [
+            "ordered pair"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Kuratowski"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "ordered pair"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Tuple{x,y} := \\Class{\\Class{x}, \\Class{x,y}}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrderedPairIsElement.lean"
+          ],
+          "kind": "lemma",
+          "id": "uA2wtxdxfA0HupiukXP70",
+          "aliases": [
+            "ordered pair is element"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are elements, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By the corollary to the axiom of pairing ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "p-1guJW9nfu6_rfCliCO2",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Class{x,y})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} = \\Class{x,x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we likewise have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Class{x})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Pairing applied to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " then yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Tuple{x,y})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", using"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Tuple{x,y} = \\Class{\\Class{x}, \\Class{x,y}}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "from "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "TcfTr_mHzRtbcgSCUOBIF",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrderedPairCharacterization.lean"
+          ],
+          "kind": "lemma",
+          "id": "gHorWmKjASAXHQqQtCnIR",
+          "aliases": [
+            "ordered pair characterization"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For elements "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Tuple{x,y} = \\Tuple{x',y'} \\iff x = x' \\land y = y'."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Leftarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} = \\Tuple{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} = \\Tuple{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", i.e.,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Class{\\Class{x}, \\Class{x,y}} = \\Class{\\Class{x'}, \\Class{x',y'}}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} \\in \\Tuple{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} \\in \\Tuple{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Class{x} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Also "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} \\in \\Tuple{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} \\in \\Tuple{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", whence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The first alternative is impossible unless "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in \\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " but "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\notin \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " when "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\ne x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and comparing members yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in \\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by the same two-element argument."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} \\in \\Tuple{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " forces "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in \\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", neither is possible unless "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = x' = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} \\in \\Tuple{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the first case forces "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y' = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' = y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; the second case is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{y',y} = \\Class{x',y'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", which again yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y' = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/Union.lean"
+          ],
+          "kind": "axiom",
+          "id": "GCL9SiHOKHkl63ir-roDm",
+          "aliases": [
+            "union"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Union"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal{A}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element, then every class with the same members as "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\bigcup \\mathcal{A}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is itself an element. In symbols,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\IsElement(\\mathcal{A}) \\implies \\forall U\\,\\Bigl(\\forall w\\,\\bigl(w \\in U \\iff w \\in \\textstyle\\bigcup \\mathcal{A}\\bigr) \\implies \\IsElement(U)\\Bigr)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/BinaryUnionIsElement.lean"
+          ],
+          "kind": "lemma",
+          "id": "fL1BAzSSdhndTmiyW6283",
+          "aliases": [
+            "binary union is element"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are elements, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\cup Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By the corollary to the axiom of pairing, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Class{X,Y})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The axiom of union ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "GCL9SiHOKHkl63ir-roDm",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") applied to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal{A} := \\Class{X,Y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\bigcup \\Class{X,Y}) = \\IsElement(X \\cup Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/CartesianProduct.lean"
+          ],
+          "kind": "definition",
+          "id": "fB-BZPCGuKdkSY--D7UdN",
+          "aliases": [
+            "cartesian product"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "Cartesian product"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "X \\times Y := \\Class{\\Tuple{x,y} : x \\in X \\land y \\in Y}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/CartesianProductIsElement.lean"
+          ],
+          "kind": "lemma",
+          "id": "2NADqM7eJvcA0J9eAZh12",
+          "aliases": [
+            "cartesian product is element"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are elements, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "fL1BAzSSdhndTmiyW6283",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(X \\cup Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Applying the axiom of power set ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "PrXrQ9g_fJjG35EFTiO2M",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") twice gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Power{\\Power{X \\cup Y}})"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We claim "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\times Y \\subseteq \\Power{\\Power{X \\cup Y}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p \\in X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p = \\Tuple{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The members of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are exactly "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "TcfTr_mHzRtbcgSCUOBIF",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Each is a subclass of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\cup Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z = x \\in X \\subseteq X \\cup Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Class{x,y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z = x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z = y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in X \\cup Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x}, \\Class{x,y} \\in \\Power{X \\cup Y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and therefore every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X \\cup Y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", i.e. "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p \\subseteq \\Power{X \\cup Y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "uA2wtxdxfA0HupiukXP70",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p \\in \\Power{\\Power{X \\cup Y}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". This proves the claim."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\times Y \\subseteq \\Power{\\Power{X \\cup Y}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{\\Power{X \\cup Y}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element, the subset theorem ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Zm3s6EQrOf5O5ObFoYzS8",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(X \\times Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

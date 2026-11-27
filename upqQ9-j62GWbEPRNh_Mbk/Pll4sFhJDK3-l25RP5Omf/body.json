@@ -1,0 +1,1066 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "EZjkEnFe5F3hN8h8JTrCn",
+          "aliases": [
+            "logical axioms",
+            "modus ponens",
+            "generalization"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the class of all sets "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Weakening.",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{\\varphi \\Rightarrow (\\psi \\Rightarrow \\varphi)} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all formulas "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Self-distribution.",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{(\\varphi \\Rightarrow (\\psi \\Rightarrow \\chi)) \\Rightarrow ((\\varphi \\Rightarrow \\psi) \\Rightarrow (\\varphi \\Rightarrow \\chi))} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all formulas "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\chi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Converse contraposition.",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{(\\neg \\varphi \\Rightarrow \\neg \\psi) \\Rightarrow (\\psi \\Rightarrow \\varphi)} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all formulas "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Universal instantiation.",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{\\forall v \\varphi \\Rightarrow \\varphi[v := t]} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every formula "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", every variable "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and every term "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " free for "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Quantifier distribution.",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{\\forall v (\\varphi \\Rightarrow \\psi) \\Rightarrow (\\varphi \\Rightarrow \\forall v \\psi)} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all formulas "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and every variable "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " not free in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Reflexivity of identity.",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{t = t} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every term "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Replacement.",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{t = s \\Rightarrow (\\varphi[v := t] \\Rightarrow \\varphi[v := s])} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all terms "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "s"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", every formula "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and every variable "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " such that "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "s"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " are free for "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\FormulaClass \\in \\mathcal A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The set of all "
+              },
+              {
+                "type": "text",
+                "text": "logical axioms",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the least set satisfying these conditions:"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\LogicalAxiomClass := \\bigcap \\mathcal A."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The "
+              },
+              {
+                "type": "text",
+                "text": "modus ponens",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " class of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\ModusPonensClass := \\Class{\\Tuple{\\varphi, \\psi, \\chi} : \\varphi \\in \\FormulaClass \\land \\psi \\in \\FormulaClass \\land \\chi \\in \\FormulaClass \\land \\psi = \\StringOf{\\varphi \\Rightarrow \\chi}}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The "
+              },
+              {
+                "type": "text",
+                "text": "generalization",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " class of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\GeneralizationClass := \\Class{\\Tuple{\\varphi, \\psi} : \\varphi \\in \\FormulaClass \\land \\psi \\in \\FormulaClass \\land \\exists v\\,(v \\in \\VariableSymbolClass \\land \\psi = \\StringOf{\\forall v \\varphi})}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "Sz1LDAkSVqQs_d_rsFJu5",
+          "aliases": [
+            "lukasiewicz theorems"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal K"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the class of all sets "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{\\varphi \\Rightarrow (\\psi \\Rightarrow \\varphi)} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all formulas "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{(\\varphi \\Rightarrow (\\psi \\Rightarrow \\chi)) \\Rightarrow ((\\varphi \\Rightarrow \\psi) \\Rightarrow (\\varphi \\Rightarrow \\chi))} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all formulas "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\chi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{(\\neg \\varphi \\Rightarrow \\neg \\psi) \\Rightarrow (\\psi \\Rightarrow \\varphi)} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all formulas "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{\\varphi, \\psi, \\chi} \\in \\ModusPonensClass"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\chi \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal K"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\FormulaClass \\in \\mathcal K"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The set of all "
+              },
+              {
+                "type": "text",
+                "text": "Lukasiewicz theorems",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the least set satisfying these conditions:"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\LukasiewiczTheoremClass := \\bigcap \\mathcal K."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "fpkluuUiaJwL456lep9pr",
+          "aliases": [
+            "tautologies"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The set of all "
+              },
+              {
+                "type": "text",
+                "text": "tautologies",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\TautologyClass := \\LukasiewiczTheoremClass."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a tautology of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi \\in \\TautologyClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

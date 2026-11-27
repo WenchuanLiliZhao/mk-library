@@ -1,0 +1,2257 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/TransitiveClass.lean"
+          ],
+          "kind": "definition",
+          "id": "Y8W0SQ9iAWb2B_jtWMpT3",
+          "aliases": [
+            "transitive class"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "transitive",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " iff every element of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a subclass of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\forall x\\,(x \\in X \\implies x \\subseteq X)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/MathematicalInduction.lean"
+          ],
+          "kind": "theorem",
+          "id": "BCPpy0JdIskZSys_Q8V2V",
+          "aliases": [
+            "mathematical induction"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "P3"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Induction.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a formula in the language of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\MK"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\phi(0) \\land \\forall x \\in \\mathbb{N}\\,\\bigl(\\phi(x) \\Rightarrow \\phi(\\Successor(x))\\bigr),"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\forall x \\in \\mathbb{N}\\,\\phi(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Assume the hypotheses. The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X := \\Class{x \\in \\mathbb{N} : \\phi(x)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is inductive: "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\Successor(x))"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by hypothesis, and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(x) \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "vYDRyXzcWMGhkCZ6_4tDH",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(x) \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is inductive. By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Wh-aeAba-ybaLptPccCeG",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} = \\bigcap_{I(Y)} Y \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", i.e. "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/NaturalNumbersAreTransitive.lean"
+          ],
+          "kind": "lemma",
+          "id": "cT81Ydw9MeLU7C_xKKiEv",
+          "aliases": [
+            "natural numbers are transitive"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a transitive class: if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\subseteq n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "BCPpy0JdIskZSys_Q8V2V",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it suffices to show that the class of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that are transitive is inductive. For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0 = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the statement is vacuous. Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is transitive and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Successor(m) = m \\cup \\Class{m}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\subseteq m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by transitivity of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\subseteq \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\subseteq \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\subseteq \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " trivially. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is transitive."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ZeroIsNotASuccessor.lean"
+          ],
+          "kind": "theorem",
+          "id": "_rKAz3dCBLAu_jgMiPAxj",
+          "aliases": [
+            "zero is not a successor"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "P1"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(n) \\neq 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\Successor(n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by definition of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\cup \\Class{n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(n) \\neq \\emptyset = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ZeroIsMinimalInNaturalNumbers.lean"
+          ],
+          "kind": "lemma",
+          "id": "M4kJ5pIGwZst2MuxPP_Yz",
+          "aliases": [
+            "zero is minimal in natural numbers"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "BCPpy0JdIskZSys_Q8V2V",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", prove "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\forall n \\in \\mathbb{N}\\,(0 \\in n \\lor n = 0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The base case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is trivial. For the inductive step, assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in m \\lor m = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in m \\cup \\Class{m} = \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in \\Class{0} = \\Successor(0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In either case, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; the second alternative is impossible by Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "_rKAz3dCBLAu_jgMiPAxj",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/FoundationOnNaturalNumbers.lean"
+          ],
+          "kind": "lemma",
+          "id": "kDETEPYxR6lFCExL1adDd",
+          "aliases": [
+            "foundation on natural numbers"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Foundation on ℕ"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\neq 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", there exists "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\cap y = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "M4kJ5pIGwZst2MuxPP_Yz",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Take "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y := 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For any "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in n \\cap 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in 0 = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", which is impossible. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\cap 0 = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/RegularityOfMembershipOnNaturalNumbers.lean"
+          ],
+          "kind": "lemma",
+          "id": "Hc8m73YH9gQ3NOGm3P-XR",
+          "aliases": [
+            "regularity of membership on natural numbers"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Regularity of membership on ℕ"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\notin n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg(m \\in n \\land n \\in m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\notin n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", use Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "BCPpy0JdIskZSys_Q8V2V",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(k) := k \\notin k"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The base case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\notin 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " holds since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has no members. For the inductive step, suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\notin m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and aim for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m) \\notin \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m) \\in \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m) \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m) = m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In the first case, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "cT81Ydw9MeLU7C_xKKiEv",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m) \\subseteq m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", contradicting the inductive hypothesis. In the second case, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " again yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m) \\notin \\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Finally suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "cT81Ydw9MeLU7C_xKKiEv",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\subseteq n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\subseteq m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by extensionality. But then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", contradicting the first part."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/SuccessorInjectiveOnNaturalNumbers.lean"
+          ],
+          "kind": "theorem",
+          "id": "UliaAPVw5fj5zp8OtqQdK",
+          "aliases": [
+            "successor injective on natural numbers"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "P2"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m) = \\Successor(n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\neq n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\Successor(m) = \\Successor(n) = n \\cup \\Class{n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; the latter is excluded, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Similarly, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". This contradicts "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Hc8m73YH9gQ3NOGm3P-XR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Numbers/Addition.lean"
+          ],
+          "kind": "definition",
+          "id": "v6Hb9vlzONqWFP58JT25t",
+          "aliases": [
+            "addition"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define a relation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Add}_m(n,y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} \\times \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by induction on the structure of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{Add}_m(0,m)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{Add}_m(k,y)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{Add}_m(\\Successor(k),\\Successor(y))"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "BCPpy0JdIskZSys_Q8V2V",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Add}_m(n,y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; an easy induction on the construction above shows that this "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is unique. We define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m + n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to be that unique "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/AdditionAxiomsP4.lean"
+          ],
+          "kind": "theorem",
+          "id": "mN_-gPQYtIGiAJNYvZHil",
+          "aliases": [
+            "addition axioms p4"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "P4"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m + 0 = m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m + \\Successor(n) = \\Successor(m + n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The first clause is the base case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Add}_m(0,m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "v6Hb9vlzONqWFP58JT25t",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For the second, if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y := m + n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Add}_m(n,y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and the successor clause gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Add}_m(\\Successor(n),\\Successor(y))"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; by uniqueness, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m + \\Successor(n) = \\Successor(y) = \\Successor(m + n)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Numbers/Multiplication.lean"
+          ],
+          "kind": "definition",
+          "id": "wu3Ioei6CW7gjvf3uUNHp",
+          "aliases": [
+            "multiplication"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define a relation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Mul}_m(n,y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} \\times \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{Mul}_m(0,0)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{Mul}_m(k,y)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{Mul}_m(\\Successor(k),y + m)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "As for addition, each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " admits a unique "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Mul}_m(n,y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; we define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\times n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to be that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/MultiplicationAxiomsP5.lean"
+          ],
+          "kind": "theorem",
+          "id": "NRurqJzxxC6yTfZp69IKi",
+          "aliases": [
+            "multiplication axioms p5"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "P5"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\times 0 = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\times \\Successor(n) = (m \\times n) + m"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The first clause is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Mul}_m(0,0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For the second, if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y := m \\times n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Mul}_m(n,y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and the successor clause gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Mul}_m(\\Successor(n),y + m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; by uniqueness, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\times \\Successor(n) = y + m = (m \\times n) + m"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

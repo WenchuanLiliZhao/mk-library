@@ -281,11 +281,11 @@ def hit(findings, check, token, severity=None):
 
 def build_ids():
     prefixes = [
-        "NbFixture", "NbBadSide",
-        "PgGood", "PgChild", "PgTypo", "PgExample", "PgLink", "PgMal", "PgRefs", "PgDup",
+        "NbFixture", "NbBadSide", "NbOther",
+        "PgGood", "PgChild", "PgTypo", "PgExample", "PgLink", "PgMal", "PgRefs", "PgDup", "PgOther",
         "PgSchema", "PgBadJson", "PgVersion", "PgNoMeta", "PgUnlisted", "PgNotReal",
         "StGood", "StUnpaired", "StNoBack", "StPoints", "StNoFile", "StDup", "StWrong",
-        "StExOk", "StExOos", "StExBad", "StOosBad", "StExThm", "StMissRef", "StReserved",
+        "StExOk", "StExOos", "StExBad", "StOosBad", "StExThm", "StMissRef", "StReserved", "StOther",
         "StWas", "StLean", "StHash", "StMissMod", "StDiffer", "StStale",         "StGone", "StStill",
         "StListed",
         "PgFidelity", "PgBroken", "PgReorder", "PgComments",
@@ -508,6 +508,8 @@ def build_full(ids):
                 ref(ids["StMissRef"], "number"),
                 text(" and "),
                 ref(ids["StReserved"], "name"),
+                text(" and "),
+                ref(ids["StOther"], "number"),
                 text("."),
             )
         ),
@@ -616,6 +618,16 @@ def build_full(ids):
     # Unlisted on purpose.
     write_page(FIX, nb, ids["PgUnlisted"], "Unlisted", doc(statement("remark", ids["StListed"], "Listed late", [para(text("This page is not in the sidebar."))])))
     dump(FIX / nb / "sidebar.json", {"version": 1, "items": items})
+    other = ids["NbOther"]
+    dump(FIX / other / "notebook.json", notebook("Other notebook"))
+    dump(FIX / other / "sidebar.json", {"version": 1, "items": [{"id": ids["PgOther"], "children": []}]})
+    write_page(
+        FIX,
+        other,
+        ids["PgOther"],
+        "Elsewhere",
+        doc(statement("lemma", ids["StOther"], "Elsewhere", [para(text("A statement in another notebook."))])),
+    )
 
     bad_nb = ids["NbBadSide"]
     dump(FIX / bad_nb / "notebook.json", notebook("Bad sidebar"))
@@ -883,6 +895,7 @@ def main():
     one(3, ids["StMissRef"], "error", "statementRef does not resolve")
     one(3, ids["StReserved"], "warning", "statementRef to a reserved id, migration present")
     one(3, ids["StGood"], "absent", "statementRef to an existing statement")
+    one(3, ids["StOther"], "warning", "statementRef names a statement in another notebook")
     one(4, "DQUOTE", "error", "straight double quote")
     one(4, "BTICK", "error", "backtick")
     one(4, "TQ", "error", "TeX quote ''")
@@ -992,6 +1005,7 @@ def main():
         expect(one_n == "error", "6", "pending marker after migration directory is removed", one_n)
         expect(nsev(6, "WasPending.lean") == "error", "6", "second pending marker after removal", nsev(6, "WasPending.lean"))
         expect(nsev(3, ids["StReserved"]) == "error", "3", "reserved ref after migration directory is removed", nsev(3, ids["StReserved"]))
+        expect(nsev(3, ids["StOther"]) == "warning", "3", "cross-notebook ref stays a warning without migration", nsev(3, ids["StOther"]))
         expect(nsev(2, ids["StDup"]) == "error", "2", "duplicate id stays an error without migration", nsev(2, ids["StDup"]))
         skipped = [f for f in nomig_findings if f["check"] == 9 and f["severity"] == "warning"]
         expect(len(skipped) == 1 and "PHERECLUS_EDITOR" in skipped[0]["message"], "9", "schema skipped when PHERECLUS_EDITOR is unset", "warning" if skipped else "absent")

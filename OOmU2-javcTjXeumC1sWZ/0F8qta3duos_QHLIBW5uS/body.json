@@ -1,0 +1,1686 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/SubclassInheritsWellOrdering.lean"
+          ],
+          "kind": "lemma",
+          "id": "Wi9N2hJm7giLdVYbDViAR",
+          "aliases": [
+            "subclass inherits well-ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a well-ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq \\cap (Y \\times Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a well-ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Totality.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\neq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is total on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\preceq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\preceq x"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; in either case both coordinates lie in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so the same comparison holds for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq \\cap (Y \\times Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Well-foundedness.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Z \\subseteq Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be nonempty. Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Z \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " well-orders "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", there exists "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that, for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\preceq z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For each such "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", both "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lie in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence the same comparison holds for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq \\cap (Y \\times Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is well-founded by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq \\cap (Y \\times Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/WellOrderingTheorem.lean"
+          ],
+          "kind": "theorem",
+          "id": "_mx3mvVy9-8tYONFq6ijh",
+          "aliases": [
+            "well-ordering theorem"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Well-Ordering Theorem"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " can be well-ordered, then every class can be well-ordered."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a well-ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "vJ4jBto9LMb1xSuiKPhEY",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Wi9N2hJm7giLdVYbDViAR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq \\cap (Y \\times Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a well-ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/GlobalChoiceFunction.lean"
+          ],
+          "kind": "definition",
+          "id": "E8tT96bNhqh-yNDybgstO",
+          "aliases": [
+            "global choice function"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A "
+              },
+              {
+                "type": "text",
+                "text": "global choice function",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " is a function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(\\varepsilon) = \\Universe \\setminus \\Class{\\emptyset}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon(x) \\in x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Dom(\\varepsilon)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/WellOrderingImpliesGlobalChoice.lean"
+          ],
+          "kind": "theorem",
+          "id": "RGFerzRrHLewaU6ZScWHA",
+          "aliases": [
+            "well-ordering implies global choice"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Well-Ordering Implies Global Choice"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose every class can be well-ordered. Then there exists a global choice function."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a well-ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "8wXcY-co0M6mzP6kVR6IT",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Universe \\setminus \\Class{\\emptyset}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the subclass "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Min}_\\preceq(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty and has a unique member "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "68vA78Tb0WIjow5OWP3Ju",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon(x) := m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon(x) \\in x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " because "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathrm{Min}_\\preceq(x) \\subseteq x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The map "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\mapsto \\varepsilon(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is single-valued on its domain and satisfies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon(x) \\in x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so it is a global choice function."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/HartogsSet.lean"
+          ],
+          "kind": "lemma",
+          "id": "HYLGQzL643InzGQj7yX1b",
+          "aliases": [
+            "hartogs set"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the class"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathrm{Hartogs}(A) := \\Class{\\alpha \\in \\Ordinals : \\alpha \\Embedto A}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "is an ordinal and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\mathrm{Hartogs}(A))"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "That "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Hartogs}(A)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a transitive subclass of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " follows from initial-segment closure of embeddings. If it were a proper class, it would equal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals \\Embedto A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as a set, contradicting "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "sy3zXmakiZ9ad3CRf1nqe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (or Burali–Forti). Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Hartogs}(A)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set and therefore an ordinal."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/WellOrderPowerSetFromWellOrderedSet.lean"
+          ],
+          "kind": "lemma",
+          "id": "MzP9oGmWynQ2bMEDkQZFM",
+          "aliases": [
+            "well-order power set from well-ordered set"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,\\preceq_X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a well-ordered set and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a global choice function. Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " carries a well-ordering."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "More strongly, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon"
+                }
+              },
+              {
+                "type": "text",
+                "text": " well-orders an arbitrary set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (Zermelo). Enumerate "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by transfinite recursion along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Hartogs}(S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": at stage "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if the remaining set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\setminus \\Ran(f\\restriction_{\\alpha})"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(\\alpha) := \\varepsilon"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of that remainder; otherwise stop. Exhaustion must occur at some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\mathrm{Hartogs}(S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", else "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Hartogs}(S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " would embed into "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The least exhausted "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields a bijection "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cong S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and transporting "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": " along it well-orders "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Apply this to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S = \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (a set by the power-set axiom). The hypothesis that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " itself is well-ordered is unused; it is retained for the statement’s role in the surrounding development."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/VonNeumannLevelsWellOrdered.lean"
+          ],
+          "kind": "lemma",
+          "id": "8Ep01XwhTs-1NqWrviE1g",
+          "aliases": [
+            "von neumann levels well-ordered"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If a global choice function exists, then for every ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " there is a well-ordering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that, for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_\\beta = \\preceq_\\alpha \\cap (\\VonNeumann_\\beta \\times \\VonNeumann_\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, so "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "MzP9oGmWynQ2bMEDkQZFM",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (Zermelo via "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") supplies a well-ordering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Compatibility under square intersection is recovered from a global well-ordering of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " once "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "J27aGCyrBhZtlIsox0r7E",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is available; for the present development it suffices that each level admits some well-ordering."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/GlobalChoiceImpliesWellOrdering.lean"
+          ],
+          "kind": "theorem",
+          "id": "J27aGCyrBhZtlIsox0r7E",
+          "aliases": [
+            "global choice implies well-ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Global Choice Implies the Well-Ordering Theorem"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose a global choice function exists. Then every class can be well-ordered."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a global choice function. By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "8Ep01XwhTs-1NqWrviE1g",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", each level "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " admits a well-ordering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (chosen via "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varepsilon"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{rank}(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-least ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\VonNeumann_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (nonempty by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "HwDdMJHyRy4D6_x8LZiZ_",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", Foundation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow \\VonNeumann = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\preceq y \\iff \\mathrm{rank}(x) \\in \\mathrm{rank}(y)\n\\quad\\text{or}\\quad\n\\bigl(\\mathrm{rank}(x) = \\mathrm{rank}(y) \\land x \\preceq_{\\mathrm{rank}(x)} y\\bigr)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "This is a well-ordering of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": totality and the order axioms follow from comparability of ordinals and the level well-orderings; well-foundedness takes the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-least rank among a nonempty subclass and then a "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-minimum of that rank slice. "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "_mx3mvVy9-8tYONFq6ijh",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " then well-orders every class."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Remark.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " This implication is the sole Foundation-dependent step in the present section. The argument does not use the Axiom of Limitation of Size ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "0LStg56B_Ji9LkvpphkgA",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ")."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

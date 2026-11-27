@@ -1,0 +1,29 @@
+/-
+  mklib:link node=OOmU2-javcTjXeumC1sWZ/kDETEPYxR6lFCExL1adDd
+-/
+
+import MkLib.SetTheory.Definitions.Classes.EmptyClass
+import MkLib.SetTheory.Definitions.Classes.IndexedIntersection
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Definitions.Numbers.NaturalNumber
+import MkLib.SetTheory.Theorems.ZeroIsMinimalInNaturalNumbers
+
+namespace MkLib
+
+theorem exists_mem_disjoint_intersection_of_ne_empty_naturalNumber {n : Class}
+    (hn : n ∈ naturalNumbers) (hne : n ≠ ∅) :
+    ∃ y, y ∈ n ∧ binaryInter n y = ∅ := by
+  rcases emptyClass_in_or_eq_mem_naturalNumbers n hn with hem | heq
+  · refine ⟨∅, hem, ?_⟩
+    apply extensionality
+    intro z
+    constructor
+    · intro hz
+      rcases (mem_binaryInter_iff n ∅ z (isElement_of_mem_naturalNumbers hn) isElement_emptyClass).mp hz with
+        ⟨_, hz0⟩
+      exact (not_mem_emptyClass z hz0).elim
+    · intro hz
+      exact absurd hz (not_mem_emptyClass z)
+  · exact absurd heq hne
+
+end MkLib

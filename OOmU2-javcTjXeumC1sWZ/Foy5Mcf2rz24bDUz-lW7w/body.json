@@ -1,0 +1,782 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Recursion/SuccessorFunction.lean"
+          ],
+          "kind": "definition",
+          "id": "eWE74BMbofEEk7FqRjjI8",
+          "aliases": [
+            "successor function"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "successor function"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to be the function whose graph is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Class{\\Tuple{x, x \\cup \\Class{x}} : x \\in \\Universe}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we call "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "successor"
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(x) = x \\cup \\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is again an element ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "fL1BAzSSdhndTmiyW6283",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and the pairing axiom)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/InductiveClass.lean"
+          ],
+          "kind": "definition",
+          "id": "4SmJoiYN8GjA5z5efi8W_",
+          "aliases": [
+            "inductive class"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "inductive"
+              },
+              {
+                "type": "text",
+                "text": " iff"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\emptyset \\in X \\land \\forall x\\,(x \\in X \\implies \\Successor(x) \\in X)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/Infinity.lean"
+          ],
+          "kind": "axiom",
+          "id": "Gf1xe-iV2Cz1clpYr6Pte",
+          "aliases": [
+            "infinity"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Infinity"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "There exists a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\IsElement(I)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\emptyset \\in I"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for every class "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x \\in I"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Successor(x) \\in I"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In symbols,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\exists I\\,\\Bigl(\\IsElement(I) \\land \\emptyset \\in I \\land \\forall x\\,\\bigl(x \\in I \\implies \\Successor(x) \\in I\\bigr)\\Bigr)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Equivalently, there exists an element that is inductive in the sense of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "4SmJoiYN8GjA5z5efi8W_",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Numbers/NaturalNumber.lean"
+          ],
+          "kind": "definition",
+          "id": "Wh-aeAba-ybaLptPccCeG",
+          "aliases": [
+            "natural number"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " abbreviate the formula “"
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is inductive” ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "4SmJoiYN8GjA5z5efi8W_",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of all "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "natural numbers"
+              },
+              {
+                "type": "text",
+                "text": " is the intersection of all inductive classes:"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathbb{N} := \\bigcap_{I(X)} X."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every inductive "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; we define "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "zero"
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 := \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By the Axiom of Infinity ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Gf1xe-iV2Cz1clpYr6Pte",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), some element "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is inductive, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} \\subseteq I"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; by the subset theorem ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Zm3s6EQrOf5O5ObFoYzS8",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\mathbb{N})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "set"
+              },
+              {
+                "type": "text",
+                "text": " of all natural numbers."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/NaturalNumberSetIsInductive.lean"
+          ],
+          "kind": "lemma",
+          "id": "vYDRyXzcWMGhkCZ6_4tDH",
+          "aliases": [
+            "natural number set is inductive"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an inductive class."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We verify the two clauses of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "4SmJoiYN8GjA5z5efi8W_",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". First, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " because every inductive class contains "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Second, if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in every inductive class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; since each such "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is closed under "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(n) \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every inductive "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(n) \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

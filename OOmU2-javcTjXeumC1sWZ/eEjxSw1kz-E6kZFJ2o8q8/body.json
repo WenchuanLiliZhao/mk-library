@@ -1,0 +1,787 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Recursion/IterationOfRelation.lean"
+          ],
+          "kind": "definition",
+          "id": "Vd91oBBe5nAmef8wuHdr4",
+          "aliases": [
+            "iteration of relation"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (i.e. "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R \\subseteq X \\times X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R^n \\subseteq X \\times X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by primitive recursion on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R^0 := \\mathrm{id}_X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R^{\\Successor(n)} := R \\circ R^n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Recursion/IterationOfCartesianProduct.lean"
+          ],
+          "kind": "definition",
+          "id": "xliqbX6u5CoDsRcEWREdH",
+          "aliases": [
+            "iteration of cartesian product"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by recursion on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X^1 := X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X^{\\Successor(n)} := X^n \\times X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/AdditionAsIteration.lean"
+          ],
+          "kind": "lemma",
+          "id": "sy_ohV0kGBIp5YyLBfr82",
+          "aliases": [
+            "addition as iteration"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m + n = \\Successor^n(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", where "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-th iterate of the successor function on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", using the recursion laws for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "+"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and the definition of relation iteration."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/MultiplicationAsIteration.lean"
+          ],
+          "kind": "lemma",
+          "id": "6qTECMj3MkBhwYoo8Rx2Q",
+          "aliases": [
+            "multiplication as iteration"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", writing "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_m(x) := m + x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\times n = A_m^n(0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", comparing the primitive-recursive definition of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\times"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with iteration of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Numbers/Exponentiation.lean"
+          ],
+          "kind": "definition",
+          "id": "d-6E1GfvjEqwVHOG6lZ4O",
+          "aliases": [
+            "exponentiation"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m^n := M_m^n(1)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", where "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "M_m(x) := m \\times x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 := \\Successor(0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ExponentiationAxioms.lean"
+          ],
+          "kind": "theorem",
+          "id": "S7WiOM7dymEyCNiwctMxt",
+          "aliases": [
+            "exponentiation axioms"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Exponentiation Laws"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 := \\Successor(0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "):"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m^0 = 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m^{\\Successor(n)} = m^n \\times m"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Unfold "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as iteration of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "M_m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and apply the recursion law for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\times"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

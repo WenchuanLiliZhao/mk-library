@@ -31,7 +31,7 @@ A displayed formula is a `blockMath`. Text that continues the sentence after a d
 
 ## Cross-references
 
-A reference to a statement is a `statementRef` whose `target` is its id. The form `full` prints the word and the number, as in “Lemma 1.1.3”; `number` prints the number alone; `name` prints the name. Do not write “above” or “below” for a statement that can be referenced. A heading cannot be referenced; refer to it by its title in quotation marks.
+A reference to a statement is a `statementRef` whose `target` is its id. The form `full` prints the word and the number, as in “Lemma 1.1.3”; `number` prints the number alone; `name` prints the name. A reference to an axiom uses `full`, and so reads “Axiom n”. Do not write “above” or “below” for a statement that can be referenced. A heading cannot be referenced; refer to it by its title in quotation marks.
 
 ## Headings
 

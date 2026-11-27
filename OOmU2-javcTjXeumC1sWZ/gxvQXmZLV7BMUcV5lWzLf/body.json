@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/UnionFormTransfiniteRecursion.lean"
+          ],
+          "kind": "theorem",
+          "id": "oGAToEpO-u4Aw7CDf3Bvh",
+          "aliases": [
+            "union-form transfinite recursion"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Union-form transfinite recursion"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". There exists a unique class function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(F) = \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(0) = \\emptyset"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(\\Successor(\\alpha)) = g\\bigl(F(\\alpha)\\bigr)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha \\in \\Ordinals"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for every limit ordinal "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\lambda"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ","
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "F(\\lambda) = \\bigcup_{\\beta \\in \\lambda} F(\\beta)"
+                    }
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "(equivalently, "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F(\\lambda) = \\bigcup\\Ran\\bigl(F\\restriction_{\\lambda}\\bigr)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ")."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Package the three clauses into a single step on restrictions of putative prefixes, apply recursion along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "(\\Ordinals,\\in)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to obtain "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F : \\Ordinals \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and verify the clauses by cases on whether the domain of the restriction is empty, a successor, or a limit. Uniqueness is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

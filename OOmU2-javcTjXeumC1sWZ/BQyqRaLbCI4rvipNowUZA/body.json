@@ -1,0 +1,541 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/UniverseIsWellOrderable.lean"
+          ],
+          "kind": "theorem",
+          "id": "MwYk-HEVdDlKk2eYyLkhl",
+          "aliases": [
+            "universe is well-orderable"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "There exists a class relation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is a strict well-ordering of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": that is, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is connected on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and well-founded on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "PdIaAQkH_Q7L99O7jdWqe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg\\IsElement(\\Ordinals)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The Axiom of Limitation of Size ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "0LStg56B_Ji9LkvpphkgA",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") yields an embedding "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I : \\Universe \\Embedto \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\prec y \\iff I(x) \\in I(y)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Strictness and connectedness are transported from the membership relation on ordinals (Theorems "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "7GxHC8tAURR4wbE7RCY_S",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "y6II74Kzya1S2XJnF10f6",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), using injectivity of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to separate equalities. Well-foundedness is likewise transported: the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "I"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-image of a nonempty subclass of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a nonempty subclass of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", which has an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-minimal element, and its preimage is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-minimal."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/GlobalChoiceFromWellOrdering.lean"
+          ],
+          "kind": "theorem",
+          "id": "2t2ymcg1eyLZuC1zw5auZ",
+          "aliases": [
+            "global choice from well-ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the strict well-ordering of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " furnished by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "MwYk-HEVdDlKk2eYyLkhl",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Every nonempty subclass of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has a "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-least element."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Immediate from well-foundedness of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EverySetIsWellOrderable.lean"
+          ],
+          "kind": "theorem",
+          "id": "bEcQRW8aWHJsY3K5SN755",
+          "aliases": [
+            "every set is well-orderable"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the strict well-ordering of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " furnished by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "MwYk-HEVdDlKk2eYyLkhl",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For every set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the intersection "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec \\cap (X \\times X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict well-ordering of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Members of a set are elements, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Restrict strictness, connectedness, and well-foundedness of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2354 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/MembershipRelationOn.lean"
+          ],
+          "kind": "definition",
+          "id": "AGNPmqC8MDhJAl_8KD85C",
+          "aliases": [
+            "membership relation"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "membership relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathord{\\in}_X := \\Class{\\Tuple{x,y} : x \\in X \\land y \\in X \\land x \\in y}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "UznC42IVS3ACdSpsO2euB",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/WellOrderedByMembership.lean"
+          ],
+          "kind": "definition",
+          "id": "btSmaew3KjmovZcGe_KfJ",
+          "aliases": [
+            "well-ordered by membership"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we say that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "well ordered by membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\in_X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a strict ordering on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "jqqQ0pK0ph7ysb37K0R6_",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ");"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\in_X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a strict total ordering on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "ZFGamjEH1O1z52Y_l0PF-",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ");"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is well-founded by "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\in_X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "ftw0TZ2tvKUuPTGVIVo-7",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ")."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Ordinals/OrdinalNumber.lean"
+          ],
+          "kind": "definition",
+          "id": "vJp12brIF8fKhG_rqHmmS",
+          "aliases": [
+            "ordinal number"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "ordinal"
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is transitive ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Y8W0SQ9iAWb2B_jtWMpT3",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is well ordered by membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "btSmaew3KjmovZcGe_KfJ",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). The class of all ordinals is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Ordinals := \\Class{\\alpha : \\alpha \\text{ is an ordinal}}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/NoOrdinalContainsItself.lean"
+          ],
+          "kind": "lemma",
+          "id": "4IzmunnRKkv8dZDIsfPEu",
+          "aliases": [
+            "no ordinal contains itself"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\notin \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it is antireflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "W0rIh9tgX2FPypMdMiAmC",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg(\\alpha \\mathrel{\\in_\\alpha} \\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". But "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " implies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\mathrel{\\in_\\alpha} \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by the defining condition of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; contradiction."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Ordinals/SuccessorAndLimitOrdinal.lean"
+          ],
+          "kind": "definition",
+          "id": "w-lB1Vt2T_uTFqOaoRagO",
+          "aliases": [
+            "successor and limit ordinal"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "An ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "successor ordinal"
+              },
+              {
+                "type": "text",
+                "text": " iff there exist "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(\\beta) = \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "eWE74BMbofEEk7FqRjjI8",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "An ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "limit ordinal"
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\neq \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not a successor ordinal."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EachNaturalNumberIsOrdinal.lean"
+          ],
+          "kind": "theorem",
+          "id": "fqJiSOnkHSSZdwi4CBxKp",
+          "aliases": [
+            "each natural number is ordinal"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "BCPpy0JdIskZSys_Q8V2V",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", prove "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\forall n \\in \\mathbb{N}\\,\\text{``$n$ is an ordinal''}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0 = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the three defining clauses of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "btSmaew3KjmovZcGe_KfJ",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " hold vacuously on membership, and transitivity holds vacuously; "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\emptyset)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is already available, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "vJp12brIF8fKhG_rqHmmS",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). For the inductive step, if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element and inherits transitivity, strict totality, and well-foundedness of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_{\\Successor(m)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " from the corresponding facts for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ClassOfOrdinalsIsTransitive.lean"
+          ],
+          "kind": "theorem",
+          "id": "AlwlWhTQ-Db4vx-ogYUnx",
+          "aliases": [
+            "class of ordinals is transitive"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a transitive class: if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Because "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is transitive, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\subseteq \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Transitivity of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " follows from that of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by comparing members of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " via the strict total ordering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Well orderedness of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is inherited from that of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " agrees with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on arguments in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/NoOrdinalIsAnOrderedPair.lean"
+          ],
+          "kind": "lemma",
+          "id": "CiKvFE3-8NKr3stMe9IMS",
+          "aliases": [
+            "no ordinal is an ordered pair"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha \\ne \\Tuple{x, y}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha = \\Tuple{x, y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "TcfTr_mHzRtbcgSCUOBIF",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha = \\Class{\\Class{x}, \\Class{x, y}}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is transitive ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "vJp12brIF8fKhG_rqHmmS",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} \\subseteq \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and therefore "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The members of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x, y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are exactly "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x, y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = \\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = \\Class{x, y}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In the first case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Class{x} = x"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; in the second case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Class{x, y} = x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "AlwlWhTQ-Db4vx-ogYUnx",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal, contradicting "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "4IzmunnRKkv8dZDIsfPEu",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrdinalsClassWellFounded.lean"
+          ],
+          "kind": "theorem",
+          "id": "y6II74Kzya1S2XJnF10f6",
+          "aliases": [
+            "ordinals class well founded"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every nonempty subclass "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", there exists "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that, for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha \\in \\beta \\lor \\alpha = \\beta."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Pick "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If no "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is strictly below "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " under "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is as required. Otherwise, among ordinals in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that lie in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", take an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in_\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-minimal element "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (possible since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is well ordered by membership). For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", comparability of ordinals yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma \\in \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma = \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; the last case is ruled out by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-minimality of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " among "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\cap \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and the first two give the desired conclusion."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/TransfiniteInduction.lean"
+          ],
+          "kind": "theorem",
+          "id": "w28Iu8juruOSb2kFzWsPe",
+          "aliases": [
+            "transfinite induction"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a formula. Suppose:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\phi(\\emptyset)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\beta \\in \\Ordinals"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\phi(\\beta)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\phi(\\Successor(\\beta))"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for every limit ordinal "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\phi(\\beta)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\beta \\in \\alpha"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\phi(\\alpha)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose not. The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C := \\Class{\\alpha \\in \\Ordinals : \\neg \\phi(\\alpha)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty. By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "y6II74Kzya1S2XJnF10f6",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", choose a "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-minimal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma \\in C"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma \\neq \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is either a successor or a limit ordinal. In the successor case, the predecessor "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " cannot lie in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and (ii) give "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\gamma)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", contradicting "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma \\in C"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In the limit case, no "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so (iii) again yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\gamma)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/StrongFormTransfiniteInduction.lean"
+          ],
+          "kind": "theorem",
+          "id": "3GRW8Fnk2DU5rBb-50zDn",
+          "aliases": [
+            "strong form transfinite induction"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a formula. Suppose that, for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\alpha)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Argue by contradiction as in "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "w28Iu8juruOSb2kFzWsPe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For a "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-minimal counterexample "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg \\phi(\\gamma)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; the hypothesis applied to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\gamma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " then gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\gamma)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

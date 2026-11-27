@@ -1,0 +1,580 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/RepresentationTheoremWellOrderedSets.lean"
+          ],
+          "kind": "theorem",
+          "id": "NfYtdu_UFZ33AQYQ4aUfd",
+          "aliases": [
+            "representation theorem well-ordered sets"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,\\preceq}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a well-ordered set ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "8wXcY-co0M6mzP6kVR6IT",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that induces "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "ALcsyULbOOzGHa2w80eOS",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on functions "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "p"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G(p) := \\Ran(p)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(p)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G(p) := \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " otherwise, so that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is total on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "WsW9YUAfqSR8ajsFk5mIq",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the corresponding recursion along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,\\prec}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha := \\Ran(f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal, and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an order isomorphism from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,\\prec}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\alpha,\\in}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Moreover, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is unique: if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is any ordinal and some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an order isomorphism from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,\\prec}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\beta,\\in}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta = \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Prove by induction along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that, for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(a) = \\Ran\\bigl(f \\restriction_{\\Seg_\\prec(a)}\\bigr)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and this value is an ordinal: by the induction hypothesis its members are exactly the ordinals "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(b)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "b \\in \\Seg_\\prec(a)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so it is transitive with every member an ordinal, hence an ordinal. Applying the same argument to all of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set by replacement, transitive, and has every member an ordinal, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha := \\Ran(f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal. Surjectivity onto "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " holds by construction of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; injectivity follows from totality of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " together with the fact that no ordinal is a member of itself ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "4IzmunnRKkv8dZDIsfPEu",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "); order preservation in both directions follows from the equation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(a) = \\Ran\\bigl(f \\restriction_{\\Seg_\\prec(a)}\\bigr)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For uniqueness, given any order isomorphism "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,\\prec}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\beta,\\in}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " an ordinal, comparability of ordinals ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "7GxHC8tAURR4wbE7RCY_S",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") leaves three cases; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", composing "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with the inverse of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (or vice versa) yields an order isomorphism between an ordinal and one of its own members, contradicting "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "sy3zXmakiZ9ad3CRf1nqe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha = \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

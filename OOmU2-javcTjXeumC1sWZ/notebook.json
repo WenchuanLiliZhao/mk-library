@@ -1,17 +1,18 @@
 {
   "title": "Morse-Kelly Set Theory as Metalanguage",
   "created": "2026-11-24T02:14:16.662Z",
-  "updated": "2026-11-26T07:39:58.982Z",
+  "updated": "2026-11-27T05:28:49.527Z",
   "style": "mathematics",
   "numbering": {
     "enabled": true,
-    "mainFrom": null,
+    "scheme": "book",
+    "mainFrom": "A0QWG3Z06uLcuOKIM5Jq_",
     "appendixFrom": null,
     "backFrom": null,
     "join": ".",
     "main": [
       {
-        "format": "arabic",
+        "format": "Roman",
         "shownBelow": true,
         "restarts": false
       },

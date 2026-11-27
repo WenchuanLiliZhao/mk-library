@@ -1,0 +1,1162 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/ChoiceFunctionOn.lean"
+          ],
+          "kind": "definition",
+          "id": "Pjt5Tyki71QuFj-kT6Kh3",
+          "aliases": [
+            "choice function"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a set. A "
+              },
+              {
+                "type": "text",
+                "text": "choice function on ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(f) = \\Power{X} \\setminus \\Class{\\emptyset}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(A) \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A \\in \\Dom(f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/WellOrderabilityIffSetChoice.lean"
+          ],
+          "kind": "theorem",
+          "id": "Ufs02G-woFh2wv_ub9PTf",
+          "aliases": [
+            "well-orderability iff set choice"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a set. The following are equivalent (without Foundation):"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " admits a well-ordering;"
+                      }
+                    ]
+                  }
+                ],
+                "attrs": {
+                  "label": "(i)"
+                }
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "there exists a choice function on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "Pjt5Tyki71QuFj-kT6Kh3",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ")."
+                      }
+                    ]
+                  }
+                ],
+                "attrs": {
+                  "label": "(ii)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "(i)"
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": "(ii). Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a well-ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For nonempty "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the subclass "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Min}_\\preceq(A)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a singleton by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "68vA78Tb0WIjow5OWP3Ju",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(A)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to be that minimum. Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(f) = \\Power{X} \\setminus \\Class{\\emptyset}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(A) \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "(ii)"
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": "(i). Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a choice function on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Enumerate "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by transfinite recursion along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Hartogs}(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "HYLGQzL643InzGQj7yX1b",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "): at stage "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if the remainder "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\setminus \\Ran(g\\restriction_{\\alpha})"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, it lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X} \\setminus \\Class{\\emptyset}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(\\alpha) := f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of that remainder; otherwise stop. Exhaustion occurs at some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\mathrm{Hartogs}(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", else "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Hartogs}(X)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " would embed into "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The least exhausted ordinal yields a bijection with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and transporting "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\in"
+                }
+              },
+              {
+                "type": "text",
+                "text": " along it well-orders "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The argument uses only set choice on subsets of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; it does not use Foundation or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/Class/Chain.lean",
+            "mklib:link lean=assets/lean/MkLib/Class/UpperBound.lean",
+            "mklib:link lean=assets/lean/MkLib/Class/MaximalElement.lean"
+          ],
+          "kind": "definition",
+          "id": "i8hB8mchp-lYxeumWmOY-",
+          "aliases": [
+            "chain",
+            "upper bound",
+            "maximal element"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be an ordering on a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "ms1gy94Frozhae51C0iBJ",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A subclass "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "C \\subseteq P"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a "
+                      },
+                      {
+                        "type": "text",
+                        "text": "chain",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{P,R}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R \\cap (C \\times C)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a total ordering on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "C"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "ZFGamjEH1O1z52Y_l0PF-",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ")."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "An element "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "b \\in P"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an "
+                      },
+                      {
+                        "type": "text",
+                        "text": "upper bound",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " of a subclass "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "C \\subseteq P"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "xRb"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x \\in C"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "An element "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m \\in P"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is "
+                      },
+                      {
+                        "type": "text",
+                        "text": "maximal",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{P,R}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff there is no "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x \\in P"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " with "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "mRx"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m \\neq x"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/ZornsLemma.lean"
+          ],
+          "kind": "theorem",
+          "id": "X_R_6_6cuCwqEBTNT4TE6",
+          "aliases": [
+            "zorns lemma"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Zorn’s Lemma"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a set that admits a well-ordering, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "ms1gy94Frozhae51C0iBJ",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Suppose every chain "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C \\subseteq P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "i8hB8mchp-lYxeumWmOY-",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") has an upper bound in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has a maximal element."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "W"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a well-ordering of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Enumerate a "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "W"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-increasing chain in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by transfinite recursion along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Hartogs}(P)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "HYLGQzL643InzGQj7yX1b",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "): at stage "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if the range of the enumeration so far admits a strict upper bound in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (an element of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " outside that range that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-dominates every previously chosen point), take the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "W"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-least such bound; otherwise stop. Exhaustion must occur at some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\mathrm{Hartogs}(P)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", else "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Hartogs}(P)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " would embed into "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". At the least exhausted stage the range is a chain, hence has an upper bound "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "b \\in P"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; emptiness of the strict-upper-bound class forces "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "b"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to be maximal. The argument uses only well-orderability of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (equivalently, a choice function on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "P"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Ufs02G-woFh2wv_ub9PTf",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "); it does not use Foundation or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VonNeumann = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

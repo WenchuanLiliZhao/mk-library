@@ -1,0 +1,5937 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "Hgg2lxxA2kXF67ofn9jbL",
+          "aliases": [
+            "logic symbols",
+            "variables"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class of all (first-order) "
+              },
+              {
+                "type": "text",
+                "text": "logic symbols",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\LogicSymbolClass := \\Class{\\String{\\neg}, \\String{\\land}, \\String{\\forall}, \\String{=}, \\String{(}, \\String{)}},"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "where"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\n\\String{\\neg} &:= \\Tuple{0, 0, 0}, &\n\\String{\\land} &:= \\Tuple{0, 1, 0}, &\n\\String{\\forall} &:= \\Tuple{0, 2, 0}, \\\\\n\\String{=} &:= \\Tuple{0, 3, 0}, &\n\\String{(} &:= \\Tuple{0, 4, 0}, &\n\\String{)} &:= \\Tuple{0, 5, 0}.\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The glyph "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{=}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the identity predicate of the object language."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class of all "
+              },
+              {
+                "type": "text",
+                "text": "variables",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\VariableSymbolClass := \\Class{\\String{v_i} : i \\in \\mathbb N}, \\qquad \\String{v_i} := \\Tuple{1, i, 0}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "sNtFNH64r6T2so-x08Mhy",
+          "aliases": [
+            "predicate language",
+            "constant symbol",
+            "function symbol",
+            "predicate symbol"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "first-order predicate language",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\mathscr L)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " there exist "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that one of the following holds:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x = \\Tuple{2, \\alpha, 0}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ne 0"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x = \\Tuple{3, \\alpha, n}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ne 0"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x = \\Tuple{4, \\alpha, n}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Given such an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", write"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\n\\ConstantSymbolClass &:= \\Class{x \\in \\mathscr L : \\exists \\alpha \\in \\Ordinals\\,(x = \\Tuple{2, \\alpha, 0})}, \\\\\n\\FunctionSymbolClass &:= \\Class{x \\in \\mathscr L : \\exists \\alpha \\in \\Ordinals\\,\\exists n \\in \\mathbb{N}\\,(n \\ne 0 \\land x = \\Tuple{3, \\alpha, n})}, \\\\\n\\PredicateSymbolClass &:= \\Class{x \\in \\mathscr L : \\exists \\alpha \\in \\Ordinals\\,\\exists n \\in \\mathbb{N}\\,(n \\ne 0 \\land x = \\Tuple{4, \\alpha, n})}.\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\ConstantSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "constant symbol",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". A member "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\FunctionSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = \\Tuple{3, \\alpha, n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-place function symbol",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and this "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the "
+              },
+              {
+                "type": "text",
+                "text": "arity",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; likewise a member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\PredicateSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of the form "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{4, \\alpha, n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-place predicate symbol",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathscr L = \\ConstantSymbolClass \\cup \\FunctionSymbolClass \\cup \\PredicateSymbolClass."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "corollary",
+          "id": "B28lWjVP3Bf7qsuvKzMkL",
+          "aliases": [
+            "symbol classes disjoint"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\nC_2 &:= \\Class{x : \\exists \\alpha \\in \\Ordinals\\,(x = \\Tuple{2, \\alpha, 0})}, \\\\\nC_3 &:= \\Class{x : \\exists \\alpha \\in \\Ordinals\\,\\exists n \\in \\mathbb{N}\\,(n \\ne 0 \\land x = \\Tuple{3, \\alpha, n})}, \\\\\nC_4 &:= \\Class{x : \\exists \\alpha \\in \\Ordinals\\,\\exists n \\in \\mathbb{N}\\,(n \\ne 0 \\land x = \\Tuple{4, \\alpha, n})}.\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\LogicSymbolClass \\cap \\VariableSymbolClass = \\emptyset,"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "and for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "2 \\le i \\le 4"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\LogicSymbolClass \\cap C_i = \\emptyset, \\qquad \\VariableSymbolClass \\cap C_i = \\emptyset,"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "and for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i, j \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "2 \\le i \\le 4"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "2 \\le j \\le 4"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i \\ne j"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "C_i \\cap C_j = \\emptyset."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Hgg2lxxA2kXF67ofn9jbL",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the displayed comprehensions, and Remark “triples are left-associated”, every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\LogicSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a triple "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{0, \\alpha, n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VariableSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a triple "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{1, \\alpha, n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; and for each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "2 \\le i \\le 4"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a triple "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{i, \\alpha, n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{i, \\alpha, n} = \\Tuple{j, \\alpha', n'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\Tuple{i, \\alpha}, n} = \\Tuple{\\Tuple{j, \\alpha'}, n'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "gHorWmKjASAXHQqQtCnIR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{i, \\alpha} = \\Tuple{j, \\alpha'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = n'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and a further application yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i = j"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In each displayed intersection the first components therefore differ, so the intersection is empty."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "MeI6hy_POqS6BbrII_lCv",
+          "aliases": [
+            "alphabet",
+            "strings"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The "
+              },
+              {
+                "type": "text",
+                "text": "alphabet",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of a first-order predicate language "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\overline{\\mathscr L} := \\mathscr L \\cup \\LogicSymbolClass \\cup \\VariableSymbolClass."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\,} := 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^0 := \\Class{\\Tuple{\\,}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the power "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is that of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "xliqbX6u5CoDsRcEWREdH",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The class of all "
+              },
+              {
+                "type": "text",
+                "text": "strings",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Sigma := \\bigcup_{n \\in \\mathbb{N}} \\overline{\\mathscr L}^n."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a string of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s \\in \\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", iff there exists "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s \\in \\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\sigma_1, \\ldots, \\sigma_n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for a typical member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " when "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^1 = \\overline{\\mathscr L}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Tuple{\\sigma} = \\sigma"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\sigma \\in \\overline{\\mathscr L}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so the members of the alphabet are exactly the members of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^1"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "corollary",
+          "id": "hKvyg0BhhlmBLejTDKTE7",
+          "aliases": [
+            "string length"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a first-order predicate language. For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\ne n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\overline{\\mathscr L}^m \\cap \\overline{\\mathscr L}^n = \\emptyset."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hence for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s \\in \\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " there exists a unique "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s \\in \\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Moreover, for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m, n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a_1, \\ldots, a_m, b_1, \\ldots, b_n \\in \\overline{\\mathscr L}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (the lists empty if the corresponding length is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{a_1, \\ldots, a_m} = \\Tuple{b_1, \\ldots, b_n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a_k = b_k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le k \\le m"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Hgg2lxxA2kXF67ofn9jbL",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "sNtFNH64r6T2so-x08Mhy",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L \\cup \\LogicSymbolClass \\cup \\VariableSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a triple "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{i, \\alpha, r}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i, \\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "r \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "fqJiSOnkHSSZdwi4CBxKp",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "r \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By Remark “triples are left-associated” and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "xliqbX6u5CoDsRcEWREdH",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", every such triple lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^3"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L} \\subseteq \\Ordinals^3"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "MeI6hy_POqS6BbrII_lCv",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 := \\Successor(0)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "3 := \\Successor(\\Successor(\\Successor(0)))"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "RgiUJu-uoSHo2Cz0VDRTM",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals^1 \\cap \\Ordinals^3 = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The intersection is symmetric in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m,n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "0KPUkVAI7zRY-mfSVix3J",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; the last is excluded, so take "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Argue by induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " equals "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\,} = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\in \\Ordinals = \\Ordinals^1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L} \\subseteq \\Ordinals^3"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence cannot equal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = \\Successor(n')"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for a unique "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n' \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n' \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (as in the equivalent form of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "RgiUJu-uoSHo2Cz0VDRTM",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^n = \\overline{\\mathscr L}^{n'} \\times \\overline{\\mathscr L}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordered pair, while "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal, against "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "CiKvFE3-8NKr3stMe9IMS",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", a member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a triple "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{i, \\alpha, r} \\in \\Ordinals^3"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", one has "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = \\Successor(n')"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n' \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as above, and a member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordered pair "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{s, \\sigma}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\sigma \\in \\overline{\\mathscr L} \\subseteq \\Ordinals^3"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{i, \\alpha, r} = \\Tuple{s, \\sigma}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then Remark “triples are left-associated” and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "gHorWmKjASAXHQqQtCnIR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " give "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "r = \\sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "r \\in \\Ordinals^1 \\cap \\Ordinals^3"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", which is empty. "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = \\Successor(m')"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m' \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", assume the claim for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", trichotomy gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\ne 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", also "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = \\Successor(n')"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n' \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m' \\ne n'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by Lemma "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "UliaAPVw5fj5zp8OtqQdK",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\overline{\\mathscr L}^m \\cap \\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = \\Tuple{x', a} = \\Tuple{y', b}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in \\overline{\\mathscr L}^{m'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y' \\in \\overline{\\mathscr L}^{n'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a, b \\in \\overline{\\mathscr L}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "gHorWmKjASAXHQqQtCnIR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a = b"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in \\overline{\\mathscr L}^{m'} \\cap \\overline{\\mathscr L}^{n'}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m' \\ne n'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", against the inductive hypothesis. "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A string therefore lies in exactly one "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\overline{\\mathscr L}^n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Once "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is known, the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " case is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{\\,} = \\Tuple{\\,}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\ne 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", finitely many applications of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "gHorWmKjASAXHQqQtCnIR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " give "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a_k = b_k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le k \\le n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "EQ4xz1kDZXKPukjowyYn7",
+          "aliases": [
+            "concatenation",
+            "prefix"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s = \\Tuple{a_1, \\ldots, a_m}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t = \\Tuple{b_1, \\ldots, b_n}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are strings, the "
+              },
+              {
+                "type": "text",
+                "text": "concatenation",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "s \\StringAdd t := \\Tuple{a_1, \\ldots, a_m, b_1, \\ldots, b_n} \\in \\overline{\\mathscr L}^{m+n}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A "
+              },
+              {
+                "type": "text",
+                "text": "prefix",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of the string "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{a_1, \\ldots, a_m}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a string "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{a_1, \\ldots, a_k}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0 \\le k \\le m"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; it is "
+              },
+              {
+                "type": "text",
+                "text": "proper",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k < m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "text",
+                "text": "nonempty",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hKvyg0BhhlmBLejTDKTE7",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the prefixes of a string are determined by it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "ELh2zHScvYbxpDJtnO-MT",
+          "aliases": [
+            "terms"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the class of all sets "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq \\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "every variable belongs to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "every constant symbol belongs to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for each integer "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", each "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place function symbol "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and all "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t_1, \\ldots, t_n \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ","
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\StringOf{F(t_1, \\ldots, t_n)} \\in S."
+                    }
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Sigma \\in \\mathcal S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The set of all "
+              },
+              {
+                "type": "text",
+                "text": "terms",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the least set satisfying these conditions:"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\TermClass := \\bigcap \\mathcal S."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "lemma",
+          "id": "JQMfgsR23OhO_rJ2bxBSi",
+          "aliases": [
+            "term prefix"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "No function symbol is a term, and no proper nonempty prefix of a term is a term."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "No function symbol is a term.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Put "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S := \\TermClass \\setminus \\FunctionSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Every variable lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VariableSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are disjoint by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "B28lWjVP3Bf7qsuvKzMkL",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "sNtFNH64r6T2so-x08Mhy",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and every constant symbol lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\ConstantSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\FunctionSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are disjoint by the same corollary and definition. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_1, \\ldots, t_n \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-place function symbol, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\StringOf{F(t_1, \\ldots, t_n)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a term of length greater than "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence not a string of length "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hKvyg0BhhlmBLejTDKTE7",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence not a symbol; so it lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\in \\mathcal S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\TermClass \\subseteq S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Parenthesis count.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " For a string "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(s)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the number of occurrences of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{(}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " minus the number of occurrences of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(st) = d(s) + d(t)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Every term "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(t) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The set of terms with this property contains every variable and every constant symbol, each being a single symbol distinct from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{(}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and it is closed under the last clause of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "ELh2zHScvYbxpDJtnO-MT",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t = \\StringOf{F(t_1, \\ldots, t_n)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(t_i) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "d(t) = 1 + \\sum_{i=1}^{n} d(t_i) - 1 = 0 ,"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "the function symbol contributing nothing. So the set belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and contains "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\TermClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Proper prefixes.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " We claim that if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a proper nonempty prefix of a term "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t = \\StringOf{F(t_1, \\ldots, t_n)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s = F"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(s) \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The set of terms for which the claim holds contains every variable and every constant symbol, a string of length "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " having no proper nonempty prefix. Let it contain "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_1, \\ldots, t_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-place function symbol, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a proper nonempty prefix of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t := \\StringOf{F(t_1, \\ldots, t_n)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". First, every prefix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(u) \\ge 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": this is clear for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u = \\Tuple{\\,}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u = t_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and for a proper nonempty "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u"
+                }
+              },
+              {
+                "type": "text",
+                "text": " the claim gives either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(u) \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function symbol, in which case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(u) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Now "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or of the form "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F \\StringAdd \\String{(} \\StringAdd w"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "w"
+                }
+              },
+              {
+                "type": "text",
+                "text": " a prefix of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_1 \\cdots t_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " omits at least the final "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\String{)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In the second case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "w"
+                }
+              },
+              {
+                "type": "text",
+                "text": " consists of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_1, \\ldots, t_{k-1}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " followed by a prefix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u"
+                }
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_k"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le k \\le n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Each complete "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " contributes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to the count, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(w) = d(u) \\ge 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(s) = 1 + d(w) \\ge 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Conclusion.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a proper nonempty prefix of a term, and suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a term. Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "d(s) = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so by the third step "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function symbol, and by the first step "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not a term."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "lemma",
+          "id": "9IFyidYYjX9j1Wr1gy1xx",
+          "aliases": [
+            "unique readability of terms"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Every term "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": " falls under exactly one of the following three cases."
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a variable."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a constant symbol."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t = \\StringOf{F(t_1, \\ldots, t_n)}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for some integer "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", some "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place function symbol "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "F"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and some terms "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t_1, \\ldots, t_n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In case (iii) the symbol "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and the terms "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_1, \\ldots, t_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are determined by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "At least one case.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " The set of terms falling under one of the three cases contains every variable and every constant symbol and is closed under the last clause of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "ELh2zHScvYbxpDJtnO-MT",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; hence it belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and contains "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\TermClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "At most one case.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Cases (i) and (ii) exclude each other because "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\VariableSymbolClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are disjoint by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "B28lWjVP3Bf7qsuvKzMkL",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "sNtFNH64r6T2so-x08Mhy",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". A string of the form (iii) has length greater than "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence is not a string of length "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hKvyg0BhhlmBLejTDKTE7",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence is not a symbol; so case (iii) excludes the other two. "
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "step"
+                }
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Uniqueness in case (iii).",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\StringOf{F(t_1, \\ldots, t_n)} = \\StringOf{G(s_1, \\ldots, s_m)}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", where "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-place and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m"
+                }
+              },
+              {
+                "type": "text",
+                "text": "-place function symbol and the "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s_j"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are terms. By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hKvyg0BhhlmBLejTDKTE7",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " the two sides have the same length and agree place by place; comparing the first place gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F = G"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the arity being a component of the symbol. Deleting the first two places from each side leaves"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "t_1 \\cdots t_n\\,\\String{)} = s_1 \\cdots s_n\\,\\String{)} ."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Both "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are prefixes of the left-hand side, and both are nonempty, every term having length at least "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by the first step. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_1 \\ne s_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then one of the two is a proper nonempty prefix of the other, and both are terms, against "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "JQMfgsR23OhO_rJ2bxBSi",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". So "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_1 = s_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; deleting it and repeating gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t_i = s_i"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "i"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "W8znRWREUu3MRDt1dxUAQ",
+          "aliases": [
+            "variables of a string"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s = \\Tuple{a_1, \\ldots, a_m}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a string, the "
+              },
+              {
+                "type": "text",
+                "text": "variables of",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are those "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a_k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that are variables."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "uGfdn7PEE1nVv_9H2RKJE",
+          "aliases": [
+            "atomic formula",
+            "formulas"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "An "
+              },
+              {
+                "type": "text",
+                "text": "atomic formula",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a string of one of the following two forms:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{t_1 = t_2}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", where "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t_1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t_2"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " are terms;"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{P(t_1, \\ldots, t_n)}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", where "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\ge 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "P"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "-place predicate symbol, and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t_1, \\ldots, t_n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " are terms."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the class of all sets "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq \\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "every atomic formula of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathscr L"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " belongs to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{\\neg \\varphi} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for each "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{(\\varphi \\land \\psi)} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for all "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi, \\psi \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{\\forall v_i \\varphi} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for each "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and each "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "i \\in \\mathbb N"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal F"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Sigma \\in \\mathcal F"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The set of all "
+              },
+              {
+                "type": "text",
+                "text": "formulas",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathscr L"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the least set satisfying these conditions:"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\FormulaClass := \\bigcap \\mathcal F."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "hqMXkvqZ-2Nb-yK3I8ILH",
+          "aliases": [
+            "variable occurrence"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s = \\Tuple{a_1, \\ldots, a_m}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a string and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a variable, an "
+              },
+              {
+                "type": "text",
+                "text": "occurrence",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an index "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\le k \\le m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a_k = v"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Terms contain no quantifiers, so every occurrence of a variable in a term is free, and none is bound."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "MOPxy2s-djWXLBFfcOuHr",
+          "aliases": [
+            "free and bound"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We define, by induction on formulas, which occurrences of variables in a formula are "
+              },
+              {
+                "type": "text",
+                "text": "free",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " and which are "
+              },
+              {
+                "type": "text",
+                "text": "bound",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "If "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is atomic, every occurrence of a variable in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is free, and none is bound."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "If "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi = \\StringOf{\\neg \\psi}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then every occurrence of a variable in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " lies in the tail "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and it is free or bound in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " according as the corresponding occurrence is free or bound in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "If "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi = \\StringOf{(\\psi \\land \\chi)}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then every occurrence of a variable in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " lies in the part "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " or in the part "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\chi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and it is free or bound in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " according as the corresponding occurrence is free or bound in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " or in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\chi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "If "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi = \\StringOf{\\forall v_i \\psi}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then the occurrence of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v_i"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " immediately after "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\String{\\forall}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is bound; every occurrence of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v_i"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " that is free in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is bound in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "; and every remaining occurrence of a variable in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " (an occurrence of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v_i"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " already bound in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", or an occurrence of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v_j"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " with "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "j \\ne i"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ") is free or bound in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " according as the corresponding occurrence is free or bound in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\psi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A variable "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "free in",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " a formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff at least one occurrence of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is free, and "
+              },
+              {
+                "type": "text",
+                "text": "bound in",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff at least one occurrence of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is bound. The same variable may be both free and bound in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "gTek0_IWCbp6Ja-snxohM",
+          "aliases": [
+            "substitution"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s = \\Tuple{a_1, \\ldots, a_m}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a term or a formula, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a variable, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a term. Let"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "I := \\Class{k : 1 \\le k \\le m \\text{ and $k$ is a free occurrence of $v$ in $s$}}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal C"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the class of all sets "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C \\subseteq \\mathbb N \\times \\Sigma"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{0, \\Tuple{\\,}} \\in C"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{k, w} \\in C"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "k < m"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{k+1,\\, w \\StringAdd t} \\in C"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " whenever "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "k+1 \\in I"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{k+1,\\, w \\StringAdd a_{k+1}} \\in C"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " whenever "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "k+1 \\notin I"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal C"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb N \\times \\Sigma \\in \\mathcal C"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", for each "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k \\le m"
+                }
+              },
+              {
+                "type": "text",
+                "text": " there is a unique string "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "w"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{k, w} \\in \\bigcap \\mathcal C"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s[v := t]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for the unique string "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "w"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfying "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{m, w} \\in \\bigcap \\mathcal C"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a term, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s[v := t]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a term; if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a formula, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s[v := t]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a formula."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If a formula is written with a defined connective or the existential quantifier, substitution is performed in the expanded string."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "definition",
+          "id": "pXyUo8x2dU4eOgAQ0uBuf",
+          "aliases": [
+            "free for"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the class of all sets "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq \\TermClass \\times \\VariableSymbolClass \\times \\FormulaClass"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\varphi} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every term "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", every variable "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and every atomic formula "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\varphi"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\psi} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\StringOf{\\neg \\psi}} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\psi} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\chi} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\StringOf{(\\psi \\land \\chi)}} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\StringOf{\\forall v_i \\psi}} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " whenever "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is not free in "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\StringOf{\\forall v_i \\psi}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\StringOf{\\forall v_i \\psi}} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " whenever "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v \\ne v_i"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "v_i"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is not a variable of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "t"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{t, v, \\psi} \\in S"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal G"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is nonempty, since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\TermClass \\times \\VariableSymbolClass \\times \\FormulaClass \\in \\mathcal G"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". A term "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "t"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "free for",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " a variable "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "v"
+                }
+              },
+              {
+                "type": "text",
+                "text": " in a formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Tuple{t, v, \\varphi} \\in \\bigcap \\mathcal G."
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

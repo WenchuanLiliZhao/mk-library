@@ -130,6 +130,7 @@ The page holds only `statement` nodes of the five theory kinds and `environment`
 | `\textbf{…}` | Text with the `bold` mark; record it as a deviation, because `prose.md` keeps bold out of running text. |
 | `\texttt{…}` | Text with the `code` mark. |
 | `Word~\ref{L}` to a theory-node, where Word is the word of the kind of L | One `statementRef` to L with form `full`; Word is dropped, because the reference prints it. |
+| `\ref{L}` to an axiom, including `(\ref{L})` | A `statementRef` with form `full`, so the reference reads “Axiom n”; parentheses stay as text. |
 | `\ref{L}` to a theory-node elsewhere, including `(\ref{L})` | A `statementRef` to L with form `number`; parentheses stay as text. |
 | `\ref{L}` to a left-out statement, `para`, or `upara` | Text: Word, when it is present, followed by the name or the heading of L in quotation marks, or, when L has neither, by the part of the label after its colon in quotation marks. Record it as a deviation. |
 | `\ldots` in text | … |

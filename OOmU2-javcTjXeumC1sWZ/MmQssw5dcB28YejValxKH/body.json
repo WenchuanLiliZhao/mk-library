@@ -1,0 +1,6123 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/Preorder.lean"
+          ],
+          "kind": "definition",
+          "id": "8DXqxbffUOlNk0NyG3Ub_",
+          "aliases": [
+            "preorder"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "preorder",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " (or "
+              },
+              {
+                "type": "text",
+                "text": "quasi-order",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ") on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "UznC42IVS3ACdSpsO2euB",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is reflexive on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "bdKnvkf1u-3JXsSYUC7Cr",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", clause (i)):"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\forall x\\,(x \\in X \\implies xRx);"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is transitive ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "bdKnvkf1u-3JXsSYUC7Cr",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", clause (iii)):"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\forall x \\forall y \\forall z\\,(xRy \\land yRz \\implies xRz)."
+                    }
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Antisymmetric.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Asymmetric.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Antireflexive.lean"
+          ],
+          "kind": "definition",
+          "id": "l3EfrU3qTrpkF723s0JRm",
+          "aliases": [
+            "antisymmetric",
+            "asymmetric",
+            "antireflexive"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is "
+                      },
+                      {
+                        "type": "text",
+                        "text": "antisymmetric",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\forall x \\forall y\\,(x \\in X \\land y \\in X \\land xRy \\land yRx \\implies x = y);"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is "
+                      },
+                      {
+                        "type": "text",
+                        "text": "asymmetric",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\forall x \\forall y\\,(x \\in X \\land y \\in X \\land xRy \\implies \\neg(yRx));"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is "
+                      },
+                      {
+                        "type": "text",
+                        "text": "antireflexive on ",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\forall x\\,(x \\in X \\implies \\neg(xRx))."
+                    }
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/StrictOrdering.lean"
+          ],
+          "kind": "definition",
+          "id": "jqqQ0pK0ph7ysb37K0R6_",
+          "aliases": [
+            "strict ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "strict ordering",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is asymmetric on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "l3EfrU3qTrpkF723s0JRm",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", clause (ii)) and transitive ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "bdKnvkf1u-3JXsSYUC7Cr",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", clause (iii))."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/StrictOrderingAntireflexive.lean"
+          ],
+          "kind": "lemma",
+          "id": "W0rIh9tgX2FPypMdMiAmC",
+          "aliases": [
+            "strict ordering antireflexive"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is antireflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "l3EfrU3qTrpkF723s0JRm",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", clause (iii)) and transitive."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and suppose toward a contradiction that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is asymmetric on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg(xRx)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; contradiction. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is antireflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Leftarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is antireflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and transitive. Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By transitivity, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", contradicting antireflexivity on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is asymmetric on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/Ordering.lean"
+          ],
+          "kind": "definition",
+          "id": "ms1gy94Frozhae51C0iBJ",
+          "aliases": [
+            "ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an "
+              },
+              {
+                "type": "text",
+                "text": "ordering",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is reflexive on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is transitive;"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is antisymmetric ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "l3EfrU3qTrpkF723s0JRm",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", clause (i))."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/OrderingInduced.lean"
+          ],
+          "kind": "definition",
+          "id": "crLklbCGxxRJSASvwsxMX",
+          "aliases": [
+            "induced ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We say that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the "
+              },
+              {
+                "type": "text",
+                "text": "ordering induced by ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff, for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "xRy \\iff x \\prec y \\lor x = y."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrderingCharacterization.lean"
+          ],
+          "kind": "theorem",
+          "id": "e3cJ2WJNbann8wRfHO0SM",
+          "aliases": [
+            "ordering characterization"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the following are equivalent:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an ordering on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "ms1gy94Frozhae51C0iBJ",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ");"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "there exists a strict ordering "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\prec"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " such that "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is the ordering induced by "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\prec"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "crLklbCGxxRJSASvwsxMX",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ")."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "((i) "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (ii)). Assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define a relation "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\prec y \\iff xRy \\land x \\neq y"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is antireflexive on ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ".",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg(x \\prec x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by definition."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is transitive.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\prec z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\neq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\neq z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is transitive, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Suppose toward a contradiction that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; antisymmetry of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", contradicting "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\neq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\neq z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec z"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "W0rIh9tgX2FPypMdMiAmC",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is induced by ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": ".",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or ("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\neq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec y \\lor x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Conversely, if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec y \\lor x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then either ("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec \\subseteq R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") or ("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by reflexivity)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "((ii) "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (i)). Assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is induced by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Reflexivity.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Transitivity.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y,z \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "(x \\prec y \\lor x = y) \\land (y \\prec z \\lor y = z)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is antireflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "W0rIh9tgX2FPypMdMiAmC",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), the conjuncts "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec y \\land x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\prec z \\land y = z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are impossible. The remaining cases are: (1) "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\prec z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", whence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec \\subseteq R"
+                }
+              },
+              {
+                "type": "text",
+                "text": "); (2) "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", giving "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec z"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; (3) "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\prec z"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; (4) "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Cases (2)–(4) are immediate from the equalities and transitivity of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "="
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Antisymmetry.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "aRb"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "bRa"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\prec b"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then asymmetry of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg(b \\prec a)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "bRa"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (i.e. "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "b \\prec a \\lor b = a"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") we get "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "b = a"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", i.e., "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a = b"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg(a \\prec b)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a = b"
+                }
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "aRb"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrderingIsAntisymmetricPreorder.lean"
+          ],
+          "kind": "lemma",
+          "id": "GKXPmj8bzksurgCdMuTo0",
+          "aliases": [
+            "ordering is antisymmetric preorder"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a preorder on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "8DXqxbffUOlNk0NyG3Ub_",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") that is antisymmetric."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is reflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and transitive, hence a preorder; antisymmetry is part of the definition of ordering."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Leftarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a preorder on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is antisymmetric, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is reflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", transitive, and antisymmetric, hence an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EquivalenceRelationIsSymmetricPreorder.lean"
+          ],
+          "kind": "lemma",
+          "id": "15c7UojTtwNWqtIxoW9Qt",
+          "aliases": [
+            "equivalence relation is symmetric preorder"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an equivalence relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "bdKnvkf1u-3JXsSYUC7Cr",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", clause (iv)) iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a preorder on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is symmetric ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "bdKnvkf1u-3JXsSYUC7Cr",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", clause (ii))."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an equivalence relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is reflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and transitive, hence a preorder; symmetry is part of the definition of equivalence relation."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Leftarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a preorder on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is symmetric, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is reflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", symmetric, and transitive, hence an equivalence relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/UniquenessOfInducementOfOrdering.lean"
+          ],
+          "kind": "theorem",
+          "id": "ALcsyULbOOzGHa2w80eOS",
+          "aliases": [
+            "uniqueness of an induced ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". There exists a unique strict ordering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that induces "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; i.e., for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\preceq y \\iff x \\prec y \\lor x = y."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Existence.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "e3cJ2WJNbann8wRfHO0SM",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", some strict ordering induces "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Uniqueness.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_2"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are strict orderings on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that both induce "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then antireflexivity ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "W0rIh9tgX2FPypMdMiAmC",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg(x \\prec_1 y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\neg(x \\prec_2 y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\neq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec_1 y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\preceq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\neq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\prec_2 y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_1 = \\prec_2"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/TotalOrdering.lean"
+          ],
+          "kind": "definition",
+          "id": "ZFGamjEH1O1z52Y_l0PF-",
+          "aliases": [
+            "total ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "total ordering",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff, for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\neq y \\implies x \\preceq y \\lor y \\preceq x."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, we call "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,\\preceq}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " a "
+              },
+              {
+                "type": "text",
+                "text": "totally ordered set",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For a strict ordering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we say that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "strict total ordering",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff, for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\neq y \\implies x \\prec y \\lor y \\prec x."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/WellFounded.lean"
+          ],
+          "kind": "definition",
+          "id": "ftw0TZ2tvKUuPTGVIVo-7",
+          "aliases": [
+            "well founded"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We say that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "well-founded by ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff, for each non-empty subclass "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", there exists "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that, for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "xRy \\lor x = y."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/WellOrdering.lean"
+          ],
+          "kind": "definition",
+          "id": "8wXcY-co0M6mzP6kVR6IT",
+          "aliases": [
+            "well-ordering"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "well-ordering",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a total ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "ZFGamjEH1O1z52Y_l0PF-",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is well-founded by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "ftw0TZ2tvKUuPTGVIVo-7",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Equivalently, each non-empty subclass of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has a minimum under "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "dWVShdMYHUuskxJ5PbuQb",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, we call "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{X,\\preceq}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " a "
+              },
+              {
+                "type": "text",
+                "text": "well-ordered set",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/Minimum.lean"
+          ],
+          "kind": "definition",
+          "id": "dWVShdMYHUuskxJ5PbuQb",
+          "aliases": [
+            "minimum"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". We define the class of all "
+              },
+              {
+                "type": "text",
+                "text": "minima",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " under "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\mathrm{Min}_\\preceq(X) := \\Class{x \\in X : \\forall y\\,(y \\in X \\implies (y \\preceq x \\implies y = x))}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/TotalOrderingMinimalsUnique.lean"
+          ],
+          "kind": "lemma",
+          "id": "68vA78Tb0WIjow5OWP3Ju",
+          "aliases": [
+            "total ordering minimals unique"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a total ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For any subclass "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\neq \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Min}_\\preceq(Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " has at most one member; i.e., if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in \\mathrm{Min}_\\preceq(Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in \\mathrm{Min}_\\preceq(Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is total on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\preceq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\preceq x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In the first case, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\preceq y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so the defining property of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathrm{Min}_\\preceq(Y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " at "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The second case is symmetric."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/InitialSegment.lean"
+          ],
+          "kind": "definition",
+          "id": "78FO_TCvU9enIL3XMfjd4",
+          "aliases": [
+            "initial segment"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a strict well-ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (Definitions "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "jqqQ0pK0ph7ysb37K0R6_",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "8wXcY-co0M6mzP6kVR6IT",
+                  "form": "number"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The "
+              },
+              {
+                "type": "text",
+                "text": "initial segment determined by ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", written "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Seg_\\prec(a)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Seg_\\prec(a)_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", is the class"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Seg_\\prec(a) := \\Class{x \\in X : x \\prec a}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A subclass "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a "
+              },
+              {
+                "type": "text",
+                "text": "proper initial segment",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff there exists "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y = \\Seg_\\prec(a)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\neq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Orderings/OrderIsomorphism.lean"
+          ],
+          "kind": "definition",
+          "id": "TKaAxgcKp3BEq3pEiKZB_",
+          "aliases": [
+            "order isomorphism"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "B"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\leq_A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\leq_B"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\leq_A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\leq_B"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "B"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". An "
+              },
+              {
+                "type": "text",
+                "text": "order isomorphism",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{A,\\leq_A}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{B,\\leq_B}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a bijection "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : A \\to B"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "9_V_gvid_BKWY3Fx9GYBH",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", clause (iii)) such that, for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\leq_A y \\iff f(x) \\leq_B f(y)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Equivalently, for the strict orderings "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_B"
+                }
+              },
+              {
+                "type": "text",
+                "text": " induced by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\leq_A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\leq_B"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x \\prec_A y \\iff f(x) \\prec_B f(y)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If such an "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " exists, we say that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{A,\\leq_A}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{B,\\leq_B}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are "
+              },
+              {
+                "type": "text",
+                "text": "order isomorphic",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrderIsomorphismProperties.lean"
+          ],
+          "kind": "theorem",
+          "id": "lsABlFYXlvXigV7lZfU-D",
+          "aliases": [
+            "order isomorphism properties"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and strict well-orderings "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " respectively:"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "the identity function "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{id}_X : X \\to X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", defined by "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{id}_X(x) := x"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", is an order isomorphism (with respect to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\prec_X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ");"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f : X \\to Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an order isomorphism, then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f^{-1} : Y \\to X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an order isomorphism;"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f : X \\to Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "g : Y \\to Z"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " are order isomorphisms, then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "g \\circ f : X \\to Z"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an order isomorphism."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "label": "(i)"
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Clauses (i)–(iii) are direct verifications of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "TKaAxgcKp3BEq3pEiKZB_",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "theorem",
+          "id": "qjohoj8Mmek3UY-OYUILn",
+          "aliases": [
+            "unique order isomorphism"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and a strict well-ordering "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an order isomorphism (with respect to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and some strict ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is unique."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f,g : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are both order isomorphisms. Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h := g^{-1} \\circ f : X \\to X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an order isomorphism. Suppose toward a contradiction that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h \\neq \\mathrm{id}_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "x_0 \\in \\mathrm{Min}_{\\prec_X}\\Class{x \\in X : h(x) \\neq x}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "(which exists since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is well-founded by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and the class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x \\in X : h(x) \\neq x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is non-empty). Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y := h(x_0) \\neq x_0"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_0 \\prec_X y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " preserves "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\prec_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Tuple{h(x_0),h(y)} = \\Tuple{y,h(y)} \\quad\\text{and}\\quad y \\prec_X h(y),"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\prec_X h(y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\neq h(y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (else "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\prec_X y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). This contradicts the minimality of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\prec_X x_0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is symmetric. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h = \\mathrm{id}_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f = g"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationRestrictionToSubclass.lean"
+          ],
+          "kind": "definition",
+          "id": "fGyuQHp6jH92K2ESE9nY1",
+          "aliases": [
+            "relation restriction to subclass"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R \\subseteq X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a relation, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The "
+              },
+              {
+                "type": "text",
+                "text": "restriction",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "R \\restriction_{S} := R \\cap (S \\times Y)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/CorollaryProperRestrictionOrderIsomorphism.lean"
+          ],
+          "kind": "corollary",
+          "id": "RbhiXQsDvhE18KPg6fsaU",
+          "aliases": [
+            "proper restriction order isomorphism"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordering on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be an order isomorphism and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S \\subsetneq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\neq \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f \\restriction_{S}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for the restriction of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "fGyuQHp6jH92K2ESE9nY1",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), and write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[S] := \\Ran(f \\restriction_{S})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f \\restriction_{S} : S \\to f[S]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an order isomorphism (with respect to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_X \\cap (S \\times S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_Y \\cap (f[S] \\times f[S])"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[S] \\subsetneq Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f \\restriction_{S}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a bijection from ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to ",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[S]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ".",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a bijection, it is injective; hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f \\restriction_{S}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in f[S]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z = f(s)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{s,z} \\in f \\restriction_{S}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f \\restriction_{S}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is surjective onto "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[S]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(s) \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{s,f(s)} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{s,f(s)} \\in f \\restriction_{S}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f \\restriction_{S}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[S]"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[S] \\subsetneq Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ".",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " Choose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_0 \\in X \\setminus S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is surjective onto "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x_0) \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x_0) \\in f[S]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x_0) = f(s)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "s \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and injectivity gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x_0 = s \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", contradiction. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x_0) \\in Y \\setminus f[S]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[S] \\subsetneq Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Order preservation.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " For "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x,y \\in S"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we have "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\preceq_X y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x) \\preceq_Y f(y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an order isomorphism; the same equivalence holds for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_X \\cap (S \\times S)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\preceq_Y \\cap (f[S] \\times f[S])"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

@@ -27,7 +27,7 @@ When the environment variable `PHERECLUS_EDITOR` names the `editor` directory of
 | --- | --- | --- |
 | 1 | Each notebook and page directory is well formed: `notebook.json`, `sidebar.json`, `meta.json`, and `body.json` parse, and `body.json` has `version` 1. | error |
 | 2 | Every statement id matches the id grammar and is unique in its notebook; a theory-node's id is not empty. | error |
-| 3 | Every `statementRef` names an existing statement. | error |
+| 3 | Every `statementRef` names an existing statement in its notebook. A target that exists only in another notebook is a warning. | error |
 | 4 | Text nodes, statement names, environment heads, footnotes, titles, and decks hold no straight double quote, no TeX quote, no `--`, no `~`, no `$`, and no leftover TeX command such as `\emph` or `\ref`. A straight apostrophe is reported too. | error; the apostrophe is a warning |
 | 5 | Every `mklib:` comment has one of the forms of `lean-link.md`, and stands on a block that may carry it. `mklib:link lean=` stands only on a theory-node. `mklib:example-verification` stands only on an example. | error |
 | 6 | Every module under `assets/lean/MkLib/` has exactly one marker in its header, and no header still holds `mk-tex:`. The forms `mklib:link page=…` and `mklib:foundation` are malformed markers. `mklib:link workspace` is allowed only on the workspace modules named in `theory-node.md`, and a module in that list carries that marker alone. | error |

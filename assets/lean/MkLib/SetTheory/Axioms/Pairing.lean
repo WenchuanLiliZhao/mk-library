@@ -1,5 +1,5 @@
 /-
-  mklib:link pending=axiom: pairing
+  mklib:link node=OOmU2-javcTjXeumC1sWZ/p-1guJW9nfu6_rfCliCO2
 -/
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.PairClass

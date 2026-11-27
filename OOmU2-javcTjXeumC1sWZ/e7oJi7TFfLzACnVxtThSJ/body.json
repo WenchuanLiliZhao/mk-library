@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/RecursiveFunctionFromInjectionIsInjective.lean"
+          ],
+          "kind": "lemma",
+          "id": "ej3jXQCTtKj6wlR4a1197",
+          "aliases": [
+            "recursive function from injection is injective"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : A \\to A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be an injective function, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfy "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c \\notin f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\mathbb{N} \\to A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by primitive recursion: "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(0) = c"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(\\Successor(n)) = f(g(n))"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(n) = g(m)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n, m \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = m"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The base "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "m = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " uses "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(0) = c \\notin f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; the successor step uses injectivity of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on values "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(j)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(k)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Numbers/FiniteClass.lean"
+          ],
+          "kind": "definition",
+          "id": "dvkNAzm2I8fARhiVzKk_K",
+          "aliases": [
+            "finite class"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "finite",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " iff there exist "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and an embedding "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A \\Embedto n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "infinite",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " iff it is not finite."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Numbers/DedekindInfinite.lean"
+          ],
+          "kind": "definition",
+          "id": "VrO9-vA5NyBZMmJxa0AJt",
+          "aliases": [
+            "dedekind infinite"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "text",
+                "text": "Dedekind infinite",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " iff there exists an injection "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : A \\to A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that is not surjective onto "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " (equivalently, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[A] \\subsetneq A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/DedekindInfiniteIffCountableEmbedding.lean"
+          ],
+          "kind": "theorem",
+          "id": "J2qyrm4ur4_19mgj8bb4t",
+          "aliases": [
+            "dedekind infinite iff countable embedding"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is Dedekind infinite iff "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} \\Embedto A"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Rightarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Given an injective "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : A \\to A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[A] \\subsetneq A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", pick "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "c \\in A \\setminus f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\mathbb{N} \\to A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(0) = c"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(\\Successor(n)) = f(g(n))"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "ej3jXQCTtKj6wlR4a1197",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathbb{N} \\Embedto A"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Leftarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": "). Given an injection "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\mathbb{N} \\to A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F := g[\\mathbb{N}]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C := A \\setminus F"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi : A \\to A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " as the union of the identity on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and the shift "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\mapsto g(\\Successor(g^{-1}(x)))"
+                }
+              },
+              {
+                "type": "text",
+                "text": " on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "F"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective but "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(0) \\notin \\varphi[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\varphi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not surjective onto "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              },
+              {
+                "type": "qed",
+                "attrs": {
+                  "kind": "end"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

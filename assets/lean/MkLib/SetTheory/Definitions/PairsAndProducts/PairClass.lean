@@ -1,5 +1,5 @@
 /-
-  mklib:link pending=definition: unordered pair class
+  mklib:link node=OOmU2-javcTjXeumC1sWZ/GU1NtziOAP7wWInBNWMJy
 -/
 
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
