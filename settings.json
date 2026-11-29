@@ -97,13 +97,13 @@
         "name": "Tuple",
         "arguments": 1,
         "definition": "\\left\\langle #1 \\right\\rangle",
-        "description": "The $\\Tuple$ command is used to denote a tuple of elements. For example, $\\Tuple{x, y}$ denotes the ordered pair consisting of the elements $x$ and $y$ (in this order); and $\\Tuple{x, y, z}$ denotes the tuple consisting of the elements $x$, $y$, and $z$ (in this order). Components of a $\\Tuple$ must be elements."
+        "description": "The $\\Tuple$ command denotes a tuple of sets. For example, $\\Tuple{x, y}$ denotes the ordered pair of the sets $x$ and $y$ (in this order), and $\\Tuple{x, y, z}$ denotes the tuple of the sets $x$, $y$, and $z$ (in this order). Components of a $\\Tuple$ must be sets."
       },
       {
         "name": "Classpair",
         "arguments": 1,
         "definition": "\\langle\\!\\langle #1 \\rangle\\!\\rangle",
-        "description": "The class pair $\\Classpair{X, Y} := (\\Class{0} \\times X) \\cup (\\Class{1} \\times Y)$. Unlike $\\Tuple{X, Y}$, the components need not be elements: members of the class pair are pairs of a tag with a member of one component, and those are elements whatever the size of $X$ and $Y$. The class pair itself is an element only when both components are sets. Double angle brackets keep it apart from $\\Tuple{\\cdot}$ and $\\StringOf{\\cdot}$. Recover the components as slices: $X = \\Class{x : \\Tuple{0, x} \\in \\Classpair{X, Y}}$ and $Y = \\Class{y : \\Tuple{1, y} \\in \\Classpair{X, Y}}$."
+        "description": "The class pair $\\Classpair{X, Y} := (\\Class{0} \\times X) \\cup (\\Class{1} \\times Y)$. Unlike $\\Tuple{X, Y}$, the components need not be sets: members of the class pair are pairs of a tag with a member of one component, and those are sets whatever the size of $X$ and $Y$. The class pair itself is a set only when both components are sets. Double angle brackets keep it apart from $\\Tuple{\\cdot}$ and $\\StringOf{\\cdot}$. Recover the components as slices: $X = \\Class{x : \\Tuple{0, x} \\in \\Classpair{X, Y}}$ and $Y = \\Class{y : \\Tuple{1, y} \\in \\Classpair{X, Y}}$."
       },
       {
         "name": "Class",
@@ -115,7 +115,7 @@
         "name": "IsElement",
         "arguments": 0,
         "definition": "\\mathfrak{M}",
-        "description": "In the context of MK, we write $\\IsElement(x)$ to mean that $x$ is an element; namely, $\\exists Y (x \\in Y)$. Sometimes $\\IsElement$ is also used in other contexts. For example, in NBG, ``set\" is a primitive notion, so $\\IsElement(x)$ means that $x$ is a set."
+        "description": "In MK, $\\IsElement(x)$ means that $x$ is a set, that is, that $x$ is an element of some class: $\\exists Y\\,(x \\in Y)$. The same predicate means that $x$ is a set when set is primitive, as in NBG."
       },
       {
         "name": "Universe",
@@ -127,7 +127,7 @@
         "name": "Power",
         "arguments": 1,
         "definition": "\\mathcal{P}(#1)",
-        "description": "Power class of a class $X$: $\\Power{X}$ is the class of all elements that are subclasses of $X$."
+        "description": "Power class of a class $X$: $\\Power{X}$ is the class of all sets that are subclasses of $X$."
       },
       {
         "name": "VonNeumann",
@@ -313,7 +313,7 @@
         "name": "SatisfactionClass",
         "arguments": 0,
         "definition": "\\mathrm{Sat}",
-        "description": "The satisfaction class of a structure: $\\SatisfactionClass(\\mathfrak A)$ is the class of pairs $\\Tuple{\\varphi, s}$ with $\\varphi$ a formula and $s$ an assignment in the universe of $\\mathfrak A$ satisfying $\\varphi$. Defined for every structure, and an element when the universe is a set."
+        "description": "The satisfaction class of a structure: $\\SatisfactionClass(\\mathfrak A)$ is the class of pairs $\\Tuple{\\varphi, s}$ with $\\varphi$ a formula and $s$ an assignment in the universe of $\\mathfrak A$ satisfying $\\varphi$. Defined for every structure, and a set when the universe is a set."
       },
       {
         "name": "LukasiewiczTheoremClass",

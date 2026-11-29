@@ -479,7 +479,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Members of a set are elements, so "
+                "text": "Members of a set are sets, so "
               },
               {
                 "type": "inlineMath",

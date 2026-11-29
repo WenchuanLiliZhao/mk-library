@@ -239,7 +239,7 @@
           "kind": "lemma",
           "id": "uA2wtxdxfA0HupiukXP70",
           "aliases": [
-            "ordered pair is element"
+            "ordered pair is a set"
           ]
         },
         "content": [
@@ -271,7 +271,7 @@
               },
               {
                 "type": "text",
-                "text": " are elements, then "
+                "text": " are sets, then "
               },
               {
                 "type": "inlineMath",
@@ -281,7 +281,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element."
+                "text": " is a set."
               }
             ]
           }
@@ -425,7 +425,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "For elements "
+                "text": "For sets "
               },
               {
                 "type": "inlineMath",
@@ -1185,7 +1185,7 @@
               },
               {
                 "type": "text",
-                "text": " be elements, and assume "
+                "text": " be sets, and assume "
               },
               {
                 "type": "inlineMath",
@@ -1427,7 +1427,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element, then every class with the same members as "
+                "text": " is a set, then every class with the same members as "
               },
               {
                 "type": "inlineMath",
@@ -1437,7 +1437,7 @@
               },
               {
                 "type": "text",
-                "text": " is itself an element. In symbols,"
+                "text": " is itself a set. In symbols,"
               }
             ]
           },
@@ -1534,7 +1534,7 @@
           "kind": "lemma",
           "id": "2NADqM7eJvcA0J9eAZh12",
           "aliases": [
-            "cartesian product is element"
+            "cartesian product is a set"
           ]
         },
         "content": [
@@ -1566,7 +1566,7 @@
               },
               {
                 "type": "text",
-                "text": " are elements, then "
+                "text": " are sets, then "
               },
               {
                 "type": "inlineMath",
@@ -1576,7 +1576,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element."
+                "text": " is a set."
               }
             ]
           }
@@ -1607,7 +1607,7 @@
               },
               {
                 "type": "text",
-                "text": "), instantiated at the elements "
+                "text": "), instantiated at the sets "
               },
               {
                 "type": "inlineMath",
@@ -1667,7 +1667,7 @@
               },
               {
                 "type": "text",
-                "text": " are elements, "
+                "text": " are sets, "
               },
               {
                 "type": "inlineMath",
@@ -1999,7 +1999,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element ("
+                "text": " is a set ("
               },
               {
                 "type": "statementRef",
@@ -2049,7 +2049,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element, the subset theorem ("
+                "text": " is a set, the subset theorem ("
               },
               {
                 "type": "statementRef",

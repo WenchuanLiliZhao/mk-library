@@ -125,7 +125,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element, the axiom of pairing ("
+                "text": " is a set, the axiom of pairing ("
               },
               {
                 "type": "statementRef",
@@ -166,7 +166,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element. Since "
+                "text": " is a set. Since "
               },
               {
                 "type": "inlineMath",
@@ -186,7 +186,7 @@
               },
               {
                 "type": "text",
-                "text": " are elements, "
+                "text": " are sets, "
               },
               {
                 "type": "inlineMath",
@@ -287,7 +287,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element."
+                "text": " is a set."
               }
             ]
           }
@@ -504,7 +504,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "Equivalently, there exists an element that is inductive in the sense of "
+                "text": "Equivalently, there exists a set that is inductive in the sense of "
               },
               {
                 "type": "statementRef",
@@ -675,7 +675,7 @@
               },
               {
                 "type": "text",
-                "text": "), some element "
+                "text": "), some set "
               },
               {
                 "type": "inlineMath",

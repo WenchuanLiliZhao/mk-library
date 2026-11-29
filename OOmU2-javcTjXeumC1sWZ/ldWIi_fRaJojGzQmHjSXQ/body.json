@@ -662,7 +662,7 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "An element "
+                        "text": "A set "
                       },
                       {
                         "type": "inlineMath",
@@ -729,7 +729,7 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "An element "
+                        "text": "A set "
                       },
                       {
                         "type": "inlineMath",

@@ -343,7 +343,7 @@
           },
           {
             "type": "text",
-            "text": " if and only if it an element of some class. We write "
+            "text": " if and only if it is an element of some class. We write "
           },
           {
             "type": "inlineMath",
@@ -412,7 +412,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "If two classes consist of exactly the same elements, then they are identical. In symbols:"
+                "text": "If two classes consist of exactly the same sets, then they are identical. In symbols:"
               }
             ]
           },
@@ -749,7 +749,7 @@
           "kind": "lemma",
           "id": "B8x8pQw9WOprnXZtgWo2I",
           "aliases": [
-            "Russell class is not element"
+            "Russell class is not a set"
           ]
         },
         "content": [
@@ -818,7 +818,7 @@
               },
               {
                 "type": "text",
-                "text": " is not an element:"
+                "text": " is not a set:"
               }
             ]
           },
@@ -944,7 +944,7 @@
               },
               {
                 "type": "text",
-                "text": " to elements: naive, unrestricted comprehension would let "
+                "text": " to sets: naive, unrestricted comprehension would let "
               },
               {
                 "type": "inlineMath",
@@ -1219,7 +1219,7 @@
               },
               {
                 "type": "text",
-                "text": " as the class of all elements; i.e.,"
+                "text": " as the class of all sets; i.e.,"
               }
             ]
           },
@@ -1302,7 +1302,7 @@
               },
               {
                 "type": "text",
-                "text": ". Membership on the left is only intended for elements, so "
+                "text": ". Membership on the left is only intended for sets, so "
               },
               {
                 "type": "inlineMath",
@@ -1333,7 +1333,7 @@
               },
               {
                 "type": "text",
-                "text": " consists of exactly the elements, so "
+                "text": " consists of exactly the sets, so "
               },
               {
                 "type": "inlineMath",

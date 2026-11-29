@@ -16,7 +16,7 @@ A short lead-in sentence in a statement is allowed; it does not replace the quan
 
 1. A symbol that `settings.json` defines under `notation.macros` is written with that macro, in inline and in block formulas alike. Do not introduce a parallel command or ad hoc formatting.
 2. New notation is added to `notation.macros` in `settings.json` first, with a description that states its intent, and is then used. The macros of a notebook's own `notation` are not applied, so they are not used.
-3. Sets and classes are both written with `\Class{…}`, and `\IsElement(x)` says that `x` is an element.
+3. Sets and classes are both written with `\Class{…}`. The formula `\IsElement(x)` means that `x` is a set, that is, that `x` is an element of some class. In running text, say that `x` is a set, or name the class of which it is an element. Do not use “is an element” as a bare predicate.
 4. Class variables are uppercase and members lowercase, as `theory-node.md` states.
 5. Once relations are introduced, running text and property clauses write `xRy` for `\Tuple{x, y} \in R`, unless the ordered pair itself is under discussion or a relation is being defined by comprehension as a class of pairs.
 6. The names of theories (`\MK`, `\ZF`, …) are macros for formulas only. Running text spells the name out or writes its abbreviation as text, for instance “Morse–Kelley set theory (MK)”.

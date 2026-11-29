@@ -36,7 +36,11 @@ A workspace module is one of the three Lean modules that hold the primitives of 
 
 ### element
 
-An element is a class that is a member of some class; \(\mathfrak{M}(x)\) abbreviates \(\exists Y\,(x \in Y)\). Defined in the workspace module `assets/lean/MkLib/IsElement.lean`, not in a theory-node; macro `\IsElement`. The word set is used as a synonym.
+An element of a class is a member of that class. The word is not a bare predicate for \(\IsElement(x)\); that use belongs to set. The phrase is fixed in `.agents/rules/user/prose.md`.
+
+### set
+
+A set is a class that is an element of some class; \(\IsElement(x)\) abbreviates \(\exists Y\,(x \in Y)\). Defined in the workspace module `assets/lean/MkLib/IsElement.lean`, not in a theory-node; macro `\IsElement`. Running text calls such a class a set.
 
 ### universal class
 

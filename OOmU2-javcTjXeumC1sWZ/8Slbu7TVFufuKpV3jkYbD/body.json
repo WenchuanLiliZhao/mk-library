@@ -106,7 +106,7 @@
               },
               {
                 "type": "text",
-                "text": ", is the class of all elements that are subclasses of "
+                "text": ", is the class of all sets that are subclasses of "
               },
               {
                 "type": "inlineMath",
@@ -207,7 +207,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element and "
+                "text": " is a set and "
               },
               {
                 "type": "inlineMath",
@@ -227,7 +227,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element. In symbols,"
+                "text": " is a set. In symbols,"
               }
             ]
           },
@@ -404,7 +404,7 @@
               },
               {
                 "type": "text",
-                "text": " is not an element. By the Axiom of Limitation of Size ("
+                "text": " is not a set. By the Axiom of Limitation of Size ("
               },
               {
                 "type": "statementRef",
@@ -641,7 +641,7 @@
           "kind": "theorem",
           "id": "Zm3s6EQrOf5O5ObFoYzS8",
           "aliases": [
-            "subset of element"
+            "subset of a set"
           ]
         },
         "content": [
@@ -780,7 +780,7 @@
               },
               {
                 "type": "text",
-                "text": " is not an element. Then "
+                "text": " is not a set. Then "
               },
               {
                 "type": "inlineMath",
@@ -1326,7 +1326,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element with "
+                "text": " is a set with "
               },
               {
                 "type": "inlineMath",
@@ -1346,7 +1346,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element, hence lies in "
+                "text": " is a set, hence lies in "
               },
               {
                 "type": "inlineMath",
@@ -1386,7 +1386,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element, so "
+                "text": " is a set, so "
               },
               {
                 "type": "inlineMath",
@@ -1608,7 +1608,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element, then "
+                "text": " is a set, then "
               },
               {
                 "type": "inlineMath",

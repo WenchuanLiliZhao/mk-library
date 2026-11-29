@@ -877,7 +877,7 @@
               },
               {
                 "type": "text",
-                "text": " is an element and inherits transitivity, strict totality, and well-foundedness of "
+                "text": " is a set and inherits transitivity, strict totality, and well-foundedness of "
               },
               {
                 "type": "inlineMath",
