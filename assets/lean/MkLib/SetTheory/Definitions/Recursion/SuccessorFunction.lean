@@ -13,7 +13,7 @@ import MkLib.SetTheory.Definitions.Relations.RelationDomain
 import MkLib.SetTheory.Definitions.Classes.UniversalClass
 import MkLib.SetTheory.Axioms.Pairing
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
-import MkLib.SetTheory.Theorems.BinaryUnionIsElement
+import MkLib.SetTheory.Axioms.Union
 import MkLib.SetTheory.Theorems.OrderedPairIsElement
 
 namespace MkLib
@@ -22,8 +22,10 @@ namespace MkLib
 noncomputable def succMk (x : Class) (_hx : IsElement x) : Class :=
   binaryUnion x (pairClass x x)
 
-theorem isElement_succMk (x : Class) (hx : IsElement x) : IsElement (succMk x hx) :=
-  isElement_binaryUnion x (pairClass x x) hx (isElement_pairClass x x hx hx)
+theorem isElement_succMk (x : Class) (hx : IsElement x) : IsElement (succMk x hx) := by
+  simpa [succMk, binaryUnion] using
+    isElement_classUnion (pairClass x (pairClass x x))
+      (isElement_pairClass x (pairClass x x) hx (isElement_pairClass x x hx hx))
 
 theorem mem_succMk_iff (x w : Class) (hx : IsElement x) :
     w ∈ succMk x hx ↔ w ∈ x ∨ w = x := by

@@ -382,12 +382,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -533,12 +527,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -814,12 +802,6 @@
               {
                 "type": "text",
                 "text": ", so it is a global choice function."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -963,12 +945,6 @@
               {
                 "type": "text",
                 "text": " is a set and therefore an ordinal."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1206,12 +1182,6 @@
               {
                 "type": "text",
                 "text": " itself is well-ordered is unused; it is retained for the statement’s role in the surrounding development."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1381,12 +1351,6 @@
               {
                 "type": "text",
                 "text": " is available; for the present development it suffices that each level admits some well-ordering."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1667,12 +1631,6 @@
               {
                 "type": "text",
                 "text": ")."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }

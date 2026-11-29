@@ -68,12 +68,12 @@
               },
               {
                 "type": "text",
-                "text": "approximation",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "approximation"
               },
               {
                 "type": "text",
@@ -113,6 +113,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -234,10 +239,7 @@
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           },
           {
             "type": "paragraph",
@@ -258,12 +260,12 @@
               },
               {
                 "type": "text",
-                "text": "set-like",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "set-like"
               },
               {
                 "type": "text",
@@ -520,12 +522,6 @@
               {
                 "type": "text",
                 "text": "; the recursion equation follows from the approximation clause and restriction agreement; uniqueness is another well-founded induction."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -715,12 +711,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -951,12 +941,6 @@
               {
                 "type": "text",
                 "text": " is empty, a successor, or a limit. The union-form recovery is the indicated specialization of the packaging."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1246,12 +1230,6 @@
               {
                 "type": "text",
                 "text": ", a contradiction. Thus no such parameters exist."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1529,13 +1507,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -1625,13 +1597,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -1802,13 +1768,7 @@
               },
               {
                 "type": "text",
-                "text": ", against the inductive hypothesis. "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": ", against the inductive hypothesis."
               }
             ]
           },
@@ -1909,13 +1869,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -2036,12 +1990,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }

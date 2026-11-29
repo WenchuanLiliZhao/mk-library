@@ -254,12 +254,6 @@
               {
                 "type": "text",
                 "text": "-minimal."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -378,12 +372,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -522,12 +510,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }

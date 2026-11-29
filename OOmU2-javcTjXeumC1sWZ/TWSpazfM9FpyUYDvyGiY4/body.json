@@ -575,12 +575,6 @@
               {
                 "type": "text",
                 "text": "; contradiction."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -914,12 +908,6 @@
               {
                 "type": "text",
                 "text": " is an ordinal."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1173,12 +1161,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1511,12 +1493,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1770,12 +1746,6 @@
               {
                 "type": "text",
                 "text": ", and the first two give the desired conclusion."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -2131,12 +2101,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -2335,12 +2299,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }

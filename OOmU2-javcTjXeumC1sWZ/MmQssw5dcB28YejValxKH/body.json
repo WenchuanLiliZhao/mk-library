@@ -885,12 +885,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -2429,12 +2423,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -2672,12 +2660,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -2926,12 +2908,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -3282,12 +3258,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -4234,12 +4204,6 @@
               {
                 "type": "text",
                 "text": ". The second case is symmetric."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -5028,12 +4992,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -5367,12 +5325,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -6104,12 +6056,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }

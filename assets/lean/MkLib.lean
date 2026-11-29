@@ -21,7 +21,6 @@ import MkLib.SetTheory.Theorems.DeMorgan
 import MkLib.SetTheory.Definitions.PairsAndProducts.PairClass
 import MkLib.SetTheory.Axioms.Pairing
 import MkLib.SetTheory.Axioms.Union
-import MkLib.SetTheory.Theorems.BinaryUnionIsElement
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
 import MkLib.SetTheory.Theorems.OrderedPairIsElement
 import MkLib.SetTheory.Theorems.OrderedPairCharacterization

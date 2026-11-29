@@ -6,6 +6,7 @@ import MkLib.SetTheory.Axioms.Extensionality
 import MkLib.SetTheory.Axioms.Foundation
 import MkLib.SetTheory.Axioms.Pairing
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Axioms.Union
 import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
 import MkLib.SetTheory.Definitions.Classes.ClassUnion
 import MkLib.SetTheory.Definitions.Classes.Complement
@@ -384,7 +385,9 @@ theorem isInjectionFromInto_binaryUnion_disjoint {A B C f g : Class}
     IsInjectionFromInto (binaryUnion f g) (binaryUnion A B) C := by
   obtain ⟨hffun, hfInj⟩ := hf
   obtain ⟨hgfun, hgInj⟩ := hg
-  have hABe : IsElement (binaryUnion A B) := isElement_binaryUnion A B hAe hBe
+  have hABe : IsElement (binaryUnion A B) := by
+    simpa [binaryUnion] using
+      isElement_classUnion (pairClass A B) (isElement_pairClass A B hAe hBe)
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · intro p hp
     rw [mem_binaryUnion_iff f g p hfe hge] at hp

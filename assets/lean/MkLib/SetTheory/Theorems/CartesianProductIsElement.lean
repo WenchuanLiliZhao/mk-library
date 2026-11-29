@@ -4,8 +4,9 @@
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Axioms.Pairing
 import MkLib.SetTheory.Axioms.PowerSet
-import MkLib.SetTheory.Theorems.BinaryUnionIsElement
+import MkLib.SetTheory.Axioms.Union
 import MkLib.SetTheory.Theorems.OrderedPairIsElement
 import MkLib.SetTheory.Theorems.SubsetOfElement
 
@@ -58,8 +59,9 @@ theorem orderedPair_subset_power_binaryUnion {x y X Y : Class} (hx : IsElement x
   by two applications of the power set axiom; the subset theorem finishes. -/
 theorem isElement_cartesianProduct (X Y : Class) (hX : IsElement X) (hY : IsElement Y) :
     IsElement (cartesianProduct X Y) := by
-  have hUnion : IsElement (binaryUnion X Y) :=
-    isElement_binaryUnion X Y hX hY
+  have hUnion : IsElement (binaryUnion X Y) := by
+    simpa [binaryUnion] using
+      isElement_classUnion (pairClass X Y) (isElement_pairClass X Y hX hY)
   have hPower1 : IsElement (powerClass (binaryUnion X Y)) :=
     isElement_powerClass (binaryUnion X Y) hUnion
   have hPower2 : IsElement (powerClass (powerClass (binaryUnion X Y))) :=

@@ -2578,8 +2578,8 @@
       "label": "lemma: ordered pair characterization",
       "verdict": "pass",
       "findings": [],
-      "reviewed": "2026-11-26T08:24:43Z",
-      "statementSha256": "f2e5df7f899a71210eb0775e42d4bf30cca74b516c94c7ecc6a4a837b4e7c100",
+      "reviewed": "2026-11-29T03:44:17Z",
+      "statementSha256": "15199ddb9d006669cfc14c33a23ac1a498edf25eed1d716315bca7a2a79c5fb6",
       "modules": {
         "assets/lean/MkLib/SetTheory/Theorems/OrderedPairCharacterization.lean": "52f1d2547fa3acd5ee95e5dbe3b4caf572f3a5593d0b0c350933648f951150c9"
       }

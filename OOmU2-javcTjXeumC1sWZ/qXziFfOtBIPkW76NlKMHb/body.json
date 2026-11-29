@@ -955,12 +955,6 @@
               {
                 "type": "text",
                 "text": " range as a member of itself and reinstate the paradox.)"
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1176,12 +1170,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1366,12 +1354,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1727,6 +1709,185 @@
         ]
       },
       {
+        "type": "paragraph",
+        "attrs": {
+          "opens": true
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Several common notations are special cases of the union and the intersection. When "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\phi(X)"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\in I"
+            }
+          },
+          {
+            "type": "text",
+            "text": " for a fixed class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "I"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", write"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\bigcup_{X \\in I} E(X), \\qquad \\bigcap_{X \\in I} E(X)"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "When "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "E"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is the identity, that is "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "E(X) := X"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", drop "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "E"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and the bound variable, and write"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\bigcup \\mathcal{A} := \\bigcup_{X \\in \\mathcal{A}} X, \\qquad \\bigcap \\mathcal{A} := \\bigcap_{X \\in \\mathcal{A}} X"
+        }
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "continues": true
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "for the union and the intersection of the members of a class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\mathcal{A}"
+            }
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "For classes "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", we write"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "X \\cup Y \\text{ for } \\bigcup_{\\phi(C)} C, \\qquad X \\cap Y \\text{ for } \\bigcap_{\\phi(C)} C,"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "where "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\phi(C)"
+            }
+          },
+          {
+            "type": "text",
+            "text": " means "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "C = X \\lor C = Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
         "type": "statement",
         "attrs": {
           "comments": [
@@ -2065,13 +2226,7 @@
               },
               {
                 "type": "text",
-                "text": "—the hypothesis of (i). "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "—the hypothesis of (i)."
               }
             ]
           },
@@ -2126,12 +2281,6 @@
               {
                 "type": "text",
                 "text": ", it may be freely distributed into, or factored out of, the existential quantifier."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }

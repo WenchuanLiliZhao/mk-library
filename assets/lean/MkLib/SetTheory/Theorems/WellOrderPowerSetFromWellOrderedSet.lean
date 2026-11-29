@@ -36,13 +36,13 @@ import MkLib.MemImpliesIsElement
 import MkLib.SetTheory.Axioms.Extensionality
 import MkLib.SetTheory.Axioms.Pairing
 import MkLib.SetTheory.Axioms.PowerSet
+import MkLib.SetTheory.Axioms.Union
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
 import MkLib.SetTheory.Definitions.GlobalChoiceFunction
 import MkLib.SetTheory.Definitions.Numbers.NaturalNumber
 import MkLib.SetTheory.Definitions.Ordinals.OrdinalNumber
 import MkLib.SetTheory.Definitions.Relations.RelationRestrictionToSubclass
 import MkLib.SetTheory.Definitions.Recursion.WellOrderRecursionApproximation
-import MkLib.SetTheory.Theorems.BinaryUnionIsElement
 import MkLib.SetTheory.Theorems.CorollaryProperRestrictionOrderIsomorphism
 import MkLib.SetTheory.Theorems.HartogsSet
 import MkLib.SetTheory.Theorems.OrderedPairCharacterization
@@ -74,10 +74,12 @@ theorem isElement_sdiff_of_element {A B X : Class} (hX : IsElement X)
 
 theorem isElement_symDiff {A B X : Class} (hX : IsElement X)
     (hA : IsElement A) (hB : IsElement B) (hAX : A ⊆ X) (hBX : B ⊆ X) :
-    IsElement (symDiff A B) :=
-  isElement_binaryUnion (A \ B) (B \ A)
-    (isElement_sdiff_of_element hX hA hAX)
-    (isElement_sdiff_of_element hX hB hBX)
+    IsElement (symDiff A B) := by
+  simpa [symDiff, binaryUnion] using
+    isElement_classUnion (pairClass (A \ B) (B \ A))
+      (isElement_pairClass (A \ B) (B \ A)
+        (isElement_sdiff_of_element hX hA hAX)
+        (isElement_sdiff_of_element hX hB hBX))
 
 /-- Lex comparison: `A ⪯ B` iff equal, or the `R`-least difference lies in `B`. -/
 def IsLexLe (R A B : Class) : Prop :=

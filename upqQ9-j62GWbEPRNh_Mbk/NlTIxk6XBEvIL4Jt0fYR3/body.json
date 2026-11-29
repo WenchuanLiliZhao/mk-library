@@ -827,13 +827,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -1272,12 +1266,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }

@@ -3,10 +3,11 @@
 -/
 
 import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Axioms.Pairing
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Axioms.Union
 import MkLib.SetTheory.Definitions.Numbers.NaturalNumber
 import MkLib.SetTheory.Definitions.Recursion.WellOrderRecursionApproximation
-import MkLib.SetTheory.Theorems.BinaryUnionIsElement
 import MkLib.SetTheory.Theorems.CartesianProductIsElement
 import MkLib.SetTheory.Theorems.CorollaryProperRestrictionOrderIsomorphism
 import MkLib.SetTheory.Theorems.OrderedPairCharacterization
@@ -998,10 +999,12 @@ theorem exists_approximation_at {prec X G a : Class}
           have hdomSgElem : IsElement (relationDomain sg) := by
             rw [relationDomain_pairClass_self hx hy' hpa]
             exact isElement_pairClass a a hx hx
+          have hdomBin : IsElement (binaryUnion (relationDomain hpre) (relationDomain sg)) := by
+            simpa [binaryUnion] using
+              isElement_classUnion (pairClass (relationDomain hpre) (relationDomain sg))
+                (isElement_pairClass (relationDomain hpre) (relationDomain sg) hdomPreElem hdomSgElem)
           have hdomElem : IsElement (relationDomain h) :=
-            subset_of_element
-              (isElement_binaryUnion (relationDomain hpre) (relationDomain sg) hdomPreElem hdomSgElem)
-              (by
+            subset_of_element hdomBin (by
                 intro z hz
                 rcases (mem_relationDomain_iff' h z).mp hz with ⟨w, hz', hw, hm⟩
                 rcases (mem_binaryUnion_iff hpre sg _ hpreElem sgElem).mp hm with hor | hor

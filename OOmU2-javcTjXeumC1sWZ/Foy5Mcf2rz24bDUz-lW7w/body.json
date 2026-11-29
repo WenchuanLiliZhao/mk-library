@@ -125,7 +125,159 @@
               },
               {
                 "type": "text",
-                "text": " is an element, "
+                "text": " is an element, the axiom of pairing ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "p-1guJW9nfu6_rfCliCO2",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\Class{x,x})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x} = \\Class{x,x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an element. Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are elements, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C \\in \\Class{x, \\Class{x}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C = x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "C = \\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and therefore "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\bigcup \\Class{x, \\Class{x}} = x \\cup \\Class{x}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The axiom of union ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "GCL9SiHOKHkl63ir-roDm",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), instantiated at "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal{A} := \\Class{x, \\Class{x}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and at "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "U := \\bigcup \\Class{x, \\Class{x}}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(\\bigcup \\Class{x, \\Class{x}})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", that is, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\IsElement(x \\cup \\Class{x})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
               },
               {
                 "type": "inlineMath",
@@ -135,18 +287,7 @@
               },
               {
                 "type": "text",
-                "text": " is again an element ("
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "fL1BAzSSdhndTmiyW6283",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and the pairing axiom)."
+                "text": " is an element."
               }
             ]
           }
@@ -763,12 +904,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }

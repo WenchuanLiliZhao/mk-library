@@ -853,12 +853,6 @@
               {
                 "type": "text",
                 "text": ". In each displayed intersection the first components therefore differ, so the intersection is empty."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -1500,13 +1494,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -1777,13 +1765,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -1943,13 +1925,7 @@
               },
               {
                 "type": "text",
-                "text": ", which is empty. "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": ", which is empty."
               }
             ]
           },
@@ -2180,13 +2156,7 @@
               },
               {
                 "type": "text",
-                "text": ", against the inductive hypothesis. "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": ", against the inductive hypothesis."
               }
             ]
           },
@@ -2277,12 +2247,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -2899,13 +2863,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -3109,13 +3067,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -3503,13 +3455,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -3578,12 +3524,6 @@
               {
                 "type": "text",
                 "text": " is not a term."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
@@ -3824,13 +3764,7 @@
               },
               {
                 "type": "text",
-                "text": ". "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": "."
               }
             ]
           },
@@ -3921,13 +3855,7 @@
               },
               {
                 "type": "text",
-                "text": ", hence is not a symbol; so case (iii) excludes the other two. "
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "step"
-                }
+                "text": ", hence is not a symbol; so case (iii) excludes the other two."
               }
             ]
           },
@@ -4143,12 +4071,6 @@
               {
                 "type": "text",
                 "text": "."
-              },
-              {
-                "type": "qed",
-                "attrs": {
-                  "kind": "end"
-                }
               }
             ]
           }
