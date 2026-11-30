@@ -7,7 +7,7 @@ This rule states how the pages of this workspace are written: the register of ea
 | Kind of block | Where | Bar |
 | --- | --- | --- |
 | Statement | The body of a theory-node | Written in first-order-logic-styled natural language. Quantifiers are explicit, a definition is a biconditional or an equation with `:=`, and the claim stands in a displayed formula where precision matters. Motivation, history, and examples stay outside. |
-| Proof | A `proof` environment | Also first-order-logic-styled. Each substantial step says what is instantiated, which direction of a biconditional is used, and which earlier statement is cited. |
+| Proof | A `proof` environment | Written as a traditional mathematical argument, not as a trace of inferences. Each claim is stated with explicit binders, and each step whose ground the words do not discharge cites the earlier statement it rests on. A direction of a biconditional, or the terms at which a statement is instantiated, are named only where the reader could not see them at once. |
 | Exposition | Paragraphs and headings between statements, and the statements `notation`, `remark`, `example`, and `note` | Freer: history, motivation, and reading guidance are allowed. Any mathematical claim, abbreviation, or standing convention in it is still stated with explicit binders, biconditionals, or displayed formulas. |
 
 A short lead-in sentence in a statement is allowed; it does not replace the quantified claim. The form “sentence, then a display” is preferred, for instance “In symbols,” followed by a block formula. An expository block is not a substitute for a theory-node.
@@ -26,6 +26,10 @@ A short lead-in sentence in a statement is allowed; it does not replace the quan
 A statement head holds its kind and, optionally, a name in `statementName`, for example the name “Extensionality” of an axiom. The name aids navigation; it is not part of the claim.
 
 A proof is an `environment` of kind `proof` that stands directly after the statement it proves. A proof ends with the inline mark `{ "type": "qed", "attrs": { "kind": "end" } }` at the end of its last paragraph. When a proof falls into substantial steps, such as the two directions of a biconditional or the cases of an induction, the end of each step may carry the mark of kind `step`. When a proof ends with a block formula, a final paragraph holding only the mark follows it.
+
+A proof is organized by its claims. It may open with one sentence that states the idea; each part then says what it shows and gives the reason. A membership law that the proof uses repeatedly is stated once and is afterwards invoked by name, as in “by the description of \(G\)”. A routine argument, such as the two inclusions that precede an appeal to extensionality, is written as briefly as its content allows. A side condition, such as that a pair is a set, is mentioned where it does work.
+
+When the theory-node is linked to Lean, its proof follows the argument of the Lean proof: the same constructions, the intermediate claims of the helper lemmas, and an order compatible with their dependence. It does not follow the tactics. No sentence corresponds to a single `obtain`, `.mp`, or `.mpr`, and an unfolding of a definition is not narrated. A simplification or an intuitive wording, as `.agents/skills/user/writing/config/proof.md` allows, may compress several Lean steps into one sentence; it does not replace a construction or an intermediate claim of the Lean proof by another argument. When a clearer argument would take another route, ask the human whether the page or the Lean should change.
 
 A displayed formula is a `blockMath`. Text that continues the sentence after a display is a paragraph without `opens`; text that begins a new paragraph after a display has `"opens": true`. A paragraph that follows a paragraph is indented by the editor and needs no attribute. Multi-line derivations use `aligned` inside one `blockMath`.
 

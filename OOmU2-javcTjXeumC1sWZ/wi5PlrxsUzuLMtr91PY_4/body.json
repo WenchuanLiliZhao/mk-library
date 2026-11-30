@@ -527,18 +527,7 @@
                       },
                       {
                         "type": "text",
-                        "text": " ("
-                      },
-                      {
-                        "type": "statementRef",
-                        "attrs": {
-                          "target": "SJHChPYHrrRlpOnTdGDyg",
-                          "form": "full"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": "), that is, the class"
+                        "text": ", that is, the class"
                       }
                     ]
                   },
@@ -558,19 +547,472 @@
         "type": "statement",
         "attrs": {
           "comments": [
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/Function.lean",
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean"
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Reflexive.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Symmetric.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Transitive.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/RelationProperties/EquivalenceRelation.lean"
           ],
           "kind": "definition",
-          "id": "xb7TC0zg412LM4xFAO0pa",
+          "id": "bdKnvkf1u-3JXsSYUC7Cr",
           "aliases": [
-            "function",
-            "function from"
+            "reflexive",
+            "symmetric",
+            "transitive",
+            "equivalence relation"
           ]
         },
         "content": [
           {
             "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "reflexive on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\forall x\\,(x \\in X \\implies xRx);"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "symmetric"
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\forall x \\forall y\\,(xRy \\implies yRx);"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "transitive"
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\forall x \\forall y \\forall z\\,(xRy \\land yRz \\implies xRz);"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is an "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "equivalence relation on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a relation on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " that is reflexive on "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", symmetric, and transitive."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/RelationProperties/EquivalenceClass.lean"
+          ],
+          "kind": "definition",
+          "id": "q8ki6s82u3KYF-gWUUwCR",
+          "aliases": [
+            "equivalence class"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", we define the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "equivalence class of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": " under "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\Eqclass{x}{R} := \\Class{y : xRy}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "remark",
+          "id": "_MkFDp286JgQttHSeL9zp"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The equation in "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "q8ki6s82u3KYF-gWUUwCR",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " takes any classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and sets "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Eqclass{x}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " equal to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Class{y : xRy}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". It does not require "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to be an equivalence relation on a class."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EquivalenceClassSelf.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EquivalenceClassCharacterization.lean"
+          ],
+          "kind": "lemma",
+          "id": "TXMZOiEoxIFvs2XKG97xm",
+          "aliases": [
+            "equivalence class self",
+            "equivalence class characterization"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an equivalence relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then:"
+              }
+            ]
           },
           {
             "type": "orderedList",
@@ -588,35 +1030,12 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "A class "
+                        "text": "for "
                       },
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " is a "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "italic"
-                          }
-                        ],
-                        "text": "function"
-                      },
-                      {
-                        "type": "text",
-                        "text": " iff, for all "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "x"
+                          "latex": "x \\in X"
                         }
                       },
                       {
@@ -626,52 +1045,12 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "y"
+                          "latex": "x \\in \\Eqclass{x}{R}"
                         }
                       },
                       {
                         "type": "text",
-                        "text": ", and "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "y'"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": ", if "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "\\Tuple{x,y} \\in f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " and "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "\\Tuple{x,y'} \\in f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": ", then "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "y = y'"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": "."
+                        "text": ";"
                       }
                     ]
                   }
@@ -685,156 +1064,482 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "For classes "
+                        "text": "for "
                       },
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "X"
+                          "latex": "x, y \\in X"
                         }
                       },
                       {
                         "type": "text",
-                        "text": ", "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "Y"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": ", and "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": ", we say that "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " is a "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "italic"
-                          }
-                        ],
-                        "text": "function from "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "X"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "italic"
-                          }
-                        ],
-                        "text": " to "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "Y"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": ", written "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "f : X \\to Y"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": ", iff "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " is a relation from "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "X"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " to "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "Y"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " ("
-                      },
-                      {
-                        "type": "statementRef",
-                        "attrs": {
-                          "target": "UznC42IVS3ACdSpsO2euB",
-                          "form": "full"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": "), "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " is a function, and "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "\\Dom(f) = X"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": "."
+                        "text": ","
                       }
                     ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "xRy \\iff \\Eqclass{x}{R} = \\Eqclass{y}{R}."
+                    }
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By the definition of the equivalence class ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "q8ki6s82u3KYF-gWUUwCR"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") and the axiom schema of class-comprehension ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "RdYkk6KGYNgYBEl6KlcPc"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), for all classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "u \\in \\Eqclass{a}{R} \\iff (aRu \\land \\IsElement(u))."
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "opens": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "This biconditional is the description of the equivalence class. A class meets its own equivalence class. Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an equivalence relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it is reflexive on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set. By the description of the equivalence class, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Eqclass{x}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Two classes have the same equivalence class if and only if they are related. Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x, y \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an equivalence relation on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it is symmetric and transitive."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Symmetry yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be any class. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Eqclass{x}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the description of the equivalence class gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set. Transitivity, from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and the description yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Eqclass{y}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Eqclass{y}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the description gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set. Transitivity, from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and the description yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Eqclass{x}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The two equivalence classes therefore consist of exactly the same sets, and the axiom of extensionality ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "r6EE4cfKP7k44hdw8BAdY"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Eqclass{x}{R} = \\Eqclass{y}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Eqclass{x}{R} = \\Eqclass{y}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since a class meets its own equivalence class, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Eqclass{x}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Eqclass{y}{R}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The description of the equivalence class gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "yRx"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and symmetry yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "xRy"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
               }
             ]
           }

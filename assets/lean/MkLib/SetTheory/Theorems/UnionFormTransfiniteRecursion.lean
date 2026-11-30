@@ -25,8 +25,8 @@ import MkLib.SetTheory.Axioms.Union
 import MkLib.SetTheory.Definitions.Ordinals.OrdinalNumber
 import MkLib.SetTheory.Definitions.Ordinals.SuccessorAndLimitOrdinal
 import MkLib.SetTheory.Definitions.Recursion.SuccessorFunction
-import MkLib.SetTheory.Theorems.CartesianProductIsElement
 import MkLib.SetTheory.Theorems.ClassOfOrdinalsIsTransitive
+import MkLib.SetTheory.Theorems.FunctionOnSetIsElement
 import MkLib.SetTheory.Theorems.CorollaryProperRestrictionOrderIsomorphism
 import MkLib.SetTheory.Theorems.DedekindInfiniteIffCountableEmbedding
 import MkLib.SetTheory.Theorems.OrderedPairCharacterization
@@ -604,29 +604,8 @@ theorem unionForm_limit (g : Class)
 theorem isElement_relRestrict_of_functionFrom {f X Y S : Class}
     (hf : IsFunctionFrom f X Y) (hdom : relationDomain f = X) (hS : S ⊆ X)
     (hSEl : IsElement S) :
-    IsElement (relRestrict f S) := by
-  have hdomR : relationDomain (relRestrict f S) = S :=
-    relationDomain_relRestrict hdom hS
-  have hfR : IsFunction (relRestrict f S) :=
-    (isFunctionFrom_relRestrict hf hS hdom).2
-  have hran : IsElement (relationRange (relRestrict f S)) :=
-    replacement hfR (hdomR.symm ▸ hSEl)
-  have hsub :
-      relRestrict f S ⊆
-        cartesianProduct (relationDomain (relRestrict f S))
-          (relationRange (relRestrict f S)) := by
-    intro p hp
-    rcases (mem_relRestrict_iff f S p).mp hp with ⟨⟨x, y, hx, hy, rfl, hxy, hxS⟩, _⟩
-    refine (mem_cartesianProduct_iff'
-        (relationDomain (relRestrict f S)) (relationRange (relRestrict f S)) _).mpr
-      ⟨x, y, hx, hy, rfl,
-        (mem_relationDomain_iff' _ _).mpr ⟨y, hx, hy,
-          (mem_relRestrict_iff' f S hx hy).mpr ⟨hxy, hxS⟩⟩,
-        (mem_relationRange_iff' _ _).mpr ⟨x, hx, hy,
-          (mem_relRestrict_iff' f S hx hy).mpr ⟨hxy, hxS⟩⟩⟩
-  rw [hdomR] at hsub
-  exact subset_of_element (isElement_cartesianProduct S (relationRange (relRestrict f S))
-    hSEl hran) hsub
+    IsElement (relRestrict f S) :=
+  isElement_of_isFunctionFrom (isFunctionFrom_relRestrict hf hS hdom) hSEl
 
 /-! ### Uniqueness -/
 

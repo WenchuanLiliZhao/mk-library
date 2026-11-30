@@ -9,7 +9,7 @@ Read `.agents/rules/user/prose.md` first.
 | Kind | Region | Bar |
 | --- | --- | --- |
 | Statement | The body of the statement | Must be first-order-logic-styled: explicit quantifiers, a biconditional for a definition or a membership law, the claim in a displayed formula, side conditions stated. No motivation or essay. |
-| Proof | The `proof` environment | Must be first-order-logic-styled: each substantial step names what is instantiated, which direction of a biconditional is used, and which earlier statement is cited by a `statementRef`. No narrative. |
+| Proof | The `proof` environment | Must be a traditional mathematical argument organized by its claims: each claim has explicit binders, and each step whose ground the words do not discharge cites the earlier statement by a `statementRef`. Directions and instantiations are named only where they are not evident. Fail a step with no ground, and fail a proof that narrates each unfolding of a definition, each direction of a membership law, or each instantiation of a routine step. |
 | Exposition | Paragraphs, headings, and `notation`, `remark`, `example`, `note` statements | Freer, but every mathematical claim, abbreviation, or convention in it is recoverable in first-order form. |
 
 Fail a statement or a proof that reads as loose prose. Fail exposition whose mathematical core is vague, however graceful its narrative.

@@ -77,6 +77,7 @@ import MkLib.SetTheory.Definitions.Classes.PowerClass
 import MkLib.SetTheory.Axioms.PowerSet
 import MkLib.SetTheory.Axioms.LimitationOfSize
 import MkLib.SetTheory.Theorems.Replacement
+import MkLib.SetTheory.Theorems.FunctionOnSetIsElement
 import MkLib.SetTheory.Theorems.PowerOfSubclass
 import MkLib.SetTheory.Theorems.PowerIsIdenticalIffUniverse
 import MkLib.SetTheory.Theorems.SubsetOfElement

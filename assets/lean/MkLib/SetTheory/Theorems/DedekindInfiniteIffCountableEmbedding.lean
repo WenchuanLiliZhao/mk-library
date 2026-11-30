@@ -27,6 +27,7 @@ import MkLib.SetTheory.Definitions.Numbers.DedekindInfinite
 import MkLib.SetTheory.Definitions.Numbers.NaturalNumber
 import MkLib.SetTheory.Definitions.Recursion.SuccessorFunction
 import MkLib.SetTheory.Theorems.CartesianProductIsElement
+import MkLib.SetTheory.Theorems.FunctionOnSetIsElement
 import MkLib.SetTheory.Theorems.CorollaryProperRestrictionOrderIsomorphism
 import MkLib.SetTheory.Theorems.OrderedPairCharacterization
 import MkLib.SetTheory.Theorems.OrderedPairIsElement
@@ -193,9 +194,27 @@ theorem relRestrict_subset_relation {f S : Class} :
   exact hmem
 
 theorem isElement_relRestrict {f X Y S : Class} (hf : IsFunctionFromInto f X Y)
-    (hX : IsElement X) (hY : IsElement Y) : IsElement (relRestrict f S) :=
-  subset_of_element (isElement_cartesianProduct X Y hX hY)
-    (fun p hp => relation_sub_cartesianProduct hf p (relRestrict_subset_relation p hp))
+    (hX : IsElement X) : IsElement (relRestrict f S) := by
+  have hFrom : IsFunctionFrom (relRestrict f S) (relationDomain (relRestrict f S)) Y := by
+    refine ⟨?_, ?_, rfl⟩
+    · intro p hp
+      rcases (mem_relRestrict_iff f S p).mp hp with ⟨hform, _⟩
+      rcases hform with ⟨x, y, hx, hy, rfl, hxy, _⟩
+      have hxD : x ∈ relationDomain (relRestrict f S) :=
+        (mem_relationDomain_iff' _ x).mpr ⟨y, hx, hy, hp⟩
+      obtain ⟨x₁, y₁, hx₁, hy₁, heq, _, hY⟩ := hf.1 (orderedPair x y hx hy) hxy
+      obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hx hy hx₁ hy₁).mp heq
+      exact (mem_cartesianProduct_iff' _ Y _).mpr ⟨x, y, hx, hy, rfl, hxD, hY⟩
+    · intro x y y' hx hy hy' hmem hmem'
+      rcases (mem_relRestrict_iff' f S hx hy).mp hmem with ⟨hxy, _⟩
+      rcases (mem_relRestrict_iff' f S hx hy').mp hmem' with ⟨hxy', _⟩
+      exact (isFunction_of_isFunctionFromInto hf) hx hy hy' hxy hxy'
+  have hDsub : relationDomain (relRestrict f S) ⊆ X := by
+    intro x hx
+    rcases (mem_relationDomain_iff' _ x).mp hx with ⟨y, hx', hy, hxy⟩
+    rcases (mem_relRestrict_iff' f S hx' hy).mp hxy with ⟨hxyf, _⟩
+    exact dom_mem_of_memRelPair hf hx' hy hxyf
+  exact isElement_of_isFunctionFrom hFrom (subset_of_element hX hDsub)
 
 theorem relationInverse_subset_cartesianProduct {f X Y : Class} (hf : IsFunctionFromInto f X Y) :
     relationInverse f ⊆ cartesianProduct Y X := by
@@ -209,23 +228,6 @@ theorem relationInverse_subset_cartesianProduct {f X Y : Class} (hf : IsFunction
 theorem isElement_relationInverse {f X Y : Class} (hf : IsFunctionFromInto f X Y)
     (hX : IsElement X) (hY : IsElement Y) : IsElement (relationInverse f) :=
   subset_of_element (isElement_cartesianProduct Y X hY hX) (relationInverse_subset_cartesianProduct hf)
-
-theorem isElement_relationCompose {f g X Y Z : Class}
-    (hf : IsFunctionFromInto f X Y) (hg : IsFunctionFromInto g Y Z)
-    (hX : IsElement X) (_hY : IsElement Y) (hZ : IsElement Z) :
-    IsElement (relationCompose f g) := by
-  have hsub : relationCompose f g ⊆ cartesianProduct X Z := by
-    intro p hp
-    rcases (mem_relationCompose_iff' f g p).mp hp with
-      ⟨x, z, hx, hz, rfl, y, hy, hxy, hyz⟩
-    obtain ⟨x₁, y₁, hx₁, hy₁, heq₁, hXmem, _⟩ := hf.1 (orderedPair x y hx hy) hxy
-    obtain ⟨eqx, eqy⟩ := orderedPair_eq_components hx hy hx₁ hy₁ heq₁
-    subst eqx eqy
-    obtain ⟨y₂, z₂, hy₂, hz₂, heq₂, _, hZmem⟩ := hg.1 (orderedPair y z hy hz) hyz
-    obtain ⟨eqy', eqz⟩ := orderedPair_eq_components hy hz hy₂ hz₂ heq₂
-    subst eqy' eqz
-    exact (mem_cartesianProduct_iff' X Z _).mpr ⟨x, z, hx, hz, rfl, hXmem, hZmem⟩
-  exact subset_of_element (isElement_cartesianProduct X Z hX hZ) hsub
 
 theorem isFunctionFromInto_relationCompose {f g X Y Z : Class}
     (hf : IsFunctionFromInto f X Y) (hg : IsFunctionFromInto g Y Z) :
@@ -263,6 +265,12 @@ theorem isFunctionFromInto_relationCompose {f g X Y Z : Class}
       have yy' := IsFunctionFromInto.unique_output hf hX hY hY' hyR hRf'
       subst yy'
       exact IsFunctionFromInto.unique_output hg hY hZ' hZ hSg' hzS
+
+theorem isElement_relationCompose {f g X Y Z : Class}
+    (hf : IsFunctionFromInto f X Y) (hg : IsFunctionFromInto g Y Z)
+    (hX : IsElement X) : IsElement (relationCompose f g) :=
+  isElement_of_isFunctionFrom
+    (isFunctionFrom_of_isFunctionFromInto (isFunctionFromInto_relationCompose hf hg)) hX
 
 theorem isInjectionFromInto_relationCompose {X Y Z f g : Class}
     (hf : IsInjectionFromInto f X Y) (hg : IsInjectionFromInto g Y Z) :
@@ -643,7 +651,6 @@ theorem emb_nat_implies_dedekind_infinite {A : Class} (hA : IsElement A) (h : em
   have hCsub : C ⊆ A := fun z hz => (mem_sdiff_iff' A F z).mp hz |>.1
   have hFe : IsElement F := subset_of_element hA hFsub
   have hCe : IsElement C := subset_of_element hA hCsub
-  have hNe : IsElement naturalNumbers := isElement_naturalNumbers
   have hAe : IsElement A := hA
   have hCFe : binaryInter C F = emptyClass := by
     rw [binaryInter_comm C F hCe hFe]
@@ -690,7 +697,7 @@ theorem emb_nat_implies_dedekind_infinite {A : Class} (hA : IsElement A) (h : em
     classInter_eq_empty_of_image_subsets hImDiag_sub_C hImShift_sub_F hCFe hCe hFe
   have hdiagElem : IsElement (diagonalOn C) := isElement_diagonalOn C hCe
   have hshiftElem : IsElement shift :=
-    isElement_relationCompose hmid.1 hgRes.1 hFe (subset_of_element hNe hsuccimg_subset_nat) hAe
+    isElement_relationCompose hmid.1 hgRes.1 hFe
   have hUnion_inj :
       IsInjectionFromInto (binaryUnion (diagonalOn C) shift) (binaryUnion C F) A :=
     isInjectionFromInto_binaryUnion_disjoint hCFe hdiag hshift hImDisj hCe hFe hAe hdiagElem hshiftElem

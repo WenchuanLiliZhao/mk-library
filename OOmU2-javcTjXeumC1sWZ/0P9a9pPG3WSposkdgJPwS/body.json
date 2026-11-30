@@ -7,6 +7,281 @@
         "type": "statement",
         "attrs": {
           "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/Function.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean"
+          ],
+          "kind": "definition",
+          "id": "xb7TC0zg412LM4xFAO0pa",
+          "aliases": [
+            "function",
+            "function from"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A class "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "function"
+                      },
+                      {
+                        "type": "text",
+                        "text": " iff, for all "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "x"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "y'"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", if "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{x,y} \\in f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Tuple{x,y'} \\in f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", then "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "y = y'"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "For classes "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", we say that "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "function from "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": " to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", written "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f : X \\to Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", iff "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a relation from "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " to "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "Y"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "f"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is a function, and "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\Dom(f) = X"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
             "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/Injective.lean",
             "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/Surjective.lean",
             "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/Bijective.lean"
@@ -54,6 +329,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -73,12 +353,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "injective",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "injective"
                       },
                       {
                         "type": "text",
@@ -112,12 +392,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "surjective onto ",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "surjective onto "
                       },
                       {
                         "type": "inlineMath",
@@ -171,12 +451,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "bijection from ",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "bijection from "
                       },
                       {
                         "type": "inlineMath",
@@ -186,12 +466,12 @@
                       },
                       {
                         "type": "text",
-                        "text": " to ",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": " to "
                       },
                       {
                         "type": "inlineMath",
@@ -231,18 +511,7 @@
                       },
                       {
                         "type": "text",
-                        "text": " ("
-                      },
-                      {
-                        "type": "statementRef",
-                        "attrs": {
-                          "target": "xb7TC0zg412LM4xFAO0pa",
-                          "form": "full"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": "), "
+                        "text": ", "
                       },
                       {
                         "type": "inlineMath",
@@ -278,10 +547,7 @@
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           }
         ]
       },
@@ -356,7 +622,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "("
+                "text": "The inverse "
               },
               {
                 "type": "inlineMath",
@@ -386,7 +652,7 @@
               },
               {
                 "type": "text",
-                "text": ".) Let "
+                "text": ". Let "
               },
               {
                 "type": "inlineMath",
@@ -536,7 +802,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "("
+                "text": "The inverse "
               },
               {
                 "type": "inlineMath",
@@ -546,7 +812,7 @@
               },
               {
                 "type": "text",
-                "text": " is a function.) Suppose "
+                "text": " is a function. Suppose "
               },
               {
                 "type": "inlineMath",
@@ -626,7 +892,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "("
+                "text": "The equality "
               },
               {
                 "type": "inlineMath",
@@ -636,7 +902,7 @@
               },
               {
                 "type": "text",
-                "text": ".) If "
+                "text": " holds. If "
               },
               {
                 "type": "inlineMath",
@@ -800,6 +1066,3097 @@
                 "type": "inlineMath",
                 "attrs": {
                   "latex": "f : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationCompose.lean"
+          ],
+          "kind": "definition",
+          "id": "0aw4bqwQ9JJ3j2IQ6SAzN",
+          "aliases": [
+            "relation composition"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "composition"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the class"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "g \\circ f := \\Class{\\Tuple{x,z} : \\exists y\\,(\\Tuple{x,y} \\in f \\land \\Tuple{y,z} \\in g)}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/FunctionValue.lean"
+          ],
+          "kind": "definition",
+          "id": "MNE4cr6fJuhC6PZCXqEXd",
+          "aliases": [
+            "function value"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Dom(f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "value of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": " at "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", written "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", is the unique class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Running text sometimes calls the value "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " the image of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " under "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The image of a class under a relation is the class of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Vt3pN8wKqL2mR6sY0aHcE",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The value "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and that image are different objects."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/RelationComposeIsFunction.lean"
+          ],
+          "kind": "lemma",
+          "id": "XRX79srisu9mGAU0qMWHp",
+          "aliases": [
+            "composition is a function"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : Y \\to Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g \\circ f : X \\to Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The composition "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,z} \\in g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,z} \\in X \\times Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " because some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f \\subseteq X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,z} \\in g \\subseteq Y \\times Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " force "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The composition "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,z} \\in g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,z'} \\in g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", choose witnesses "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y,y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,z} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y'} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y',z'} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z = z'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The equality "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(g \\circ f) = X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " holds. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Dom(f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is defined and lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y = \\Dom(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(f(x))"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is defined and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,g(f(x))} \\in g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Dom(g \\circ f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Conversely, if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,z} \\in g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/RelationComposeInjective.lean"
+          ],
+          "kind": "lemma",
+          "id": "hXQv2OceIEyGbEVBjCciv",
+          "aliases": [
+            "injective composition"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are injective, then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,z} \\in g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x',z} \\in g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Choose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y,y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,z} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x',y'} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y',z} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/EmbedsIntoTransitive.lean"
+          ],
+          "kind": "lemma",
+          "id": "u83s3yGtwSKsruP4i2LNX",
+          "aliases": [
+            "embedding into a transitive class",
+            "embeds into a transitive class"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\Embedto Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\Embedto Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\Embedto Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Choose injective "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : Y \\to Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "XRX79srisu9mGAU0qMWHp"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g \\circ f : X \\to Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": "; by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hXQv2OceIEyGbEVBjCciv"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g \\circ f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\Embedto Z"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/SchroederBernstein.lean"
+          ],
+          "kind": "theorem",
+          "id": "k5QB2nPPdyXyP5Tgq1c8C",
+          "aliases": [
+            "schroeder-bernstein",
+            "schroder-bernstein"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Schröder–Bernstein"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\Embedto Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\Embedto X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then there exists a bijection from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\Embedto Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y \\Embedto X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", choose an injective "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f : X \\to Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and an injective "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : Y \\to X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The bijection sends along "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " each member of the class generated from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\setminus \\Ran(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by iterating the operation that carries a class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g[f[S]]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and it pairs each remaining member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with the member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " sends to that member. For each natural number "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", define classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\nA_0 &:= X \\setminus \\Ran(g), \\\\\nA_{n+1} &:= g[f[A_n]].\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be the class of those sets that belong to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some natural number "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ": a set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some natural number "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Define "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by"
+              }
+            ],
+            "attrs": {
+              "opens": true
+            }
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "h := \\Class{\\Tuple{x,y} : (x \\in A \\land \\Tuple{x,y} \\in f) \\lor (x \\notin A \\land \\Tuple{y,x} \\in g)}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Ran(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A_0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_0 = X \\setminus \\Ran(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it follows that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Ran(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ],
+            "attrs": {
+              "opens": true
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a natural number, and suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A_{n+1}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_{n+1} = g[f[A_n]]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in f[A_n]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{z,x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". As "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z = y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and therefore "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in f[A_n]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in f[A_n]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it follows that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\notin f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(y) \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the value "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is defined. Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = g(y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some natural number "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = 0"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X \\setminus \\Ran(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin \\Ran(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". But "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Ran(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". This is impossible. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n = k+1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for a natural number "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "k"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the preceding paragraph yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". This contradicts "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\notin f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a relation from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By the description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f \\subseteq X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or else "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g \\subseteq Y \\times X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". In the second case "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function. Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y'} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By the description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the two pairs fall under the same alternative, since one alternative requires "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and the other requires "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then both pairs lie in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y',x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y = y'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The domain of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Dom(h)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By the description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f \\subseteq X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or else "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g \\subseteq Y \\times X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Conversely, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Dom(f)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", because "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x, f(x)} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " then gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x, f(x)} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the claim already established for a member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " outside "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\Ran(g)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and the description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(h)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " have the same members. By the axiom of extensionality ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "r6EE4cfKP7k44hdw8BAdY",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Dom(h) = X"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective. Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x',y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then both pairs lie in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A_n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some natural number "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in f[A_n]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x'} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A_{n+1} = g[f[A_n]]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", it follows that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in A_{n+1}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and therefore "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". This contradicts "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The case in which "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is the same argument with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": " exchanged. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x' \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x'} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = x'"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The range of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in \\Ran(h)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By the description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", either "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f \\subseteq X \\times Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or else "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g \\subseteq Y \\times X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Conversely, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\in f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in f"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for some "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so the description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y \\notin f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the claim already established for a member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " outside "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f[A]"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(y) \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x = g(y)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{y,x} \\in g"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and the claim gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\notin A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The description of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " then gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Tuple{x,y} \\in h"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(h)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " have the same members. By the axiom of extensionality ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "r6EE4cfKP7k44hdw8BAdY",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ran(h) = Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a function from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is injective, and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is surjective onto "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Therefore "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "h"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a bijection from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
                 }
               },
               {

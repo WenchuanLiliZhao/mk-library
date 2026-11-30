@@ -5,7 +5,7 @@ description: Reviews a theory-node, or drafts one, on two separate counts, the r
 
 # Node review
 
-A theory-node is judged on two counts that are kept apart. The register count asks whether the statement and its proof are written in first-order-logic-styled natural language, as `.agents/rules/user/prose.md` § Register states. The coverage count asks whether the body fully expresses the main declaration of every module it links, as `.agents/rules/user/theory-node.md` § Coverage states. One reviewer does not do both, because each count hides the faults of the other.
+A theory-node is judged on two counts that are kept apart. The register count asks whether the statement is written in first-order-logic-styled natural language and the proof as a traditional argument, as `.agents/rules/user/prose.md` § Register states. The coverage count asks whether the body fully expresses the main declaration of every module it links, as `.agents/rules/user/theory-node.md` § Coverage states, and whether the proof follows the argument of the Lean proof. One reviewer does not do both, because each count hides the faults of the other.
 
 ## Briefs
 

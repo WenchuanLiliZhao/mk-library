@@ -8,11 +8,10 @@ import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
 import MkLib.SetTheory.Axioms.Union
 import MkLib.SetTheory.Definitions.Numbers.NaturalNumber
 import MkLib.SetTheory.Definitions.Recursion.WellOrderRecursionApproximation
-import MkLib.SetTheory.Theorems.CartesianProductIsElement
 import MkLib.SetTheory.Theorems.CorollaryProperRestrictionOrderIsomorphism
+import MkLib.SetTheory.Theorems.FunctionOnSetIsElement
 import MkLib.SetTheory.Theorems.OrderedPairCharacterization
 import MkLib.SetTheory.Theorems.OrderedPairIsElement
-import MkLib.SetTheory.Theorems.Replacement
 import MkLib.SetTheory.Theorems.StrictOrderingAntireflexive
 import MkLib.SetTheory.Theorems.SubsetOfElement
 import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
@@ -340,10 +339,9 @@ theorem approximation_relRestrict_eq {prec X G : Class}
 
 theorem approximation_is_set {prec X G h : Class}
     (happ : IsWellOrderRecursionApproximation prec X G h) (hdom : IsElement (relationDomain h)) :
-    IsElement h := by
-  have hran := replacement (isFunction_of_isFunctionInto happ.1) hdom
-  exact subset_of_element (isElement_cartesianProduct (relationDomain h) (relationRange h) hdom hran)
-    (graph_subset_domain_cartesianProduct_range happ.1)
+    IsElement h :=
+  isElement_of_isFunctionFrom
+    ⟨graph_subset_domain_cartesianProduct_range happ.1, happ.1.2, rfl⟩ hdom
 
 /-! ### Singleton-graph helpers -/
 
@@ -633,9 +631,8 @@ private theorem isElement_approximationUnion {prec X G seg : Class}
   have hf := isFunctionFrom_relRestrict_approximationUnion hsegSub hsetlike hstrict hWF hG ih
   have hdom : IsElement (relationDomain u) :=
     subset_of_element hsegElem (relationDomain_relRestrict_approximationUnion_subset_seg ih)
-  have hran := replacement hf.2 hdom
-  exact subset_of_element (isElement_cartesianProduct (relationDomain u) (relationRange u) hdom hran)
-    (graph_subset_domain_cartesianProduct_range hf)
+  exact isElement_of_isFunctionFrom
+    ⟨graph_subset_domain_cartesianProduct_range hf, hf.2, rfl⟩ hdom
 
 private theorem seg_eq_initialSegment_subset {prec X a : Class} {seg : Class}
     (hseg : seg = initialSegment prec X a) : seg ⊆ X := by

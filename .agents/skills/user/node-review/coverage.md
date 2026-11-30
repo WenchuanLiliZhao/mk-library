@@ -15,6 +15,8 @@ The check runs in both directions, and both must pass.
 5. Lean may split a long claim into existence, uniqueness, and equation theorems; the node may state the combined claim once, provided each part is recoverable and the parts together give the whole claim.
 6. Encoding details, such as `Fin n`, `Fin.cases`, `Classical.choose`, and proof arguments, need not appear in the node. Expository sentences inside the node that make no claim are ignored. So is a lead-in of a definition that justifies the defining clause by an earlier theory-node, provided each claim in it is attributed by a `statementRef` to an earlier node. A claim in such a lead-in without a `statementRef` is a claim of the node. An existence proof that merely licenses the definition is not written in the body, as `theory-node.md` § Existence that licenses a definition states, and its absence is not a gap.
 
+7. When the node has a proof, it follows the argument of the Lean proof of the main declaration, as `.agents/rules/user/prose.md` § Statements, proofs, and formulas states: the same constructions, the intermediate claims of the helper lemmas, and an order compatible with their dependence. A proof that reaches the conclusion by another route, or that omits a construction or an intermediate claim on which the Lean proof rests, is a finding. A compressed or intuitive wording of Lean steps is not a finding, and neither is the absence of a sentence for a single tactic.
+
 When the two sides diverge, say which side is wrong and why. Do not recommend a link while coverage fails. Do not edit committed Lean to fit weak prose.
 
 ## Report

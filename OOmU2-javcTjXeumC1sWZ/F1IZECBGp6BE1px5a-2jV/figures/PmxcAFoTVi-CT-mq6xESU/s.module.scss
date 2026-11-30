@@ -1,0 +1,72 @@
+/* Gluing.
+
+   The holder carries the inks and lays the two plates in a row that wraps, so on a narrow frame the torus
+   pair stands under the polar pair. Each plate keeps the ratio of its view box. */
+
+@use "./design-config" as config;
+
+.figure {
+  @include config.inks;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--article-gap);
+}
+
+.plate {
+  display: block;
+  flex: 1 1 calc(#{config.$narrowest} * var(--scale-body));
+  max-width: calc(#{config.$widest} * var(--scale-body));
+  height: auto;
+  overflow: visible;
+}
+
+.net,
+.rim,
+.transform,
+.seam,
+.hidden,
+.collapse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.net {
+  stroke: var(--glue-net);
+}
+
+.rim {
+  stroke: var(--glue-rim);
+}
+
+.transform {
+  stroke: var(--glue-transform);
+  stroke-linecap: butt;
+}
+
+.transformHead {
+  fill: var(--glue-transform);
+}
+
+.seam {
+  stroke: var(--glue-seam);
+}
+
+.mark {
+  fill: var(--glue-seam);
+}
+
+.hidden {
+  stroke: var(--glue-derived);
+  stroke-linecap: butt;
+}
+
+.collapse {
+  stroke: var(--glue-derived);
+}
+
+.origin {
+  fill: var(--glue-derived);
+}

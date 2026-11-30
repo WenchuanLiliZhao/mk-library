@@ -54,7 +54,7 @@
       "title": "Equivalence Relations",
       "texLabel": "section: equivalence relations",
       "texLine": 512,
-      "page": "ujiIXsT5Y1fB1wXYV_ngy",
+      "page": "wi5PlrxsUzuLMtr91PY_4",
       "status": "migrated",
       "reviewed": false
     },
@@ -72,7 +72,7 @@
       "title": "Composition, images, and function values",
       "texLabel": "section: composition images and function values",
       "texLine": 632,
-      "page": "LCb401DgC7FmOXd8a--cd",
+      "page": "0P9a9pPG3WSposkdgJPwS",
       "status": "migrated",
       "reviewed": false
     },
@@ -81,7 +81,7 @@
       "title": "The Schröder--Bernstein theorem",
       "texLabel": "section: the schroder-bernstein theorem",
       "texLine": 704,
-      "page": "8D4MFEBBv7Sp7k9ieX711",
+      "page": "0P9a9pPG3WSposkdgJPwS",
       "status": "migrated",
       "reviewed": false
     },
@@ -2409,6 +2409,36 @@
       "section": "section: first order predicate languages",
       "texLine": 2754,
       "what": "The reference to the left-out remark rem: triples are left-associated is transcribed as the text Remark “triples are left-associated”, because a left-out statement, para, or upara is not a statementRef."
+    },
+    {
+      "section": "section: relations and functions",
+      "texLine": 501,
+      "what": "By decision of the human, the definition of a function and of a function from classes (statement xb7TC0zg412LM4xFAO0pa) is moved to the beginning of the page Injections, Surjections, and Bijections (0P9a9pPG3WSposkdgJPwS)."
+    },
+    {
+      "section": "section: equivalence relations",
+      "texLine": 512,
+      "what": "By decision of the human, the section is appended to Relations and Functions (wi5PlrxsUzuLMtr91PY_4) and the page ujiIXsT5Y1fB1wXYV_ngy is removed."
+    },
+    {
+      "section": "section: injections surjections and bijections",
+      "texLine": 577,
+      "what": "By decision of the human, the definition of a function and of a function from classes (statement xb7TC0zg412LM4xFAO0pa) stands at the beginning of this page, before the definition of injective, surjective, and bijective functions."
+    },
+    {
+      "section": "section: injections surjections and bijections",
+      "texLine": 577,
+      "what": "By decision of the human, the page is titled Functions. The sections Composition, images, and function values and The Schröder–Bernstein theorem are appended to it, in that order, and their pages are removed."
+    },
+    {
+      "section": "section: composition images and function values",
+      "texLine": 632,
+      "what": "By decision of the human, the section is appended to Functions (0P9a9pPG3WSposkdgJPwS), after the definition of embedding, and the page LCb401DgC7FmOXd8a--cd is removed."
+    },
+    {
+      "section": "section: the schroder-bernstein theorem",
+      "texLine": 704,
+      "what": "By decision of the human, the section is appended to Functions (0P9a9pPG3WSposkdgJPwS), after composition and function values, and the page 8D4MFEBBv7Sp7k9ieX711 is removed."
     }
   ],
   "reviews": {
@@ -3951,6 +3981,16 @@
       "statementSha256": "9062a954d85511d6ec5e059f47ec34a0482e7416a732b9caeffd2302195ab4c5",
       "modules": {
         "assets/lean/MkLib/SetTheory/Theorems/ZornsLemma.lean": "25635e8657020aed2045b5d2c9aca9d093628c67aea87ff4e7c2ee62d8fa683f"
+      }
+    },
+    "OOmU2-javcTjXeumC1sWZ/c7FnQ2wL9sP4mR8tK1aHd": {
+      "label": null,
+      "verdict": "pass",
+      "findings": [],
+      "reviewed": "2026-11-30T04:13:42Z",
+      "statementSha256": "c83393829475c3c881f3162234b4e503eedbc89ec1bff4428fc00c3c58b7aa22",
+      "modules": {
+        "assets/lean/MkLib/SetTheory/Theorems/FunctionOnSetIsElement.lean": "2018e2edc8e9a6fc6616d22f1b5faa05dc1bb99cd0851ded23f09590da732949"
       }
     }
   },

@@ -596,7 +596,7 @@
         "content": [
           {
             "type": "text",
-            "text": "By "
+            "text": "By the axiom of extensionality ("
           },
           {
             "type": "statementRef",
@@ -607,7 +607,7 @@
           },
           {
             "type": "text",
-            "text": ", "
+            "text": "), "
           },
           {
             "type": "inlineMath",
@@ -777,7 +777,7 @@
               },
               {
                 "type": "text",
-                "text": ", i.e., apply the schema of class-comprehension ("
+                "text": ", i.e., apply the axiom schema of class-comprehension ("
               },
               {
                 "type": "statementRef",
@@ -844,7 +844,17 @@
             "content": [
               {
                 "type": "text",
-                "text": "By construction, for every "
+                "text": "By the construction of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", for every class "
               },
               {
                 "type": "inlineMath",
@@ -869,19 +879,22 @@
             "content": [
               {
                 "type": "text",
-                "text": "Instantiating at "
+                "text": "For the class "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "x := R"
+                  "latex": "R"
                 }
               },
               {
                 "type": "text",
-                "text": " gives"
+                "text": " itself,"
               }
-            ]
+            ],
+            "attrs": {
+              "opens": true
+            }
           },
           {
             "type": "blockMath",
@@ -894,17 +907,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "Suppose toward a contradiction that "
+                "text": "Suppose "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement(R)"
+                  "latex": "R"
                 }
               },
               {
                 "type": "text",
-                "text": ". The right-hand side then reduces to "
+                "text": " is a set. Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R \\in R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
               },
               {
                 "type": "inlineMath",
@@ -914,27 +937,17 @@
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": ", and each of these denies the other. Hence "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "R \\in R \\iff R \\notin R"
+                  "latex": "R"
                 }
               },
               {
                 "type": "text",
-                "text": "—which is impossible, since either side of the biconditional forces the negation of the other. Hence "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\IsElement(R)"
-                }
-              },
-              {
-                "type": "text",
-                "text": " must be false. (This is exactly why the schema restricts membership in "
+                "text": " is not a set. (This is exactly why the schema restricts membership in "
               },
               {
                 "type": "inlineMath",
@@ -956,7 +969,10 @@
                 "type": "text",
                 "text": " range as a member of itself and reinstate the paradox.)"
               }
-            ]
+            ],
+            "attrs": {
+              "opens": true
+            }
           }
         ]
       },
@@ -1078,68 +1094,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "By "
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class. By the definition of the empty class ("
               },
               {
                 "type": "statementRef",
                 "attrs": {
-                  "target": "E1tuCGtBjDGq6lvpZRtpW",
-                  "form": "full"
+                  "target": "E1tuCGtBjDGq6lvpZRtpW"
                 }
               },
               {
                 "type": "text",
-                "text": ", "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x \\in \\emptyset"
-                }
-              },
-              {
-                "type": "text",
-                "text": " iff "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x \\ne x"
-                }
-              },
-              {
-                "type": "text",
-                "text": " (and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\IsElement(x)"
-                }
-              },
-              {
-                "type": "text",
-                "text": "); since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x \\ne x"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is never true, "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\emptyset"
-                }
-              },
-              {
-                "type": "text",
-                "text": " has no members. Hence for every "
+                "text": "), for every class "
               },
               {
                 "type": "inlineMath",
@@ -1149,17 +1124,97 @@
               },
               {
                 "type": "text",
-                "text": ", the implication "
+                "text": ", "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "x \\in \\emptyset \\implies x \\in X"
+                  "latex": "x"
                 }
               },
               {
                 "type": "text",
-                "text": " holds vacuously, so "
+                "text": " belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\ne x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set. The condition "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\ne x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is false, so no class belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", because no class belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
               },
               {
                 "type": "inlineMath",
@@ -1297,33 +1352,62 @@
               {
                 "type": "inlineMath",
                 "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
                   "latex": "x \\in X"
                 }
               },
               {
                 "type": "text",
-                "text": ". Membership on the left is only intended for sets, so "
+                "text": ". Then "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement(x)"
+                  "latex": "x"
                 }
               },
               {
                 "type": "text",
-                "text": ". By definition ("
+                "text": " is a set, since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By the definition of the universal class ("
               },
               {
                 "type": "statementRef",
                 "attrs": {
-                  "target": "l9IKbI1G_qv0xIpsEn4ca",
-                  "form": "number"
+                  "target": "l9IKbI1G_qv0xIpsEn4ca"
                 }
               },
               {
                 "type": "text",
-                "text": "), "
+                "text": "), a class belongs to "
               },
               {
                 "type": "inlineMath",
@@ -1333,7 +1417,7 @@
               },
               {
                 "type": "text",
-                "text": " consists of exactly the sets, so "
+                "text": " if and only if it is a set, so "
               },
               {
                 "type": "inlineMath",
@@ -2151,7 +2235,17 @@
             "content": [
               {
                 "type": "text",
-                "text": "We prove (i). For every class "
+                "text": "Consider first the complement of the union. Suppose that some class satisfies "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". For every class "
               },
               {
                 "type": "inlineMath",
@@ -2161,7 +2255,7 @@
               },
               {
                 "type": "text",
-                "text": ":"
+                "text": ","
               }
             ]
           },
@@ -2176,27 +2270,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "The fourth step’s left-to-right direction needs no hypothesis. For the converse, from "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\forall X\\,(\\phi(X) \\Rightarrow (x \\in Y \\land x \\notin E(X)))"
-                }
-              },
-              {
-                "type": "text",
-                "text": " we always recover "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\forall X\\,(\\phi(X) \\Rightarrow x \\notin E(X))"
-                }
-              },
-              {
-                "type": "text",
-                "text": "; to also recover the outer "
+                "text": "The converse of the equivalence that places "
               },
               {
                 "type": "inlineMath",
@@ -2206,36 +2280,59 @@
               },
               {
                 "type": "text",
-                "text": " we instantiate at some "
+                "text": " under the quantifier uses a class that satisfies "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "X_0"
+                  "latex": "\\phi"
                 }
               },
               {
                 "type": "text",
-                "text": " with "
+                "text": ". The hypothesis provides such a class, and at that class the quantified claim includes "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\phi(X_0)"
+                  "latex": "x \\in Y"
                 }
               },
               {
                 "type": "text",
-                "text": "—the hypothesis of (i)."
+                "text": ". The two classes therefore have the same members, and by the axiom of extensionality ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "r6EE4cfKP7k44hdw8BAdY"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") they are equal."
               }
-            ]
+            ],
+            "attrs": {
+              "opens": true
+            }
           },
           {
             "type": "paragraph",
             "content": [
               {
                 "type": "text",
-                "text": "We prove (ii). For every class "
+                "text": "Consider next the complement of the intersection. No class satisfying "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is required. For every class "
               },
               {
                 "type": "inlineMath",
@@ -2245,7 +2342,7 @@
               },
               {
                 "type": "text",
-                "text": ":"
+                "text": ","
               }
             ]
           },
@@ -2260,29 +2357,42 @@
             "content": [
               {
                 "type": "text",
-                "text": "Here no existence hypothesis is needed: since "
+                "text": "Membership of "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "x \\in Y"
+                  "latex": "x"
                 }
               },
               {
                 "type": "text",
-                "text": " does not mention "
+                "text": " in "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "X"
+                  "latex": "Y"
                 }
               },
               {
                 "type": "text",
-                "text": ", it may be freely distributed into, or factored out of, the existential quantifier."
+                "text": " does not depend on the bound class, so no witness is required. The two classes have the same members, and by the axiom of extensionality ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "r6EE4cfKP7k44hdw8BAdY"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") they are equal."
               }
-            ]
+            ],
+            "attrs": {
+              "opens": true
+            }
           }
         ]
       },
@@ -2637,6 +2747,36 @@
               {
                 "type": "inlineMath",
                 "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be classes such that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\subseteq Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
                   "latex": "S \\in \\Power{X}"
                 }
               },
@@ -2647,17 +2787,37 @@
               {
                 "type": "inlineMath",
                 "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
                   "latex": "S \\subseteq X"
                 }
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": ". Let "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement(S)"
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in S"
                 }
               },
               {
@@ -2667,17 +2827,27 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "X \\subseteq Y"
+                  "latex": "S \\subseteq X"
                 }
               },
               {
                 "type": "text",
-                "text": ", transitivity of "
+                "text": ", "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\subseteq"
+                  "latex": "z \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The hypothesis "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X \\subseteq Y"
                 }
               },
               {
@@ -2687,12 +2857,32 @@
               {
                 "type": "inlineMath",
                 "attrs": {
+                  "latex": "z \\in Y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
                   "latex": "S \\subseteq Y"
                 }
               },
               {
                 "type": "text",
-                "text": ", so "
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "S"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, "
               },
               {
                 "type": "inlineMath",
@@ -2765,87 +2955,27 @@
             "content": [
               {
                 "type": "text",
-                "text": "("
+                "text": "By the definition of the power class ("
               },
               {
-                "type": "inlineMath",
+                "type": "statementRef",
                 "attrs": {
-                  "latex": "\\Leftarrow"
+                  "target": "WTqCnw-4kpqtmeMFhAIEN"
                 }
               },
               {
                 "type": "text",
-                "text": ") If "
+                "text": "), for every class "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "X = \\Universe"
+                  "latex": "X"
                 }
               },
               {
                 "type": "text",
-                "text": ", then every "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x \\in \\Universe"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is a set with "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x \\subseteq \\Universe"
-                }
-              },
-              {
-                "type": "text",
-                "text": " (each member of "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is a set, hence lies in "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Universe"
-                }
-              },
-              {
-                "type": "text",
-                "text": "), so "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "x \\in \\Power{\\Universe}"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Conversely, if "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "S \\in \\Power{\\Universe}"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", then "
+                "text": " and every class "
               },
               {
                 "type": "inlineMath",
@@ -2855,29 +2985,47 @@
               },
               {
                 "type": "text",
-                "text": " is a set, so "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "S \\in \\Universe"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Thus "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Power{\\Universe} = \\Universe"
-                }
-              },
-              {
-                "type": "text",
-                "text": "."
+                "text": ", the membership law of the power class is"
               }
             ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "S \\in \\Power{X} \\iff (S \\subseteq X \\land \\IsElement(S))."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By the definition of the universal class ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "l9IKbI1G_qv0xIpsEn4ca"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), the membership law of the universal class is that a class belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " if and only if it is a set."
+              }
+            ],
+            "attrs": {
+              "opens": true
+            }
           },
           {
             "type": "paragraph",
@@ -2904,17 +3052,7 @@
               },
               {
                 "type": "text",
-                "text": ". First, "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "X \\subseteq \\Universe"
-                }
-              },
-              {
-                "type": "text",
-                "text": ": if "
+                "text": ". Let "
               },
               {
                 "type": "inlineMath",
@@ -2924,7 +3062,7 @@
               },
               {
                 "type": "text",
-                "text": ", then "
+                "text": ". The hypothesis gives "
               },
               {
                 "type": "inlineMath",
@@ -2934,58 +3072,7 @@
               },
               {
                 "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\IsElement(z)"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "z \\in \\Universe"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Next, "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Universe \\subseteq X"
-                }
-              },
-              {
-                "type": "text",
-                "text": " by "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\in"
-                }
-              },
-              {
-                "type": "text",
-                "text": "-induction from "
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "byK6x1tksk-RJqEctOa4I",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": ": if every member of "
+                "text": ", so the membership law of the power class yields that "
               },
               {
                 "type": "inlineMath",
@@ -2995,42 +3082,12 @@
               },
               {
                 "type": "text",
-                "text": " lies in "
+                "text": " is a set, and the membership law of the universal class yields "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "X"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\IsElement(z)"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", then "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "z \\subseteq X"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", so "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "z \\in \\Power{X} = X"
+                  "latex": "z \\in \\Universe"
                 }
               },
               {
@@ -3040,18 +3097,363 @@
               {
                 "type": "inlineMath",
                 "attrs": {
+                  "latex": "X \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a set such that every member of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u"
+                }
+              },
+              {
+                "type": "text",
+                "text": " belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The membership law of the power class gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u \\in \\Power{X}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The hypothesis "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X} = X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "u \\in X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Thus a set belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": " whenever every member of it belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The axiom of foundation ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "byK6x1tksk-RJqEctOa4I"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") states that every nonempty class has a member disjoint from it. That sentence does not state induction along membership, and the induction is not derived from it here. The inference that every set belongs to "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and with it the inclusion "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe \\subseteq X"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", is not reached from the resources in force."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "This direction therefore stops short of the identity "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
                   "latex": "X = \\Universe"
                 }
               },
               {
                 "type": "text",
-                "text": " by "
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Leftarrow"
+                }
+              },
+              {
+                "type": "text",
+                "text": ") Assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a class. If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Power{\\Universe}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the membership law of the power class gives that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, and the membership law of the universal class gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set. Whenever "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "w \\in z"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "w"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, so the membership law of the universal class gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "w \\in \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\subseteq \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and the membership law of the power class gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "z \\in \\Power{\\Universe}"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Thus "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{\\Universe}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " have the same members. By the axiom of extensionality ("
               },
               {
                 "type": "statementRef",
                 "attrs": {
-                  "target": "r6EE4cfKP7k44hdw8BAdY",
-                  "form": "full"
+                  "target": "r6EE4cfKP7k44hdw8BAdY"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{\\Universe} = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "X = \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Power{X} = X"
                 }
               },
               {

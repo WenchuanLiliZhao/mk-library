@@ -4,6 +4,421 @@
     "type": "doc",
     "content": [
       {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In his "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "La Géométrie"
+          },
+          {
+            "type": "text",
+            "text": " of 1637, Descartes introduced a method by which a problem of geometry and a problem of equations could be regarded as one and the same problem: a point of a figure is determined by lengths measured along two chosen lines, so that a curve can be written as an equation, and an equation can be drawn as a curve. The plane coordinate system later formed from an origin and two number axes, the familiar Cartesian coordinates, descends from this method. The idea not only offered a new view of equations; it also made Greek geometry depend less on ingenuity. Variants then developed, naturally enough. Polar coordinates are one of the earlier ones. Pictorially, they look as though one of the two axes of Cartesian coordinates had been “glued” into a circle, while only the positive half of the other had been kept. If both axes are “glued”, the result is a system of coordinates on the torus, in which a point of the torus corresponds to a pair of angles. Some variants are not built from “axes” of numbers at all. In functional analysis, for example, each point of an “axis” is a function, and the “axis” has no natural order. Nor is the number of dimensions any longer restricted to 2. A statistical table may also be regarded as a coordinate system, and most such tables have far more than 3 dimensions—you might walk into the real estate agency near your home and see how many columns they use to record a listing, if they are willing to show you. Some of those columns hold numbers, such as floor area and price; others hold labels, such as orientation and location, and labels can neither be compared in size nor be said to lie at a distance from one another."
+          }
+        ]
+      },
+      {
+        "type": "figure",
+        "attrs": {
+          "form": "program",
+          "src": "PmxcAFoTVi-CT-mq6xESU"
+        },
+        "content": [
+          {
+            "type": "figcaption",
+            "content": [
+              {
+                "type": "text",
+                "text": "On the left, the two vertical edges of a strip are glued and its lower edge is shrunk to a point, and the strip becomes the plane in polar coordinates. On the right, the opposite edges of a square are glued in pairs, and the square becomes a torus. Edges that carry the same heads are glued to each other, and each line of a net is drawn again where it lands."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "If, then, we are to discuss what all these “coordinate systems” have in common, we must find out what in a “coordinate system” stays unchanged. The systems differ in the values that a point of the space is assigned; polar coordinates even assign all angles to one and the same point at the origin. In every one of them, however, the values are formed by taking one element from each “axis”, and the assignment records which value came from which “axis”. What changes is the scale of the axes, their order, and their continuity; what stays unchanged is this more basic structure."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In his "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "Beiträge zur Begründung der transfiniten Mengenlehre"
+          },
+          {
+            "type": "text",
+            "text": " of 1895, Cantor wished to multiply the sizes of sets, infinite sets included. For finite sets the product already counts pairs. Let "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "a"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "b"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "c"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "d"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "e"
+            }
+          },
+          {
+            "type": "text",
+            "text": " be distinct sets. Pairing each member of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{a, b, c}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " with each member of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{d, e}"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", and writing "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Tuple{x, y}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " for the pair whose first entry is "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and whose second entry is "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", gives the pairs,"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\begin{array}{cc} \n\\Tuple{a, d}, & \\Tuple{a, e}, \\\\\n\\Tuple{b, d}, & \\Tuple{b, e}, \\\\\n\\Tuple{c, d}, & \\Tuple{c, e}, \n\\end{array}"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "arranged in three rows of two, six in all. Cantor therefore “bound” each element of one set to each element of another, gathered all such bindings into a new set, and took the size of that set as the product. What concerned him was this size, not coordinate systems. The construction nonetheless answers the question above: it applies to any two sets, and it does not depend on whether those sets are lines, whether they are ordered, or whether they carry a unit."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "In his "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "Grundzüge der Mengenlehre"
+          },
+          {
+            "type": "text",
+            "text": " of 1914, Hausdorff wrote such a binding as an ordered pair and defined the product of two sets as the set of all ordered pairs, and he did so before treating ordered sets and metric spaces—in other words, order and distance are structures added to the product afterwards, so they are not written in the definition. He also used such products to define functions: a function is a certain collection of ordered pairs in a product."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "We first consider the case of two “axes”; further “axes” can be added one at a time. For classes "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", take a first element from "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and a second from "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", and collect all ordered pairs so formed into one class,"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\Class{\\Tuple{x, y} : x \\in X \\land y \\in Y}."
+        }
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "opens": true
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "This class is to be the Cartesian product "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", but it can be defined only once "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Tuple{x, y}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " has been given a meaning. So far that symbol has only been a way of reading: the pair whose first entry is "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and whose second entry is "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". A first course of analysis is content with this reading. There the plane is the set of pairs "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Tuple{x, y}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " of real numbers, and a pair is handled as a single point: it has two coordinates, and no one asks what its members are. Morse–Kelley set theory has no room for such an object. Every object of the theory is a class, and a class that belongs to some class is by definition a set. A pair that is to be a member of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is therefore a set, and like every class it is determined by its members alone, by the axiom of extensionality ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "r6EE4cfKP7k44hdw8BAdY",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": "). The pair has to be built from classes, in such a way that the order of its two entries can be read off its members."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "A class has members but no order among them. The unordered pair "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{x, y}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " has exactly "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " as its members when both are sets, and it has the same members as "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{y, x}"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". It is the material from which the ordered pair is built."
+          }
+        ]
+      },
+      {
         "type": "statement",
         "attrs": {
           "comments": [
@@ -80,6 +495,107 @@
         ]
       },
       {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "The axiom schema of class-comprehension ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "RdYkk6KGYNgYBEl6KlcPc",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ") gives the class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{x, y}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " for any classes "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", but it does not make that class a set. The ordered pair is to be a member of "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", and its parts are to be members of the ordered pair, so each of them must be a set. The axiom of pairing ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "p-1guJW9nfu6_rfCliCO2",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ") provides the first step: if "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " are sets, then so is "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{x, y}"
+            }
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
         "type": "statement",
         "attrs": {
           "comments": [
@@ -145,6 +661,189 @@
             "attrs": {
               "latex": "\\IsElement(x) \\land \\IsElement(y) \\implies \\forall X\\,\\Bigl(\\forall w\\,\\bigl(w \\in X \\iff w \\in \\Class{x,y}\\bigr) \\implies \\IsElement(X)\\Bigr)."
             }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "With unordered pairs at hand, an ordered pair can be built as a set whose members tell its entries apart. Several such definitions were proposed within a few years of one another. Wiener, in 1914, took"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\Class{\\Class{\\Class{x}, \\emptyset}, \\Class{\\Class{y}}}."
+        }
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "opens": true
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Hausdorff, in the same year, took "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{\\Class{x, 1}, \\Class{y, 2}}"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", where "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "1"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "2"
+            }
+          },
+          {
+            "type": "text",
+            "text": " are two distinct objects different from "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". Taking "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\emptyset"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{\\emptyset}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " for them gives"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\Class{\\Class{x, \\emptyset}, \\Class{y, \\Class{\\emptyset}}},"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "which still tells the entries apart when "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " or "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is one of these two sets. Kuratowski, in 1921, took "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{\\Class{x}, \\Class{x, y}}"
+            }
+          },
+          {
+            "type": "text",
+            "text": ": the first entry is the one that lies in both members, and the second is whatever else "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Class{x, y}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " contains, or "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x"
+            }
+          },
+          {
+            "type": "text",
+            "text": " again when "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "x = y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". This book adopts Kuratowski’s definition, which is now the standard one and is built from the two entries and unordered pairs alone. Any of the three would serve, because a definition of the ordered pair is judged by one property only: two pairs are identical exactly when their first entries are identical and their second entries are identical. For Kuratowski’s definition this property is "
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "gHorWmKjASAXHQqQtCnIR",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ". What else the pair contains as a set is an artifact of the chosen definition, and nothing later depends on it."
           }
         ]
       },
@@ -301,7 +1000,7 @@
             "content": [
               {
                 "type": "text",
-                "text": "By "
+                "text": "The axiom of pairing ("
               },
               {
                 "type": "statementRef",
@@ -312,12 +1011,12 @@
               },
               {
                 "type": "text",
-                "text": ", we have "
+                "text": ") gives that "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement(\\Class{x,y})"
+                  "latex": "\\Class{x,y}"
                 }
               },
               {
@@ -332,17 +1031,7 @@
               },
               {
                 "type": "text",
-                "text": ", we likewise have "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\IsElement(\\Class{x})"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Pairing applied to "
+                "text": ", the same axiom gives that "
               },
               {
                 "type": "inlineMath",
@@ -352,27 +1041,27 @@
               },
               {
                 "type": "text",
-                "text": " and "
+                "text": " is a set, and therefore that "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Class{x,y}"
+                  "latex": "\\Class{\\Class{x}, \\Class{x,y}}"
                 }
               },
               {
                 "type": "text",
-                "text": " then yields "
+                "text": " is a set. Hence "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement( \\Class{ \\Class{x}, \\Class{x,y} } )"
+                  "latex": "\\Tuple{x,y}"
                 }
               },
               {
                 "type": "text",
-                "text": ", using"
+                "text": " is a set, by"
               }
             ]
           },
@@ -401,6 +1090,57 @@
                 "text": "."
               }
             ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "This lemma is the first place where the axiom of pairing ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "p-1guJW9nfu6_rfCliCO2",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ") does its work on this page. The axiom schema of class-comprehension ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "RdYkk6KGYNgYBEl6KlcPc",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ") would form the class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Tuple{x, y}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " without it, but nothing would show that this class is a set, and then nothing would show that "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " has any member at all."
           }
         ]
       },
@@ -1226,7 +1966,7 @@
               },
               {
                 "type": "text",
-                "text": " and by "
+                "text": " and by the axiom schema of class-comprehension ("
               },
               {
                 "type": "statementRef",
@@ -1237,7 +1977,7 @@
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": "), "
               },
               {
                 "type": "inlineMath",
@@ -1391,61 +2131,11 @@
         ]
       },
       {
-        "type": "statement",
-        "attrs": {
-          "comments": [
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/Union.lean"
-          ],
-          "kind": "axiom",
-          "id": "GCL9SiHOKHkl63ir-roDm",
-          "aliases": [
-            "union"
-          ]
-        },
+        "type": "paragraph",
         "content": [
           {
-            "type": "statementName",
-            "content": [
-              {
-                "type": "text",
-                "text": "Union"
-              }
-            ]
-          },
-          {
-            "type": "paragraph",
-            "content": [
-              {
-                "type": "text",
-                "text": "If "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\mathcal{A}"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is a set, then every class with the same members as "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\bigcup \\mathcal{A}"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is itself a set. In symbols,"
-              }
-            ]
-          },
-          {
-            "type": "blockMath",
-            "attrs": {
-              "latex": "\\IsElement(\\mathcal{A}) \\implies \\forall U\\,\\Bigl(\\forall w\\,\\bigl(w \\in U \\iff w \\in \\textstyle\\bigcup \\mathcal{A}\\bigr) \\implies \\IsElement(U)\\Bigr)."
-            }
+            "type": "text",
+            "text": "An ordered pair of sets is now a set, and its entries are recovered from its members. The class displayed at the beginning of this page can therefore be defined."
           }
         ]
       },
@@ -1521,6 +2211,197 @@
             "type": "blockMath",
             "attrs": {
               "latex": "X \\times Y := \\Class{\\Tuple{x,y} : x \\in X \\land y \\in Y}."
+            }
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "With the product defined, Cantor’s purpose can be taken up again. He took the size of the set of all bindings as the product of two sizes, and this tacitly assumes that the bindings form a set. Cantor came to see that such an assumption is not idle. In a letter to Dedekind of 1899 he observed that certain totalities, the totality of everything thinkable among them, cannot be gathered into a single thing without contradiction, and only the totalities that can be so gathered, which are the sets, were to have a size. Morse–Kelley set theory draws a similar line: a set is a member of some class, while a class that is not a set is a member of none. It is convenient to think of the sets as those classes small enough to have a size. For any classes "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", the product "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " exists as a class; when "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " are sets, it remains to show that "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is small enough, that is, that it is a set. The proof finds a set built from "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " that contains "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": ", and building that set requires, besides the axioms of pairing ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "p-1guJW9nfu6_rfCliCO2",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ") and of power set ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "PrXrQ9g_fJjG35EFTiO2M",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": "), the axiom of union ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "GCL9SiHOKHkl63ir-roDm",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ")."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Axioms/Union.lean"
+          ],
+          "kind": "axiom",
+          "id": "GCL9SiHOKHkl63ir-roDm",
+          "aliases": [
+            "union"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Union"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "If "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\mathcal{A}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set, then every class with the same members as "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\bigcup \\mathcal{A}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is itself a set. In symbols,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\IsElement(\\mathcal{A}) \\implies \\forall U\\,\\Bigl(\\forall w\\,\\bigl(w \\in U \\iff w \\in \\textstyle\\bigcup \\mathcal{A}\\bigr) \\implies \\IsElement(U)\\Bigr)."
             }
           }
         ]
@@ -1607,27 +2488,7 @@
               },
               {
                 "type": "text",
-                "text": "), instantiated at the sets "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "X"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "Y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and at the class "
+                "text": ") gives that "
               },
               {
                 "type": "inlineMath",
@@ -1637,17 +2498,7 @@
               },
               {
                 "type": "text",
-                "text": ", gives "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\IsElement(\\Class{X,Y})"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Since "
+                "text": " is a set. Since "
               },
               {
                 "type": "inlineMath",
@@ -1718,47 +2569,27 @@
               },
               {
                 "type": "text",
-                "text": "), instantiated at "
+                "text": ") gives that "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\mathcal{A} := \\Class{X,Y}"
+                  "latex": "\\bigcup \\Class{X,Y}"
                 }
               },
               {
                 "type": "text",
-                "text": " and at "
+                "text": " is a set, that is, that "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "U := \\bigcup \\Class{X,Y}"
+                  "latex": "X \\cup Y"
                 }
               },
               {
                 "type": "text",
-                "text": ", gives "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\IsElement(\\bigcup \\Class{X,Y})"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", that is, "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\IsElement(X \\cup Y)"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Applying the axiom of power set ("
+                "text": " is a set. Applying the axiom of power set ("
               },
               {
                 "type": "statementRef",
@@ -1769,17 +2600,17 @@
               },
               {
                 "type": "text",
-                "text": ") twice gives "
+                "text": ") twice gives that "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement(\\Power{\\Power{X \\cup Y}})"
+                  "latex": "\\Power{\\Power{X \\cup Y}}"
                 }
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is a set."
               }
             ]
           },
@@ -1868,18 +2699,7 @@
               },
               {
                 "type": "text",
-                "text": " ("
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "TcfTr_mHzRtbcgSCUOBIF",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": "). Each is a subclass of "
+                "text": ". Each is a subclass of "
               },
               {
                 "type": "inlineMath",
@@ -2060,17 +2880,17 @@
               },
               {
                 "type": "text",
-                "text": ") gives "
+                "text": ") gives that "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement(X \\times Y)"
+                  "latex": "X \\times Y"
                 }
               },
               {
                 "type": "text",
-                "text": "."
+                "text": " is a set."
               }
             ]
           }
