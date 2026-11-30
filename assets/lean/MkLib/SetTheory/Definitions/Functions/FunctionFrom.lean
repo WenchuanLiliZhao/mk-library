@@ -19,7 +19,7 @@ def IsFunctionInto (f X Y : Class) : Prop :=
   `f` is a function from `X` to `Y` iff `f` is a relation from `X` to `Y`,
   `f` is a function, and `dom(f) = X`.
 
-  Matches clause (ii) of Definition ``function and function from classes'' in
+  Matches the condition that `f` is a function from `X` to `Y` in
   `the theory-node`. The second field remains `IsFunction`, so existing
   `hf.1` / `hf.2` projections stay a relation and a function.
 -/

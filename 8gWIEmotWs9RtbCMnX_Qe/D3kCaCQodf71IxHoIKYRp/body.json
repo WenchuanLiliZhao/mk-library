@@ -95,7 +95,7 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "Extensionality and Class-Comprehension"
+                        "text": "Classes"
                       }
                     ]
                   }
@@ -150,7 +150,7 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "👀"
+                        "text": "✅"
                       }
                     ]
                   }
@@ -335,7 +335,13 @@
                 "type": "tableCell",
                 "content": [
                   {
-                    "type": "paragraph"
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "but need proof outline and motivation"
+                      }
+                    ]
                   }
                 ]
               }
@@ -387,7 +393,7 @@
                     "content": [
                       {
                         "type": "text",
-                        "text": "Power classes"
+                        "text": "Limitation of size"
                       }
                     ]
                   }

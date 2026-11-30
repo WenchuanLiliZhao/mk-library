@@ -7,14 +7,12 @@
         "type": "statement",
         "attrs": {
           "comments": [
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationCompose.lean",
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationImage.lean"
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationCompose.lean"
           ],
           "kind": "definition",
           "id": "0aw4bqwQ9JJ3j2IQ6SAzN",
           "aliases": [
-            "relation composition",
-            "relation image"
+            "relation composition"
           ]
         },
         "content": [
@@ -36,7 +34,7 @@
               },
               {
                 "type": "text",
-                "text": ", "
+                "text": " and "
               },
               {
                 "type": "inlineMath",
@@ -46,125 +44,38 @@
               },
               {
                 "type": "text",
-                "text": ", and "
+                "text": ", the "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "composition"
+              },
+              {
+                "type": "text",
+                "text": " "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "A"
+                  "latex": "g \\circ f"
                 }
               },
               {
                 "type": "text",
-                "text": ":"
+                "text": " is the class"
               }
             ]
           },
           {
-            "type": "orderedList",
+            "type": "blockMath",
             "attrs": {
-              "start": 1,
-              "type": null,
-              "label": "(i)"
-            },
-            "content": [
-              {
-                "type": "listItem",
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "the "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "italic"
-                          }
-                        ],
-                        "text": "composition"
-                      },
-                      {
-                        "type": "text",
-                        "text": " "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "g \\circ f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " is the class"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "blockMath",
-                    "attrs": {
-                      "latex": "g \\circ f := \\Class{\\Tuple{x,z} : \\exists y\\,(\\Tuple{x,y} \\in f \\land \\Tuple{y,z} \\in g)};"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "listItem",
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "the "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "italic"
-                          }
-                        ],
-                        "text": "image"
-                      },
-                      {
-                        "type": "text",
-                        "text": " of "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "A"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " under "
-                      },
-                      {
-                        "type": "inlineMath",
-                        "attrs": {
-                          "latex": "f"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": " is the class"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "blockMath",
-                    "attrs": {
-                      "latex": "f[A] := \\Class{y : \\exists x\\,(x \\in A \\land \\Tuple{x,y} \\in f)}."
-                    }
-                  }
-                ]
-              }
-            ]
+              "latex": "g \\circ f := \\Class{\\Tuple{x,z} : \\exists y\\,(\\Tuple{x,y} \\in f \\land \\Tuple{y,z} \\in g)}."
+            }
           }
         ]
       },
@@ -274,6 +185,66 @@
               {
                 "type": "text",
                 "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Running text sometimes calls the value "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " the image of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x"
+                }
+              },
+              {
+                "type": "text",
+                "text": " under "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The image of a class under a relation is the class of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Vt3pN8wKqL2mR6sY0aHcE",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The value "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "f(x)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and that image are different objects."
               }
             ]
           }

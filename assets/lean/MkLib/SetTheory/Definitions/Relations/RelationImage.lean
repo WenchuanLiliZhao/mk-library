@@ -1,5 +1,8 @@
 /-
-  mklib:link node=OOmU2-javcTjXeumC1sWZ/0aw4bqwQ9JJ3j2IQ6SAzN
+  mklib:link node=OOmU2-javcTjXeumC1sWZ/Vt3pN8wKqL2mR6sY0aHcE
+
+  The preimage of a class under a relation is the image of that class under the
+  inverse relation. The prose names that class; this module does not declare it.
 -/
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
@@ -18,9 +21,10 @@ theorem relationImageFormulaFor_iff (f A y : Class) :
   simp [relationImageFormulaFor]
 
 /--
-  Image: comprehension for $\psi(y) := \exists x\,(x \in A \land \tuple{x,y} \in f)$.
+  Image: comprehension for $\psi(y) := \exists x\,(x \in A \land \tuple{x,y} \in R)$.
 
-  Matches $f[A] := \class{y : \exists x\,(x \in A \land \tuple{x,y} \in f)}$ in `the theory-node`.
+  Matches $R[A] := \class{y : \exists x\,(x \in A \land \tuple{x,y} \in R)}$ in `the theory-node`.
+  The parameter is named `f` in this module.
 -/
 noncomputable def relationImage (f A : Class) : Class :=
   Classical.choose

@@ -12,7 +12,7 @@ namespace MkLib
   `f` is a bijection from `X` to `Y` iff `f` is a function from `X` to `Y`,
   `f` is injective, and `f` is surjective onto `Y`.
 
-  Matches clause (iii) of Definition ``injective, surjective, and bijective functions''
+  Matches the condition that `f` is bijective from `X` to `Y`
   in `the theory-node`.
 -/
 def IsBijectiveFrom (f X Y : Class) : Prop :=

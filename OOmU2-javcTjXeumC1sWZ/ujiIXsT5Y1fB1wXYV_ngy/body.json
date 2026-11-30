@@ -56,6 +56,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -75,12 +80,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "reflexive on ",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "reflexive on "
                       },
                       {
                         "type": "inlineMath",
@@ -120,12 +125,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "symmetric",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "symmetric"
                       },
                       {
                         "type": "text",
@@ -159,12 +164,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "transitive",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "transitive"
                       },
                       {
                         "type": "text",
@@ -198,12 +203,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "equivalence relation on ",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "equivalence relation on "
                       },
                       {
                         "type": "inlineMath",
@@ -254,16 +259,13 @@
                       },
                       {
                         "type": "text",
-                        "text": ", symmetric, and transitive (clauses (i)–(iii))."
+                        "text": ", symmetric, and transitive."
                       }
                     ]
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           }
         ]
       },
@@ -312,12 +314,12 @@
               },
               {
                 "type": "text",
-                "text": "equivalence class of ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "equivalence class of "
               },
               {
                 "type": "inlineMath",
@@ -327,12 +329,12 @@
               },
               {
                 "type": "text",
-                "text": " under ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": " under "
               },
               {
                 "type": "inlineMath",
@@ -403,6 +405,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -468,10 +475,7 @@
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           }
         ]
       },
@@ -530,7 +534,7 @@
               },
               {
                 "type": "text",
-                "text": ", clause (i)) gives "
+                "text": ") gives "
               },
               {
                 "type": "inlineMath",

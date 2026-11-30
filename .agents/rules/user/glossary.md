@@ -38,6 +38,14 @@ A workspace module is one of the three Lean modules that hold the primitives of 
 
 An element of a class is a member of that class. The word is not a bare predicate for \(\IsElement(x)\); that use belongs to set. The phrase is fixed in `.agents/rules/user/prose.md`.
 
+### image
+
+The image of a class \(A\) under a class \(R\) is the class \(R[A] := \{y : \exists x\,(x \in A \land \langle x, y \rangle \in R)\}\). Defined by `OOmU2-javcTjXeumC1sWZ/Vt3pN8wKqL2mR6sY0aHcE`. It is not the value of a function at a set.
+
+### preimage
+
+The preimage of a class \(A\) under a class \(R\) is the image of \(A\) under the inverse relation, the class \(R^{-1}[A]\). Defined by `OOmU2-javcTjXeumC1sWZ/Vt3pN8wKqL2mR6sY0aHcE`. It is a name for that image, and it has no separate Lean declaration.
+
 ### set
 
 A set is a class that is an element of some class; \(\IsElement(x)\) abbreviates \(\exists Y\,(x \in Y)\). Defined in the workspace module `assets/lean/MkLib/IsElement.lean`, not in a theory-node; macro `\IsElement`. Running text calls such a class a set.
@@ -45,3 +53,7 @@ A set is a class that is an element of some class; \(\IsElement(x)\) abbreviates
 ### universal class
 
 The universal class is the class of all elements, \(\mathscr{U} := \{x : \mathfrak{M}(x)\}\). Defined by `OOmU2-javcTjXeumC1sWZ/l9IKbI1G_qv0xIpsEn4ca`; macro `\Universe`. It is not the domain of discourse, which is not an object of MK.
+
+### value
+
+The value of a function \(f\) at a set \(x\) in the domain of \(f\) is the unique class \(y\) such that \(\langle x, y \rangle \in f\), written \(f(x)\). Defined by `OOmU2-javcTjXeumC1sWZ/MNE4cr6fJuhC6PZCXqEXd`. Running text sometimes calls this value the image of \(x\) under \(f\); that name and the image of a class are different objects.

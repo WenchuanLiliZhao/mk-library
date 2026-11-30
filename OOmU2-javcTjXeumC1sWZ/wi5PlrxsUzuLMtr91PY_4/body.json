@@ -363,6 +363,201 @@
         "type": "statement",
         "attrs": {
           "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Relations/RelationImage.lean"
+          ],
+          "kind": "definition",
+          "id": "Vt3pN8wKqL2mR6sY0aHcE",
+          "aliases": [
+            "relation image",
+            "relation preimage"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For classes "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "R"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "A"
+                }
+              },
+              {
+                "type": "text",
+                "text": ":"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "the "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "image"
+                      },
+                      {
+                        "type": "text",
+                        "text": " of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "A"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " under "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is the class"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "R[A] := \\Class{y : \\exists x\\,(x \\in A \\land \\Tuple{x,y} \\in R)};"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "the "
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "italic"
+                          }
+                        ],
+                        "text": "preimage"
+                      },
+                      {
+                        "type": "text",
+                        "text": " of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "A"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " under "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " is the image of "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "A"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " under the inverse relation "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "R^{-1}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " ("
+                      },
+                      {
+                        "type": "statementRef",
+                        "attrs": {
+                          "target": "SJHChPYHrrRlpOnTdGDyg",
+                          "form": "full"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "), that is, the class"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "R^{-1}[A]."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
             "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/Function.lean",
             "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean"
           ],

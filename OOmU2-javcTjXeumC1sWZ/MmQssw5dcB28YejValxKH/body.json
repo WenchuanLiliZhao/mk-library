@@ -58,12 +58,12 @@
               },
               {
                 "type": "text",
-                "text": "preorder",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "preorder"
               },
               {
                 "type": "text",
@@ -71,12 +71,12 @@
               },
               {
                 "type": "text",
-                "text": "quasi-order",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "quasi-order"
               },
               {
                 "type": "text",
@@ -127,6 +127,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -152,18 +157,7 @@
                       },
                       {
                         "type": "text",
-                        "text": " ("
-                      },
-                      {
-                        "type": "statementRef",
-                        "attrs": {
-                          "target": "bdKnvkf1u-3JXsSYUC7Cr",
-                          "form": "full"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": ", clause (i)):"
+                        "text": ":"
                       }
                     ]
                   },
@@ -189,18 +183,7 @@
                       },
                       {
                         "type": "text",
-                        "text": " is transitive ("
-                      },
-                      {
-                        "type": "statementRef",
-                        "attrs": {
-                          "target": "bdKnvkf1u-3JXsSYUC7Cr",
-                          "form": "full"
-                        }
-                      },
-                      {
-                        "type": "text",
-                        "text": ", clause (iii)):"
+                        "text": " is transitive:"
                       }
                     ]
                   },
@@ -212,10 +195,30 @@
                   }
                 ]
               }
-            ],
+            ]
+          },
+          {
+            "type": "paragraph",
             "attrs": {
-              "label": "(i)"
-            }
+              "continues": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "bdKnvkf1u-3JXsSYUC7Cr",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ")."
+              }
+            ]
           }
         ]
       },
@@ -270,6 +273,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -289,12 +297,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "antisymmetric",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "antisymmetric"
                       },
                       {
                         "type": "text",
@@ -328,12 +336,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "asymmetric",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "asymmetric"
                       },
                       {
                         "type": "text",
@@ -367,12 +375,12 @@
                       },
                       {
                         "type": "text",
-                        "text": "antireflexive on ",
                         "marks": [
                           {
                             "type": "italic"
                           }
-                        ]
+                        ],
+                        "text": "antireflexive on "
                       },
                       {
                         "type": "inlineMath",
@@ -394,10 +402,7 @@
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           }
         ]
       },
@@ -456,12 +461,12 @@
               },
               {
                 "type": "text",
-                "text": "strict ordering",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "strict ordering"
               },
               {
                 "type": "text",
@@ -516,7 +521,7 @@
               },
               {
                 "type": "text",
-                "text": ", clause (ii)) and transitive ("
+                "text": ") and transitive ("
               },
               {
                 "type": "statementRef",
@@ -527,7 +532,7 @@
               },
               {
                 "type": "text",
-                "text": ", clause (iii))."
+                "text": ")."
               }
             ]
           }
@@ -635,7 +640,7 @@
               },
               {
                 "type": "text",
-                "text": ", clause (iii)) and transitive."
+                "text": ") and transitive."
               }
             ]
           }
@@ -945,12 +950,12 @@
               },
               {
                 "type": "text",
-                "text": "ordering",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "ordering"
               },
               {
                 "type": "text",
@@ -990,6 +995,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -1066,16 +1076,13 @@
                       },
                       {
                         "type": "text",
-                        "text": ", clause (i))."
+                        "text": ")."
                       }
                     ]
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           }
         ]
       },
@@ -1164,12 +1171,12 @@
               },
               {
                 "type": "text",
-                "text": "ordering induced by ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "ordering induced by "
               },
               {
                 "type": "inlineMath",
@@ -1258,6 +1265,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -1365,10 +1377,7 @@
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           }
         ]
       },
@@ -1476,12 +1485,12 @@
               },
               {
                 "type": "text",
-                "text": " is antireflexive on ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": " is antireflexive on "
               },
               {
                 "type": "inlineMath",
@@ -1491,12 +1500,12 @@
               },
               {
                 "type": "text",
-                "text": ".",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "."
               },
               {
                 "type": "text",
@@ -1545,12 +1554,12 @@
               },
               {
                 "type": "text",
-                "text": " is transitive.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": " is transitive."
               },
               {
                 "type": "text",
@@ -1789,12 +1798,12 @@
               },
               {
                 "type": "text",
-                "text": " is induced by ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": " is induced by "
               },
               {
                 "type": "inlineMath",
@@ -1804,12 +1813,12 @@
               },
               {
                 "type": "text",
-                "text": ".",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "."
               },
               {
                 "type": "text",
@@ -2001,12 +2010,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Reflexivity.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Reflexivity."
               },
               {
                 "type": "text",
@@ -2049,12 +2058,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Transitivity.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Transitivity."
               },
               {
                 "type": "text",
@@ -2293,12 +2302,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Antisymmetry.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Antisymmetry."
               },
               {
                 "type": "text",
@@ -2726,18 +2735,7 @@
               },
               {
                 "type": "text",
-                "text": " ("
-              },
-              {
-                "type": "statementRef",
-                "attrs": {
-                  "target": "bdKnvkf1u-3JXsSYUC7Cr",
-                  "form": "full"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", clause (iv)) iff "
+                "text": " iff "
               },
               {
                 "type": "inlineMath",
@@ -2757,7 +2755,19 @@
               },
               {
                 "type": "text",
-                "text": " that is symmetric ("
+                "text": " that is symmetric."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "continues": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "("
               },
               {
                 "type": "statementRef",
@@ -2768,7 +2778,7 @@
               },
               {
                 "type": "text",
-                "text": ", clause (ii))."
+                "text": ")."
               }
             ]
           }
@@ -3040,12 +3050,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Existence.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Existence."
               },
               {
                 "type": "text",
@@ -3079,12 +3089,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Uniqueness.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Uniqueness."
               },
               {
                 "type": "text",
@@ -3338,12 +3348,12 @@
               },
               {
                 "type": "text",
-                "text": "total ordering",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "total ordering"
               },
               {
                 "type": "text",
@@ -3406,12 +3416,12 @@
               },
               {
                 "type": "text",
-                "text": "totally ordered set",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "totally ordered set"
               },
               {
                 "type": "text",
@@ -3458,12 +3468,12 @@
               },
               {
                 "type": "text",
-                "text": "strict total ordering",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "strict total ordering"
               },
               {
                 "type": "text",
@@ -3574,12 +3584,12 @@
               },
               {
                 "type": "text",
-                "text": "well-founded by ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "well-founded by "
               },
               {
                 "type": "inlineMath",
@@ -3706,12 +3716,12 @@
               },
               {
                 "type": "text",
-                "text": "well-ordering",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "well-ordering"
               },
               {
                 "type": "text",
@@ -3851,12 +3861,12 @@
               },
               {
                 "type": "text",
-                "text": "well-ordered set",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "well-ordered set"
               },
               {
                 "type": "text",
@@ -3931,12 +3941,12 @@
               },
               {
                 "type": "text",
-                "text": "minima",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "minima"
               },
               {
                 "type": "text",
@@ -4316,12 +4326,12 @@
               },
               {
                 "type": "text",
-                "text": "initial segment determined by ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "initial segment determined by "
               },
               {
                 "type": "inlineMath",
@@ -4380,12 +4390,12 @@
               },
               {
                 "type": "text",
-                "text": "proper initial segment",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "proper initial segment"
               },
               {
                 "type": "text",
@@ -4540,12 +4550,12 @@
               },
               {
                 "type": "text",
-                "text": "order isomorphism",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "order isomorphism"
               },
               {
                 "type": "text",
@@ -4590,7 +4600,7 @@
               },
               {
                 "type": "text",
-                "text": ", clause (iii)) such that, for all "
+                "text": ") such that, for all "
               },
               {
                 "type": "inlineMath",
@@ -4704,12 +4714,12 @@
               },
               {
                 "type": "text",
-                "text": "order isomorphic",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "order isomorphic"
               },
               {
                 "type": "text",
@@ -4836,6 +4846,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -4959,10 +4974,7 @@
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           }
         ]
       },
@@ -5375,12 +5387,12 @@
               },
               {
                 "type": "text",
-                "text": "restriction",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "restriction"
               },
               {
                 "type": "text",
@@ -5664,12 +5676,12 @@
               },
               {
                 "type": "text",
-                "text": " is a bijection from ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": " is a bijection from "
               },
               {
                 "type": "inlineMath",
@@ -5679,12 +5691,12 @@
               },
               {
                 "type": "text",
-                "text": " to ",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": " to "
               },
               {
                 "type": "inlineMath",
@@ -5694,12 +5706,12 @@
               },
               {
                 "type": "text",
-                "text": ".",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "."
               },
               {
                 "type": "text",
@@ -5868,12 +5880,12 @@
               },
               {
                 "type": "text",
-                "text": ".",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "."
               },
               {
                 "type": "text",
@@ -5986,12 +5998,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Order preservation.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Order preservation."
               },
               {
                 "type": "text",
