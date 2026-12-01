@@ -2220,7 +2220,87 @@
         "content": [
           {
             "type": "text",
-            "text": "With the product defined, Cantor’s purpose can be taken up again. He took the size of the set of all bindings as the product of two sizes, and this tacitly assumes that the bindings form a set. Cantor came to see that such an assumption is not idle. In a letter to Dedekind of 1899 he observed that certain totalities, the totality of everything thinkable among them, cannot be gathered into a single thing without contradiction, and only the totalities that can be so gathered, which are the sets, were to have a size. Morse–Kelley set theory draws a similar line: a set is a member of some class, while a class that is not a set is a member of none. It is convenient to think of the sets as those classes small enough to have a size. For any classes "
+            "text": "Size has been one of the central concerns of set theory since Cantor. It is an intuitive way of telling sets from proper classes: a proper class is a collection too large to be a set."
+          },
+          {
+            "type": "footnote",
+            "attrs": {
+              "text": "Von Neumann made this intuition an axiom in 1925. In this book it is the axiom of limitation of size: a class is not a set exactly when the universal class can be embedded in it."
+            }
+          },
+          {
+            "type": "text",
+            "text": " The class "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "R"
+            }
+          },
+          {
+            "type": "text",
+            "text": " of Russell’s paradox ("
+          },
+          {
+            "type": "statementRef",
+            "attrs": {
+              "target": "B8x8pQw9WOprnXZtgWo2I",
+              "form": "full"
+            }
+          },
+          {
+            "type": "text",
+            "text": ") shows how large such a class can be, and what contradiction arises if we regard such an object as a set."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Cantor introduced the product in order to multiply sizes of sets. In his view, every set has a definite size, its cardinality, and conversely the sets are exactly the collections that have one."
+          },
+          {
+            "type": "footnote",
+            "attrs": {
+              "text": "In letters to Dedekind of 1899, Cantor called a collection whose elements cannot all be taken together as one thing without contradiction an “inconsistent multiplicity”, and he held that every consistent multiplicity, that is, every set, has a cardinal number."
+            }
+          },
+          {
+            "type": "text",
+            "text": " Intuitively, the cardinality of a set tells how many elements it has. If "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " has two elements and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " has three, then "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " has six. Infinite sets behave otherwise. If "
           },
           {
             "type": "inlineMath",
@@ -2240,7 +2320,7 @@
           },
           {
             "type": "text",
-            "text": ", the product "
+            "text": " are both countable, then "
           },
           {
             "type": "inlineMath",
@@ -2250,7 +2330,17 @@
           },
           {
             "type": "text",
-            "text": " exists as a class; when "
+            "text": " is again countable, and Cantor found even that a square has exactly as many points as one of its sides."
+          },
+          {
+            "type": "footnote",
+            "attrs": {
+              "text": "Cantor proved this in 1877 and wrote to Dedekind, “Je le vois, mais je ne le crois pas” (I see it, but I do not believe it). The proof appeared in 1878."
+            }
+          },
+          {
+            "type": "text",
+            "text": " A product of infinite sets may thus be no larger than its larger factor. Whatever the sizes of "
           },
           {
             "type": "inlineMath",
@@ -2270,7 +2360,7 @@
           },
           {
             "type": "text",
-            "text": " are sets, it remains to show that "
+            "text": ", we should at least require that "
           },
           {
             "type": "inlineMath",
@@ -2280,37 +2370,16 @@
           },
           {
             "type": "text",
-            "text": " is small enough, that is, that it is a set. The proof finds a set built from "
-          },
-          {
-            "type": "inlineMath",
-            "attrs": {
-              "latex": "X"
-            }
-          },
-          {
-            "type": "text",
-            "text": " and "
-          },
-          {
-            "type": "inlineMath",
-            "attrs": {
-              "latex": "Y"
-            }
-          },
+            "text": " not be too large to be a set, that is, that it still have a cardinality."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
           {
             "type": "text",
-            "text": " that contains "
-          },
-          {
-            "type": "inlineMath",
-            "attrs": {
-              "latex": "X \\times Y"
-            }
-          },
-          {
-            "type": "text",
-            "text": ", and building that set requires, besides the axioms of pairing ("
+            "text": "Morse–Kelley set theory, like most standard axiomatizations, meets this requirement. From the axiom of pairing ("
           },
           {
             "type": "statementRef",
@@ -2321,7 +2390,7 @@
           },
           {
             "type": "text",
-            "text": ") and of power set ("
+            "text": "), the axiom of power set ("
           },
           {
             "type": "statementRef",
@@ -2332,7 +2401,7 @@
           },
           {
             "type": "text",
-            "text": "), the axiom of union ("
+            "text": "), and the axiom of union ("
           },
           {
             "type": "statementRef",
@@ -2343,7 +2412,37 @@
           },
           {
             "type": "text",
-            "text": ")."
+            "text": "), it follows that "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X \\times Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " is a set whenever "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "X"
+            }
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "Y"
+            }
+          },
+          {
+            "type": "text",
+            "text": " are sets."
           }
         ]
       },
