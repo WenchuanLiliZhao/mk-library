@@ -397,23 +397,17 @@
               },
               {
                 "type": "text",
-                "text": " is a function, there is a unique element "
+                "text": " is a function, the value "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y"
+                  "latex": "y = I(v)"
                 }
               },
               {
                 "type": "text",
-                "text": " such that "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{v,y} \\in I"
-                }
+                "text": " is defined"
               },
               {
                 "type": "text",
@@ -493,7 +487,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{a,y} \\in F"
+                  "latex": "y = F(a)"
                 }
               },
               {
@@ -597,27 +591,17 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{a_v,y} \\in F"
+                  "latex": "y = F(a_v)"
                 }
               },
               {
                 "type": "text",
-                "text": " for the element "
+                "text": " for the value "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " such that "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{v,y} \\in I"
+                  "latex": "y = I(v)"
                 }
               },
               {
@@ -881,22 +865,12 @@
               },
               {
                 "type": "text",
-                "text": ". For the element "
+                "text": ". For the value "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " such that "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{v,y} \\in I"
+                  "latex": "y = I(v)"
                 }
               },
               {
@@ -916,12 +890,12 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{a,y} \\in F"
+                  "latex": "y = F(a)"
                 }
               },
               {
                 "type": "text",
-                "text": ", so the description of the domain gives "
+                "text": ", so "
               },
               {
                 "type": "inlineMath",
@@ -1006,37 +980,17 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y"
+                  "latex": "y = I(v)"
                 }
               },
               {
                 "type": "text",
-                "text": " be such that "
+                "text": " and "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{v,y} \\in I"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", and let "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "y'"
-                }
-              },
-              {
-                "type": "text",
-                "text": " be such that "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{v',y'} \\in I"
+                  "latex": "y' = I(v')"
                 }
               },
               {
@@ -1066,7 +1020,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{a,y} \\in F"
+                  "latex": "y = F(a)"
                 }
               },
               {
@@ -1076,22 +1030,12 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{a,y'} \\in F"
+                  "latex": "y' = F(a)"
                 }
               },
               {
                 "type": "text",
-                "text": ". Since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "F"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is a function, "
+                "text": ", so "
               },
               {
                 "type": "inlineMath",
@@ -1101,22 +1045,12 @@
               },
               {
                 "type": "text",
-                "text": ". Then "
+                "text": ", that is, "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{v,y} \\in I"
-                }
-              },
-              {
-                "type": "text",
-                "text": " and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{v',y} \\in I"
+                  "latex": "I(v) = I(v')"
                 }
               },
               {
@@ -1525,17 +1459,17 @@
               },
               {
                 "type": "text",
-                "text": ", there is an element "
+                "text": ", the value "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "y"
+                  "latex": "y = I(X)"
                 }
               },
               {
                 "type": "text",
-                "text": " with "
+                "text": " is defined, and therefore "
               },
               {
                 "type": "inlineMath",
@@ -3432,7 +3366,7 @@
           {
             "type": "blockMath",
             "attrs": {
-              "latex": "D := \\Class{x \\in X : \\forall y\\,(\\Tuple{x,y} \\in f \\implies x \\notin y)}."
+              "latex": "D := \\Class{x \\in X : x \\notin f(x)}."
             }
           },
           {
@@ -3475,17 +3409,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "z \\notin y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " whenever "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{z,y} \\in f"
+                  "latex": "z \\notin f(z)"
                 }
               },
               {
@@ -3607,7 +3531,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{a,D} \\in f"
+                  "latex": "D = f(a)"
                 }
               },
               {
@@ -3681,27 +3605,27 @@
               },
               {
                 "type": "text",
-                "text": ". The membership law of "
+                "text": ". Then "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "D"
+                  "latex": "a \\notin f(a)"
                 }
               },
               {
                 "type": "text",
-                "text": ", applied to the pair "
+                "text": ". Since "
               },
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{a,D}"
+                  "latex": "D = f(a)"
                 }
               },
               {
                 "type": "text",
-                "text": ", gives "
+                "text": ", one has "
               },
               {
                 "type": "inlineMath",
@@ -3730,97 +3654,7 @@
               },
               {
                 "type": "text",
-                "text": ". Let "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "y"
-                }
-              },
-              {
-                "type": "text",
-                "text": " be any element such that "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{a,y} \\in f"
-                }
-              },
-              {
-                "type": "text",
                 "text": ". Since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "f"
-                }
-              },
-              {
-                "type": "text",
-                "text": " is a function and "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{a,D} \\in f"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", one has "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "y = D"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Since "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "a \\notin D"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", one has "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "a \\notin y"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Thus, whenever "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{a,y} \\in f"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", one has "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "a \\notin y"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Together with "
               },
               {
                 "type": "inlineMath",
@@ -3830,7 +3664,17 @@
               },
               {
                 "type": "text",
-                "text": ", the membership law of "
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "a \\notin D"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the description of "
               },
               {
                 "type": "inlineMath",
@@ -3845,27 +3689,27 @@
               {
                 "type": "inlineMath",
                 "attrs": {
+                  "latex": "a \\in f(a)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "D = f(a)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", one has "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
                   "latex": "a \\in D"
-                }
-              },
-              {
-                "type": "text",
-                "text": ". Applied to "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "\\Tuple{a,D}"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", that law then gives "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "a \\notin D"
                 }
               },
               {

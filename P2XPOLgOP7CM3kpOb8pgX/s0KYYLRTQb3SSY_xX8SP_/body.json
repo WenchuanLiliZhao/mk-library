@@ -1,0 +1,1414 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "说明："
+              },
+              {
+                "type": "text",
+                "text": "本页记录 2026 年 12 月 2 日的一次讨论，承接 "
+              },
+              {
+                "type": "pageRef",
+                "attrs": {
+                  "target": "RsxdAINBSQV5s-v_gvqVn",
+                  "form": "name"
+                }
+              },
+              {
+                "type": "text",
+                "text": "。第一节的澄清与问题出自 Wenchuan；其余各节是 AI 的看法，既不是 Wenchuan 的观点，也不代表文献中的既有结论。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "一、Wenchuan 的澄清与问题"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 澄清，他所说的「无限制」是一种思想形态，而不是逻辑上的矛盾，即认为某种模式足以覆盖整个领域。他所举的例子是：古希腊曾一度把一切数看作有理数，早期集合论讨论中的无限制大集合，以及希尔伯特纲领。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "他提出三个问题：其一，从这一方面入手是否合适；其二，若合适，MK 是否适合作为回顾的元语言；其三，若合适，MK 的理论节点与这些论述如何穿插，因为节点不可缺少，论述不能与之断开。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "二、以思想上的无限制为论题是否合适"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI 认为合适，但建议把论题由「无限制表述导致矛盾与悖论」改为「一种被认为足以覆盖整个领域的模式如何失败，又留下了什么区分」。理由是三个例子的失败方式并不相同："
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "「一切量皆可表为整数之比」被证明为假，即存在不可公度的量。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "「每一性质皆有其外延」（弗雷格的基本定律 V，早期的无限制大集合）不相容，即罗素悖论与布拉利-福尔蒂悖论。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "希尔伯特纲领期望以有穷方法证明全部数学的一致性，这一目标不可达成，即哥德尔第二不完全性定理。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "假、不相容、不可达成，分别落在对象层的算术、集合论与元数学三个层次上。每一次失败都没有取消原来的领域，而是在其中留下一个区分：可公度与不可公度（以及欧多克索斯的比例论），集合与真类，可证与真，理论与元理论。MK 本身即建立在集合与类的区分之上，故这一正面的表述与本书的元语言相合。戴德金 1888 年以「我的思想世界」论证无穷系统的存在，可作为同类的第四个例子。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "关于 "
+          },
+          {
+            "type": "pageRef",
+            "attrs": {
+              "target": "SCp4oMLNHRJbrE0hOKGhx",
+              "form": "name"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 中对角线论证是否为反例的问题，AI 认为它是这一模板的另一半，而不是反例：无限制的断言宣称某一总体是封闭的，对角线构造则在该总体之外造出一个对象，从而驳倒这一断言。罗素悖论的论证，就是把康托定理的论证施于一个被宣称为封闭的总体。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI 同时提出三点注意："
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "古希腊一例的史料较弱。「万物皆数」主要经亚里士多德《形而上学》A 卷转述，希帕索斯的故事近于传说；所谓「第一次数学危机」的叙述，已受到 Knorr（"
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "The Evolution of the Euclidean Elements"
+                  },
+                  {
+                    "type": "text",
+                    "text": "，1975）与 Fowler（"
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "The Mathematics of Plato’s Academy"
+                  },
+                  {
+                    "type": "text",
+                    "text": "，1987）的质疑。书中宜写一种信念及其被驳倒，而不宜写成一场危机。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "以后来的系统审视先前的思想，即 Lakatos 所说的理性重建（"
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "History of Science and its Rational Reconstructions"
+                  },
+                  {
+                    "type": "text",
+                    "text": "，1971）。导言若明确采用这一立场，就能预先回应「以今律古」的批评，「本书写作意图」中的限定说明也可以写得更短。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "这一论题在文献中有相近的先例，宜正面交代。罗素 1905 年在伦敦数学会宣读的 "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "On Some Difficulties in the Theory of Transfinite Numbers and Order Types"
+                  },
+                  {
+                    "type": "text",
+                    "text": " 把矛盾归于「自我再生的过程」（self-reproductive processes），并提出 limitation of size 一词；Priest 在 "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "Beyond the Limits of Thought"
+                  },
+                  {
+                    "type": "text",
+                    "text": "（1995）中提出的 Inclosure Schema 由「封闭」与「超越」两部分组成；Dummett 的「不定可扩展」（indefinite extensibility）概念从概念一侧描述同一现象；Lawvere（1969）与 Yanofsky（2003）把康托、罗素、哥德尔、塔斯基与停机问题统一为同一个不动点论证。本书自己的贡献，在于让 MK 的形式展开体现这一论题。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "三、MK 是否适合作为回顾的元语言"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI 认为适合，理由有三。"
+          }
+        ]
+      },
+      {
+        "type": "orderedList",
+        "attrs": {
+          "start": 1,
+          "type": null
+        },
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "MK 能把无限制的总体当作对象来命名。"
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\Universe"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "、"
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\mathcal{O}"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "、罗素类 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "R"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 在 MK 中都是类，于是那种信念可以在语言之内写出，而它的失败成为一条「某类不是集合」的定理。大小限制公理 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\neg\\IsElement(C) \\iff \\Universe \\Embedto C"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 说的是：一个类不是集合，当且仅当它大到足以容纳全域的一个副本。在 ZFC 中，这些总体只能作为公式出现，讨论它们必须退到元理论。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "非谓词的类概括使 MK 能为 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "(\\Universe, \\in)"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 定义满足类，从而证明 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\mathrm{Con}(\\mathrm{ZFC})"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "；NBG 是 ZFC 的保守扩张，不能做到这一点。书中 "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "Consistency of Peano Arithmetic"
+                  },
+                  {
+                    "type": "text",
+                    "text": " 一页证明 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\mathbb{N}"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 满足 P1 至 P5，这是以强于有穷方法的手段，相对地实现希尔伯特第二问题的目标。其代价可以精确地说出：一致性得到了证明，但所用的方法强于被证的理论。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "古希腊一例在 MK 的自然数中即可表述：不存在 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "m, n \\in \\mathbb{N}"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "，使 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "n \\neq 0"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 且 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "m \\cdot m = 2 \\cdot n \\cdot n"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "。证明取最小反例，所依据的是书中已有的 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\mathbb{N}"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 的良序性。Lean 中目前尚无这一结果，需补若干奇偶性引理。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "但这里有一个界限，AI 认为它应当成为全书的终点：若 MK 一致，则 MK 不证明 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\mathrm{Con}(\\mathrm{MK})"
+            }
+          },
+          {
+            "type": "text",
+            "text": "。MK 能俯瞰 PA、ZFC 与 NBG，却不能俯瞰自身。若全书把 MK 写成终极的立足点，它就重犯了「一种模式覆盖一切」的思想；若最后一章明确写出这一界限，论题便适用于本书自身，全书的论证也因此是一贯的。哥德尔定理的形式化工程浩大，这一界限可以先以带出处的 remark 写出，而不作为理论节点。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "四、理论节点与论述如何穿插"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "工作区现有的规则已划出两种语域。"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ],
+            "text": "prose.md"
+          },
+          {
+            "type": "text",
+            "text": " 规定，理论节点的正文以一阶逻辑式的自然语言写成，历史与动机置于其外；段落以及 remark、note、example 属于阐述，其中可以写历史。writing 技能允许一段文字保留形式语言所不担保的直观，再由另一段从现有资源推出同一点。据此，AI 建议每一个历史事件依次写成四步："
+          }
+        ]
+      },
+      {
+        "type": "orderedList",
+        "attrs": {
+          "start": 1,
+          "type": null
+        },
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "一段阐述，用当时的语言陈述那种信念，并注明出处。这一段属于 MK 所不担保的直观。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "用 MK 的符号写出这种信念，作为阐述中的一条公式。例如弗雷格的假定，就是去掉 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\IsElement(x)"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 这一合取项的类概括公理模式；读者由此即可看出 MK 改动了哪一处。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "回答这一信念的理论节点及其证明。证明依循 Lean 的论证，节点中不写历史。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "节点之后用一两句话说明这次失败留下了什么区分；此后各节点照常推进，不再加评注。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "穿插的密度是关键。多数节点，如关系、函数与序的种种定义，不附加历史；按 writing 技能的规定，同一手法在前文用过一次之后不再重复。历史只集中在节点恰好回答某个历史信念之处。按现有目录，大约有以下几处："
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "content": [
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableHeader",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "事件"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "页面"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableHeader",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "作为回答的节点"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "古希腊：一切量皆为比"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Natural Numbers 一章"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "待补："
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "m \\cdot m = 2 \\cdot n \\cdot n"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " 无 "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "n \\neq 0"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " 的解"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "戴德金：思想世界是无穷系统"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Finiteness and Dedekind Infinity，以及无穷公理所在之处"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "无穷公理、戴德金无穷（已有）"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "弗雷格、罗素：每一性质皆有外延"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Classes and Membership"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "类概括公理模式、罗素引理（已有）"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "康托：不一致的多；布拉利-福尔蒂"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Ordinals and the class "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathcal{O}"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": "，Limitation of size"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "布拉利-福尔蒂定理、大小限制公理（已有）"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "策梅洛：良序与选择"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Global Well-Ordering via Limitation of Size，Global Well-Orderings and Global Choice"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "整体良序、整体选择（已有）"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tableRow",
+            "content": [
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "希尔伯特：一致性证明"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Consistency of Peano Arithmetic，第二、三部分"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableCell",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "P1 至 P5（已有）；"
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\mathrm{Con}(\\mathrm{ZFC})"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " 为远期目标；第二不完全性定理以 remark 写出"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "这些事件分布在三个层级上。书的导言（目前为空）陈述论题，交代理性重建的立场，并预告各个事件；部分与章的首页（目前也为空）承担较长的历史叙述；页面内部只用上述四步的短形式。这样，节点的序列不会中断，历史停在节点之前与之后，而不插入证明之中。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "Consistency of Peano Arithmetic"
+          },
+          {
+            "type": "text",
+            "text": " 一页目前只列出 P1 至 P5 及其证明，没有说明它们为何构成一致性。页末若补一段阐述，说明 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\mathbb{N}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 连同后继、加法与乘法构成 PA 的模型，再借第三部分的可靠性推出 PA 相对于 MK 一致，这一页即成为希尔伯特一事的第一个落点。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "五、读者是否需要了解 ZFC 或序数"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 问，是否有必要假定读者了解 ZFC 或序数。AI 认为不必。书中 "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "Ordinal Numbers"
+          },
+          {
+            "type": "text",
+            "text": " 一章从定义写起，一直写到累积层级与整体良序；假定读者熟悉序数，这一章对目标读者便成为重复，而对不熟悉序数的读者，这一假定又会把他们挡在门外。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "ZFC 与 NBG 的情形不同。NBG 是 ZFC 的保守扩张、MK 证明 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\mathrm{Con}(\\mathrm{ZFC})"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，这些都是关于确定的形式理论的命题；若这一理论只存在于读者的记忆之中，这些命题便无所依凭。故 ZFC 与 NBG 应作为书中的对象写出，而不作为读者的预备知识，较自然的位置是在形式系统建立之后。真正需要假定的，是读者能读懂非形式的一阶公式，并有跟读证明的成熟度。康托的历史叙述离不开基数，而大小限制与康托定理只用到嵌入 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\Embedto"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，故可以不补基数理论，在历史段落中作一句非形式的说明即可。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "六、正文只写思想，节点作为背书"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 先问，把 MK 节点作为附录是否合理。AI 起初把这理解为移走主体而只留历史，因而提出反对：第二、三部分的节点依赖第一部分，只把一部分节点移入附录，就违反 "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "code"
+              }
+            ],
+            "text": "theory-node.md"
+          },
+          {
+            "type": "text",
+            "text": " 关于阅读次序须依循 Lean 导入关系的规定。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 随即说明，他的意思是正文只写思想，节点全部作为背书。按这一意思，次序上的反对不再成立，因为节点整体移入附录以后，彼此的先后保持不变。AI 认为这一方案还有一个先前未见的好处：历史次序与依赖次序从此分开。在穿插写法中，罗素在第一章，戴德金与古希腊在第二章，序数又在其后，与实际年代恰好相反；第四节的事件对照表正有这一时代错置。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI 同时提出四条约定：正文中的每一个数学断言，要么引用附录中的节点，要么标为未经验证并给出出处；关键结果在正文中仍须写出公式；附录只保留阅读指引，不写思想；节点担保的是数学命题，不担保诠释，而且担保的覆盖面并不均匀。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "七、穿插叙述与完全分开的比较"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 指出二者只能择一，要求加以比较。AI 的比较如下。"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "叙述次序：穿插写法受依赖次序支配，这一点在其框架内无法补救；完全分开时，正文按思想史排列，附录按依赖排列。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "常规节点：穿插写法中，多数页面只有节点，叙述被切成相隔甚远的若干段；完全分开时，常规节点不进入正文。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "写作进度：穿插写法中，叙述要等节点完成才有位置；完全分开时，正文可以先写，缺口标为未验证。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "元语言的字面意义：穿插写法中，回顾确实在 MK 中进行；完全分开时，MK 退为担保，须在决定性之处以 MK 的公式陈述结论来弥补。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "「本书写作意图」第六、七节：穿插写法使之保持不变；完全分开则须改写二者。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI 当时倾向于完全分开。Wenchuan 指出完全分开也非常难写。AI 认为二者之难不在一处：穿插的难在结构，无法消除；分开的难在工作量，可以通过按事件分章、每章沿用同一骨架、利用本笔记本中已有并经核实的史料来压低。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "八、决定：拆回三本书"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 最后决定重新拆回三本书，把核心思想放到 "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "Introduction to Metamathematics"
+          },
+          {
+            "type": "text",
+            "text": " 中开始叙述，此后其他各书也体现这一观念。他认为这样做更为保守。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI 认为这一选择合理，理由有三。其一，元数学的依赖次序与历史次序大体一致：先是形式语言（弗雷格 1879），再是公理与证明（希尔伯特与阿克曼 1928），然后是完全性（哥德尔 1929）与不完全性（1931），最后是不可定义性与不可判定性（塔斯基、丘奇、图灵，1933 至 1936）。故在这本书中可以穿插叙述，前述二选一的难题大体消失。其二，元数学所研究的形式系统，包括 PA、ZFC 与 NBG，都是 MK 中的对象，「MK 作为元语言」在这里成为字面的事实。其三，拆分的代价小：元数学与模型论两部分的语句都还没有链接 Lean，而这次合并尚未提交。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "AI 同时提出几点。最有力的例证，即罗素引理、布拉利-福尔蒂定理与大小限制公理，都在第一本书中，故元数学一书的开篇需要回顾这几件事，并以文字引用第一本书的结果；第四节对照表中的集合论各事件，改由这一开篇承担。论题将从目前最薄弱的一本书开始叙述，其进度要随节点推进。后续各书只引用论题，并补充本书特有的事例，例如模型论中的斯科伦悖论（1922）与算术的非标准模型：「一阶理论能确定它所意图的模型」也是一种无限制的期望。读者假定也随之分开：第一本书不假定读者了解集合论，元数学一书以第一本书为预备知识。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "九、待办"
+          }
+        ]
+      },
+      {
+        "type": "taskList",
+        "content": [
+          {
+            "type": "taskItem",
+            "attrs": {
+              "checked": false
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "改正 "
+                  },
+                  {
+                    "type": "pageRef",
+                    "attrs": {
+                      "target": "SCp4oMLNHRJbrE0hOKGhx",
+                      "form": "name"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 中「所有可证命题都可以被枚举」一例。递归公理化理论的定理集是递归可枚举的，故这一断言为真；失败的断言应是「一切真命题皆可证」或「真可在该语言中定义」。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "taskItem",
+            "attrs": {
+              "checked": false
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "写 Introduction to Metamathematics 的开篇，陈述论题与理性重建的立场，并回顾集合论中的几个事件。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "taskItem",
+            "attrs": {
+              "checked": false
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "补 "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "m \\cdot m = 2 \\cdot n \\cdot n"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": " 无非零解这一节点及其 Lean 模块。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "taskItem",
+            "attrs": {
+              "checked": false
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "核实：在其余公理（含基础公理）之下，替换与整体选择是否推出大小限制。若成立，凯利 1955 年的系统与本书的系统等价，可以写成一条结果，限定说明中的历史差异也随之变为内容。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

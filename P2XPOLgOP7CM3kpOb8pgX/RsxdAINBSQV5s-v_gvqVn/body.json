@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              { "type": "text", "text": "说明：", "marks": [{ "type": "bold" }] },
+              { "type": "text", "text": "本页记录的是 Wenchuan 本人关于本书写作意图的观点，AI 仅作整理与记录，不代表文献中的既有结论。" }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "一、三本书的结构" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Wenchuan 曾把原来的三本书合并为一部，总题为 " },
+          { "type": "text", "text": "Foundations of Mathematics", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": "。2026 年 12 月 2 日，他决定重新拆回三本书，并把本书的核心思想放到第二本书中开始叙述，此后其他各书也体现这一观念。他认为这样做更为保守。决定的经过见 " },
+          { "type": "pageRef", "attrs": { "target": "s0KYYLRTQb3SSY_xX8SP_", "form": "name" } },
+          { "type": "text", "text": "。" }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "第一本书 " },
+          { "type": "text", "text": "Morse-Kelly Set Theory as Metalanguage", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": " 是篇幅最大的一本，下分三章。第一章 " },
+          { "type": "text", "text": "Fundamentals", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": " 展开类与隶属、笛卡尔积、关系与函数、序，以及大小限制。第二章 " },
+          { "type": "text", "text": "Natural Numbers", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": " 以皮亚诺算术为中心，处理自然数与归纳。第三章 " },
+          { "type": "text", "text": "Ordinal Numbers", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": " 讨论序数、超穷递归与累积层级，并由此达到整体良序与选择。" }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "第二本书 " },
+          { "type": "text", "text": "Introduction to Metamathematics", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": " 目前只有一章 " },
+          { "type": "text", "text": "Formal Systems", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": "，内容是一阶谓词语言、逻辑公理与推理规则，以及证明。本书的核心思想从这一本开始叙述。" }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "第三本书 " },
+          { "type": "text", "text": "Model Theory", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": " 目前也只有一章 " },
+          { "type": "text", "text": "Models", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": "，其中仅有一页 " },
+          { "type": "text", "text": "From translations to models", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": "（从翻译到模型）。" }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "原来的 Preliminaries 已经从目录中撤下。" }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              { "type": "text", "text": "编者注（AI 补充，非正文内容）：", "marks": [{ "type": "bold" }] },
+              { "type": "text", "text": "拆分恢复了合并之前的三个笔记本及其 id：第一本为 OOmU2-javcTjXeumC1sWZ，第二本为 upqQ9-j62GWbEPRNh_Mbk，第三本为 zH6u5Ptnl8fmPzWfC4h6S。合并时新建的三个空的「部分」页已删去。第一本书第一章在 Relations and Functions 之后另有独立的 Functions 一页；第二、三章下还有若干更细的子页。" }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "二、面向的读者" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "本书面向已经熟悉序数与基数的专业读者，而不是从零讲授集合论基本概念的导论。" }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "三、核心主张：无限制表述" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "Wenchuan 为本书提出的中心主张是：" },
+          { "type": "text", "text": "无限制表述", "marks": [{ "type": "bold" }] },
+          { "type": "text", "text": "会导致矛盾与悖论。这里的“无限制表述”是他本人的用语，指一种更一般的断言模板——并不只落在“全集”这个具体概念上，而是“一切皆可被某种规律或模式所覆盖”。" }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "这一主张与讨论笔记中的「无限制表述：所有悖论的共同模板（Wenchuan的观点）」相一致：该页以概括原则、古希腊关于“所有数皆可写成比”的断言等为实例，并指出对角线论证是否落入这一模板，尚待进一步思考。这一主张被当作贯穿各书的问题，而不是已经完成的定理；它从第二本书 " },
+          { "type": "text", "text": "Introduction to Metamathematics", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": " 开始叙述。" }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "四、ZFC 与 NBG 是被审视的对象，而非脚手架" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "读者被假定已经熟悉 ZFC 与 NBG。在本书中，这两个系统不是用来支撑叙述的脚手架，而是被审视的对象：它们各自如何设限、设限的代价是什么，应在展开 MK 的过程中被重新看见。" }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "五、MK 作为形式元语言的回顾" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "MK 在本书中被用作一种形式的元语言，用以回顾性地考察公理化的历史——用 Wenchuan 的说法，是“把已经打赢的仗再重新走一遍”。这与「MK 的写作方法：理论上的回顾（Wenchuan的观点）」相一致：MK 被理解为" },
+          { "type": "text", "text": "理论上的回顾", "marks": [{ "type": "bold" }] },
+          { "type": "text", "text": "，而不是 ZFC 与 NBG 之后的" },
+          { "type": "text", "text": "历史继承者", "marks": [{ "type": "bold" }] },
+          { "type": "text", "text": "。它在逻辑上处于能够俯瞰前两者的位置，但并不声称 MK 的提出者在历史上是出于回应 ZFC 或 NBG 的动机。" }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "六、长理论节点的处理" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "经 Lean 核实的长理论节点（statement）在正文中被当作脚注式的锚点：它们锚定叙述，但不把证明或形式化结果整段下放到附录。读者在正文中即可看见这些节点与论述的衔接。" }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "七、历史与形式化并行" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "历史脉络与形式化展开被安排为并行推进，而不是先讲完历史再进入形式系统，或把历史仅作为导言。公理化的动机与已经走完的技术路径，应在同一叙述中互相照应。" }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": { "level": 2 },
+        "content": [{ "type": "text", "text": "八、限定说明" }]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          { "type": "text", "text": "需要明确：把 ZFC 理解为对概括的“收缩”、把 NBG 理解为“半开放”、把 MK 理解为“回顾”，这一框架是 " },
+          { "type": "text", "text": "Wenchuan 的诠释", "marks": [{ "type": "bold" }] },
+          { "type": "text", "text": "，而不是文献中的标准定性。学术文献（如 Stanford Encyclopedia of Philosophy 的相关条目）并没有这样描述 MK。MK 的历史来源是凯利（Kelley）1955 年《一般拓扑学》（" },
+          { "type": "text", "text": "General Topology", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": "）的附录与莫尔斯（Morse）1965 年的《集合论》（" },
+          { "type": "text", "text": "A Theory of Sets", "marks": [{ "type": "italic" }] },
+          { "type": "text", "text": "）。凯利 1955 年的公理系统实际上使用的是替换公理与选择公理，而不是大小限制公理。因此，本书中以大小限制重新开放类概括、并以 MK 回望前两种系统的写法，描述的是本书的选择，而非 MK 的历史原貌。" }
+        ]
+      }
+    ]
+  }
+}

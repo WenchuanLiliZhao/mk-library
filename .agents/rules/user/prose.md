@@ -19,7 +19,8 @@ A short lead-in sentence in a statement is allowed; it does not replace the quan
 3. Sets and classes are both written with `\Class{…}`. The formula `\IsElement(x)` means that `x` is a set, that is, that `x` is an element of some class. In running text, say that `x` is a set, or name the class of which it is an element. Do not use “is an element” as a bare predicate.
 4. Class variables are uppercase and members lowercase, as `theory-node.md` states.
 5. Once relations are introduced, running text and property clauses write `xRy` for `\Tuple{x, y} \in R`, unless the ordered pair itself is under discussion or a relation is being defined by comprehension as a class of pairs.
-6. The names of theories (`\MK`, `\ZF`, …) are macros for formulas only. Running text spells the name out or writes its abbreviation as text, for instance “Morse–Kelley set theory (MK)”.
+6. Once the value of a function is introduced, a clause that names what a function \(f\) assigns to an element \(x\) of its domain is written \(y = f(x)\). This takes the place of both `\Tuple{x,y} \in f` and the infix of the preceding clause. The membership `\Tuple{x,y} \in f` is kept when it clarifies that equation or a class of pairs, and when two pairs are compared, as in the clauses that say that a class is a function or that it is injective.
+7. The names of theories (`\MK`, `\ZF`, …) are macros for formulas only. Running text spells the name out or writes its abbreviation as text, for instance “Morse–Kelley set theory (MK)”.
 
 ## Statements, proofs, and formulas
 

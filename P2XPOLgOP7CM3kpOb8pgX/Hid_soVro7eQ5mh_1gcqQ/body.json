@@ -20,12 +20,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -67,12 +67,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "康托，1883。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "康托，1883。"
                   },
                   {
                     "type": "text",
@@ -90,12 +90,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "康托，1895。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "康托，1895。"
                   },
                   {
                     "type": "text",
@@ -113,12 +113,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "康托，1899 年 7 月 28 日。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "康托，1899 年 7 月 28 日。"
                   },
                   {
                     "type": "text",
@@ -136,12 +136,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "康托，1899 年 8 月 28 日 / 8 月 31 日。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "康托，1899 年 8 月 28 日 / 8 月 31 日。"
                   },
                   {
                     "type": "text",
@@ -159,12 +159,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "戴德金，1888。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "戴德金，1888。"
                   },
                   {
                     "type": "text",
@@ -182,12 +182,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "戴德金，1911。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "戴德金，1911。"
                   },
                   {
                     "type": "text",
@@ -205,12 +205,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "弗雷格，1893。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "弗雷格，1893。"
                   },
                   {
                     "type": "text",
@@ -228,12 +228,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "弗雷格，1902 年 6 月 22 日。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "弗雷格，1902 年 6 月 22 日。"
                   },
                   {
                     "type": "text",
@@ -251,12 +251,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "弗雷格，1903。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "弗雷格，1903。"
                   },
                   {
                     "type": "text",
@@ -274,12 +274,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "罗素，1902 年 6 月 16 日。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "罗素，1902 年 6 月 16 日。"
                   },
                   {
                     "type": "text",
@@ -297,12 +297,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "罗素，1903。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "罗素，1903。"
                   },
                   {
                     "type": "text",
@@ -320,12 +320,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "罗素，1908。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "罗素，1908。"
                   },
                   {
                     "type": "text",
@@ -343,12 +343,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "庞加莱，1906。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "庞加莱，1906。"
                   },
                   {
                     "type": "text",
@@ -366,12 +366,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "庞加莱，“集合论是疾病”。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "庞加莱，“集合论是疾病”。"
                   },
                   {
                     "type": "text",
@@ -389,12 +389,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "策梅洛，1908。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "策梅洛，1908。"
                   },
                   {
                     "type": "text",
@@ -412,12 +412,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "冯·诺依曼，1925。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "冯·诺依曼，1925。"
                   },
                   {
                     "type": "text",
@@ -435,12 +435,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "奎因，1937。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "奎因，1937。"
                   },
                   {
                     "type": "text",
@@ -478,12 +478,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1883《一般流形论基础》：能被思为一的多",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1883《一般流形论基础》：能被思为一的多"
           }
         ]
       },
@@ -495,12 +495,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Unter einer Mannichfaltigkeit oder Menge verstehe ich nämlich allgemein jedes Viele, welches sich als Eines denken lässt, d. h. jeden Inbegriff bestimmter Elemente, welcher durch ein Gesetz zu einem Ganzen verbunden werden kann …",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Unter einer Mannichfaltigkeit oder Menge verstehe ich nämlich allgemein jedes Viele, welches sich als Eines denken lässt, d. h. jeden Inbegriff bestimmter Elemente, welcher durch ein Gesetz zu einem Ganzen verbunden werden kann …"
               }
             ]
           },
@@ -520,12 +520,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -541,12 +541,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -561,12 +561,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1895《超穷集合论基础》§1：集合的定义",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1895《超穷集合论基础》§1：集合的定义"
           }
         ]
       },
@@ -578,12 +578,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Unter einer „Menge“ verstehen wir jede Zusammenfassung M von bestimmten wohlunterschiedenen Objecten m unsrer Anschauung oder unseres Denkens (welche die „Elemente“ von M genannt werden) zu einem Ganzen.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Unter einer „Menge“ verstehen wir jede Zusammenfassung M von bestimmten wohlunterschiedenen Objecten m unsrer Anschauung oder unseres Denkens (welche die „Elemente“ von M genannt werden) zu einem Ganzen."
               }
             ]
           },
@@ -603,12 +603,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -624,12 +624,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -644,12 +644,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1899 致戴德金：不一致的多与一致的多（集合）",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1899 致戴德金：不一致的多与一致的多（集合）"
           }
         ]
       },
@@ -661,12 +661,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Eine Vielheit kann nämlich so beschaffen sein, daß die Annahme eines „Zusammenseins“ aller ihrer Elemente auf einen Widerspruch führt, so daß es unmöglich ist, die Vielheit als eine Einheit, als „ein fertiges Ding“ aufzufassen. Solche Vielheiten nenne ich absolut unendliche oder inkonsistente Vielheiten. Wie man sich leicht überzeugt, ist z. B. der „Inbegriff alles Denkbaren“ eine solche Vielheit … Wenn hingegen die Gesamtheit der Elemente einer Vielheit ohne Widerspruch als „zusammenseiend“ gedacht werden kann, so daß ihr Zusammengefaßtwerden zu „einem Ding“ möglich ist, nenne ich sie eine konsistente Vielheit oder eine „Menge“.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Eine Vielheit kann nämlich so beschaffen sein, daß die Annahme eines „Zusammenseins“ aller ihrer Elemente auf einen Widerspruch führt, so daß es unmöglich ist, die Vielheit als eine Einheit, als „ein fertiges Ding“ aufzufassen. Solche Vielheiten nenne ich absolut unendliche oder inkonsistente Vielheiten. Wie man sich leicht überzeugt, ist z. B. der „Inbegriff alles Denkbaren“ eine solche Vielheit … Wenn hingegen die Gesamtheit der Elemente einer Vielheit ohne Widerspruch als „zusammenseiend“ gedacht werden kann, so daß ihr Zusammengefaßtwerden zu „einem Ding“ möglich ist, nenne ich sie eine konsistente Vielheit oder eine „Menge“."
               }
             ]
           },
@@ -686,12 +686,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -707,12 +707,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -727,12 +727,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1899 致戴德金：一切序数的系统 Ω",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1899 致戴德金：一切序数的系统 Ω"
           }
         ]
       },
@@ -744,12 +744,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Es kann Ω′ (und daher auch Ω) keine konsistente Vielheit sein; wäre Ω′ konsistent, so würde ihr als einer wohlgeordneten Menge eine Zahl δ zukommen, die größer wäre als alle Zahlen des Systems Ω; im System Ω kommt aber, weil es alle Zahlen umfaßt, auch die Zahl δ vor; es wäre also δ größer als δ, was ein Widerspruch ist. Also: A. Das System Ω aller Zahlen ist eine inkonsistente, eine absolut unendliche Vielheit.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Es kann Ω′ (und daher auch Ω) keine konsistente Vielheit sein; wäre Ω′ konsistent, so würde ihr als einer wohlgeordneten Menge eine Zahl δ zukommen, die größer wäre als alle Zahlen des Systems Ω; im System Ω kommt aber, weil es alle Zahlen umfaßt, auch die Zahl δ vor; es wäre also δ größer als δ, was ein Widerspruch ist. Also: A. Das System Ω aller Zahlen ist eine inkonsistente, eine absolut unendliche Vielheit."
               }
             ]
           },
@@ -769,12 +769,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -790,12 +790,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -810,12 +810,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1899 年 8 月 31 日致戴德金：存在不是统一体的多",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1899 年 8 月 31 日致戴德金：存在不是统一体的多"
           }
         ]
       },
@@ -827,12 +827,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Das System T, mithin auch das System S sind daher keine Mengen. Es gibt also bestimmte Vielheiten, die nicht zugleich Einheiten sind, d. h. solche Vielheiten, bei denen ein reales „Zusammensein aller ihrer Elemente“ unmöglich ist. Diese sind es, welche ich „inkonsistente Systeme“, die anderen aber „Mengen“ nenne.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Das System T, mithin auch das System S sind daher keine Mengen. Es gibt also bestimmte Vielheiten, die nicht zugleich Einheiten sind, d. h. solche Vielheiten, bei denen ein reales „Zusammensein aller ihrer Elemente“ unmöglich ist. Diese sind es, welche ich „inkonsistente Systeme“, die anderen aber „Mengen“ nenne."
               }
             ]
           },
@@ -852,12 +852,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -873,12 +873,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -893,12 +893,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1899 年 8 月 28 日致戴德金：一致性是公理",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1899 年 8 月 28 日致戴德金：一致性是公理"
           }
         ]
       },
@@ -910,12 +910,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Die Tatsache der „Konsistenz“ endlicher Vielheiten ist eine einfache, unbeweisbare Wahrheit, es ist „Das Axiom der Arithmetik“ (im alten Sinne des Wortes).",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Die Tatsache der „Konsistenz“ endlicher Vielheiten ist eine einfache, unbeweisbare Wahrheit, es ist „Das Axiom der Arithmetik“ (im alten Sinne des Wortes)."
               }
             ]
           },
@@ -935,12 +935,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -956,12 +956,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -997,12 +997,12 @@
         "content": [
           {
             "type": "text",
-            "text": "§64 无穷系统的定义",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "§64 无穷系统的定义"
           }
         ]
       },
@@ -1014,12 +1014,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ein System S heißt unendlich, wenn es einem echten Theile seiner selbst ähnlich ist (32); im entgegengesetzten Falle heißt S ein endliches System.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Ein System S heißt unendlich, wenn es einem echten Theile seiner selbst ähnlich ist (32); im entgegengesetzten Falle heißt S ein endliches System."
               }
             ]
           },
@@ -1039,12 +1039,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1060,12 +1060,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1080,12 +1080,12 @@
         "content": [
           {
             "type": "text",
-            "text": "§66 “我的思想世界”是无穷的",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "§66 “我的思想世界”是无穷的"
           }
         ]
       },
@@ -1097,12 +1097,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Satz. Es giebt unendliche Systeme. Beweis. Meine Gedankenwelt, d. h. die Gesammtheit S aller Dinge, welche Gegenstand meines Denkens sein können, ist unendlich. Denn wenn s ein Element von S bedeutet, so ist der Gedanke s′, daß s Gegenstand meines Denkens sein kann, selbst ein Element von S.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Satz. Es giebt unendliche Systeme. Beweis. Meine Gedankenwelt, d. h. die Gesammtheit S aller Dinge, welche Gegenstand meines Denkens sein können, ist unendlich. Denn wenn s ein Element von S bedeutet, so ist der Gedanke s′, daß s Gegenstand meines Denkens sein kann, selbst ein Element von S."
               }
             ]
           },
@@ -1122,12 +1122,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1143,12 +1143,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1163,12 +1163,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1911 年第三版序言：承认有人怀疑他的基础",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1911 年第三版序言：承认有人怀疑他的基础"
           }
         ]
       },
@@ -1180,12 +1180,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Als ich vor etwa acht Jahren aufgefordert wurde, die schon damals vergriffene zweite Auflage dieser Schrift durch eine dritte zu ersetzen, trug ich Bedenken darauf einzugehen, weil inzwischen sich Zweifel an der Sicherheit wichtiger Grundlagen meiner Auffassung geltend gemacht hatten. Die Bedeutung und teilweise Berechtigung dieser Zweifel verkenne ich auch heute nicht. Aber mein Vertrauen in die innere Harmonie unserer Logik ist dadurch nicht erschüttert …",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Als ich vor etwa acht Jahren aufgefordert wurde, die schon damals vergriffene zweite Auflage dieser Schrift durch eine dritte zu ersetzen, trug ich Bedenken darauf einzugehen, weil inzwischen sich Zweifel an der Sicherheit wichtiger Grundlagen meiner Auffassung geltend gemacht hatten. Die Bedeutung und teilweise Berechtigung dieser Zweifel verkenne ich auch heute nicht. Aber mein Vertrauen in die innere Harmonie unserer Logik ist dadurch nicht erschüttert …"
               }
             ]
           },
@@ -1205,12 +1205,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1226,12 +1226,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1267,12 +1267,12 @@
         "content": [
           {
             "type": "text",
-            "text": "《算术基本规律》第一卷序言：争议只会落在定律 V 上",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "《算术基本规律》第一卷序言：争议只会落在定律 V 上"
           }
         ]
       },
@@ -1284,12 +1284,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ein Streit kann hierbei, soviel ich sehe, nur um mein Grundgesetz der Werthverläufe (V) entbrennen, das von den Logikern vielleicht noch nicht eigens ausgesprochen ist, obwohl man danach denkt, z. B. wenn man von Begriffsumfängen redet. Ich halte es für rein logisch.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Ein Streit kann hierbei, soviel ich sehe, nur um mein Grundgesetz der Werthverläufe (V) entbrennen, das von den Logikern vielleicht noch nicht eigens ausgesprochen ist, obwohl man danach denkt, z. B. wenn man von Begriffsumfängen redet. Ich halte es für rein logisch."
               }
             ]
           },
@@ -1309,12 +1309,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1330,12 +1330,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1350,12 +1350,12 @@
         "content": [
           {
             "type": "text",
-            "text": "第一卷 §20：基本定律 V",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "第一卷 §20：基本定律 V"
           }
         ]
       },
@@ -1367,12 +1367,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Wir sahen (§ 3, § 9), dass eine Werthverlaufsgleichheit immer in eine Allgemeinheit einer Gleichheit umsetzbar ist und umgekehrt:  ⊢ (ἐf(ε) = ἀg(α)) = (∀𝔞 f(𝔞) = g(𝔞))   (V",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Wir sahen (§ 3, § 9), dass eine Werthverlaufsgleichheit immer in eine Allgemeinheit einer Gleichheit umsetzbar ist und umgekehrt:  ⊢ (ἐf(ε) = ἀg(α)) = (∀𝔞 f(𝔞) = g(𝔞))   (V"
               }
             ]
           },
@@ -1392,12 +1392,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1413,12 +1413,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1433,12 +1433,12 @@
         "content": [
           {
             "type": "text",
-            "text": "第一卷 §3：值域的引入",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "第一卷 §3：值域的引入"
           }
         ]
       },
@@ -1450,12 +1450,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ich brauche die Worte „die Function Φ(ξ) hat denselben Werthverlauf wie die Function Ψ(ξ)“ allgemein als gleichbedeutend mit den Worten „die Functionen Φ(ξ) und Ψ(ξ) haben für dasselbe Argument immer denselben Werth.“",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Ich brauche die Worte „die Function Φ(ξ) hat denselben Werthverlauf wie die Function Ψ(ξ)“ allgemein als gleichbedeutend mit den Worten „die Functionen Φ(ξ) und Ψ(ξ) haben für dasselbe Argument immer denselben Werth.“"
               }
             ]
           },
@@ -1475,12 +1475,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1496,12 +1496,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1516,12 +1516,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1902 年 6 月 22 日致罗素：基础动摇了",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1902 年 6 月 22 日致罗素：基础动摇了"
           }
         ]
       },
@@ -1533,12 +1533,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ihre Entdeckung des Widerspruchs hat mich auf's Höchste überrascht und, fast möchte ich sagen, bestürzt, weil dadurch der Grund, auf dem ich die Arithmetik sich aufzubauen dachte, in's Wanken geräth. Es scheint danach, dass die Umwandlung der Allgemeinheit einer Gleichheit in eine Werthverlaufsgleichheit (§ 9 meiner Grundgesetze) nicht immer erlaubt ist, dass mein Gesetz V (§ 20. S. 36) falsch ist … Sie ist um so ernster, als mit dem Wegfall meines Gesetzes V nicht nur die Grundlage meiner Arithmetik, sondern die einzig mögliche Grundlage der Arithmetik überhaupt zu versinken scheint.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Ihre Entdeckung des Widerspruchs hat mich auf's Höchste überrascht und, fast möchte ich sagen, bestürzt, weil dadurch der Grund, auf dem ich die Arithmetik sich aufzubauen dachte, in's Wanken geräth. Es scheint danach, dass die Umwandlung der Allgemeinheit einer Gleichheit in eine Werthverlaufsgleichheit (§ 9 meiner Grundgesetze) nicht immer erlaubt ist, dass mein Gesetz V (§ 20. S. 36) falsch ist … Sie ist um so ernster, als mit dem Wegfall meines Gesetzes V nicht nur die Grundlage meiner Arithmetik, sondern die einzig mögliche Grundlage der Arithmetik überhaupt zu versinken scheint."
               }
             ]
           },
@@ -1558,12 +1558,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1579,12 +1579,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1599,12 +1599,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1903 年第二卷后记：一切用到外延的人都处境相同",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1903 年第二卷后记：一切用到外延的人都处境相同"
           }
         ]
       },
@@ -1616,12 +1616,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Einem wissenschaftlichen Schriftsteller kann kaum etwas Unerwünschteres begegnen, als dass ihm nach Vollendung einer Arbeit eine der Grundlagen seines Baues erschüttert wird. In diese Lage wurde ich durch einen Brief des Herrn Bertrand Russell versetzt, als der Druck dieses Bandes sich seinem Ende näherte. Es handelt sich um mein Grundgesetz (V). … Darf ich immer von dem Umfange eines Begriffes, von einer Klasse sprechen? Und wenn nicht, woran erkennt man die Ausnahmefälle? … denn Alle, die von Begriffsumfängen, Klassen, Mengen¹ in ihren Beweisen Gebrauch gemacht haben, sind in derselben Lage. [¹ Auch die Systeme des Herrn R. Dedekind gehören hierher.]",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Einem wissenschaftlichen Schriftsteller kann kaum etwas Unerwünschteres begegnen, als dass ihm nach Vollendung einer Arbeit eine der Grundlagen seines Baues erschüttert wird. In diese Lage wurde ich durch einen Brief des Herrn Bertrand Russell versetzt, als der Druck dieses Bandes sich seinem Ende näherte. Es handelt sich um mein Grundgesetz (V). … Darf ich immer von dem Umfange eines Begriffes, von einer Klasse sprechen? Und wenn nicht, woran erkennt man die Ausnahmefälle? … denn Alle, die von Begriffsumfängen, Klassen, Mengen¹ in ihren Beweisen Gebrauch gemacht haben, sind in derselben Lage. [¹ Auch die Systeme des Herrn R. Dedekind gehören hierher.]"
               }
             ]
           },
@@ -1641,12 +1641,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1662,12 +1662,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1703,12 +1703,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1902 年 6 月 16 日致弗雷格（原信为德文）",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1902 年 6 月 16 日致弗雷格（原信为德文）"
           }
         ]
       },
@@ -1720,12 +1720,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Sei w das Prädicat, ein Prädicat zu sein welches von sich selbst nicht prädicirt werden kann. Kann man w von sich selbst prädiciren? Aus jeder Antwort folgt das Gegentheil. Deshalb muss man schliessen dass w kein Prädicat ist. Ebenso giebt es keine Klasse (als Ganzes) derjenigen Klassen die als Ganze sich selber nicht angehören. Daraus schliesse ich dass unter gewissen Umständen eine definierbare Menge kein Ganzes bildet.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Sei w das Prädicat, ein Prädicat zu sein welches von sich selbst nicht prädicirt werden kann. Kann man w von sich selbst prädiciren? Aus jeder Antwort folgt das Gegentheil. Deshalb muss man schliessen dass w kein Prädicat ist. Ebenso giebt es keine Klasse (als Ganzes) derjenigen Klassen die als Ganze sich selber nicht angehören. Daraus schliesse ich dass unter gewissen Umständen eine definierbare Menge kein Ganzes bildet."
               }
             ]
           },
@@ -1734,12 +1734,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Likewise there is no class (as a totality) of those classes which, each taken as a totality, do not belong to themselves. From this I conclude that under certain circumstances a definable collection does not form a totality.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Likewise there is no class (as a totality) of those classes which, each taken as a totality, do not belong to themselves. From this I conclude that under certain circumstances a definable collection does not form a totality."
               }
             ]
           },
@@ -1759,12 +1759,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1780,12 +1780,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1800,12 +1800,12 @@
         "content": [
           {
             "type": "text",
-            "text": "《数学原理》§70：类不同于由其项构成的整体",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "《数学原理》§70：类不同于由其项构成的整体"
           }
         ]
       },
@@ -1817,12 +1817,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "A class also, in one sense at least, is distinct from the whole composed of its terms, for the latter is only and essentially one, while the former, where it has many terms, is, as we shall see later, the very kind of object of which many is to be asserted.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "A class also, in one sense at least, is distinct from the whole composed of its terms, for the latter is only and essentially one, while the former, where it has many terms, is, as we shall see later, the very kind of object of which many is to be asserted."
               }
             ]
           },
@@ -1842,12 +1842,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1863,12 +1863,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1883,12 +1883,12 @@
         "content": [
           {
             "type": "text",
-            "text": "§100：悖论从何而来",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "§100：悖论从何而来"
           }
         ]
       },
@@ -1900,12 +1900,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "I may mention that I was led to it in the endeavour to reconcile Cantor’s proof that there can be no greatest cardinal number with the very plausible supposition that the class of all terms (which we have seen to be essential to all formal propositions) has necessarily the greatest possible number of members.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "I may mention that I was led to it in the endeavour to reconcile Cantor’s proof that there can be no greatest cardinal number with the very plausible supposition that the class of all terms (which we have seen to be essential to all formal propositions) has necessarily the greatest possible number of members."
               }
             ]
           },
@@ -1925,12 +1925,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -1946,12 +1946,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -1966,12 +1966,12 @@
         "content": [
           {
             "type": "text",
-            "text": "§101：不构成作为一的类",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "§101：不构成作为一的类"
           }
         ]
       },
@@ -1983,12 +1983,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Thus we must conclude again that the classes which as ones are not members of themselves as many do not form a class — or rather, that they do not form a class as one, for the argument cannot show that they do not form a class as many.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Thus we must conclude again that the classes which as ones are not members of themselves as many do not form a class — or rather, that they do not form a class as one, for the argument cannot show that they do not form a class as many."
               }
             ]
           },
@@ -2008,12 +2008,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2029,12 +2029,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2049,12 +2049,12 @@
         "content": [
           {
             "type": "text",
-            "text": "§104：病根是“有多必有一”这条公理",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "§104：病根是“有多必有一”这条公理"
           }
         ]
       },
@@ -2066,12 +2066,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "We took it as axiomatic that the class as one is to be found wherever there is a class as many; but this axiom need not be universally admitted, and appears to have been the source of the contradiction.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "We took it as axiomatic that the class as one is to be found wherever there is a class as many; but this axiom need not be universally admitted, and appears to have been the source of the contradiction."
               }
             ]
           },
@@ -2091,12 +2091,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2112,12 +2112,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2132,12 +2132,12 @@
         "content": [
           {
             "type": "text",
-            "text": "§106：作为一的类有时并不存在",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "§106：作为一的类有时并不存在"
           }
         ]
       },
@@ -2149,12 +2149,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "… a quadratic propositional function in general appears to define only a class as many, and the contradiction proves that the class as one, if it ever exists, is certainly sometimes absent.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "… a quadratic propositional function in general appears to define only a class as many, and the contradiction proves that the class as one, if it ever exists, is certainly sometimes absent."
               }
             ]
           },
@@ -2174,12 +2174,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2195,12 +2195,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2215,12 +2215,12 @@
         "content": [
           {
             "type": "text",
-            "text": "1908《以类型论为基础的数理逻辑》：恶性循环原则",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "1908《以类型论为基础的数理逻辑》：恶性循环原则"
           }
         ]
       },
@@ -2232,12 +2232,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Thus all our contradictions have in common the assumption of a totality such that, if it were legitimate, it would at once be enlarged by new members defined in terms of itself. This leads us to the rule: “Whatever involves all of a collection must not be one of the collection;” or, conversely: “If, provided a certain collection had a total, it would have members only definable in terms of that total, then the said collection has no total.”",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Thus all our contradictions have in common the assumption of a totality such that, if it were legitimate, it would at once be enlarged by new members defined in terms of itself. This leads us to the rule: “Whatever involves all of a collection must not be one of the collection;” or, conversely: “If, provided a certain collection had a total, it would have members only definable in terms of that total, then the said collection has no total.”"
               }
             ]
           },
@@ -2246,12 +2246,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "When I say that a collection has no total, I mean that statements about all its members are nonsense.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "When I say that a collection has no total, I mean that statements about all its members are nonsense."
               }
             ]
           },
@@ -2271,12 +2271,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2292,12 +2292,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2333,12 +2333,12 @@
         "content": [
           {
             "type": "text",
-            "text": "非直谓定义就是含有恶性循环的定义",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "非直谓定义就是含有恶性循环的定义"
           }
         ]
       },
@@ -2350,12 +2350,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Ainsi les définitions qui doivent être regardées comme non prédicatives sont celles qui contiennent un cercle vicieux.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Ainsi les définitions qui doivent être regardées comme non prédicatives sont celles qui contiennent un cercle vicieux."
               }
             ]
           },
@@ -2375,12 +2375,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2396,12 +2396,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2416,12 +2416,12 @@
         "content": [
           {
             "type": "text",
-            "text": "“逻辑斯蒂不再是不育的了”",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "“逻辑斯蒂不再是不育的了”"
           }
         ]
       },
@@ -2433,12 +2433,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "… parce que leurs définitions sont non prédicatives et présentent cette sorte de cercle vicieux caché que j’ai signalé plus haut ; les définitions non prédicatives ne peuvent pas être substituées au terme défini. Dans ces conditions, la Logistique n’est plus stérile, elle engendre l’antinomie.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "… parce que leurs définitions sont non prédicatives et présentent cette sorte de cercle vicieux caché que j’ai signalé plus haut ; les définitions non prédicatives ne peuvent pas être substituées au terme défini. Dans ces conditions, la Logistique n’est plus stérile, elle engendre l’antinomie."
               }
             ]
           },
@@ -2458,12 +2458,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2479,12 +2479,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2499,12 +2499,12 @@
         "content": [
           {
             "type": "text",
-            "text": "“全部”一词与实无穷",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "“全部”一词与实无穷"
           }
         ]
       },
@@ -2516,12 +2516,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "C’est la croyance à l’existence de l’infini actuel qui a donné naissance à ces définitions non prédicatives. Je m’explique : dans ces définitions figure le mot tous … Le mot tous a un sens bien net quand il s’agit d’un nombre fini d’objets ; pour qu’il en eût encore un, quand les objets sont en nombre infini, il faudrait qu’il y eût un infini actuel.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "C’est la croyance à l’existence de l’infini actuel qui a donné naissance à ces définitions non prédicatives. Je m’explique : dans ces définitions figure le mot tous … Le mot tous a un sens bien net quand il s’agit d’un nombre fini d’objets ; pour qu’il en eût encore un, quand les objets sont en nombre infini, il faudrait qu’il y eût un infini actuel."
               }
             ]
           },
@@ -2541,12 +2541,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2562,12 +2562,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2582,12 +2582,12 @@
         "content": [
           {
             "type": "text",
-            "text": "“不存在实无穷”",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "“不存在实无穷”"
           }
         ]
       },
@@ -2599,12 +2599,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Il n’y a pas d’infini actuel ; les Cantoriens l’ont oublié, et ils sont tombés dans la contradiction.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Il n’y a pas d’infini actuel ; les Cantoriens l’ont oublié, et ils sont tombés dans la contradiction."
               }
             ]
           },
@@ -2624,12 +2624,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2645,12 +2645,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2686,12 +2686,12 @@
         "content": [
           {
             "type": "text",
-            "text": "导言：不能再给任意概念指派一个集合作为外延",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "导言：不能再给任意概念指派一个集合作为外延"
           }
         ]
       },
@@ -2703,12 +2703,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "Angesichts namentlich der „Russellschen Antinomie“ von der „Menge aller Mengen, welche sich selbst nicht als Element enthalten“ scheint es heute nicht mehr zulässig, einem beliebigen logisch definierbaren Begriffe eine „Menge“ oder „Klasse“ als seinen „Umfang“ zuzuweisen. Die ursprüngliche Cantorsche Definition einer „Menge“ als einer „Zusammenfassung von bestimmten wohlunterschiedenen Objekten unserer Anschauung oder unseres Denkens zu einem Ganzen“ bedarf also jedenfalls einer Einschränkung …",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "Angesichts namentlich der „Russellschen Antinomie“ von der „Menge aller Mengen, welche sich selbst nicht als Element enthalten“ scheint es heute nicht mehr zulässig, einem beliebigen logisch definierbaren Begriffe eine „Menge“ oder „Klasse“ als seinen „Umfang“ zuzuweisen. Die ursprüngliche Cantorsche Definition einer „Menge“ als einer „Zusammenfassung von bestimmten wohlunterschiedenen Objekten unserer Anschauung oder unseres Denkens zu einem Ganzen“ bedarf also jedenfalls einer Einschränkung …"
               }
             ]
           },
@@ -2728,12 +2728,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2749,12 +2749,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2769,12 +2769,12 @@
         "content": [
           {
             "type": "text",
-            "text": "定理 10：域 𝔅 本身不是集合",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "定理 10：域 𝔅 本身不是集合"
           }
         ]
       },
@@ -2786,12 +2786,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "10. Theorem. Jede Menge M besitzt mindestens eine Untermenge M₀, welche nicht Element von M ist. … Aus dem Theorem folgt, daß nicht alle Dinge x des Bereiches 𝔅 Elemente einer und derselben Menge sein können; d. h. der Bereich 𝔅 ist selbst keine Menge, — womit die „Russellsche Antinomie“ für unseren Standpunkt beseitigt ist.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "10. Theorem. Jede Menge M besitzt mindestens eine Untermenge M₀, welche nicht Element von M ist. … Aus dem Theorem folgt, daß nicht alle Dinge x des Bereiches 𝔅 Elemente einer und derselben Menge sein können; d. h. der Bereich 𝔅 ist selbst keine Menge, — womit die „Russellsche Antinomie“ für unseren Standpunkt beseitigt ist."
               }
             ]
           },
@@ -2811,12 +2811,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2832,12 +2832,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -2873,12 +2873,12 @@
         "content": [
           {
             "type": "text",
-            "text": "公理 IV 2：太大的类",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "公理 IV 2：太大的类"
           }
         ]
       },
@@ -2890,12 +2890,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "IV 2 A II object a is not a I II object if and only if there is a II object b such that for every I object x there is a y with [a, y] ≠ A, [b, y] = x.",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "IV 2 A II object a is not a I II object if and only if there is a II object b such that for every I object x there is a y with [a, y] ≠ A, [b, y] = x."
               }
             ]
           },
@@ -2915,12 +2915,12 @@
         "content": [
           {
             "type": "text",
-            "text": "出处：",
             "marks": [
               {
                 "type": "bold"
               }
-            ]
+            ],
+            "text": "出处："
           },
           {
             "type": "text",
@@ -2936,12 +2936,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -3041,12 +3041,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -3079,12 +3079,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "伪托：庞加莱“后人将把集合论视为一种已经痊愈的疾病”。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "伪托：庞加莱“后人将把集合论视为一种已经痊愈的疾病”。"
                   },
                   {
                     "type": "text",
@@ -3102,12 +3102,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "措辞有误：庞加莱“逻辑斯蒂……生出了矛盾”。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "措辞有误：庞加莱“逻辑斯蒂……生出了矛盾”。"
                   },
                   {
                     "type": "text",
@@ -3125,12 +3125,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "日期有争议：康托致戴德金“1899 年 7 月 28 日”。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "日期有争议：康托致戴德金“1899 年 7 月 28 日”。"
                   },
                   {
                     "type": "text",
@@ -3148,12 +3148,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "译法有差异：罗素 1902 年的 “totality”。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "译法有差异：罗素 1902 年的 “totality”。"
                   },
                   {
                     "type": "text",
@@ -3171,12 +3171,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "转引失真：策梅洛定理 10 的 “wenigstens”。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "转引失真：策梅洛定理 10 的 “wenigstens”。"
                   },
                   {
                     "type": "text",
@@ -3194,12 +3194,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "拼写被现代化：康托 1895 年的 Objecten/unsrer、戴德金的 giebt/Gesammtheit、弗雷格的 geräth、Werthverlauf。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "拼写被现代化：康托 1895 年的 Objecten/unsrer、戴德金的 giebt/Gesammtheit、弗雷格的 geräth、Werthverlauf。"
                   },
                   {
                     "type": "text",
@@ -3217,12 +3217,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "张冠李戴：第五基本定律出自 1893 年的《算术基本规律》第一卷 §20，不在 1884 年的《算术基础》里。",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "张冠李戴：第五基本定律出自 1893 年的《算术基本规律》第一卷 §20，不在 1884 年的《算术基础》里。"
                   }
                 ]
               }
@@ -3250,12 +3250,12 @@
             "content": [
               {
                 "type": "text",
-                "text": "编者注（AI 补充，非正文内容）：",
                 "marks": [
                   {
                     "type": "bold"
                   }
-                ]
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
               },
               {
                 "type": "text",
@@ -3276,12 +3276,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "弗雷格 1902 年回信：",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "弗雷格 1902 年回信："
                   },
                   {
                     "type": "text",
@@ -3299,12 +3299,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "康托 1899 年“不一致的多”：",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "康托 1899 年“不一致的多”："
                   },
                   {
                     "type": "text",
@@ -3322,12 +3322,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "庞加莱：",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "庞加莱："
                   },
                   {
                     "type": "text",
@@ -3345,12 +3345,12 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "康托致希尔伯特的信：",
                     "marks": [
                       {
                         "type": "bold"
                       }
-                    ]
+                    ],
+                    "text": "康托致希尔伯特的信："
                   },
                   {
                     "type": "text",
@@ -3385,7 +3385,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Cantor 1895, Math. Annalen 46（扫描）",
                     "marks": [
                       {
                         "type": "link",
@@ -3397,7 +3396,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Cantor 1895, Math. Annalen 46（扫描）"
                   },
                   {
                     "type": "text",
@@ -3415,7 +3415,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Cantor 1883, Math. Annalen 21（扫描）",
                     "marks": [
                       {
                         "type": "link",
@@ -3427,7 +3426,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Cantor 1883, Math. Annalen 21（扫描）"
                   },
                   {
                     "type": "text",
@@ -3445,7 +3445,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Cantor, Gesammelte Abhandlungen (1932)",
                     "marks": [
                       {
                         "type": "link",
@@ -3457,7 +3456,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Cantor, Gesammelte Abhandlungen (1932)"
                   },
                   {
                     "type": "text",
@@ -3475,7 +3475,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Dedekind, Was sind und was sollen die Zahlen? 第二版",
                     "marks": [
                       {
                         "type": "link",
@@ -3487,7 +3486,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Dedekind, Was sind und was sollen die Zahlen? 第二版"
                   },
                   {
                     "type": "text",
@@ -3505,7 +3505,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Frege, Grundgesetze I–II",
                     "marks": [
                       {
                         "type": "link",
@@ -3517,7 +3516,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Frege, Grundgesetze I–II"
                   },
                   {
                     "type": "text",
@@ -3535,7 +3535,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Russell an Frege, 16.6.1902（BRACERS 53946）",
                     "marks": [
                       {
                         "type": "link",
@@ -3547,7 +3546,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Russell an Frege, 16.6.1902（BRACERS 53946）"
                   },
                   {
                     "type": "text",
@@ -3565,7 +3565,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Frege–Russell Briefwechsel 1902（转写）",
                     "marks": [
                       {
                         "type": "link",
@@ -3577,7 +3576,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Frege–Russell Briefwechsel 1902（转写）"
                   },
                   {
                     "type": "text",
@@ -3595,7 +3595,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Russell, Principles of Mathematics (1903)",
                     "marks": [
                       {
                         "type": "link",
@@ -3607,7 +3606,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Russell, Principles of Mathematics (1903)"
                   },
                   {
                     "type": "text",
@@ -3625,7 +3625,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Russell 1908, Theory of Types（扫描校对本）",
                     "marks": [
                       {
                         "type": "link",
@@ -3637,7 +3636,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Russell 1908, Theory of Types（扫描校对本）"
                   },
                   {
                     "type": "text",
@@ -3655,7 +3655,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Poincaré, Les Mathématiques et la Logique (3)",
                     "marks": [
                       {
                         "type": "link",
@@ -3667,7 +3666,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Poincaré, Les Mathématiques et la Logique (3)"
                   },
                   {
                     "type": "text",
@@ -3685,7 +3685,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Zermelo 1908, Math. Annalen 65（扫描）",
                     "marks": [
                       {
                         "type": "link",
@@ -3697,7 +3696,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Zermelo 1908, Math. Annalen 65（扫描）"
                   },
                   {
                     "type": "text",
@@ -3715,7 +3715,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Mancosu & Zach 2023（冯·诺依曼 IV 2 英译）",
                     "marks": [
                       {
                         "type": "link",
@@ -3727,7 +3726,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Mancosu & Zach 2023（冯·诺依曼 IV 2 英译）"
                   },
                   {
                     "type": "text",
@@ -3745,7 +3745,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Gray 1991 书评（zbMATH 数据）",
                     "marks": [
                       {
                         "type": "link",
@@ -3757,7 +3756,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Gray 1991 书评（zbMATH 数据）"
                   },
                   {
                     "type": "text",
@@ -3775,7 +3775,6 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Quine’s New Foundations",
                     "marks": [
                       {
                         "type": "link",
@@ -3787,7 +3786,8 @@
                           "title": null
                         }
                       }
-                    ]
+                    ],
+                    "text": "Quine’s New Foundations"
                   },
                   {
                     "type": "text",
@@ -3866,6 +3866,9 @@
             ]
           }
         ]
+      },
+      {
+        "type": "paragraph"
       }
     ]
   }

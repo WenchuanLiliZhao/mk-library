@@ -1161,7 +1161,8 @@
           "kind": "definition",
           "id": "MNE4cr6fJuhC6PZCXqEXd",
           "aliases": [
-            "function value"
+            "function value",
+            "value"
           ]
         },
         "content": [
@@ -1202,7 +1203,11 @@
                     "type": "italic"
                   }
                 ],
-                "text": "value of "
+                "text": "value"
+              },
+              {
+                "type": "text",
+                "text": " of "
               },
               {
                 "type": "inlineMath",
@@ -1212,11 +1217,6 @@
               },
               {
                 "type": "text",
-                "marks": [
-                  {
-                    "type": "italic"
-                  }
-                ],
                 "text": " at "
               },
               {
@@ -1227,17 +1227,7 @@
               },
               {
                 "type": "text",
-                "text": ", written "
-              },
-              {
-                "type": "inlineMath",
-                "attrs": {
-                  "latex": "f(x)"
-                }
-              },
-              {
-                "type": "text",
-                "text": ", is the unique class "
+                "text": " is the unique class "
               },
               {
                 "type": "inlineMath",
@@ -1257,9 +1247,15 @@
               },
               {
                 "type": "text",
-                "text": "."
+                "text": ". This is written"
               }
             ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "y = f(x)."
+            }
           },
           {
             "type": "paragraph",

@@ -56,4 +56,4 @@ The universal class is the class of all elements, \(\mathscr{U} := \{x : \mathfr
 
 ### value
 
-The value of a function \(f\) at a set \(x\) in the domain of \(f\) is the unique class \(y\) such that \(\langle x, y \rangle \in f\), written \(f(x)\). Defined by `OOmU2-javcTjXeumC1sWZ/MNE4cr6fJuhC6PZCXqEXd`. Running text sometimes calls this value the image of \(x\) under \(f\); that name and the image of a class are different objects.
+The value of a function \(f\) at a set \(x\) in the domain of \(f\) is the unique class \(y\) such that \(\langle x, y \rangle \in f\). This is written \(y = f(x)\). Defined by `OOmU2-javcTjXeumC1sWZ/MNE4cr6fJuhC6PZCXqEXd`. Running text sometimes calls this value the image of \(x\) under \(f\); that name and the image of a class are different objects.
