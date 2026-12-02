@@ -2260,7 +2260,7 @@
         "content": [
           {
             "type": "text",
-            "text": "Cantor introduced the product in order to multiply sizes of sets. In his view, every set has a definite size, its cardinality, and conversely the sets are exactly the collections that have one."
+            "text": "Cantor introduced the product in order to multiply sizes of sets. In his view, every set has a definite size, its cardinality, and collections too large to be sets, such as the collection of all ordinals, have none."
           },
           {
             "type": "footnote",

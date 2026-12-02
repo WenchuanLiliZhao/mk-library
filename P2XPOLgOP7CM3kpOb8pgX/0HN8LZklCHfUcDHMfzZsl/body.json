@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "说明：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "本页记录的是 Wenchuan 本人关于 Preliminaries 部分主旨的观点，AI 仅作整理与记录，不代表文献中的既有结论。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "一、历史：全集是一场真实的争论"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 认为，在罗素的时代，“是否存在一个囊括一切概念或对象的总体”是一个真实而激烈的争论，而不是事后的抽象。当时有相当分量的人物认真地为这样的总体辩护："
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "弗雷格（Frege）的基本定律 V（Basic Law V）：每个概念都有其外延（extension），概念之间的外延可以自由形成并比较，这实际上预设了一个可以容纳一切外延的总体；"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "戴德金（Dedekind）1888 年在《数是什么，应该是什么？》（"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Was sind und was sollen die Zahlen?",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "）中论证无穷系统（infinite system）的存在时，诉诸“我的思想世界”，即一切可思之物的总体；"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "罗素（Russell）在《数学原理》（"
+                  },
+                  {
+                    "type": "text",
+                    "text": "The Principles of Mathematics",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "）时期接受“所有项的类”（the class of all terms），并一度相信它是合法的数学对象。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "与此相对，康托（Cantor）在书信中明确反对这种朴素的假设：在 1899 年致戴德金的信中，他把“一切可思之物的总体”这类集合体称为不一致的多（inconsistent multiplicity），认为它们不能被当作一个完成的整体。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "二、全集不是后设的史学标签"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "因此，在 Wenchuan 看来，“全集”（totality）并不是后人回顾这段历史时贴上的整理性标签，而是当时真实存在的战场：争论的双方都清楚自己在为什么而战，即是否允许把“一切”当作一个对象。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "三、大小是承载全集之争的语言"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "在这一视角下，“大小”（size）更适合被理解为承载全集之争的语言或工具，而不是争论本身的主题："
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "康托用基数（cardinality）来"
+                  },
+                  {
+                    "type": "text",
+                    "text": "测量",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "：一个集合有确定的大小，而过大的多则不能被当作集合；"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "罗素用隶属关系（membership）来"
+                  },
+                  {
+                    "type": "text",
+                    "text": "阻断",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "：罗素类的矛盾表明，无限制地形成“所有满足某性质者的类”会导致悖论；"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "冯·诺依曼（von Neumann）后来把它"
+                  },
+                  {
+                    "type": "text",
+                    "text": "公理化",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "：1925 年的大小限制公理（limitation of size）规定，一个类是真类（proper class）当且仅当它与全域（universe）等势。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "四、结论：以全集为主旨，以大小为方法"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 的结论是：如果 Preliminaries 以"
+          },
+          {
+            "type": "text",
+            "text": "全集",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "为主旨，那么"
+          },
+          {
+            "type": "text",
+            "text": "大小",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "就成为贯穿全书的方法论线索。这比反过来——以大小为主旨、把全集当作附带的历史背景——更为诚实，因为它忠实于这段历史中真正被争论的问题。"
+          }
+        ]
+      }
+    ]
+  }
+}

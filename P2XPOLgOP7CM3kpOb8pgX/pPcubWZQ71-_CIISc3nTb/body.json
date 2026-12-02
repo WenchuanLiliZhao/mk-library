@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "本页讨论两条直观原则："
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "原则一："
+                  },
+                  {
+                    "type": "text",
+                    "text": "真类的超类一定也是真类。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "原则二："
+                  },
+                  {
+                    "type": "text",
+                    "text": "集合的子类一定是集合。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "这两条在逻辑上是同一条原则的两面：若集合的子类总是集合，那么包含某个真类的类若是集合，该真类就会成为集合的子类，从而是集合，矛盾；反之亦然。问题是：康托与罗素在 1890–1910 年前后是否接受它们？"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "一、康托：明确陈述原则二，并在证明中使用原则一"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1895 年的《超穷集合论基础》（Beiträge）把集合定义为“汇集成一个整体”，并未讨论不一致的多。关键文本是 1899 年 7 月 28 日致戴德金的信（生前未发表，1932 年由策梅洛编入康托文集）。康托在信中把“确定的多”（bestimmte Vielheit）分为两类："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "For a multiplicity can be such that the assumption that all of its elements \"are together\" leads to a contradiction, so that it is impossible to conceive of the multiplicity as a unity, as \"one finished thing\". Such multiplicities I call absolutely infinite or inconsistent multiplicities."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "一个多可以是这样的：假定它的所有元素“在一起”会导致矛盾，因而不可能把这个多设想为一个统一体、一个“完成了的东西”。这样的多我称为绝对无穷的或不一致的多。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "他给出的第一个例子是“一切可思之物的总体”（the totality of everything thinkable）。反之，若元素可以无矛盾地“汇集为一物”，则称为一致的多，即“集合”（Menge）。随后他连续列出三条原则："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "Two equivalent multiplicities either are both \"sets\" or are both inconsistent. Every submultiplicity [Teilvielheit] of a set is a set. Whenever we have a set of sets, the elements of these sets again form a set."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "两个等势的多，要么都是“集合”，要么都是不一致的。集合的每个子多都是集合。只要有一个由集合组成的集合，这些集合的元素又构成一个集合。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "其中第二句就是原则二的逐字陈述。第一句被 van Heijenoort 的编者视为替换公理的早期形式。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "接着康托用布拉利-福尔蒂式的论证证明："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "A. The system Ω of all numbers is an inconsistent, absolutely infinite multiplicity."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A. 所有（序）数的系统 Ω 是一个不一致的、绝对无穷的多。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "并指出所有阿列夫的系统 ת “与 Ω 相似，因而同样是不一致的，或绝对无穷的”。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "原则一的使用"
+          },
+          {
+            "type": "text",
+            "text": "：在证明“每个集合都有一个阿列夫作为基数”时，康托设一个多 V 没有阿列夫，则 Ω 可以“投射”进 V，即 V 有一个与 Ω 等势的子多 V′，然后写道："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "V′ is inconsistent because Ω is, and the same must therefore be asserted of V."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "V′ 因 Ω 不一致而不一致，因此 V 也必须被断言为不一致。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "最后一步正是原则一：包含不一致之多的多也是不一致的。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "策梅洛的批评"
+          },
+          {
+            "type": "text",
+            "text": "：策梅洛在编者注中指出，这一“投射”步骤的弱点在于未加说明地使用了选择（康托“无意识地、本能地到处使用选择公理，却从未明确表述”），并且证明本身动用了不一致的多。但他并没有质疑上述两条原则本身。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "二、罗素：在 1903 年前后两条都没有陈述"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "《数学原理》（1903）中没有“集合／真类”的区分，只有“作为多的类”（class as many）与“作为一的类”（class as one）。关于哪些类缺少“作为一的类”，他唯一的结论是 §106 的："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "the class as one, if it ever exists, is certainly sometimes absent."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "作为“一”的类，即便存在，也必定有时是缺失的。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "这里没有给出任何判据，也没有陈述原则一或原则二；他的补救是类型论，而不是大小。1902 年 6 月 16 日致弗雷格的信同样只说“在某些情况下，一个可定义的汇集并不构成一个整体”（under certain circumstances a definable collection does not form a totality）。另外，康托 1899 年的信直到 1932 年才发表，罗素当时不可能从中读到这些原则。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "最接近的是罗素 1905 年宣读、1906 年发表的论文《论超穷数与序型理论中的若干困难》（On some difficulties in the theory of transfinite numbers and order types）。他在其中列出三种可能的解决方案：大小限制论（limitation of size）、之字形理论（zigzag theory）和无类论（no classes theory）。按大小限制论，对“太多”事物成立的性质不定义类——这一看法会自然地带出上述两条原则（不太大之物的子类也不太大）。但罗素没有采纳它：据二手文献，他认为这一理论无法说明多大才算太大，并把它表述为“在序数序列中可以合法地走多远”（how far up the series of ordinals it is legitimate to go）的问题，而他看不到回答的希望。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "在我们能查到的材料中，没有找到罗素明确说“集合的子类是集合”或“真类的某些子类不是集合”的段落；在这一点上，应视为“未加陈述”。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "三、小结"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "康托"
+                  },
+                  {
+                    "type": "text",
+                    "text": "：接受两条原则——原则二被明确陈述，原则一在阿列夫定理的证明中被实际使用；并明确把所有序数的系统和所有阿列夫的系统视为不一致的多。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "罗素"
+                  },
+                  {
+                    "type": "text",
+                    "text": "：在这一时期两条都未陈述；他考虑过会带出这两条原则的“大小限制”观点，但将其搁置。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "与 MK 的联系"
+                  },
+                  {
+                    "type": "text",
+                    "text": "：MK 的大小限制原则（一个类是真类当且仅当它与全类等势）恰好同时蕴涵这两条原则，也与康托“等势的多同为集合或同为不一致”的原则一脉相承。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "四、补充：1900 年前后对“全体之总体”的接受"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "值得注意的是，1900 年前后确有数学家真心接受一个包罗一切的总体。"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "戴德金"
+          },
+          {
+            "type": "text",
+            "text": "在《数是什么，数应当是什么？》（"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "Was sind und was sollen die Zahlen?"
+          },
+          {
+            "type": "text",
+            "text": "，1888）中，借助“一切可以成为我思想对象之物的总体”来证明无穷系统的存在；"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "弗雷格"
+          },
+          {
+            "type": "text",
+            "text": "的基本定律 V 为每一个概念都给出一个外延，其中也包括全称概念的外延；"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "罗素"
+          },
+          {
+            "type": "text",
+            "text": "则主张一切项（terms）的类必定拥有最大的数。与之相对，"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "康托一方"
+          },
+          {
+            "type": "text",
+            "text": "（以及经由他而受影响的希尔伯特、策梅洛）在 1890 年代后期已把这样的总体视为不一致的多，拒绝把它当作集合。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "参考"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cantor 致 Dedekind 信，1899 年 7 月 28 日，英译见 van Heijenoort 编，From Frege to Gödel（1967），pp. 113–117（含策梅洛注）。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, The Principles of Mathematics（1903），§106；Russell 致 Frege 信，1902 年 6 月 16 日。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, “On some difficulties in the theory of transfinite numbers and order types”, Proc. London Math. Soc. (2) 4 (1906): 29–53（本次未读原文，转述自二手文献）。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Kevin C. Klement, “Russell, His Paradoxes, and Cantor's Theorem”, Philosophy Compass (2010)；以及论文集章节 “Paradox, ZF, and the Axiom of Foundation”。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

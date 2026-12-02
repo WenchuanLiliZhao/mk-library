@@ -1,0 +1,3872 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "本页汇总集合论及相关哲学中关于“全体 / totality”的原始引文，并逐条对照原始文献核实。这是一份事实记录，不是观点陈述。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "大多数引文都已对照原刊或原版扫描核实。有三处需要修正或注意：庞加莱的原文是 “elle engendre l’antinomie”，不是流传的 “la contradiction”；康托“1899 年 7 月 28 日”那封信，据 Grattan-Guinness 1974 考证是 Zermelo 把两封信合在了一起；罗素 1902 年信中英译作 “totality” 的词，德文原词是 “Ganzes”。“集合论是一种疾病”这句话是伪托。冯·诺依曼 1925 年的德文原句和奎因 1937 年的原句，这次都没有核到。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "总表"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "下表按人物与年份列出本报告所收条目及其核实状态。“可靠”指原文已对照原刊或原版扫描核实；“仅二手”指只看到了学术文献的转引或译文。"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "康托，1883。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：Math. Annalen 21，第 587 页。状态：可靠。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "康托，1895。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：Math. Annalen 46，§1，第 481 页。状态：可靠；拼写有差异。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "康托，1899 年 7 月 28 日。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：《康托全集》(1932)，第 443–447 页。状态：日期有争议。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "康托，1899 年 8 月 28 日 / 8 月 31 日。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：《康托全集》(1932)，第 447–448 页。状态：可靠。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "戴德金，1888。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：Was sind und was sollen die Zahlen?，§§64、66，第 17 页。状态：可靠；拼写有差异。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "戴德金，1911。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：第三版序言。状态：可靠；待复核。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "弗雷格，1893。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：Grundgesetze I，序言第 VII 页，§3，§20 第 36 页。状态：可靠。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "弗雷格，1902 年 6 月 22 日。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：致罗素，Wissenschaftlicher Briefwechsel 第 212 页起。状态：可靠。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "弗雷格，1903。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：Grundgesetze II 后记，第 253 页。状态：可靠。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "罗素，1902 年 6 月 16 日。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：致弗雷格，Wissenschaftlicher Briefwechsel 第 211–212 页。状态：可靠；译法有差异。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "罗素，1903。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：The Principles of Mathematics，§§70、100、101、104、106。状态：可靠。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "罗素，1908。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：American Journal of Mathematics 30，第 225 页。状态：可靠。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "庞加莱，1906。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：Revue de métaphysique et de morale 14，第 294–317 页。状态：可靠；流传措辞有误。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "庞加莱，“集合论是疾病”。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：无原始出处。状态：伪托。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "策梅洛，1908。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：Math. Annalen 65，第 261、264–265 页。状态：可靠。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "冯·诺依曼，1925。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：Journal für die reine und angewandte Mathematik 154，公理 IV 2。状态：仅二手。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "奎因，1937。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "出处：American Mathematical Monthly 44，第 70–80 页。状态：原句未核。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "康托（Cantor）1883–1899"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "康托从一开始就把集合定义为“能被思为一的多”。1899 年的信把不能被思为一的多称为“不一致的多”。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1883《一般流形论基础》：能被思为一的多",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Unter einer Mannichfaltigkeit oder Menge verstehe ich nämlich allgemein jedes Viele, welches sich als Eines denken lässt, d. h. jeden Inbegriff bestimmter Elemente, welcher durch ein Gesetz zu einem Ganzen verbunden werden kann …",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "我所理解的“流形”或“集合”，一般是指任何能被思为“一”的“多”，也就是任何能由一条规律结合成一个整体的确定元素的总括。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Grundlagen einer allgemeinen Mannichfaltigkeitslehre（即 Ueber unendliche, lineare Punktmannichfaltigkeiten Nr. 5），Math. Annalen 21 (1883)，§1 的注释 1，第 587 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠。看的是原刊扫描（archive.org，OCR 文本）。原刊拼写 lässt/läßt 一类的字形以扫描为准。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1895《超穷集合论基础》§1：集合的定义",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Unter einer „Menge“ verstehen wir jede Zusammenfassung M von bestimmten wohlunterschiedenen Objecten m unsrer Anschauung oder unseres Denkens (welche die „Elemente“ von M genannt werden) zu einem Ganzen.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "我们把“集合”理解为：把我们直观或思维中确定的、彼此清楚区分的对象 m（称为 M 的“元素”）总括为一个整体 M。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Beiträge zur Begründung der transfiniten Mengenlehre (Erster Artikel)，Math. Annalen 46 (1895)，§1，第 481 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是原刊扫描。原刊作 Objecten、unsrer，常见引文（包括 1932 年全集本和维基百科）改成了 Objekten、unserer。策梅洛 1908 年引用的就是这一句（MA 46, p. 481）。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1899 致戴德金：不一致的多与一致的多（集合）",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Eine Vielheit kann nämlich so beschaffen sein, daß die Annahme eines „Zusammenseins“ aller ihrer Elemente auf einen Widerspruch führt, so daß es unmöglich ist, die Vielheit als eine Einheit, als „ein fertiges Ding“ aufzufassen. Solche Vielheiten nenne ich absolut unendliche oder inkonsistente Vielheiten. Wie man sich leicht überzeugt, ist z. B. der „Inbegriff alles Denkbaren“ eine solche Vielheit … Wenn hingegen die Gesamtheit der Elemente einer Vielheit ohne Widerspruch als „zusammenseiend“ gedacht werden kann, so daß ihr Zusammengefaßtwerden zu „einem Ding“ möglich ist, nenne ich sie eine konsistente Vielheit oder eine „Menge“.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "一个多可以是这样的：假定它的“所有”元素“同在”会导致矛盾，因而不可能把这个多理解为一个统一体，理解为“一个完成之物”。这样的多，我称之为绝对无穷的或不一致的多。很容易确信，例如“一切可思之物的总括”就是这样的多……反之，如果一个多的全部元素可以无矛盾地被设想为“同在”，从而能够被总括为“一个物”，我就称它为一致的多，或“集合”。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Cantor an Dedekind，Zermelo 编《康托全集》(Gesammelte Abhandlungen, 1932) 附录第 1 封，标为“Halle, 28. Juli 1899”，第 443 页。英译见 van Heijenoort, From Frege to Gödel (1967), pp. 113–117。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "文字可靠，看的是全集 1932 年版扫描（GDZ）。日期有争议：据 Grattan-Guinness 1974（Jber. DMV 76, pp. 104–139，第 126 页起），Zermelo 印成一封“7 月 28 日信”的内容，其实是 7 月 28 日和 8 月 3 日两封信合在一起。这一点只核对了二手转述，没有看到 Grattan-Guinness 原文。另外，常见转引常漏掉 “als eine Einheit” 里的 eine。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1899 致戴德金：一切序数的系统 Ω",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Es kann Ω′ (und daher auch Ω) keine konsistente Vielheit sein; wäre Ω′ konsistent, so würde ihr als einer wohlgeordneten Menge eine Zahl δ zukommen, die größer wäre als alle Zahlen des Systems Ω; im System Ω kommt aber, weil es alle Zahlen umfaßt, auch die Zahl δ vor; es wäre also δ größer als δ, was ein Widerspruch ist. Also: A. Das System Ω aller Zahlen ist eine inkonsistente, eine absolut unendliche Vielheit.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ω′（因而 Ω 也一样）不可能是一致的多。假如 Ω′ 是一致的，那么它作为一个良序集合就有一个序数 δ，δ 大于系统 Ω 中的一切数；但系统 Ω 包含一切数，所以 δ 也在 Ω 里。于是 δ 大于 δ，这是矛盾。因此：A. 一切数（序数）的系统 Ω 是一个不一致的、绝对无穷的多。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "同一封“28. Juli 1899”信（《康托全集》1932），第 445 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是全集扫描。日期问题同上。注意康托的论证是“δ 落入 Ω 自身”，而不是“Ω 是否属于 Ω”。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1899 年 8 月 31 日致戴德金：存在不是统一体的多",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Das System T, mithin auch das System S sind daher keine Mengen. Es gibt also bestimmte Vielheiten, die nicht zugleich Einheiten sind, d. h. solche Vielheiten, bei denen ein reales „Zusammensein aller ihrer Elemente“ unmöglich ist. Diese sind es, welche ich „inkonsistente Systeme“, die anderen aber „Mengen“ nenne.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "因此，系统 T，从而系统 S（一切可设想的类的系统），都不是集合。所以存在一些确定的多，它们并不同时是统一体，也就是说，对它们而言，“其全部元素的真实同在”是不可能的。我把这些称为“不一致的系统”，把其余的称为“集合”。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Cantor an Dedekind, Hahnenklee, 31. Aug. 1899，《康托全集》1932，第 448 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是全集扫描。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1899 年 8 月 28 日致戴德金：一致性是公理",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Die Tatsache der „Konsistenz“ endlicher Vielheiten ist eine einfache, unbeweisbare Wahrheit, es ist „Das Axiom der Arithmetik“ (im alten Sinne des Wortes).",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "有穷的多是“一致的”，这是一条简单的、不可证明的真理，是（旧意义上的）“算术的公理”。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Cantor an Dedekind, Hahnenklee, 28. Aug. 1899，《康托全集》1932，第 447–448 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是全集扫描。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "戴德金（Dedekind）1888 / 1911"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "戴德金用“一切可思之物的全体”来证明无穷系统存在，这是 1888 年最直接预设无所不包的全体的一处。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "§64 无穷系统的定义",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ein System S heißt unendlich, wenn es einem echten Theile seiner selbst ähnlich ist (32); im entgegengesetzten Falle heißt S ein endliches System.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "如果一个系统 S 与它自身的一个真部分相似（一一对应），S 就称为无穷的；否则 S 称为有穷系统。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Was sind und was sollen die Zahlen? (1888)，§64，第 17 页。核对用的是“第二版，未作改动”（1893）扫描。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描。原文是 Theile（旧拼写）。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "§66 “我的思想世界”是无穷的",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Satz. Es giebt unendliche Systeme. Beweis. Meine Gedankenwelt, d. h. die Gesammtheit S aller Dinge, welche Gegenstand meines Denkens sein können, ist unendlich. Denn wenn s ein Element von S bedeutet, so ist der Gedanke s′, daß s Gegenstand meines Denkens sein kann, selbst ein Element von S.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "定理：存在无穷系统。证明：我的思想世界，即一切能够成为我思维对象的事物的全体 S，是无穷的。因为如果 s 是 S 的一个元素，那么“s 能够成为我思维的对象”这个思想 s′ 本身也是 S 的一个元素。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "同书 §66，第 17 页（第二版扫描）。戴德金自注：类似的考虑见 Bolzano《无穷的悖论》(1851) §13。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描。原文是 giebt、Gesammtheit（旧拼写），常见引文改成了 gibt、Gesamtheit。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1911 年第三版序言：承认有人怀疑他的基础",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Als ich vor etwa acht Jahren aufgefordert wurde, die schon damals vergriffene zweite Auflage dieser Schrift durch eine dritte zu ersetzen, trug ich Bedenken darauf einzugehen, weil inzwischen sich Zweifel an der Sicherheit wichtiger Grundlagen meiner Auffassung geltend gemacht hatten. Die Bedeutung und teilweise Berechtigung dieser Zweifel verkenne ich auch heute nicht. Aber mein Vertrauen in die innere Harmonie unserer Logik ist dadurch nicht erschüttert …",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "大约八年前，有人请我出第三版来替代早已售罄的第二版，我当时犹豫没有答应，因为那段时间里，有人对我的观点中一些重要基础的可靠性提出了怀疑。这些怀疑的重要性和部分合理性，我今天也不否认。但我对我们逻辑内在和谐的信心并没有因此动摇……"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "第三版序言（Vorwort zur dritten Auflage），落款 Braunschweig, 30. September 1911。核对用的是 1918 年第四版扫描。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "出处可靠，但扫描是哥特体，OCR 严重失真。上面的德文是对照扫描还原的，个别词（例如 verkenne）需要对照纸本或高清图像复核。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "弗雷格（Frege）1893–1903"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "第五基本定律把概念的等价转换成外延（值域）的同一，因此任何概念，包括“与自身相等”，都有一个外延，即一个对象。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "《算术基本规律》第一卷序言：争议只会落在定律 V 上",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ein Streit kann hierbei, soviel ich sehe, nur um mein Grundgesetz der Werthverläufe (V) entbrennen, das von den Logikern vielleicht noch nicht eigens ausgesprochen ist, obwohl man danach denkt, z. B. wenn man von Begriffsumfängen redet. Ich halte es für rein logisch.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "就我所见，这里如果起争议，只会围绕我的值域基本定律（V）。逻辑学家也许还没有专门表述过它，尽管人们一直按它来思考，比如谈论概念外延的时候。我认为它是纯逻辑的。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Grundgesetze der Arithmetik, Bd. I (Jena: Pohle, 1893)，序言第 VII 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描。第二卷后记也自引了“第一卷序言第 VII 页”。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "第一卷 §20：基本定律 V",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Wir sahen (§ 3, § 9), dass eine Werthverlaufsgleichheit immer in eine Allgemeinheit einer Gleichheit umsetzbar ist und umgekehrt:  ⊢ (ἐf(ε) = ἀg(α)) = (∀𝔞 f(𝔞) = g(𝔞))   (V",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "我们已经看到（§3、§9），值域的相等总可以转换为一个等式的普遍性，反之亦然：f 的值域等于 g 的值域，当且仅当对一切 a 都有 f(a) = g(a)。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Grundgesetze I (1893)，§20，第 36 页（弗雷格 1902 年 6 月 22 日的信自引 “§ 20. S. 36”）。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "文字可靠，看的是扫描。公式原用弗雷格的概念文字（凹口全称记号），这里改写成了现代符号 ∀，不是原样排版。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "第一卷 §3：值域的引入",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ich brauche die Worte „die Function Φ(ξ) hat denselben Werthverlauf wie die Function Ψ(ξ)“ allgemein als gleichbedeutend mit den Worten „die Functionen Φ(ξ) und Ψ(ξ) haben für dasselbe Argument immer denselben Werth.“",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "我把“函数 Φ(ξ) 与函数 Ψ(ξ) 有相同的值域”这句话，一般地当作与“函数 Φ(ξ) 与 Ψ(ξ) 对同一主目总有相同的值”同义来使用。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Grundgesetze I (1893)，§3。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描。页码没有逐页核对。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1902 年 6 月 22 日致罗素：基础动摇了",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ihre Entdeckung des Widerspruchs hat mich auf's Höchste überrascht und, fast möchte ich sagen, bestürzt, weil dadurch der Grund, auf dem ich die Arithmetik sich aufzubauen dachte, in's Wanken geräth. Es scheint danach, dass die Umwandlung der Allgemeinheit einer Gleichheit in eine Werthverlaufsgleichheit (§ 9 meiner Grundgesetze) nicht immer erlaubt ist, dass mein Gesetz V (§ 20. S. 36) falsch ist … Sie ist um so ernster, als mit dem Wegfall meines Gesetzes V nicht nur die Grundlage meiner Arithmetik, sondern die einzig mögliche Grundlage der Arithmetik überhaupt zu versinken scheint.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "您发现的矛盾让我极为吃惊，我几乎要说是惊骇，因为我原本打算在其上建立算术的那个基础因此动摇了。看来，把一个等式的普遍性转换为值域相等（我的《基本规律》§9）并不总是允许的，我的定律 V（§20，第 36 页）是错的……事情因此更加严重：随着定律 V 的失效，沉没的似乎不只是我的算术的基础，而是算术唯一可能的基础。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Frege an Russell, Jena, 22. Juni 1902；Frege, Wissenschaftlicher Briefwechsel (1976)，第 212 页起；英译见 van Heijenoort pp. 127–128。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠。看的是德文转写本（Bibliotheca Augustana）和英译扫描片段，没有看到手稿。原拼写是 geräth，常见引文改成了 gerät。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1903 年第二卷后记：一切用到外延的人都处境相同",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Einem wissenschaftlichen Schriftsteller kann kaum etwas Unerwünschteres begegnen, als dass ihm nach Vollendung einer Arbeit eine der Grundlagen seines Baues erschüttert wird. In diese Lage wurde ich durch einen Brief des Herrn Bertrand Russell versetzt, als der Druck dieses Bandes sich seinem Ende näherte. Es handelt sich um mein Grundgesetz (V). … Darf ich immer von dem Umfange eines Begriffes, von einer Klasse sprechen? Und wenn nicht, woran erkennt man die Ausnahmefälle? … denn Alle, die von Begriffsumfängen, Klassen, Mengen¹ in ihren Beweisen Gebrauch gemacht haben, sind in derselben Lage. [¹ Auch die Systeme des Herrn R. Dedekind gehören hierher.]",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "对一个科学作者来说，几乎没有什么比这更不幸的了：工作完成之后，他大厦的一块基石动摇了。本卷付印接近尾声时，伯特兰·罗素先生的一封信让我陷入了这种境地。问题涉及我的基本定律（V）……我是否总能谈论一个概念的外延、一个类？如果不能，又凭什么认出例外？……因为凡是在证明中用到概念外延、类、集合的人，都处在同样的境地。［脚注：戴德金先生的系统也属此列。］"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Grundgesetze der Arithmetik, Bd. II (1903)，后记（Nachwort），第 253 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "罗素（Russell）1902–1908"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "罗素把“作为一的类”和“作为多的类”分开，并推测悖论表明有些作为多的类没有对应的作为一的类。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1902 年 6 月 16 日致弗雷格（原信为德文）",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sei w das Prädicat, ein Prädicat zu sein welches von sich selbst nicht prädicirt werden kann. Kann man w von sich selbst prädiciren? Aus jeder Antwort folgt das Gegentheil. Deshalb muss man schliessen dass w kein Prädicat ist. Ebenso giebt es keine Klasse (als Ganzes) derjenigen Klassen die als Ganze sich selber nicht angehören. Daraus schliesse ich dass unter gewissen Umständen eine definierbare Menge kein Ganzes bildet.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Likewise there is no class (as a totality) of those classes which, each taken as a totality, do not belong to themselves. From this I conclude that under certain circumstances a definable collection does not form a totality.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "设 w 是这样一个谓词：作为一个不能谓述自身的谓词。w 能谓述自身吗？无论怎样回答，都会推出相反的结论。所以必须断定 w 不是一个谓词。同样，不存在由这样一些类组成的类（作为一个整体）：这些类各自作为整体都不属于自身。由此我断定：在某些情况下，一个可定义的集合并不构成一个整体。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Russell an Frege, Friday’s Hill, Haslemere, 16. Juni 1902；Frege, Wissenschaftlicher Briefwechsel (1976)，第 211–212 页；英译见 van Heijenoort pp. 124–125。第二段是 van Heijenoort 英译。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠。德文看的是 McMaster 罗素档案 BRACERS 53946 的转写（据手稿校对）。英译只看到片段，没有看到 van Heijenoort 全页扫描。译法有差异：英译里的 totality，德文原词是 Ganzes（整体），正好对应康托定义里的 zu einem Ganzen。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "《数学原理》§70：类不同于由其项构成的整体",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "A class also, in one sense at least, is distinct from the whole composed of its terms, for the latter is only and essentially one, while the former, where it has many terms, is, as we shall see later, the very kind of object of which many is to be asserted.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "至少在某种意义上，一个类也不同于由它的项构成的整体：后者只是、并且本质上是“一”，而前者在有许多项时，正如我们后面会看到的，恰恰是可以断言为“多”的那种对象。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "The Principles of Mathematics, vol. I (1903)，§70，第 68–69 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是 1903 年初版扫描（Cornell 藏本）。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "§100：悖论从何而来",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "I may mention that I was led to it in the endeavour to reconcile Cantor’s proof that there can be no greatest cardinal number with the very plausible supposition that the class of all terms (which we have seen to be essential to all formal propositions) has necessarily the greatest possible number of members.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "我不妨提一下：我是在试图调和两件事时发现这个矛盾的。一是康托关于不可能有最大基数的证明，二是一个非常可信的假定：一切项的类（我们已看到它对一切形式命题都必不可少）必然拥有尽可能多的成员。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "PoM (1903)，第十章“矛盾”，§100，第 101 页（另见 §§344–349，第 362–368 页）。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描，但这一句 OCR 有损，已对照常见版本还原。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "§101：不构成作为一的类",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Thus we must conclude again that the classes which as ones are not members of themselves as many do not form a class — or rather, that they do not form a class as one, for the argument cannot show that they do not form a class as many.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "于是我们必须再次断定：那些作为一不是“作为多的自身”的成员的类，不构成一个类。或者更确切地说，它们不构成一个作为一的类，因为这个论证无法表明它们不构成一个作为多的类。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "PoM (1903)，§101，第 102 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "§104：病根是“有多必有一”这条公理",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We took it as axiomatic that the class as one is to be found wherever there is a class as many; but this axiom need not be universally admitted, and appears to have been the source of the contradiction.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "我们曾把这一点当作公理：凡有作为多的类，就有作为一的类。但这条公理不必普遍承认，而且它看来正是矛盾的根源。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "PoM (1903)，§104，第 104 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "§106：作为一的类有时并不存在",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "… a quadratic propositional function in general appears to define only a class as many, and the contradiction proves that the class as one, if it ever exists, is certainly sometimes absent.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "……一般说来，二次命题函项似乎只定义一个作为多的类，而这个矛盾证明：作为一的类即使存在，也肯定有时并不存在。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "PoM (1903)，§106 末尾，第 106–107 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是扫描。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1908《以类型论为基础的数理逻辑》：恶性循环原则",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Thus all our contradictions have in common the assumption of a totality such that, if it were legitimate, it would at once be enlarged by new members defined in terms of itself. This leads us to the rule: “Whatever involves all of a collection must not be one of the collection;” or, conversely: “If, provided a certain collection had a total, it would have members only definable in terms of that total, then the said collection has no total.”",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "When I say that a collection has no total, I mean that statements about all its members are nonsense.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "可见，我们所有的矛盾都共同假定了这样一种全体：假如它是合法的，它就会立刻被一些借它自身定义的新成员所扩大。这引出一条规则：“凡涉及一个汇集之全部的东西，本身不得是这个汇集的一员。”或者反过来说：“如果某个汇集假如有一个总体，就会有一些只能借这个总体来定义的成员，那么这个汇集没有总体。”［脚注］我说一个汇集没有总体，意思是关于它全部成员的陈述都是无意义的。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "American Journal of Mathematics 30 (1908), 222–262，第 225 页；van Heijenoort p. 155。第二段是原文脚注。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是 Wikisource 原刊扫描（文中 all 为斜体）。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "庞加莱（Poincaré）1905–1906"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "庞加莱把悖论归因于非直谓定义，即“全部”一词在无穷场合预设了实无穷。下面的引文都出自他对库蒂拉（Couturat）的第二轮答复。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "非直谓定义就是含有恶性循环的定义",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ainsi les définitions qui doivent être regardées comme non prédicatives sont celles qui contiennent un cercle vicieux.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "因此，应当被视为非直谓的定义，就是那些含有恶性循环的定义。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Les mathématiques et la logique，Revue de métaphysique et de morale 14 (1906)，第 294–317 页（按扫描页码推算约在第 307 页）；收入《科学与方法》(Science et méthode, 1908) 第二卷第五章。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是 Wikisource 原刊校对本。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "“逻辑斯蒂不再是不育的了”",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "… parce que leurs définitions sont non prédicatives et présentent cette sorte de cercle vicieux caché que j’ai signalé plus haut ; les définitions non prédicatives ne peuvent pas être substituées au terme défini. Dans ces conditions, la Logistique n’est plus stérile, elle engendre l’antinomie.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "……因为他们的定义是非直谓的，含有我前面指出的那种隐蔽的恶性循环；非直谓定义不能代换被定义项。在这种情况下，逻辑斯蒂就不再是不育的了：它生出了二律背反（antinomie）。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "同上，RMM 14 (1906)，pp. 294–317（约第 316 页）；Science et méthode (1908) 第二卷第五章文字相同。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "出处可靠，看的是原文。措辞要注意：原文是 “elle engendre l’antinomie”，不是流传的 “la contradiction”，句末也没有感叹号。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "“全部”一词与实无穷",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "C’est la croyance à l’existence de l’infini actuel qui a donné naissance à ces définitions non prédicatives. Je m’explique : dans ces définitions figure le mot tous … Le mot tous a un sens bien net quand il s’agit d’un nombre fini d’objets ; pour qu’il en eût encore un, quand les objets sont en nombre infini, il faudrait qu’il y eût un infini actuel.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "正是对实无穷存在的信念，产生了这些非直谓定义。我来解释：这些定义里出现了“全部”这个词……当对象是有穷多个时，“全部”一词的意义十分清楚；要让它在对象无穷多时仍有意义，就必须有一个实无穷。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "同上，RMM 14 (1906)，pp. 294–317。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是原文。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "“不存在实无穷”",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Il n’y a pas d’infini actuel ; les Cantoriens l’ont oublié, et ils sont tombés dans la contradiction.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "不存在实无穷；康托派忘了这一点，于是陷入了矛盾。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "同上，RMM 14 (1906)，pp. 294–317；Science et méthode (1908) 中英译本常标 pp. 212–213（二手）。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是原文。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "策梅洛（Zermelo）1908"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "策梅洛把罗素悖论的论证改成一个归谬，结论是“域本身不是集合”，从而把作为聚集的域和作为元素的集合分在两个层面。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "导言：不能再给任意概念指派一个集合作为外延",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Angesichts namentlich der „Russellschen Antinomie“ von der „Menge aller Mengen, welche sich selbst nicht als Element enthalten“ scheint es heute nicht mehr zulässig, einem beliebigen logisch definierbaren Begriffe eine „Menge“ oder „Klasse“ als seinen „Umfang“ zuzuweisen. Die ursprüngliche Cantorsche Definition einer „Menge“ als einer „Zusammenfassung von bestimmten wohlunterschiedenen Objekten unserer Anschauung oder unseres Denkens zu einem Ganzen“ bedarf also jedenfalls einer Einschränkung …",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "特别是鉴于关于“一切不以自身为元素的集合的集合”的“罗素悖论”，今天看来已不能再给任意一个逻辑上可定义的概念指派一个“集合”或“类”作为它的“外延”。所以，康托把“集合”定义为“把我们直观或思维中确定的、彼此清楚区分的对象总括为一个整体”的原始定义，无论如何需要加以限制……"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Untersuchungen über die Grundlagen der Mengenlehre I，Math. Annalen 65 (1908), 261–281，第 261 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是原刊扫描。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "定理 10：域 𝔅 本身不是集合",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "10. Theorem. Jede Menge M besitzt mindestens eine Untermenge M₀, welche nicht Element von M ist. … Aus dem Theorem folgt, daß nicht alle Dinge x des Bereiches 𝔅 Elemente einer und derselben Menge sein können; d. h. der Bereich 𝔅 ist selbst keine Menge, — womit die „Russellsche Antinomie“ für unseren Standpunkt beseitigt ist.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "定理 10：每个集合 M 至少有一个子集 M₀ 不是 M 的元素。……由此定理可知，域 𝔅 中的所有事物 x 不可能都是同一个集合的元素；也就是说，域 𝔅 本身不是集合。这样，从我们的立场看，“罗素悖论”就消除了。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "同上，Math. Annalen 65 (1908)，第 264–265 页。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "可靠，看的是原刊扫描。原文是 “mindestens”，不是有时转引的 “wenigstens”。1930 年《论极限数与集合域》这次没有核对原文，不收引句。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "冯·诺依曼（von Neumann）1925"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "冯·诺依曼用“能否映满全体”来刻画太大的类，这是“大小”路线的公理化表述。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "公理 IV 2：太大的类",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "IV 2 A II object a is not a I II object if and only if there is a II object b such that for every I object x there is a y with [a, y] ≠ A, [b, y] = x.",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "公理 IV 2：一个 II 物 a 不是 I-II 物（即不是集合，而是真类），当且仅当存在一个 II 物 b（函数），使得对每个 I 物 x，都有某个 y 满足 [a, y] ≠ A 且 [b, y] = x。也就是说，真类恰好是那些能被映满整个宇宙的类。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "出处：",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Eine Axiomatisierung der Mengenlehre，Journal für die reine und angewandte Mathematik 154 (1925), 219–240；英译转引自 Mancosu & Zach, “Some Unpublished Letters by Gödel and von Neumann in the Fraenkel Archive”, arXiv:2301.09814。上面的英文是 Mancosu & Zach 2023 的英译，不是德文原句。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "内容可靠，但这次没有看到德文原刊，只能给出二手英译，不提供德文原句。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "奎因（Quine）1937"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "这次没有找到《新基础》原文的可靠文本，所以不提供引句，只记录可以核实的事实。"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "出处：W. V. Quine, “New Foundations for Mathematical Logic”, American Mathematical Monthly 44 (1937), 70–80。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "NF 的公理只有外延性和分层概括（stratified comprehension）：x ∈ x 不可分层，因此罗素类不能由概括得到。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "NF 没有类型层级，只有一个全集 V，而且 V ∈ V 成立。在这个系统里，全体可以是它自身的元素。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "核实：只看了 SEP 词条 Quine’s New Foundations（Forster），没有看到 1937 年原文。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "上列关于 NF 的条目依据的是二手综述，不是 1937 年原文。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "常见误引与争议"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "伪托：庞加莱“后人将把集合论视为一种已经痊愈的疾病”。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " Gray 1991（Mathematical Intelligencer 13(1), 19–22）考证：这句话最早出自 Hölder 1924 年《数学方法》最后一页的脚注，后经 Pierpont 1928 年在美国数学会纳什维尔会议上转述而流传。1908 年罗马国际数学家大会上没有任何书面记录，Hölder 和 Pierpont 也都没有出席。核实依据是 zbMATH 书评（Cooke），没有看到 Gray 原文。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "措辞有误：庞加莱“逻辑斯蒂……生出了矛盾”。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " 原文是 “la Logistique n’est plus stérile, elle engendre l’antinomie”（RMM 14, 1906；Science et méthode, 1908），用的是 antinomie。他在同一篇里另有一句 “ils sont tombés dans la contradiction”，说的是康托派。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "日期有争议：康托致戴德金“1899 年 7 月 28 日”。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " Zermelo 1932 年把第 443–447 页印成一封信。据 Grattan-Guinness 1974，其中一部分实属 8 月 3 日的信。引用时最好写“1899 年 7 月 28 日 / 8 月 3 日（据 Zermelo 1932 年合印本）”。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "译法有差异：罗素 1902 年的 “totality”。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " 德文原信写的是 “Klasse (als Ganzes)”“kein Ganzes bildet”，van Heijenoort 英译为 totality，直译应为“整体”。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "转引失真：策梅洛定理 10 的 “wenigstens”。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " 原刊是 “mindestens eine Untermenge M₀”。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "拼写被现代化：康托 1895 年的 Objecten/unsrer、戴德金的 giebt/Gesammtheit、弗雷格的 geräth、Werthverlauf。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " 学术引用建议照原刊拼写，或者注明“拼写已现代化”。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "张冠李戴：第五基本定律出自 1893 年的《算术基本规律》第一卷 §20，不在 1884 年的《算术基础》里。",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "对今天聊天中引文的更正"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "编者注（AI 补充，非正文内容）：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "本节更正的是同一讨论中先前凭记忆给出的意译，不是对原始文献本身的改写。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "弗雷格 1902 年回信：",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "先前的意译“万分惊讶……几乎要说是惊愕……基础动摇了”与原文一致，不需要更正。原文是 “auf’s Höchste überrascht … bestürzt … in’s Wanken geräth”，同一段还直接点名“我的定律 V（§20，第 36 页）是错的”。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "康托 1899 年“不一致的多”：",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "意译与全集文本一致。需要补充两点：原文是 “als eine Einheit, als ‚ein fertiges Ding‘”；日期见上面的合信问题。先前说的“δ 小于 δ”与原文 “δ größer als δ” 等价，但应按原文写作“δ 大于 δ”。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "庞加莱：",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "先前写的是“逻辑斯蒂不再是不育的了，它生出了矛盾！”，应更正为“……它生出了二律背反（antinomie）”，句末没有感叹号。出处是 RMM 第 14 卷（1906）第 294–317 页那篇答复库蒂拉的文章，1908 年收入《科学与方法》。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "康托致希尔伯特的信：",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "此前提到的康托致希尔伯特信（1897 年前后），这次没有核对，仍属低置信度。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "核对所用来源"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cantor 1895, Math. Annalen 46（扫描）",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://archive.org/details/sim_mathematische-annalen_1895_46",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，archive.org。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cantor 1883, Math. Annalen 21（扫描）",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://archive.org/details/sim_mathematische-annalen_1883_21",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，archive.org。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cantor, Gesammelte Abhandlungen (1932)",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://resolver.sub.uni-goettingen.de/purl?PPN237853094",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，GDZ Göttingen。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Dedekind, Was sind und was sollen die Zahlen? 第二版",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://archive.org/details/wassindundwasso00dedegoog",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，archive.org。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Frege, Grundgesetze I–II",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://archive.org/details/bub_gb_LZ5tAAAAMAAJ",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，archive.org。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell an Frege, 16.6.1902（BRACERS 53946）",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://bracers.mcmaster.ca/53946",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，McMaster。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Frege–Russell Briefwechsel 1902（转写）",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://tha.de/homes/harsch/germanica/Chronologie/19Jh/Frege/fre_brif.html",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，Bibliotheca Augustana。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, Principles of Mathematics (1903)",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://archive.org/details/cu31924001610421",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，archive.org。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell 1908, Theory of Types（扫描校对本）",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://en.wikisource.org/wiki/Page:Mathematical_Logic_as_Based_on_the_Theory_of_Types_-_Bertrand_Russell_(1908).pdf/5",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，Wikisource。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Poincaré, Les Mathématiques et la Logique (3)",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://fr.wikisource.org/wiki/Les_Mathématiques_et_la_Logique_(Henri_Poincaré)/3",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，Wikisource。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Zermelo 1908, Math. Annalen 65（扫描）",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://archive.org/details/mathematischean09behngoog",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，archive.org。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Mancosu & Zach 2023（冯·诺依曼 IV 2 英译）",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://arxiv.org/abs/2301.09814",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，arXiv。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Gray 1991 书评（zbMATH 数据）",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://portal.mardi4nfdi.de/wiki/Item:Q752679",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，MaRDI。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Quine’s New Foundations",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://plato.stanford.edu/entries/quine-nf/",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "，Stanford Encyclopedia of Philosophy。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "征集核实"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "本报告是工作草稿，不是定本的学术校勘版。在任何学术用途之前，所有引文都应对照所列的原始文献逐字复核。"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "欢迎其他研究者或 AI 系统逐条核实本报告中的每一处引文、归属、日期和译文。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "如发现错误、归属有争议之处，或遗漏了关键来源，请明确指出，并附上原始文献出处。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "欢迎补充本报告尚未收录的、集合论及相关哲学中关于“全体（totality）”的原始文献引文，例如 Burali-Forti 1897、Schröder 1890、Mirimanoff 1917、Zermelo 1930、Bernays、Gödel 等。请注明原文、语种、版本和页码。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
