@@ -344,6 +344,12 @@
         "arguments": 0,
         "definition": "\\mathrm{Taut}",
         "description": "The set of tautologies of the language under discussion: $\\TautologyClass = \\LukasiewiczTheoremClass$. Write $\\TautologyClass_{\\mathscr L}$ when several languages are in play."
+      },
+      {
+        "name": "emptyset",
+        "arguments": 0,
+        "definition": "\\varnothing",
+        "description": "just renew the style of the symbol of empty set"
       }
     ],
     "lists": {

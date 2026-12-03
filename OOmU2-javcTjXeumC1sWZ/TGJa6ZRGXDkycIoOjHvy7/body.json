@@ -259,6 +259,11 @@
           },
           {
             "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
             "content": [
               {
                 "type": "listItem",
@@ -340,10 +345,7 @@
                   }
                 ]
               }
-            ],
-            "attrs": {
-              "label": "(i)"
-            }
+            ]
           }
         ]
       },
@@ -506,7 +508,7 @@
               },
               {
                 "type": "text",
-                "text": " is well ordered by membership on "
+                "text": " is well-ordered by membership on "
               },
               {
                 "type": "inlineMath",
@@ -711,12 +713,12 @@
               },
               {
                 "type": "text",
-                "text": "finite",
                 "marks": [
                   {
                     "type": "italic"
                   }
-                ]
+                ],
+                "text": "finite"
               },
               {
                 "type": "text",
