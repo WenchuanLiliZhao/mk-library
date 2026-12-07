@@ -18,7 +18,7 @@ update: 2026-12-07
 
 ## _Statement_
 
-For classes $x$ and $y$, the _ordered pair_ $\Tuple{x, y}$ is defined by
+For classes $x$ and $y$, the _ordered pair_ $\Tuple{x, y}$ is [[axiom-schema-of-class-comprehension|defined]] by
 $$
 \Tuple{x, y} := \Class{\Class{x}, \Class{x, y}}.
 $$

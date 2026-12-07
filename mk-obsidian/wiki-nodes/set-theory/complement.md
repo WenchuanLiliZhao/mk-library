@@ -9,14 +9,14 @@ lean:
   - lean/MkLib/SetTheory/Definitions/Classes/Complement.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
+reviewed: true
+published: true
 update: 2026-12-07
 ---
 
 ## _Statement_
 
-If $X$ and $Y$ are classes, the _complement_ of $X$ in $Y$ is defined by
+If $X$ and $Y$ are classes, the _complement_ of $X$ in $Y$ is [[axiom-schema-of-class-comprehension|defined]] by
 $$
 Y \setminus X := \Class{x : x \in Y \land x \notin X}.
 $$
@@ -24,3 +24,5 @@ $$
 ## _Notation_
 
 For a class $Y$ and a formula $\psi(x)$, the notation $\Class{x \in Y : \psi(x)}$ abbreviates $\Class{x : x \in Y \land \psi(x)}$.
+
+For a class $X$, we write $X^{\complement}$ for the complement of $X$ in the [[universal-class|universal class]], that is, for $\Universe \setminus X$.

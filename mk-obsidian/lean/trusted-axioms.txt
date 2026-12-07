@@ -27,4 +27,3 @@ MkLib.limitationOfSize_iff
 
 # Provable, pending human decision
 MkLib.mem_implies_isElement   # derivable: IsElement x unfolds to ∃ Y, x ∈ Y, so the proof is ⟨Y, h⟩
-MkLib.epsilon_induction       # derivable: from foundation and class comprehension (its own docstring says interderivable)

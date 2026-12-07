@@ -14,7 +14,7 @@ The sources are read from their working trees and are never edited. Their paths 
 
 | What | Where | Use |
 | --- | --- | --- |
-| Lean modules | `phereclus-ws/assets/lean/MkLib/` | The modules, copied unchanged except for the header. |
+| Lean modules | `phereclus-ws/assets/lean/MkLib/` | The modules, copied unchanged except for the header and the imports that `importRewrites` in `config.json` names. |
 | Statements and proofs | The pages of the notebooks of `phereclus-ws` that `config.json` lists | The text of `## _Statement_` and `## _Proof_`. These pages are newer than the TeX and carry the human's revisions, so they prevail. |
 | Notation and remarks | The TeX skeleton of foundations-of-mathematics, and the expository paragraphs and `remark` statements of the page next to the statement | The text of `## _Notation_` and `## _Remark_`. The earlier migration into `phereclus-ws` left out most environments `notation` and `remark`, so the TeX is often their only source. |
 | The map from TeX labels to statement ids | `phereclus-ws/.agents/skills/user/migrate-from-tex/ledger.json`, field `labels` | Finding the page statement that corresponds to a TeX environment. |
@@ -61,10 +61,10 @@ To these the planner adds, transitively, every node that owns a module imported 
    - The kinds `lemma` and `corollary` of the source become `theorem`.
    - The statement and the proof are carried over in content; their form follows `prose.md`. The formulas use the macros of the vault and nothing else: a direct form that a macro covers, as `\mathcal{P}` for `\Power`, is rewritten with the macro, and no macro is invented. A reference to another statement becomes a link to its wiki-node when that node is in the vault, in the form of `prose.md` § Links; the words of the opening node are not linked. Otherwise it is written as the name in plain text and recorded in the ledger under `pendingLinks`.
    - A notation that the page introduces right after the statement, as the class-builder notation after the axiom schema of class-comprehension, goes into `## _Notation_`. A TeX `remark` that belongs to the statement, and a `remark` statement of the page that follows it, go into `## _Remark_` under an h3 title.
-   - When a module of the unit is an existence proof that licenses the definition, `## _Existence_` narrates that module, as `wiki-node.md` § Existence that licenses a definition states. The page does not supply this section; it is written from the module.
+   - A definition states no existence claim, as `wiki-node.md` § What licenses a definition states, even when the source page or the TeX proves one beside it; such a proof is recorded in the ledger under `leftBehind`. Its statement links the node that licenses it: a definition by the class-builder invokes the axiom schema of class-comprehension by its verb alias, as `is [[axiom-schema-of-class-comprehension|defined]] by`, which the source does not write; and a definition licensed by a theorem links that theorem in a lead-in, or holds it in plain text under `pendingLinks` while the theorem is not yet in the vault. A defining module that proves within itself a lemma of existence or uniqueness for its witness is copied as it stands, and the lemma is a helper lemma that the node does not narrate. When that lemma proves more than an instance of class-comprehension, as `addRel_exists` in `Definitions/Numbers/Addition.lean` does by induction, it is recorded in the ledger under `licenses` and reported, so that the human may later make it a theorem of its own.
    - `drafted` is `true` and the other three flags are `false`, and `lean` is empty, until step 7.
 3. Resolve the pending links that this node satisfies: in every note that holds one, replace the plain-text name by the link, and remove the entry from `pendingLinks`.
-4. Copy each module of the unit to the same path under `lean/MkLib/`. Change only its header: the marker becomes `mklib:link node=<path of the new note>`, and provenance lines of the source header, such as notes on a stale coverage review, are dropped. Add the module to the barrel in an order compatible with the imports.
+4. Copy each module of the unit to the same path under `lean/MkLib/`. Change only its header and the imports that `importRewrites` names: the marker becomes `mklib:link node=<path of the new note>`, and provenance lines of the source header, such as notes on a stale coverage review, are dropped. An import that `importRewrites` names, which `show` lists as `import rewrite`, is replaced by the module it maps to, because the vault no longer keeps the source module, or keeps one of its declarations in that other module: `emptyClass_exists` is gone, and `epsilon_induction`, an axiom of the source's `Foundation.lean`, is a theorem of `Theorems/MembershipInduction.lean`, which imports `Foundation.lean`. When the copy already imports that module, the import is dropped instead. Add the module to the barrel in an order compatible with the imports.
 5. Build and audit:
    ```bash
    cd lean && lake build
@@ -94,6 +94,7 @@ A run carries over wiki-nodes only. Expository paragraphs of a page that belong 
 | `units` | One entry per migrated node: its path; its source page and statement id; its TeX label; each module with its source path and its path in the vault; the verdicts of the reviews with their date; whether it is unpaired; and any disagreement between the sources. |
 | `pendingLinks` | References written as plain text because their target was not yet in the vault, with the note that holds them and the source statement id of the target. |
 | `leftBehind` | Passages of the sources that were not carried over, with their source and the reason. |
+| `licenses` | Lemmas inside a copied defining module that prove the existence or uniqueness of its witness by more than an instance of class-comprehension, with the module, the declaration, and the node; each is a candidate for a theorem of its own. |
 | `milestones` | Each target the human named, its kind, its date, and whether it was reached. |
 
 The live `lean` fields and Lean headers are the only record of a pairing. When the ledger and the vault disagree, the vault wins, and the disagreement is reported to the human.
@@ -104,13 +105,13 @@ The vault is then the only place where that node and its modules are edited. A l
 
 ## Reporting
 
-At the end of a run, report to the human: the targets and whether each was reached; the units migrated, with their paths; the outcome of the build, the trust audit, and the library check; the verdicts of the reviews; the disagreements between the sources; the pending links; what was left behind; and the last line of `remaining`.
+At the end of a run, report to the human: the targets and whether each was reached; the units migrated, with their paths; the outcome of the build, the trust audit, and the library check; the verdicts of the reviews; the disagreements between the sources; the pending links; what was left behind; the lemmas recorded under `licenses`; and the last line of `remaining`.
 
 ## When nothing is left
 
 When `plan` finds nothing to migrate for the targets, report that, and run `remaining`. If its count is not zero, the run ends there.
 
-If `remaining` reports `nothing to migrate`, the migration is finished. Show the human what the ledger still holds, namely the open `pendingLinks`, every `leftBehind` entry, and every disagreement between the sources, together with the notebooks of `phereclus-ws` that `config.json` does not list, since nothing of theirs was migrated. Then ask the human, with a question that has the options below, whether to delete this skill and the migration context.
+If `remaining` reports `nothing to migrate`, the migration is finished. Show the human what the ledger still holds, namely the open `pendingLinks`, every `leftBehind` entry, every `licenses` entry, and every disagreement between the sources, together with the notebooks of `phereclus-ws` that `config.json` does not list, since nothing of theirs was migrated. Then ask the human, with a question that has the options below, whether to delete this skill and the migration context.
 
 - Delete. Remove exactly the following, then run the library check and report:
   - this directory, `.agents/skills/migrate-to-vault/`, with the ledger, the configuration, and the scripts;

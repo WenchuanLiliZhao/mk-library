@@ -3,9 +3,11 @@
 -/
 
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
-import MkLib.SetTheory.Theorems.UniversalClassExists
 
 namespace MkLib
+
+def universeClassFormula (v : Fin 1 → Class) : Prop :=
+  IsElement (v 0)
 
 /--
   The universal class: comprehension for $\phi(x) := \isElement(x)$ with $n = 0$.

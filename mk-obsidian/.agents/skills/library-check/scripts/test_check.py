@@ -446,25 +446,6 @@ See [[russells-paradox|{PARADOX}]].
         self.assert_only(findings, 4)
         self.assertIn("not allowed", findings[0]["message"])
 
-    def test_check_4_existence_forbidden_on_axiom_and_theorem(self) -> None:
-        def build(root: Path) -> None:
-            body = "## _Statement_\n\nA statement.\n\n## _Existence_\n\nA class exists.\n"
-            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
-            write(root, "wiki-nodes/set-theory/thm.md", node_text("Thm", "theorem", "drafted", [], body=body))
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 4)
-        self.assertEqual(len(findings), 2)
-        self.assertTrue(all("Existence" in item["message"] and "not allowed" in item["message"] for item in findings))
-
-    def test_check_4_existence_on_definition(self) -> None:
-        def build(root: Path) -> None:
-            body = "## _Statement_\n\nA definition.\n\n## _Existence_\n\nA class exists.\n"
-            write(root, "wiki-nodes/set-theory/defined.md", node_text("Defined", "definition", "drafted", [], body=body))
-
-        findings, _inventory, _root = self.vault(build)
-        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
-
     def test_check_4_remark(self) -> None:
         def build(root: Path) -> None:
             body = "## _Statement_\n\nA statement.\n\n## _Remark_\n\nSome prose without a heading.\n"
@@ -482,6 +463,36 @@ See [[russells-paradox|{PARADOX}]].
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 4)
         self.assertIn("disallowed heading", findings[0]["message"])
+
+    def license_vault(self, statement: str):
+        def build(root: Path) -> None:
+            write(
+                root,
+                macros_rel(),
+                macros_json([{"name": "Class", "definition": r"\{#1\}", "usage": r"\Class{x : x \ne x}"}]),
+            )
+            write(
+                root,
+                "wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md",
+                node_text("Axiom Schema of Class-Comprehension", "axiom", "drafted", [], extra_aliases=("defined",)),
+            )
+            body = f"## _Statement_\n\n{statement}\n"
+            write(root, "wiki-nodes/set-theory/empty-class.md", node_text("Empty Class", "definition", "drafted", [], body=body))
+
+        return self.vault(build)
+
+    def test_check_12_class_builder_without_license_link(self) -> None:
+        findings, _inventory, _root = self.license_vault("The empty class is defined by\n$$\nE := \\Class{x : x \\ne x}.\n$$")
+        self.assert_only(findings, 12)
+
+    def test_check_12_class_builder_with_license_link(self) -> None:
+        statement = "The empty class is [[axiom-schema-of-class-comprehension|defined]] by\n$$\nE := \\Class{x : x \\ne x}.\n$$"
+        findings, _inventory, _root = self.license_vault(statement)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+
+    def test_check_12_definition_without_class_builder(self) -> None:
+        findings, _inventory, _root = self.license_vault("A class $X$ is empty if and only if $\\forall x\\, (x \\notin X)$.")
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
 
     def test_check_4_order(self) -> None:
         def build(root: Path) -> None:

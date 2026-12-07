@@ -4,9 +4,18 @@
 
 import MkLib.SetTheory.Axioms.Extensionality
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
-import MkLib.SetTheory.Theorems.EmptyClassExists
 
 namespace MkLib
+
+abbrev ClassHasNoMembers (X : Class) : Prop :=
+  ∀ x, x ∉ X
+
+def emptyClassFormula (v : Fin 1 → Class) : Prop :=
+  v 0 ≠ v 0
+
+theorem emptyClassFormula_iff (x : Class) :
+    emptyClassFormula (Fin.cases x Fin.elim0) ↔ x ≠ x := by
+  simp [emptyClassFormula]
 
 /--
   The empty class: the comprehension class for $\phi(x) := x \ne x$ with $n = 0$.

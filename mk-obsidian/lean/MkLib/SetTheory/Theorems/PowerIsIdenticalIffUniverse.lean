@@ -5,7 +5,7 @@
 import MkLib.SetTheory.Definitions.Classes.PowerClass
 import MkLib.SetTheory.Definitions.Classes.UniversalClass
 import MkLib.SetTheory.Axioms.Extensionality
-import MkLib.SetTheory.Axioms.Foundation
+import MkLib.SetTheory.Theorems.MembershipInduction
 
 namespace MkLib
 

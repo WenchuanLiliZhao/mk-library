@@ -30,35 +30,48 @@
         "dimension": 56.77676537585421,
         "children": [
           {
-            "id": "d7742be61d7eccc0",
+            "id": "3d14cf63c2205149",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki-nodes/set-theory/universal-class.md",
+                "file": "wiki-nodes/set-theory/membership-induction.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "universal-class"
+              "title": "membership-induction"
             }
           },
           {
-            "id": "6520598d8d798a84",
+            "id": "5e27f2383c92a4d9",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki-nodes/set-theory/complement.md",
+                "file": "classes-and-sets.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "complement"
+              "title": "classes-and-sets"
+            }
+          },
+          {
+            "id": "7b5317592691072c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Membership Induction 的简化.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Membership Induction 的简化"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -120,8 +133,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 225.84765625,
-    "collapsed": true
+    "width": 225.84765625
   },
   "right": {
     "id": "ec27d0344d908449",
@@ -137,7 +149,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "review/Set Theory.md",
+                "file": "wiki-nodes/set-theory/membership-induction.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -156,7 +168,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Untitled.md",
+                "file": "wiki-nodes/set-theory/membership-induction.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -209,34 +221,36 @@
       "bases:Create new base": false
     }
   },
-  "active": "8f0c41f441f0f186",
+  "active": "3d14cf63c2205149",
   "lastOpenFiles": [
-    "wiki-nodes/set-theory/power-class.md",
-    "review/set-theory.md",
-    "wiki-nodes/set-theory/complement.md",
-    "wiki-nodes/set-theory/universal-class-superclass.md",
-    "wiki-nodes/set-theory/universal-class.md",
-    "lean/MkLib/SetTheory/Theorems/UniversalClassExists.lean",
-    "wiki-nodes/set-theory/empty-class.md",
-    "wiki-nodes/set-theory/empty-class-subclass.md",
-    "wiki-nodes/set-theory/axiom-of-extensionality.md",
-    "wiki-nodes/set-theory/russells-paradox.md",
     "classes-and-sets.md",
+    "Membership Induction 的简化.md",
+    "wiki-nodes/set-theory/power-class-equals-the-universe.md",
+    "review/set-theory.md",
+    "wiki-nodes/set-theory/membership-induction.md",
+    "wiki-nodes/set-theory/Untitled.md",
+    "wiki-nodes/set-theory/axiom-of-foundation.md",
+    "wiki-nodes/set-theory/empty-class.md",
+    "wiki-nodes/set-theory/axiom-of-power-set.md",
+    "wiki-nodes/set-theory/complement.md",
+    "lean/MkLib/SetTheory/Theorems/MembershipInduction.lean",
+    "wiki-nodes/set-theory/universal-class.md",
+    "wiki-nodes/set-theory/axiom-of-extensionality.md",
+    "wiki-nodes/set-theory/power-class.md",
+    "wiki-nodes/set-theory/universal-class-superclass.md",
+    "lean/MkLib/SetTheory/Theorems/UniversalClassExists.lean",
+    "wiki-nodes/set-theory/empty-class-subclass.md",
+    "wiki-nodes/set-theory/russells-paradox.md",
     "wiki-nodes/set-theory/Russell’s Paradox.md",
     "wiki-nodes/set-theory/ordered-pair.md",
     "wiki-nodes/set-theory/unordered-pair.md",
     "wiki-nodes/set-theory/de-morgans-laws.md",
     "wiki-nodes/set-theory/axiom-of-pairing.md",
-    "wiki-nodes/set-theory/axiom-of-power-set.md",
     "wiki-nodes/set-theory/power-of-a-subclass.md",
-    "wiki-nodes/set-theory/axiom-of-foundation.md",
     "wiki-nodes/set-theory/indexed-union-and-intersection.md",
-    "wiki-nodes/set-theory/power-class-equals-the-universe.md",
     "wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md",
     "review/Set Theory.md",
     "wiki-nodes/set-theory/Axiom Schema of Class-Comprehension.md",
-    "wiki-nodes/set-theory/Axiom of Extensionality.md",
-    "Classes and Sets.md",
     "config/status",
     "config",
     "lean/MkLib/SetTheory/Theorems/DeMorgan.lean",
@@ -244,7 +258,6 @@
     "lean/MkLib/SetTheory/Theorems/PowerIsIdenticalIffUniverse.lean",
     "lean/MkLib/SetTheory/Theorems/PowerOfSubclass.lean",
     "lean/MkLib/SetTheory/Axioms/PowerSet.lean",
-    "lean/MkLib/SetTheory/Axioms/Foundation.lean",
-    "lean/MkLib/SetTheory/Definitions/PairsAndProducts/PairClass.lean"
+    "lean/MkLib/SetTheory/Axioms/Foundation.lean"
   ]
 }

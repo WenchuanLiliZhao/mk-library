@@ -382,6 +382,7 @@ class Library:
     tex_envs: list[dict]
     migrated: dict[str, str]
     spans: dict[str, dict] = field(default_factory=dict)
+    import_rewrites: dict[str, str] = field(default_factory=dict)
     _owned: dict[str, set[str]] | None = None
     _reach: dict[str, frozenset[str]] = field(default_factory=dict)
     _visiting: set[str] = field(default_factory=set)
@@ -714,6 +715,11 @@ def load_library(config: dict, vault: Path) -> Library:
         raise PlanError(f"label map not found: {label_path}")
     theory_kinds = set(config["theoryKinds"])
     type_of_kind = dict(config["typeOfKind"])
+    import_rewrites = config.get("importRewrites") or {}
+    if not isinstance(import_rewrites, dict) or not all(
+        isinstance(k, str) and isinstance(v, str) for k, v in import_rewrites.items()
+    ):
+        raise PlanError("config importRewrites must map module names to module names")
     label_doc = load_json(label_path)
     if not isinstance(label_doc, dict):
         raise PlanError(f"label map is not an object: {label_path}")
@@ -877,6 +883,7 @@ def load_library(config: dict, vault: Path) -> Library:
         labels=labels,
         tex_envs=tex_envs,
         migrated=migrated,
+        import_rewrites=dict(import_rewrites),
     )
     for notebook in notebooks:
         for pid in notebook["order"]:
@@ -1725,6 +1732,11 @@ def show_statement(library: Library, sid: str, rules: NotationRules) -> tuple[di
     lean = []
     for rel in st.module_rels:
         mod = library.modules.get(rel)
+        rewrites = []
+        for imp in mod.imports if mod else []:
+            name = imp.removesuffix(".lean").replace("/", ".")
+            if name in library.import_rewrites:
+                rewrites.append({"from": name, "to": library.import_rewrites[name]})
         lean.append(
             {
                 "source": f"assets/lean/{rel}",
@@ -1732,6 +1744,7 @@ def show_statement(library: Library, sid: str, rules: NotationRules) -> tuple[di
                 "header": mod.header_raw if mod else "",
                 "markers": list(mod.markers) if mod else [],
                 "missing": mod is None,
+                "importRewrites": rewrites,
             }
         )
     data = {
@@ -1833,6 +1846,8 @@ def format_show(data: dict) -> str:
                 block.append("(no header)")
             if mod["markers"]:
                 block.append("markers: " + "; ".join(mod["markers"]))
+            for rewrite in mod.get("importRewrites") or []:
+                block.append(f"import rewrite: {rewrite['from']} -> {rewrite['to']}")
             chunks.append("\n".join(block))
         lines.append("\n\n".join(chunks))
     lines.append("")

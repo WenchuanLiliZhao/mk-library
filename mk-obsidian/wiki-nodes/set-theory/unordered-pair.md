@@ -20,7 +20,7 @@ update: 2026-12-07
 
 ## _Statement_
 
-For classes $x$ and $y$, the _unordered pair_ $\Class{x, y}$ is defined by
+For classes $x$ and $y$, the _unordered pair_ $\Class{x, y}$ is [[axiom-schema-of-class-comprehension|defined]] by
 $$
 \Class{x, y} := \Class{w : w = x \lor w = y}.
 $$

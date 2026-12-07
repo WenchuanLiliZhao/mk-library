@@ -20,7 +20,7 @@ update: 2026-12-07
 
 ## _Statement_
 
-For a class $X$, the _power class_ of $X$, written $\Power{X}$, is the class of all sets that are subclasses of $X$:
+For a class $X$, the _power class_ $\Power{X}$ of $X$, the class of all sets that are subclasses of $X$, is [[axiom-schema-of-class-comprehension|defined]] by
 $$
 \Power{X} := \Class{S : S \subseteq X \land \IsElement(S)}.
 $$

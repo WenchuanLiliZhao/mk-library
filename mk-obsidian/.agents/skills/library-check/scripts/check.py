@@ -980,6 +980,40 @@ def check_sections(findings: list[dict], node: Node, spec: dict) -> set[str]:
 CHAIN = ("drafted", "ready", "reviewed")
 
 
+def check_definition_license(findings: list[dict], node: Node, spec: dict, index: FileIndex) -> None:
+    """A definition whose statement uses the class-builder links the node that licenses it."""
+    license_spec = spec.get("definitionLicense")
+    if not isinstance(license_spec, dict):
+        return
+    macro = license_spec.get("macro")
+    license_node = license_spec.get("node")
+    if not isinstance(macro, str) or not isinstance(license_node, str):
+        raise SetupError("spec.json definitionLicense needs a macro and a node")
+    node_type = field_scalar(node, "type")
+    if not node_type or node_type[0] != "definition" or is_opening_node(node, spec):
+        return
+    sections, _heading_findings = collect_sections(node, spec)
+    for name, line, content in sections:
+        if name != "Statement":
+            continue
+        text = "\n".join(item for _file_line, item, _masked in content)
+        if macro not in text:
+            return
+        for match in WIKILINK_RE.finditer(text):
+            path_part, _display = link_path_part(match.group(1))
+            if resolve_relative_md(node.path, path_part, index) == license_node:
+                return
+        add(
+            findings,
+            "error",
+            12,
+            node.path,
+            line,
+            f"the statement uses {macro}...}} and does not link {license_node}",
+        )
+        return
+
+
 def flag_on(node: Node, name: str) -> bool | None:
     field = field_scalar(node, name)
     if field is None or field[0] not in ("true", "false"):
@@ -2079,6 +2113,7 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
     sections_by_node: dict[str, set[str]] = {}
     for node in nodes:
         sections_by_node[node.path] = check_sections(findings, node, spec)
+        check_definition_license(findings, node, spec, index)
         check_status(findings, node, spec, sections_by_node[node.path])
         check_typography(findings, node)
     for path, text, body_offset in link_files:

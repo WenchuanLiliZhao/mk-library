@@ -7,5 +7,9 @@
     "OOmU2-javcTjXeumC1sWZ": {"subject": "set-theory", "review": "review/set-theory.md"}
   },
   "theoryKinds": ["axiom", "definition", "theorem", "lemma", "corollary"],
-  "typeOfKind": {"axiom": "axiom", "definition": "definition", "theorem": "theorem", "lemma": "theorem", "corollary": "theorem"}
+  "typeOfKind": {"axiom": "axiom", "definition": "definition", "theorem": "theorem", "lemma": "theorem", "corollary": "theorem"},
+  "importRewrites": {
+    "MkLib.SetTheory.Theorems.EmptyClassExists": "MkLib.SetTheory.Definitions.Classes.EmptyClass",
+    "MkLib.SetTheory.Axioms.Foundation": "MkLib.SetTheory.Theorems.MembershipInduction"
+  }
 }

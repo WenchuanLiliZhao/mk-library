@@ -23,7 +23,7 @@ update: 2026-12-07
 
 ## _Statement_
 
-Let $\phi(X)$ be a formula in which the class variable $X$ may occur free, and let $E(X)$ be a class determined by $X$. The indexed union and the indexed intersection are defined by
+Let $\phi(X)$ be a formula in which the class variable $X$ may occur free, and let $E(X)$ be a class determined by $X$. The indexed union and the indexed intersection are [[axiom-schema-of-class-comprehension|defined]] by
 $$
 \bigcup_{\phi(X)} E(X) := \Class{x : \exists X\,(\phi(X) \land x \in E(X))}
 $$

@@ -10,7 +10,7 @@ This rule states how a wiki-node and its modules are enrolled, how one Lean modu
 4. The human commits each validated pair on its own, so that review and rollback concern one node.
 5. Existing Lean is not edited. New work adds new `.lean` files only; the proofs, declarations, and imports of committed modules are left as they are, whether for refactoring, style, or cleanup. The one exception restores the semantic parity of `wiki-node.md` § Coverage between a node and its module: it is its own change, it is flagged to the human, and its description says which side was wrong and why. Helper lemmas for a new node belong in that node's new file.
 
-The copies that the temporary migration skill states, which bring a module over from the source and replace its header, are not edits in the sense of item 5.
+The copies that the temporary migration skill states, which bring a module over from the source, replace its header, and rewrite the imports that its configuration names, are not edits in the sense of item 5.
 
 ## Drafting a module
 
@@ -33,6 +33,7 @@ Proof design, meaning the list of lemmas, the case splits, and the shape of an i
 3. A theorem statement longer than fifteen lines is split, usually into existence, uniqueness, and equation theorems. One wiki-node may then cover the group, as `wiki-node.md` § Bundling allows.
 4. When `▸`, `subst`, or an application fails on a mismatch of proof arguments, for instance two `memRelPair …` terms that differ only in an embedded proof, do not keep trying casts. Convert the hypotheses through the relevant `_iff'` lemma into a form free of proof arguments, such as `orderedPair … ∈ R`, rewrite there, and convert back.
 5. Before a new module mirrors the structure of an existing one, its header maps each piece of the source to its counterpart, for instance base and successor cases to minimal and non-minimal elements, and each branch is checked to be valid in the new setting.
+6. A defining module chooses its own witness, as `wiki-node.md` § What licenses a definition states. A class given by the class-builder is `Classical.choose` of one instance of `schemaOfClassComprehension`, followed by its `mem_…_iff` and `mem_…_iff'`. A license that needs a proof of its own is a theorem in its own module, which the defining module imports.
 
 These rules bind new files. Modules committed before them are not retrofitted.
 

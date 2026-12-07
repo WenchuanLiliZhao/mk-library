@@ -162,10 +162,6 @@
       },
       "modules": [
         {
-          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean",
-          "to": "lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean"
-        },
-        {
           "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean",
           "to": "lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean"
         }
@@ -174,7 +170,7 @@
         "coverage": {
           "verdict": "pass",
           "date": "2026-12-07",
-          "note": "emptyClass is the comprehension class for x ≠ x. emptyClass_exists licenses it and is not a second claim."
+          "note": "emptyClass is the comprehension class for x ≠ x."
         },
         "register": {
           "verdict": "pass",
@@ -183,7 +179,7 @@
         }
       },
       "deviations": [
-        "EmptyClassExists.lean is the existence module that licenses the definition. The body states the defining equation and does not restate the existence."
+        "The source module EmptyClassExists.lean was carried over and removed on 2026-12-07, when definitions ceased to carry an Existence section. ClassHasNoMembers and emptyClassFormula moved into EmptyClass.lean, and importRewrites in config.json maps the source import to EmptyClass.lean."
       ],
       "sourceDisagreements": []
     },
@@ -335,10 +331,10 @@
       },
       "deviations": [
         "The nonempty class is bound as X.",
-        "The module’s second axiom, epsilon_induction, is stated in the same node. The page states only foundation."
+        "The source module’s second axiom, epsilon_induction, is not an axiom of the vault. It is proved from foundation and class-comprehension in lean/MkLib/SetTheory/Theorems/MembershipInduction.lean, a module written in the vault, with its own node wiki-nodes/set-theory/membership-induction.md. The node states only foundation, as the page does."
       ],
       "sourceDisagreements": [
-        "The page and the TeX state only the axiom of foundation. Foundation.lean also states epsilon_induction. The node states both, because both are axioms of the module."
+        "The page and the TeX state only the axiom of foundation. Foundation.lean also states epsilon_induction as an axiom, although it is derivable."
       ]
     },
     {
@@ -655,5 +651,6 @@
       "passage": "The paragraph before the axiom of pairing, that comprehension gives the unordered pair and the axiom makes it a set when the entries are sets.",
       "reason": "Motivation for the axiom. The axiom’s statement is the stronger claim that every class with the same members is a set, and the paragraph was not copied as a weaker claim."
     }
-  ]
+  ],
+  "licenses": []
 }

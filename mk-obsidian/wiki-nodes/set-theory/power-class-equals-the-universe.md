@@ -31,7 +31,7 @@ By the definition of the [[universal-class|universal class]], a class belongs to
 
 ($\Rightarrow$) Assume $\Power{X} = X$. Let $z \in X$. Then $z \in \Power{X}$, so $z$ is a set, and therefore $z \in \Universe$.
 
-Let $z \in \Universe$, so $z$ is a set. Membership induction, as stated with the [[axiom-of-foundation|axiom of foundation]], applies to the formula $t \in X$. If $u$ is a set and every member of $u$ belongs to $X$, then $u \subseteq X$, so $u \in \Power{X}$, and the hypothesis gives $u \in X$. Hence every set belongs to $X$, and $z \in X$.
+Let $z \in \Universe$, so $z$ is a set. We apply [[membership-induction|membership induction]] to the formula $t \in X$. If $u$ is a set and every member of $u$ belongs to $X$, then $u \subseteq X$, so $u \in \Power{X}$, and the hypothesis gives $u \in X$. Hence every set belongs to $X$, and $z \in X$.
 
 Thus $X$ and $\Universe$ have the same members. By the [[axiom-of-extensionality|axiom of extensionality]], $X = \Universe$.
 
