@@ -7,8 +7,8 @@ lean:
   - lean/MkLib/SetTheory/Definitions/Classes/UniversalClassSuperclass.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
+reviewed: true
+published: true
 update: 2026-12-07
 ---
 
