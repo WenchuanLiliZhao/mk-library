@@ -1,0 +1,98 @@
+/* The reading face.
+
+   Things keeps the window, the source, and the controls. These faces belong
+   to the reading in Live Preview and in Reading view. A frontmatter line and
+   the properties stay with Things. The files are Computer Modern Unicode.
+   At one em they meet the MathJax TeX face: x rises to 0.431, an ascender to
+   0.694, and p falls to 0.194. The italic x runs from 0.011 below the
+   baseline to 0.442, as the math italic does. */
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cmunrm.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/cmunrm.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/cmunbx.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cmunti.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/cmunti.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/cmunbi.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cmuntt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cmunit.ttf") format("truetype");
+}
+
+.markdown-reading-view .markdown-preview-view,
+.markdown-source-view.mod-cm6.is-live-preview .cm-content {
+  font-family: "CMU Serif", "Songti SC", "Songti TC", "Source Han Serif SC", "Source Han Serif TC", "Noto Serif CJK SC", serif;
+  font-synthesis-style: none;
+}
+
+.markdown-reading-view .markdown-preview-view :is(code, kbd, samp, pre),
+.markdown-source-view.mod-cm6.is-live-preview .cm-content :is(.cm-inline-code, .HyperMD-codeblock) {
+  font-family: "CMU Typewriter Text", ui-monospace, "Songti SC", "Songti TC", monospace;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-hmd-frontmatter {
+  font-family: var(--font-editor);
+  font-synthesis-style: auto;
+}
+
+.markdown-reading-view .markdown-preview-view pre.frontmatter {
+  font-family: var(--font-monospace);
+  font-synthesis-style: auto;
+}
+
+.metadata-container {
+  font-family: var(--font-interface);
+  font-synthesis-style: auto;
+}

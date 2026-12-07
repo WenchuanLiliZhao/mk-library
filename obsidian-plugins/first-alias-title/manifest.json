@@ -1,0 +1,10 @@
+{
+	"id": "first-alias-title",
+	"name": "First alias title",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Show the first alias above the properties, in Live Preview and in reading view. In Live Preview, editing that title rewrites the first alias.",
+	"author": "WenchuanLiliZhao",
+	"authorUrl": "https://github.com/WenchuanLiliZhao",
+	"isDesktopOnly": false
+}

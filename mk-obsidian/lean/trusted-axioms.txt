@@ -1,0 +1,30 @@
+# Trusted axioms of the MkLib library (.agents/rules/lean-trusted-base.md § 1).
+# Guarded file: every change needs human review.
+#
+# One fully qualified constant name per line; text after `#` is a comment.
+# A comment beginning with `derivable` marks an axiom that is provable from
+# the others and is kept only pending a human decision. The audit accepts it
+# but warns.
+
+# Lean core
+propext
+Classical.choice
+Quot.sound
+
+# MK primitives
+MkLib.Class
+MkLib.Mem
+
+# MK axioms (one `axiom` wiki-node each)
+MkLib.extensionality
+MkLib.schemaOfClassComprehension
+MkLib.pairing
+MkLib.union
+MkLib.powerSet
+MkLib.infinity
+MkLib.foundation
+MkLib.limitationOfSize_iff
+
+# Provable, pending human decision
+MkLib.mem_implies_isElement   # derivable: IsElement x unfolds to ∃ Y, x ∈ Y, so the proof is ⟨Y, h⟩
+MkLib.epsilon_induction       # derivable: from foundation and class comprehension (its own docstring says interderivable)

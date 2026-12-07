@@ -1,0 +1,21 @@
+{
+	"name": "obsidian-inline-math-content",
+	"version": "1.0.0",
+	"description": "Render inline math in Live Preview only after $...$ contains text.",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node --experimental-strip-types --test src/decide.test.ts"
+	},
+	"license": "0-BSD",
+	"devDependencies": {
+		"@codemirror/state": "^6.5.2",
+		"@codemirror/view": "^6.36.4",
+		"@types/node": "^20.11.30",
+		"esbuild": "0.25.5",
+		"obsidian": "latest",
+		"typescript": "^5.8.3"
+	}
+}

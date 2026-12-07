@@ -1,0 +1,11 @@
+{
+  "sourceWorkspace": "/Users/wenchuanzhao/Desktop/my-projects/submodules/mklib/repo/mk-library/phereclus-ws",
+  "sourceTex": "/Users/wenchuanzhao/Desktop/my-projects/submodules/foundations-of-mathematics/repo/outputs/skeletons/foundations-skeleton.tex",
+  "labelMap": "/Users/wenchuanzhao/Desktop/my-projects/submodules/mklib/repo/mk-library/phereclus-ws/.agents/skills/user/migrate-from-tex/ledger.json",
+  "ledger": ".agents/skills/migrate-to-vault/ledger.json",
+  "notebooks": {
+    "OOmU2-javcTjXeumC1sWZ": {"subject": "set-theory", "review": "review/set-theory.md"}
+  },
+  "theoryKinds": ["axiom", "definition", "theorem", "lemma", "corollary"],
+  "typeOfKind": {"axiom": "axiom", "definition": "definition", "theorem": "theorem", "lemma": "theorem", "corollary": "theorem"}
+}

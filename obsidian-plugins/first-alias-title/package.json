@@ -1,0 +1,19 @@
+{
+	"name": "obsidian-first-alias-title",
+	"version": "1.0.0",
+	"description": "Show the first alias above the properties. In Live Preview, editing that title rewrites the first alias.",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node --experimental-strip-types --test src/alias.test.ts"
+	},
+	"license": "0-BSD",
+	"devDependencies": {
+		"@types/node": "^20.11.30",
+		"esbuild": "0.25.5",
+		"obsidian": "latest",
+		"typescript": "^5.8.3"
+	}
+}

@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "现在，我正在思考如何定义序数 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\omega_1"
+            }
+          },
+          {
+            "type": "text",
+            "text": "。我发现，所有有关 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\omega"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 的运算，从乘法开始，都遵循一定的规则。"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "第一个运算："
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\omega \\cdot 0 = 0"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": ", "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\omega \\cdot ( \\alpha + 1) = \\omega \\cdot \\alpha + \\omega"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": ";"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "第二个运算："
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\omega^0 = 1"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": ", "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\omega^{\\alpha + 1} = \\omega^\\alpha \\cdot \\omega"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": ";"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "第三个运算："
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\omega \\uparrow\\uparrow 0 = 0"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": ", "
+                  },
+                  {
+                    "type": "inlineMath",
+                    "attrs": {
+                      "latex": "\\omega \\uparrow \\uparrow (\\alpha + 1) = (\\omega \\uparrow \\uparrow \\alpha)^\\omega"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": ";"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "..."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "似乎，所有的运算 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "*"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 都遵循一个原则："
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "当 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\beta = 1"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 时，"
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "*_1 = \\cdot"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，此时，我们可以得到一个极限 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "2\\omega"
+            }
+          },
+          {
+            "type": "text",
+            "text": ";"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "当对于任何 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "\\beta > 1"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\omega *_{\\beta} (\\alpha + 1) = (\\omega *_{\\beta} \\alpha) *_{\\beta - 1} \\omega,"
+        }
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "其中 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "*_{\\beta - 1}"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 时 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "*_\\beta"
+            }
+          },
+          {
+            "type": "text",
+            "text": " 的上一个运算。此时，我们同样可以得到一个极限 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "2 *_\\beta \\omega"
+            }
+          },
+          {
+            "type": "text",
+            "text": "。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "由此，我们似乎可以定义一个函数 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "f: \\omega \\to \\Universe"
+            }
+          },
+          {
+            "type": "text",
+            "text": "，满足 "
+          },
+          {
+            "type": "inlineMath",
+            "attrs": {
+              "latex": "f(\\beta) = 2 *_{\\beta} \\omega"
+            }
+          },
+          {
+            "type": "text",
+            "text": "。这样，"
+          }
+        ]
+      },
+      {
+        "type": "blockMath",
+        "attrs": {
+          "latex": "\\omega_1 = \\bigcup_{\\beta \\in \\omega} f(\\beta)."
+        }
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

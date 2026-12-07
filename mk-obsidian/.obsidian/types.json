@@ -1,0 +1,12 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "update": "date",
+    "status": "text",
+    "drafted": "checkbox",
+    "reviewed": "checkbox",
+    "published": "checkbox"
+  }
+}

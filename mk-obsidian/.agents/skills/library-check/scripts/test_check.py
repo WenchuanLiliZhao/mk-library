@@ -1,0 +1,1169 @@
+#!/usr/bin/env python3
+"""Fixture tests for the vault library check.
+
+Run from the vault root:
+
+    python3 -m unittest discover -s .agents/skills/library-check/scripts -p 'test_*.py'
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import check
+
+APOS = "\u2019"
+PARADOX = f"Russell{APOS}s Paradox"
+PARADOX_PATH = "wiki-nodes/set-theory/russells-paradox.md"
+EXT_PATH = "wiki-nodes/set-theory/extensionality.md"
+EXT_MOD = "lean/MkLib/SetTheory/Axioms/Extensionality.lean"
+HELP_MOD = "lean/MkLib/SetTheory/Theorems/RussellHelper.lean"
+MAIN_MOD = "lean/MkLib/SetTheory/Theorems/RussellClassNotElement.lean"
+
+RUSSELL_BODY = r"""## _Statement_
+
+Every class $x$ satisfies $x = x$, and $a -- b$ is inert.
+
+$$
+a -- b
+$$
+
+The token `don't "no" ~` stays in code, and $\emph{x}$ stays in math.
+
+```
+## _Bogus_
+"straight" -- '' `` \emph{x} ~
+```
+
+## _Proof_
+
+The argument cites [[extensionality#Statement|Extensionality]].
+
+## _Remark_
+
+### On the guard
+
+The guard is what blocks the paradox.
+"""
+
+
+def write(root: Path, rel: str, text: str) -> None:
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def macros_rel() -> str:
+    return check.load_spec()["notation"]["macrosFile"]
+
+
+def macros_json(entries: list[dict]) -> str:
+    return json.dumps({"macros": entries}, indent=2) + "\n"
+
+
+def write_minimal_macros(root: Path) -> None:
+    write(
+        root,
+        macros_rel(),
+        macros_json([{"name": "emph", "definition": r"\textit{#1}", "usage": r"\emph{x}"}]),
+    )
+
+
+OPENING = "classes-and-sets.md"
+
+
+def review_link(node_path: str, text: str) -> str:
+    stem = node_path[:-3] if node_path.endswith(".md") else node_path
+    return f"[[../{stem}|{text}]]"
+
+
+def review_checks(status: str) -> str:
+    chain = ("drafted", "ready", "reviewed")
+    lit = set(chain[: chain.index(status) + 1]) if status in chain else set()
+    boxes = []
+    for flag in (*chain, "published"):
+        on = flag in lit or (flag == "published" and status == "published")
+        boxes.append("✅" if on else "")
+    return " | ".join(boxes)
+
+
+def review_entry(node_path: str, text: str, type_: str, status: str) -> str:
+    link = review_link(node_path, text).replace("|", "\\|")
+    return f"| {link} | {type_} | {review_checks(status)} |"
+
+
+def review_table(rows: list[str]) -> str:
+    header = "| Node | Type | Drafted | Ready | Reviewed | Published |"
+    separator = "| --- | --- | --- | --- | --- | --- |"
+    return "\n".join([header, separator, *rows, ""])
+
+
+def write_opening(
+    root: Path,
+    status: str = "drafted",
+    lean: list[str] | None = None,
+    type_: str | None = None,
+    body: str | None = None,
+    alias: str = "Classes and Sets",
+) -> None:
+    spec = check.load_spec()
+    path = spec["opening"]["path"]
+    if type_ is None:
+        type_ = spec["opening"]["type"]
+    if lean is None:
+        lean = list(spec["vaultModules"])
+    if body is None:
+        body = "The opening is continuous prose.\n"
+    write(root, path, node_text(alias, type_, status, lean, body=body))
+    module_imports = {
+        "lean/MkLib/IsElement.lean": ["MkLib.Primitives"],
+        "lean/MkLib/MemImpliesIsElement.lean": ["MkLib.IsElement"],
+    }
+    for rel in spec["vaultModules"]:
+        write(root, rel, lean_module(f"mklib:link node={path}", module_imports.get(rel, ())))
+
+
+def node_text(alias: str, type_: str, status: str, lean: list[str], update: str = "2026-12-07", extra_aliases=(), body: str | None = None) -> str:
+    lines = ["---", "aliases:", f"  - {alias}"]
+    for extra in extra_aliases:
+        lines.append(f"  - {extra}")
+    lines.append(f"type: {type_}")
+    if lean:
+        lines.append("lean:")
+        for item in lean:
+            lines.append(f"  - {item}")
+    else:
+        lines.append("lean: []")
+    chain = ("drafted", "ready", "reviewed")
+    lit = set(chain[: chain.index(status) + 1]) if status in chain else set()
+    for flag in (*chain, "published"):
+        on = flag in lit or (flag == "published" and status == "published")
+        lines.append(f"{flag}: {'true' if on else 'false'}")
+    lines.append(f"update: {update}")
+    lines.append("---")
+    lines.append("")
+    if body is None:
+        body = "## _Statement_\n\nA statement.\n"
+    lines.append(body.rstrip("\n"))
+    lines.append("")
+    return "\n".join(lines)
+
+
+def lean_module(marker: str, imports=()) -> str:
+    lines = ["/-", f"  {marker}", "-/", ""]
+    for name in imports:
+        lines.append(f"import {name}")
+    if imports:
+        lines.append("")
+    return "\n".join(lines)
+
+
+def paired(root: Path, rel: str, alias: str, type_: str, status: str, module: str, imports=(), body: str | None = None, extra_aliases=(), update: str = "2026-12-07") -> None:
+    lean = [module] if module else []
+    write(root, rel, node_text(alias, type_, status, lean, update=update, extra_aliases=extra_aliases, body=body))
+    if module:
+        write(root, module, lean_module(f"mklib:link node={rel}", imports))
+
+
+def run_main(root: Path, *args: str) -> tuple[int, str, str]:
+    out = io.StringIO()
+    err = io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        code = check.main(["--root", str(root), *args])
+    return code, out.getvalue(), err.getvalue()
+
+
+class LibraryCheckTests(unittest.TestCase):
+    def assert_only(self, findings: list[dict], number: int) -> None:
+        others = [item for item in findings if item["check"] != number]
+        self.assertEqual(others, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+        self.assertTrue(any(item["severity"] == "error" and item["check"] == number for item in findings))
+
+    def vault(self, build) -> tuple[list[dict], list[dict], Path]:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        write_minimal_macros(root)
+        write_opening(root)
+        build(root)
+        findings, inventory = check.check_vault(root)
+        return findings, inventory, root
+
+    def test_default_root_is_the_vault(self) -> None:
+        root = check.default_root()
+        script = root / ".agents" / "skills" / "library-check" / "scripts" / "check.py"
+        self.assertTrue(script.is_file(), msg=str(script))
+
+    def test_passing_fixture(self) -> None:
+        def build(root: Path) -> None:
+            spec = check.load_spec()
+            write(root, "lean/MkLib/Primitives.lean", lean_module(f"mklib:link node={OPENING}"))
+            write(root, "lean/MkLib/IsElement.lean", lean_module(f"mklib:link node={OPENING}", ["MkLib.Primitives"]))
+            write(
+                root,
+                "lean/MkLib/MemImpliesIsElement.lean",
+                lean_module(f"mklib:link node={OPENING}", ["MkLib.IsElement"]),
+            )
+            write(root, EXT_MOD, lean_module(f"mklib:link node={EXT_PATH}", ["MkLib.Primitives"]))
+            write(root, HELP_MOD, lean_module(f"mklib:link node={PARADOX_PATH}", ["MkLib.SetTheory.Axioms.Extensionality"]))
+            write(
+                root,
+                MAIN_MOD,
+                lean_module(
+                    f"mklib:link node={PARADOX_PATH}",
+                    ["MkLib.SetTheory.Theorems.RussellHelper", "MkLib.SetTheory.Axioms.Extensionality"],
+                ),
+            )
+            write(
+                root,
+                "lean/MkLib/SetTheory/Axioms/ExtensionalityApi.lean",
+                lean_module(f"mklib:companion of={EXT_MOD}", ["MkLib.SetTheory.Axioms.Extensionality"]),
+            )
+            write(
+                root,
+                "lean/MkLib/SetTheory/Verifications/Sample.lean",
+                lean_module(
+                    f"mklib:example-verification status=verified node={PARADOX_PATH}",
+                    ["MkLib.SetTheory.Theorems.RussellClassNotElement"],
+                ),
+            )
+            barrel = [
+                "/-",
+                "  Barrel.",
+                "-/",
+                "",
+                "import MkLib.Primitives",
+                "import MkLib.IsElement",
+                "import MkLib.MemImpliesIsElement",
+                "import MkLib.SetTheory.Axioms.Extensionality",
+                "import MkLib.SetTheory.Theorems.RussellHelper",
+                "import MkLib.SetTheory.Theorems.RussellClassNotElement",
+                "",
+            ]
+            write(root, spec["barrel"], "\n".join(barrel))
+            ext_body = f"""## _Statement_
+
+Two classes are equal when they have the same members.
+
+## _Remark_
+
+### Reading
+
+See [[russells-paradox|{PARADOX}]].
+"""
+            write(
+                root,
+                EXT_PATH,
+                node_text("Extensionality", "axiom", "ready", [EXT_MOD], body=ext_body),
+            )
+            write(
+                root,
+                PARADOX_PATH,
+                node_text(
+                    PARADOX,
+                "theorem",
+                    "ready",
+                    [HELP_MOD, MAIN_MOD],
+                    extra_aliases=(f"Russell{APOS}s paradox",),
+                    body=RUSSELL_BODY,
+                ),
+            )
+            write(
+                root,
+                "review/set-theory.md",
+                "\n".join(
+                    [
+                        "## Classes",
+                        "",
+                        "### Paradoxes",
+                        "",
+                        "| Node | Type | Drafted | Ready | Reviewed | Published |",
+                        "| --- | --- | --- | --- | --- | --- |",
+                        review_entry(EXT_PATH, "Extensionality", "axiom", "ready"),
+                        review_entry(PARADOX_PATH, PARADOX, "theorem", "ready"),
+                        "",
+                    ]
+                ),
+            )
+            write(
+                root,
+                "discussions/reading.md",
+                "\n".join(
+                    [
+                        "See [[../wiki-nodes/set-theory/extensionality|Extensionality]].",
+                        f"See [[../wiki-nodes/set-theory/russells-paradox|{PARADOX}]].",
+                        "See [[../figures/figure.png|the figure]].",
+                        "",
+                        "A skipped `[[Not A Note]]` reference.",
+                        "",
+                        "```",
+                        "[[Not A Note]]",
+                        "```",
+                        "",
+                        "1. not a review item",
+                        "",
+                    ]
+                ),
+            )
+            write(root, "discussions/sub/deeper.md", "Also [[../../wiki-nodes/set-theory/extensionality|Extensionality]].\n")
+            write(root, "figures/figure.png", "not really a picture\n")
+            write(root, "drafts/skip.md", "[[Not A Note]]\n")
+            write(root, ".hidden/Extensionality.md", "ignored\n")
+            write(root, "lean/MkLib/.lake/Evil.lean", "namespace Evil\n")
+            write(root, "lean/.lake/build/Evil.lean", "namespace Evil\n")
+
+        findings, inventory, root = self.vault(build)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+        self.assertEqual([item["path"] for item in inventory], [OPENING, EXT_PATH, PARADOX_PATH])
+        by_path = {item["path"]: item for item in inventory}
+        self.assertEqual(by_path[EXT_PATH]["type"], "axiom")
+        self.assertEqual(by_path[PARADOX_PATH]["type"], "theorem")
+        self.assertEqual(by_path[PARADOX_PATH]["lean"], [HELP_MOD, MAIN_MOD])
+        self.assertEqual(by_path[OPENING]["type"], "opening")
+        code, out, _err = run_main(root)
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "0 errors, 0 warnings\n")
+        code, out, _err = run_main(root, "--inventory")
+        self.assertEqual(code, 0)
+        self.assertIn(PARADOX_PATH, out)
+        self.assertIn("theorem", out)
+        self.assertIn(MAIN_MOD, out)
+        self.assertEqual(out.strip().splitlines()[-1], "0 errors, 0 warnings")
+        code, out, _err = run_main(root, "--json")
+        self.assertEqual(code, 0)
+        payload = json.loads(out)
+        self.assertEqual(payload["findings"], [])
+        self.assertEqual(len(payload["inventory"]), 3)
+
+    def test_empty_vault(self) -> None:
+        findings, _inventory, root = self.vault(lambda root: None)
+        self.assertEqual(findings, [])
+        code, out, _err = run_main(root)
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "0 errors, 0 warnings\n")
+
+    def test_empty_vault_with_only_vault_modules(self) -> None:
+        def build(root: Path) -> None:
+            spec = check.load_spec()
+            write(root, spec["barrel"], "/-\n  Barrel.\n-/\n")
+
+        findings, inventory, _root = self.vault(build)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+        self.assertEqual([item["path"] for item in inventory], [OPENING])
+
+    def test_check_1_unsupported_yaml(self) -> None:
+        def build(root: Path) -> None:
+            write(
+                root,
+                "wiki-nodes/set-theory/alpha.md",
+                "\n".join(
+                    [
+                        "---",
+                        "aliases:",
+                        "  sub: no",
+                        "type: axiom",
+                        "lean: []",
+                        "drafted: true",
+                        "ready: false",
+                        "reviewed: false",
+                        "published: false",
+                        "update: 2026-12-07",
+                        "---",
+                        "",
+                        "## _Statement_",
+                        "",
+                        "A statement.",
+                        "",
+                    ]
+                ),
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 1)
+        self.assertTrue(any("unsupported YAML" in item["message"] for item in findings))
+
+    def test_check_1_bad_date(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "wiki-nodes/set-theory/date.md", node_text("Date", "axiom", "drafted", [], update="2026-02-31"))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 1)
+        self.assertEqual(findings[0]["line"], 10)
+
+    def test_check_2_shared_alias(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", []))
+            write(root, "wiki-nodes/b/beta.md", node_text("Beta", "axiom", "drafted", [], extra_aliases=("Alpha",)))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 2)
+        self.assertTrue(any("also used by" in item["message"] for item in findings))
+
+    def test_check_2_filename_stem(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", []))
+            write(root, "notes/alpha.md", "A note.\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 2)
+        self.assertTrue(any("filename stem" in item["message"] for item in findings))
+
+    def test_check_2_repeated_alias_warning(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", [], extra_aliases=("Alpha",)))
+
+        findings, _inventory, root = self.vault(build)
+        self.assertTrue(findings)
+        self.assertTrue(all(item["check"] == 2 and item["severity"] == "warning" for item in findings))
+        code, _out, _err = run_main(root)
+        self.assertEqual(code, 0)
+
+    def test_check_3_theorem_needs_proof(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/claim.md"
+            module = "lean/MkLib/SetTheory/Claim.lean"
+            paired(root, rel, "Claim", "theorem", "ready", module, body="## _Statement_\n\nA claim.\n")
+            write(root, "review/Topics.md", review_table([review_entry(rel, "Claim", "theorem", "ready")]))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 3)
+        self.assertIn("Proof", findings[0]["message"])
+
+    def test_check_4_forbidden_proof(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nA statement.\n\n## _Proof_\n\nA proof.\n"
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 4)
+        self.assertIn("not allowed", findings[0]["message"])
+
+    def test_check_4_existence_forbidden_on_axiom_and_theorem(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nA statement.\n\n## _Existence_\n\nA class exists.\n"
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+            write(root, "wiki-nodes/set-theory/thm.md", node_text("Thm", "theorem", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 4)
+        self.assertEqual(len(findings), 2)
+        self.assertTrue(all("Existence" in item["message"] and "not allowed" in item["message"] for item in findings))
+
+    def test_check_4_existence_on_definition(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nA definition.\n\n## _Existence_\n\nA class exists.\n"
+            write(root, "wiki-nodes/set-theory/defined.md", node_text("Defined", "definition", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+
+    def test_check_4_remark(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nA statement.\n\n## _Remark_\n\nSome prose without a heading.\n"
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 4)
+        self.assertTrue(any("remark" in item["message"] for item in findings))
+
+    def test_check_4_disallowed_heading(self) -> None:
+        def build(root: Path) -> None:
+            body = "# Title\n\n## _Statement_\n\nA statement.\n"
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 4)
+        self.assertIn("disallowed heading", findings[0]["message"])
+
+    def test_check_4_order(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Notation_\n\nSome notation.\n\n## _Statement_\n\nA statement.\n"
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 4)
+        self.assertIn("out of order", findings[0]["message"])
+
+    def test_check_5_links(self) -> None:
+        def build(root: Path) -> None:
+            spec = check.load_spec()
+            write(root, spec["vaultModules"][0], lean_module("mklib:link vault"))
+            write(root, spec["vaultModules"][1], "namespace MkLib\n")
+            write(root, "lean/MkLib/Unmarked.lean", "namespace Orphan\n")
+            write(root, "lean/MkLib/NotVault.lean", lean_module("mklib:link vault"))
+            write(root, "lean/MkLib/Dangling.lean", lean_module("mklib:link node=wiki-nodes/missing/No.md"))
+            gap = "wiki-nodes/set-theory/gap.md"
+            write(root, gap, node_text("Gap", "axiom", "ready", ["lean/MkLib/Missing.lean"]))
+            write(root, "lean/MkLib/Extra.lean", lean_module(f"mklib:link node={gap}"))
+            write(root, "review/Topics.md", review_table([review_entry(gap, "Gap", "axiom", "ready")]))
+
+        findings, _inventory, root = self.vault(build)
+        self.assert_only(findings, 5)
+        text = "\n".join(item["message"] for item in findings)
+        self.assertIn("unmarked module", text)
+        self.assertIn("listed module does not exist", text)
+        self.assertIn("names a missing wiki-node", text)
+        self.assertIn("does not list this module", text)
+        self.assertIn("obsolete marker", text)
+        self.assertIn("must name the opening node", text)
+        code, out, _err = run_main(root)
+        self.assertEqual(code, 1)
+        self.assertIn("error 5 ", out)
+        self.assertRegex(out.strip().splitlines()[-1], r"^\d+ errors, \d+ warnings$")
+
+    def test_check_6_wikilinks(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nSee [[Missing Note]].\n"
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
+            write(root, "review/Topics.md", "## Part\n\nSee [[Missing Note]].\n")
+            write(root, "discussions/sub/note.md", "See [[Missing Note#Place|text]].\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        paths = {item["path"] for item in findings}
+        self.assertIn("wiki-nodes/set-theory/alpha.md", paths)
+        self.assertIn("review/Topics.md", paths)
+        self.assertIn("discussions/sub/note.md", paths)
+
+    def test_check_7_order(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/order.md"
+            first = "lean/MkLib/Order/First.lean"
+            mid = "lean/MkLib/Order/Mid.lean"
+            second = "lean/MkLib/Order/Second.lean"
+            write(root, rel, node_text("Order", "axiom", "ready", [second, first]))
+            write(root, first, lean_module(f"mklib:link node={rel}"))
+            write(root, mid, lean_module(f"mklib:companion of={first}", ["MkLib.Order.First"]))
+            write(root, second, lean_module(f"mklib:link node={rel}", ["MkLib.Order.Mid"]))
+            write(root, "review/Topics.md", review_table([review_entry(rel, "Order", "axiom", "ready")]))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 7)
+        self.assertIn("imports", findings[0]["message"])
+        self.assertIn("First.lean", findings[0]["message"])
+
+    def test_check_8_typography(self) -> None:
+        def build(root: Path) -> None:
+            body = '## _Statement_\n\nA straight "quote", a TeX \'\' quote, a `` quote, an en dash --, a \\emph{word}, and a tilde~.\n'
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 8)
+        text = "\n".join(item["message"] for item in findings)
+        for phrase in ("straight double quote", "TeX closing quote", "TeX opening quote", "TeX dash", "TeX command \\emph{", "tilde"):
+            self.assertIn(phrase, text)
+
+    def test_check_8_formula_delimiters(self) -> None:
+        def build(root: Path) -> None:
+            body = "\n".join(
+                [
+                    "## _Statement_",
+                    "",
+                    "Inline \\(x\\) and display \\[y\\].",
+                    "",
+                    "$$ x = y $$",
+                    "",
+                    "$$",
+                    "x = y",
+                    "$$",
+                    "",
+                ]
+            )
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 8)
+        text = "\n".join(item["message"] for item in findings)
+        self.assertIn("delimiter \\(", text)
+        self.assertIn("delimiter \\[", text)
+        self.assertIn("$$ on its own line", text)
+        self.assertEqual(len(findings), 3)
+
+    def test_check_8_display_attachment(self) -> None:
+        def build(root: Path) -> None:
+            body = "\n".join(
+                [
+                    "## _Statement_",
+                    "",
+                    "For every class $x$,",
+                    "$$",
+                    "x \\in Y.",
+                    "$$",
+                    "",
+                    "In symbols,",
+                    "",
+                    "$$",
+                    "x = y,",
+                    "$$",
+                    "",
+                    "where $x$ is a class.",
+                    "",
+                    "A sentence ends.",
+                    "",
+                    "$$",
+                    "x = y.",
+                    "$$",
+                    "",
+                    "Next.",
+                ]
+            )
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 8)
+        text = "\n".join(item["message"] for item in findings)
+        self.assertIn("no blank line before $$", text)
+        self.assertIn("no blank line after $$", text)
+        self.assertEqual(len(findings), 2)
+
+    def test_check_8_apostrophe_warning(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nKelley's form is older.\n"
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, root = self.vault(build)
+        self.assertTrue(all(item["severity"] == "warning" and item["check"] == 8 for item in findings))
+        self.assertTrue(any("ASCII apostrophe" in item["message"] for item in findings))
+        code, out, _err = run_main(root)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.strip().splitlines()[-1], "0 errors, 1 warnings")
+
+    def test_check_9_order(self) -> None:
+        def build(root: Path) -> None:
+            early = "wiki-nodes/set-theory/early.md"
+            late = "wiki-nodes/set-theory/late.md"
+            early_mod = "lean/MkLib/Order/Early.lean"
+            mid = "lean/MkLib/Order/Mid.lean"
+            late_mod = "lean/MkLib/Order/Late.lean"
+            paired(root, early, "Early", "axiom", "ready", early_mod)
+            paired(root, late, "Late", "axiom", "ready", late_mod, imports=["MkLib.Order.Mid"])
+            write(root, mid, lean_module(f"mklib:companion of={early_mod}", ["MkLib.Order.Early"]))
+            write(
+                root,
+                "review/Topics.md",
+                review_table(
+                    [
+                        review_entry(late, "Late", "axiom", "ready"),
+                        review_entry(early, "Early", "axiom", "ready"),
+                    ]
+                ),
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertIn("appears before", findings[0]["message"])
+
+    def test_check_9_missing(self) -> None:
+        def build(root: Path) -> None:
+            paired(root, "wiki-nodes/set-theory/lone.md", "Lone", "axiom", "ready", "lean/MkLib/Lone.lean")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertIn("does not appear", findings[0]["message"])
+
+    def test_check_9_draft(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", []))
+            write(
+                root,
+                "review/Topics.md",
+                review_table([review_entry("wiki-nodes/set-theory/alpha.md", "Alpha", "axiom", "drafted")]),
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertIn("ready false", findings[0]["message"])
+
+    def test_check_9_bad_item(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "review/Topics.md", "1. Hello\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertIn("not a list item", findings[0]["message"])
+
+    def test_check_9_type_and_status(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/named.md"
+            paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean")
+            write(root, "review/Topics.md", review_table([review_entry(rel, "Named", "definition", "drafted")]))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        text = "\n".join(item["message"] for item in findings)
+        self.assertIn("Type cell is 'definition' but the node has type axiom", text)
+        self.assertIn("ready cell is '' but ready is true on the node", text)
+
+    def test_check_9_not_a_node(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "notes/Essay.md", "Hello.\n")
+            write(root, "review/Topics.md", "| Node | Type | Drafted | Ready | Reviewed | Published |\n| --- | --- | --- | --- | --- | --- |\n| [[../notes/Essay\\|Essay]] | axiom | ✅ | ✅ |  |  |\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertIn("does not resolve to a wiki-node", findings[0]["message"])
+
+    def test_check_11_clean(self) -> None:
+        def build(root: Path) -> None:
+            write(
+                root,
+                macros_rel(),
+                macros_json(
+                    [
+                        {"name": "Tuple", "definition": r"\left\langle #1 \right\rangle", "usage": r"\Tuple{x}"},
+                        {"name": "emptyset", "definition": r"\varnothing", "usage": r"\emptyset"},
+                    ]
+                ),
+            )
+            body = r"""## _Statement_
+
+The empty class $\emptyset$ has no member, and $\Tuple{x}$ is a tuple.
+
+$$
+\begin{aligned}
+\forall x\,(x \in \emptyset)
+\end{aligned}
+$$
+
+Spaced arguments still parse:
+$$
+\Tuple
+{y}
+$$
+
+Symbols $\#\%\_\&\:\;\!\ \\q$ stay allowed.
+"""
+            write(root, "wiki-nodes/set-theory/empty.md", node_text("Empty", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+        commands = check.load_spec()["notation"]["standardCommands"]
+        self.assertNotIn("emptyset", commands)
+        self.assertIn("forall", commands)
+        self.assertIn("begin", commands)
+
+    def test_check_11_unknown_command(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nSee $\\foo$.\n"
+            write(root, "wiki-nodes/set-theory/foo.md", node_text("Foo", "axiom", "drafted", [], body=body))
+            write(root, "review/Topics.md", "See $\\foo$.\n")
+            write(root, "discussions/note.md", "See $\\foo$.\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 11)
+        message = (
+            "`\\foo` is neither a macro of data.json nor a standard command of the check; "
+            "only the human adds notation"
+        )
+        self.assertEqual([item["message"] for item in findings], [message, message, message])
+        self.assertEqual(
+            [(item["path"], item["line"]) for item in findings],
+            [
+                ("discussions/note.md", 1),
+                ("review/Topics.md", 1),
+                ("wiki-nodes/set-theory/foo.md", 15),
+            ],
+        )
+
+    def test_check_11_command_from_definition(self) -> None:
+        def build(root: Path) -> None:
+            write(
+                root,
+                macros_rel(),
+                macros_json(
+                    [
+                        {"name": "Tuple", "definition": r"\left\langle #1 \right\rangle", "usage": r"\Tuple{x}"},
+                        {"name": "IsElement", "definition": r"\mathfrak{M}", "usage": r"\IsElement"},
+                        {"name": "Successor", "definition": r"\mathfrak{s}", "usage": r"\Successor"},
+                    ]
+                ),
+            )
+            body = "## _Statement_\n\nAngle $\\langle$ and fraktur $\\mathfrak$.\n"
+            write(root, "wiki-nodes/set-theory/angle.md", node_text("Angle", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 11)
+        self.assertEqual(
+            [item["message"] for item in findings],
+            [
+                "`\\langle` is not allowed in a formula; write the macro `\\Tuple` (data.json)",
+                "`\\mathfrak` is not allowed in a formula; write the macro `\\IsElement` or `\\Successor` (data.json)",
+            ],
+        )
+
+    def test_check_11_escaped_braces(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nThe class $\\{x\\}$ is the wrong command, and so is $\\|$.\n"
+            write(root, "wiki-nodes/set-theory/brace.md", node_text("Brace", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 11)
+        self.assertEqual(
+            [item["message"] for item in findings],
+            [
+                "`\\{` is not allowed in a formula; write `\\Class{...}`",
+                "`\\|` is neither a macro of data.json nor a standard command of the check; only the human adds notation",
+                "`\\}` is not allowed in a formula; write `\\Class{...}`",
+            ],
+        )
+
+    def test_check_11_local_definition(self) -> None:
+        def build(root: Path) -> None:
+            body = (
+                "## _Statement_\n\n"
+                "$\\newcommand$ $\\renewcommand$ $\\providecommand$ $\\def$ "
+                "$\\gdef$ $\\edef$ $\\let$ $\\DeclareMathOperator$.\n"
+            )
+            write(root, "wiki-nodes/set-theory/local.md", node_text("Local", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 11)
+        self.assertEqual(len(findings), 8)
+        for item in findings:
+            self.assertIn("notation is defined only in data.json", item["message"])
+            self.assertNotIn("neither a macro", item["message"])
+
+    def test_check_11_environment(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\n$$\n\\begin{equation}\nx\n\\end{equation}\n$$\n"
+            write(root, "wiki-nodes/set-theory/display.md", node_text("Display", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 11)
+        self.assertEqual(
+            [item["message"] for item in findings],
+            [
+                "`\\begin{equation}` is not an allowed environment",
+                "`\\end{equation}` is not an allowed environment",
+            ],
+        )
+
+    def test_check_11_arity(self) -> None:
+        def build(root: Path) -> None:
+            write(
+                root,
+                macros_rel(),
+                macros_json([{"name": "Tuple", "definition": r"\left\langle #1 \right\rangle", "usage": r"\Tuple{x}"}]),
+            )
+            body = "## _Statement_\n\nA tuple $\\Tuple{x}$ is written with braces, and $\\Tuple$ is not.\n"
+            write(root, "wiki-nodes/set-theory/pair.md", node_text("Pair", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 11)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["message"], "`\\Tuple` requires 1 brace group")
+
+    def test_check_11_outside_formula(self) -> None:
+        def build(root: Path) -> None:
+            body = r"""## _Statement_
+
+Prose may name \foo, \langle, \newcommand, and \{ without a formula.
+
+The formula $\forall x$ is allowed.
+
+A skipped `$\foo$` token.
+
+```
+$\foo$
+```
+"""
+            write(root, "wiki-nodes/set-theory/prose.md", node_text("Prose", "axiom", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+
+    def test_check_11_malformed_entry(self) -> None:
+        def build(root: Path) -> None:
+            write(
+                root,
+                macros_rel(),
+                macros_json(
+                    [
+                        {"name": "1bad", "definition": "x", "usage": "y"},
+                        {"name": "Tuple", "definition": "", "usage": "z"},
+                    ]
+                ),
+            )
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", []))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 11)
+        self.assertEqual(len(findings), 2)
+        self.assertEqual(findings[0]["line"], 4)
+        self.assertEqual(findings[0]["message"], "macro name `1bad` does not match ^[A-Za-z]+$")
+        self.assertEqual(findings[1]["line"], 9)
+        self.assertEqual(findings[1]["message"], "macro `Tuple` lacks a non-empty definition")
+        self.assertTrue(all(item["path"] == macros_rel() for item in findings))
+
+    def test_check_11_missing_macros_file(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        code, _out, err = run_main(Path(tmp.name))
+        self.assertEqual(code, 2)
+        self.assertIn("setup error", err)
+        self.assertIn("missing", err)
+
+    def test_opening_draft_with_modules(self) -> None:
+        findings, inventory, _root = self.vault(lambda root: None)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+        row = next(item for item in inventory if item["path"] == OPENING)
+        self.assertEqual(row["type"], "opening")
+        self.assertEqual(row["drafted"], True)
+        self.assertEqual(row["ready"], False)
+        self.assertEqual(row["reviewed"], False)
+        self.assertEqual(row["published"], False)
+        self.assertEqual(row["lean"], check.load_spec()["vaultModules"])
+
+    def test_opening_missing(self) -> None:
+        def build(root: Path) -> None:
+            spec = check.load_spec()
+            (root / spec["opening"]["path"]).unlink()
+            for rel in spec["vaultModules"]:
+                (root / rel).unlink()
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 1)
+        self.assertIn("opening node is missing", findings[0]["message"])
+
+    def test_opening_wrong_type(self) -> None:
+        def build(root: Path) -> None:
+            write_opening(root, status="drafted", lean=[], type_="axiom", body="## _Statement_\n\nA statement.\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertTrue(any("must have type opening" in item["message"] for item in findings))
+
+    def test_second_opening(self) -> None:
+        def build(root: Path) -> None:
+            write(
+                root,
+                "wiki-nodes/set-theory/other.md",
+                node_text("Other", "opening", "drafted", []),
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 1)
+        self.assertIn("allowed only on", findings[0]["message"])
+
+    def test_opening_heading(self) -> None:
+        def build(root: Path) -> None:
+            write_opening(root, body="# Title\n\nContinuous prose.\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 4)
+        self.assertIn("heading", findings[0]["message"])
+
+    def test_wiki_node_directly_in_wiki_nodes(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "wiki-nodes/loose.md", node_text("Loose", "axiom", "drafted", []))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 2)
+        self.assertIn("subject directory", findings[0]["message"])
+
+    def test_vault_module_names_another_node(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/other.md"
+            module = check.load_spec()["vaultModules"][0]
+            write(root, rel, node_text("Other", "axiom", "ready", [module]))
+            write(root, module, lean_module(f"mklib:link node={rel}"))
+            write(root, "review/Topics.md", review_table([review_entry(rel, "Other", "axiom", "ready")]))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 5)
+        text = "\n".join(item["message"] for item in findings)
+        self.assertIn("instead of the opening node", text)
+
+    def test_obsolete_vault_marker(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "lean/MkLib/NotVault.lean", lean_module("mklib:link vault"))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 5)
+        self.assertIn("obsolete marker; vault modules name the opening node", findings[0]["message"])
+
+    def test_other_node_lists_vault_module(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/borrow.md"
+            module = check.load_spec()["vaultModules"][0]
+            write(root, rel, node_text("Borrow", "axiom", "ready", [module]))
+            write(root, "review/Topics.md", review_table([review_entry(rel, "Borrow", "axiom", "ready")]))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 5)
+        self.assertTrue(any("only the opening node" in item["message"] for item in findings))
+
+    def test_check_6_link_form(self) -> None:
+        def build(root: Path) -> None:
+            body = "\n".join(
+                [
+                    "## _Statement_",
+                    "",
+                    "No text [[Beta]].",
+                    "",
+                    "Dot [[./Alpha|Alpha]].",
+                    "",
+                    "Suffix [[Alpha.md|Alpha]].",
+                    "",
+                    "Root [[/classes-and-sets|Classes and Sets]].",
+                    "",
+                ]
+            )
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
+            write(
+                root,
+                "discussions/note.md",
+                "Bare [[Alpha|Alpha]] and vault-root [[wiki-nodes/set-theory/Alpha|Alpha]].\n",
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        text = "\n".join(item["message"] for item in findings)
+        self.assertIn("no display text", text)
+        self.assertIn("starts with ./", text)
+        self.assertIn("ends with .md", text)
+        self.assertIn("starts with /", text)
+        self.assertIn("unresolved wikilink [[Alpha|Alpha]]", text)
+        self.assertIn("unresolved wikilink [[wiki-nodes/set-theory/Alpha|Alpha]]", text)
+
+    def test_check_6_relative_alias_and_bar(self) -> None:
+        def build(root: Path) -> None:
+            body = "\n".join(
+                [
+                    "## _Statement_",
+                    "",
+                    "See [[beta|Beta]].",
+                    "",
+                    "A table cell writes [[beta\\|Beta]] beside other words.",
+                    "",
+                ]
+            )
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
+            write(root, "wiki-nodes/set-theory/beta.md", node_text("Beta", "axiom", "drafted", []))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+
+    def test_check_6_alias_mismatch(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nSee [[beta|not an alias]].\n"
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
+            write(root, "wiki-nodes/set-theory/beta.md", node_text("Beta", "axiom", "drafted", []))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        self.assertIn("not an alias", findings[0]["message"])
+
+    def test_review_text_not_first_alias(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/named.md"
+            paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean", extra_aliases=("other name",))
+            write(root, "review/Topics.md", review_table([review_entry(rel, "other name", "axiom", "ready")]))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        self.assertIn("not the first alias", findings[0]["message"])
+
+    def test_check_6_article_rejected_in_node(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nSee [[extensionality|the Extensionality]] and [[extensionality|An Extensionality]].\n"
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
+            write(root, "wiki-nodes/set-theory/extensionality.md", node_text("Extensionality", "axiom", "drafted", []))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        self.assertEqual(len(findings), 2)
+        self.assertTrue(all("not an alias" in item["message"] for item in findings))
+
+    def test_check_6_article_rejected_in_review(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/named.md"
+            paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean")
+            write(root, "review/Topics.md", review_table([review_entry(rel, "the Named", "axiom", "ready")]))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        self.assertIn("not the first alias", findings[0]["message"])
+
+    def test_check_6_other_prefix_rejected(self) -> None:
+        def build(root: Path) -> None:
+            body = "\n".join(
+                [
+                    "## _Statement_",
+                    "",
+                    "See [[extensionality|some Extensionality]].",
+                    "",
+                    "See [[extensionality|the  Extensionality]].",
+                    "",
+                    "See [[extensionality|the the Extensionality]].",
+                    "",
+                ]
+            )
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
+            write(root, "wiki-nodes/set-theory/extensionality.md", node_text("Extensionality", "axiom", "drafted", []))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        self.assertEqual(len(findings), 3)
+        self.assertTrue(all("not an alias" in item["message"] for item in findings))
+
+    def test_check_6_shortest_relative_path(self) -> None:
+        def build(root: Path) -> None:
+            write(root, PARADOX_PATH, node_text(PARADOX, "axiom", "drafted", []))
+            body = "\n".join(
+                [
+                    "## _Statement_",
+                    "",
+                    f"Long [[../set-theory/russells-paradox|{PARADOX}]].",
+                    "",
+                    f"A cell writes [[../set-theory/russells-paradox\\|{PARADOX}]] too.",
+                    "",
+                    f"Short [[russells-paradox|{PARADOX}]].",
+                    "",
+                ]
+            )
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
+            write(root, "review/Topics.md", f"See [[../wiki-nodes/set-theory/russells-paradox|{PARADOX}]].\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        message = "wikilink path is not the shortest relative path; write [[russells-paradox|...]]"
+        self.assertEqual([item["message"] for item in findings], [message, message])
+
+    def test_no_link_to_opening_node(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nSee [[../../classes-and-sets|Classes and Sets]] and ![[../../classes-and-sets]].\n"
+            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
+            write(root, "discussions/note.md", "See [[../classes-and-sets|set]].\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 6)
+        self.assertEqual(len(findings), 3)
+        self.assertTrue(all(item["message"] == "no note links to the opening node; its words are not linked" for item in findings))
+
+    def test_opening_in_review(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "review/Topics.md", review_table([review_entry(OPENING, "Classes and Sets", "opening", "drafted")]))
+
+        findings, _inventory, _root = self.vault(build)
+        messages = [item["message"] for item in findings]
+        self.assertIn("opening node appears in a review file", messages)
+        self.assertIn("no note links to the opening node; its words are not linked", messages)
+        self.assertTrue(all(item["check"] in (6, 9) for item in findings))
+
+    def test_setup_error(self) -> None:
+        missing = Path(tempfile.gettempdir()) / "library-check-missing-root"
+        code, _out, err = run_main(missing)
+        self.assertEqual(code, 2)
+        self.assertIn("setup error", err)
+
+
+if __name__ == "__main__":
+    unittest.main()

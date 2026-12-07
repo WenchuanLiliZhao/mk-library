@@ -1,0 +1,32 @@
+# MK library vault
+
+This folder is an Obsidian vault that states the theory of Morse–Kelley set theory (MK) as notes and checks each axiom, definition, and theorem in Lean. It is self-contained: its rules, skills, notes, notation, and Lean project all stand inside it.
+
+## Directories
+
+| Directory | Holds |
+| --- | --- |
+| `.agents/` | The rules (`rules/`) and the skills (`skills/`) of the vault. |
+| `.obsidian/` | The configuration of Obsidian and its plugins. |
+| `lean/` | The Lean project: `lakefile.lean`, `lean-toolchain`, `trusted-axioms.txt`, the barrel `MkLib.lean`, and the modules under `MkLib/`. Build it with `cd lean && lake build`. |
+| `wiki-nodes/` | The wiki-nodes, one subdirectory per subject. Each states one axiom, definition, or theorem and is paired with Lean modules. |
+| `review/` | One review file per subject: the reading order of its wiki-nodes, as the table of contents of a book. |
+| `discussions/` | Discussions in prose, which are not paired with Lean. |
+
+At the root stands the opening node, `classes-and-sets.md`, which states the background logic, the primitives, and the basic abbreviations of MK, and is paired with the vault modules. Read it before any subject.
+
+The notation of every formula is the list `macros` in `.obsidian/plugins/latex-macros-preamble/data.json`, which the plugin `latex-macros-preamble` loads. That file is the only source of notation in the vault, and only the human changes it. A formula uses its macros and the standard symbols that the library check admits, and nothing else; `.agents/rules/prose.md` § Notation states the details.
+
+## Rules and skills
+
+Before reading or changing a file here, read the rule that governs it and the skill that covers the task.
+
+- The rules are indexed in `.agents/rules/AGENTS.md`.
+- The skills are indexed in `.agents/skills/AGENTS.md`.
+
+Before reporting work as done, run the library check, and, when Lean changed, the trust audit:
+
+```bash
+python3 .agents/skills/library-check/scripts/check.py
+bash .agents/skills/trust-audit/scripts/trust-audit.sh
+```

@@ -1,0 +1,268 @@
+{
+  "macros": [
+    {
+      "name": "Tuple",
+      "definition": "\\left\\langle #1 \\right\\rangle",
+      "previewTex": "\\displaystyle \\Tuple{x_1}",
+      "usage": "The $\\Tuple$ command denotes a tuple of sets. For example, $\\Tuple{x, y}$ denotes the ordered pair of the sets $x$ and $y$ (in this order), and $\\Tuple{x, y, z}$ denotes the tuple of the sets $x$, $y$, and $z$ (in this order). Components of a $\\Tuple$ must be sets."
+    },
+    {
+      "name": "Classpair",
+      "definition": "\\langle\\!\\langle #1 \\rangle\\!\\rangle",
+      "previewTex": "\\displaystyle \\Classpair{x_1}",
+      "usage": "The class pair $\\Classpair{X, Y} := (\\Class{0} \\times X) \\cup (\\Class{1} \\times Y)$. Unlike $\\Tuple{X, Y}$, the components need not be sets: members of the class pair are pairs of a tag with a member of one component, and those are sets whatever the size of $X$ and $Y$. The class pair itself is a set only when both components are sets. Double angle brackets keep it apart from $\\Tuple{\\cdot}$ and $\\StringOf{\\cdot}$. Recover the components as slices: $X = \\Class{x : \\Tuple{0, x} \\in \\Classpair{X, Y}}$ and $Y = \\Class{y : \\Tuple{1, y} \\in \\Classpair{X, Y}}$."
+    },
+    {
+      "name": "Class",
+      "definition": "\\left\\{ #1 \\right\\}",
+      "previewTex": "\\displaystyle \\Class{x_1}",
+      "usage": "Typesets class-builder notation: comprehension ($\\Class{x : \\phi(x)}$) and finite enumeration ($\\Class{a, b}$, etc., abbreviating $\\Class{x : x = a \\lor x = b \\lor \\cdots}$). We work in Morse--Kelley set theory, where every set is a class, so sets are written with \\Class as well. At the meta level, when we speak informally of a ``collection,'' we use the same macro."
+    },
+    {
+      "name": "IsElement",
+      "definition": "\\mathfrak{M}",
+      "previewTex": "\\displaystyle \\IsElement",
+      "usage": "In MK, $\\IsElement(x)$ means that $x$ is a set, that is, that $x$ is an element of some class: $\\exists Y\\,(x \\in Y)$. The same predicate means that $x$ is a set when set is primitive, as in NBG."
+    },
+    {
+      "name": "Universe",
+      "definition": "\\mathscr{U}",
+      "previewTex": "\\displaystyle \\Universe",
+      "usage": "Universal class, i.e., the class of all sets."
+    },
+    {
+      "name": "Power",
+      "definition": "\\mathcal{P}(#1)",
+      "previewTex": "\\displaystyle \\Power{x_1}",
+      "usage": "Power class of a class $X$: $\\Power{X}$ is the class of all sets that are subclasses of $X$."
+    },
+    {
+      "name": "VonNeumann",
+      "definition": "\\mathscr{V}",
+      "previewTex": "\\displaystyle \\VonNeumann",
+      "usage": "Von Neumann universe (also called the \\emph{von Neumann hierarchy}): levels $\\VonNeumann_\\alpha$ for $\\alpha \\in \\Ordinals$, with $\\VonNeumann := \\bigcup_{\\alpha \\in \\Ordinals} \\VonNeumann_\\alpha$. Note that, in MK, $\\VonNeumann = \\Universe$ is not necessarily true if the axiom of foundation is not assumed."
+    },
+    {
+      "name": "Card",
+      "definition": "\\left| #1 \\right|",
+      "previewTex": "\\displaystyle \\Card{x_1}",
+      "usage": "Cardinality of a set (reserved for a later section on cardinal numbers)."
+    },
+    {
+      "name": "Successor",
+      "definition": "\\mathfrak{s}",
+      "previewTex": "\\displaystyle \\Successor",
+      "usage": "Successor function."
+    },
+    {
+      "name": "Dom",
+      "definition": "\\operatorname{dom}",
+      "previewTex": "\\displaystyle \\Dom",
+      "usage": "Domain of a relation."
+    },
+    {
+      "name": "Ran",
+      "definition": "\\operatorname{ran}",
+      "previewTex": "\\displaystyle \\Ran",
+      "usage": "Range of a relation."
+    },
+    {
+      "name": "Seg",
+      "definition": "\\mathrm{seg}",
+      "previewTex": "\\displaystyle \\Seg",
+      "usage": "Initial segment: $\\Seg_\\prec(a)$ is $\\Class{x \\in X : x \\prec a}$ when $\\prec$ is a strict well-ordering on $X$."
+    },
+    {
+      "name": "Eqclass",
+      "definition": "[#1]_{#2}",
+      "previewTex": "\\displaystyle \\Eqclass{x_1}{x_2}",
+      "usage": "Equivalence class of #1 under the relation #2, e.g. $\\Eqclass{x}{R}$ for $[x]_R$."
+    },
+    {
+      "name": "Embedto",
+      "definition": "\\hookrightarrow",
+      "previewTex": "\\displaystyle \\Embedto",
+      "usage": "$X \\Embedto Y$ iff there exists an injective $f : X \\to Y$ (mk-skeleton, definition: embedding)."
+    },
+    {
+      "name": "Ordinals",
+      "definition": "\\mathscr{O}",
+      "previewTex": "\\displaystyle \\Ordinals",
+      "usage": "The class of all ordinals."
+    },
+    {
+      "name": "String",
+      "definition": "\\text{``} {#1} \\text{''}",
+      "previewTex": "\\displaystyle \\String{x_1}",
+      "usage": "String literal: quotes a fixed, variable-free expression or symbol sequence to name it as a syntactic object, rather than use it -- exactly like a string literal \\texttt{\"...\"} in a programming language. (See $\\Godel$ below for an unrelated quoting convention, reserved for naming Gödel numbers.)"
+    },
+    {
+      "name": "StringAdd",
+      "definition": "{^\\frown}",
+      "previewTex": "\\displaystyle \\StringAdd",
+      "usage": "Concatenation of strings/finite sequences of symbols: $s \\StringAdd t$ is $s$ followed by $t$. Readable shorthand: juxtaposition of metavariables, $st$ for $s \\StringAdd t$. Do not wrap a pure juxtaposition of metavariables in $\\StringOf{\\cdot}$."
+    },
+    {
+      "name": "StringOf",
+      "definition": "\\underbracket{#1}",
+      "previewTex": "\\displaystyle \\StringOf{x_1}",
+      "usage": "Concatenation template (quasi-quotation). The manuscript draws a dashed underline with TeX leaders, which this formula face does not have, so the template is marked by an underbracket. That mark is distinct from $\\Name{\\cdot}$ (a solid underline), from $\\String{\\cdot}$ (quotation marks), from $\\Godel{\\cdot}$ (upper corners), and from $\\Tuple{\\cdot}$. Use $\\StringOf{\\cdot}$ only when the display mixes mentioned symbols with metavariables (e.g. $\\StringOf{\\neg s}$). Do not use it for concatenation of metavariables alone: write $st$, not $\\StringOf{st}$."
+    },
+    {
+      "name": "Inference",
+      "definition": "\\dfrac{#1}{#2}",
+      "previewTex": "\\displaystyle \\Inference{x_1}{x_2}",
+      "usage": "Inference-line display, only in $$...$$. One call is one horizontal line: first argument the premises, second the conclusion. Several premises on the same level are separated by spaces. A premise may itself be an $\\Inference$, and that nesting is the compound case (a tree, not only a chain). Write the arguments on separate lines inside the braces if that helps reading the source. Formulas in the display are written as used, without $\\String{\\cdot}$ or $\\StringOf{\\cdot}$; the same after $\\vdash$ and $\\models$. This does not apply to $:=$ or to membership in a class of strings. Zero premises: $\\Inference{}{\\varphi}$."
+    },
+    {
+      "name": "Name",
+      "definition": "\\underline{#1}",
+      "previewTex": "\\displaystyle \\Name{x_1}",
+      "usage": "Underlines $x$ to denote its canonical name/constant term in the object language. When $x$ is a natural number $n$, $\\Name{n}$ is exactly what is traditionally called the ``numeral'' of $n$ (e.g., $\\Name{3} = SSS0$ in the language of arithmetic); we do not introduce a separate numeral macro, since a numeral is just $\\Name$ specialized to numbers."
+    },
+    {
+      "name": "Godel",
+      "definition": "\\ulcorner #1 \\urcorner",
+      "previewTex": "\\displaystyle \\Godel{x_1}",
+      "usage": "Corner-quote name of an expression. If $\\gamma$ denotes (informally, in the metalanguage) the Gödel number of an expression, then $\\Godel{\\varphi}$ abbreviates $\\Name{\\gamma(\\varphi)}$, i.e., the numeral of $\\varphi$'s Gödel number --- this is the standard double duty corner quotes play in the arithmetization literature. Unlike plain quotation ($\\String{\\cdot}$), corner quotes also tolerate schematic (meta)variables inside, e.g. $\\Godel{\\varphi(\\Name{n})}$."
+    },
+    {
+      "name": "Shift",
+      "definition": "{\\uparrow}_{#1}^{#2}\\left( #3 \\right)",
+      "previewTex": "\\displaystyle \\Shift{x_1}{x_2}{x_3}",
+      "usage": "Index-shift operator: $\\Shift{a}{b}{x}$ shifts every free variable of $x$ whose (de Bruijn) index is $\\geq a$ up by $b$, leaving variables with index $< a$ untouched. Used when substituting under binders to avoid variable capture."
+    },
+    {
+      "name": "Robinson",
+      "definition": "\\mathbf{Q}",
+      "previewTex": "\\displaystyle \\Robinson",
+      "usage": "Robinson arithmetic. Only used in equation blocks."
+    },
+    {
+      "name": "PA",
+      "definition": "\\mathrm{PA}",
+      "previewTex": "\\displaystyle \\PA",
+      "usage": "Peano arithmetic. Only used in equation blocks."
+    },
+    {
+      "name": "MK",
+      "definition": "\\mathrm{MK}",
+      "previewTex": "\\displaystyle \\MK",
+      "usage": "Morse--Kelley set theory. Only used in equation blocks."
+    },
+    {
+      "name": "PR",
+      "definition": "\\mathrm{PR}",
+      "previewTex": "\\displaystyle \\PR",
+      "usage": "Primitive recursive arithmetic. Only used in equation blocks."
+    },
+    {
+      "name": "ZF",
+      "definition": "\\mathrm{ZF}",
+      "previewTex": "\\displaystyle \\ZF",
+      "usage": "Zermelo--Fraenkel set theory. Only used in equation blocks."
+    },
+    {
+      "name": "ZFC",
+      "definition": "\\mathrm{ZFC}",
+      "previewTex": "\\displaystyle \\ZFC",
+      "usage": "Zermelo--Fraenkel set theory with the axiom of choice. Only used in equation blocks."
+    },
+    {
+      "name": "NBG",
+      "definition": "\\mathrm{NBG}",
+      "previewTex": "\\displaystyle \\NBG",
+      "usage": "von Neumann--Bernays--Gödel set theory. Only used in equation blocks."
+    },
+    {
+      "name": "LogicSymbolClass",
+      "definition": "\\mathrm{Log}",
+      "previewTex": "\\displaystyle \\LogicSymbolClass",
+      "usage": "The set of logical symbols (parentheses, connectives, quantifier, identity). The same for every first-order language; disjoint from the set of variables."
+    },
+    {
+      "name": "VariableSymbolClass",
+      "definition": "\\mathrm{Var}",
+      "previewTex": "\\displaystyle \\VariableSymbolClass",
+      "usage": "The set of variables."
+    },
+    {
+      "name": "FunctionSymbolClass",
+      "definition": "\\mathrm{Fun}",
+      "previewTex": "\\displaystyle \\FunctionSymbolClass",
+      "usage": "The set of function symbols of the language under discussion."
+    },
+    {
+      "name": "PredicateSymbolClass",
+      "definition": "\\mathrm{Pred}",
+      "previewTex": "\\displaystyle \\PredicateSymbolClass",
+      "usage": "The set of predicate symbols of the language under discussion."
+    },
+    {
+      "name": "ConstantSymbolClass",
+      "definition": "\\mathrm{Const}",
+      "previewTex": "\\displaystyle \\ConstantSymbolClass",
+      "usage": "The set of constant symbols of the language under discussion."
+    },
+    {
+      "name": "TermClass",
+      "definition": "\\mathrm{Term}",
+      "previewTex": "\\displaystyle \\TermClass",
+      "usage": "The set of terms of the language under discussion; write $\\TermClass_{\\mathscr L}$ when several languages are in play."
+    },
+    {
+      "name": "FormulaClass",
+      "definition": "\\mathrm{Frm}",
+      "previewTex": "\\displaystyle \\FormulaClass",
+      "usage": "The set of formulas of the language under discussion; write $\\FormulaClass_{\\mathscr L}$ when several languages are in play."
+    },
+    {
+      "name": "SatisfactionClass",
+      "definition": "\\mathrm{Sat}",
+      "previewTex": "\\displaystyle \\SatisfactionClass",
+      "usage": "The satisfaction class of a structure: $\\SatisfactionClass(\\mathfrak A)$ is the class of pairs $\\Tuple{\\varphi, s}$ with $\\varphi$ a formula and $s$ an assignment in the universe of $\\mathfrak A$ satisfying $\\varphi$. Defined for every structure, and a set when the universe is a set."
+    },
+    {
+      "name": "LukasiewiczTheoremClass",
+      "definition": "\\mathrm{Luk}",
+      "previewTex": "\\displaystyle \\LukasiewiczTheoremClass",
+      "usage": "The set of Lukasiewicz theorems of the language under discussion; write $\\LukasiewiczTheoremClass_{\\mathscr L}$ when several languages are in play."
+    },
+    {
+      "name": "LogicalAxiomClass",
+      "definition": "\\mathrm{Lax}",
+      "previewTex": "\\displaystyle \\LogicalAxiomClass",
+      "usage": "The set of logical axioms of the language under discussion; write $\\LogicalAxiomClass_{\\mathscr L}$ when several languages are in play."
+    },
+    {
+      "name": "ModusPonensClass",
+      "definition": "\\mathrm{MP}",
+      "previewTex": "\\displaystyle \\ModusPonensClass",
+      "usage": "Modus ponens as a class of triples $\\Tuple{\\varphi, \\psi, \\chi}$ of formulas with $\\psi = \\StringOf{\\varphi \\Rightarrow \\chi}$."
+    },
+    {
+      "name": "GeneralizationClass",
+      "definition": "\\mathrm{Gen}",
+      "previewTex": "\\displaystyle \\GeneralizationClass",
+      "usage": "Generalization as a class of pairs $\\Tuple{\\varphi, \\psi}$ of formulas with $\\psi = \\StringOf{\\forall v \\varphi}$ for some variable $v$."
+    },
+    {
+      "name": "TautologyClass",
+      "definition": "\\mathrm{Taut}",
+      "previewTex": "\\displaystyle \\TautologyClass",
+      "usage": "The set of tautologies of the language under discussion: $\\TautologyClass = \\LukasiewiczTheoremClass$. Write $\\TautologyClass_{\\mathscr L}$ when several languages are in play."
+    },
+    {
+      "name": "emptyset",
+      "definition": "\\varnothing",
+      "previewTex": "\\displaystyle \\emptyset",
+      "usage": "just renew the style of the symbol of empty set"
+    }
+  ],
+  "exportArtifactPaths": {
+    "cursorCommand": ".cursor/commands/check-latex-macros.md",
+    "cursorRule": ".cursor/rules/latex-macros.mdc",
+    "cursorSkill": ".cursor/skills/latex-macros/SKILL.md",
+    "claudeSkill": ".claude/skills/latex-macros/SKILL.md"
+  }
+}

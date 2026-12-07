@@ -1,0 +1,1964 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Ordinals/OrdinalAddition.lean"
+          ],
+          "kind": "definition",
+          "id": "hpCMeHW598McjHnglHCQT",
+          "aliases": [
+            "ordinal addition"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ordinal addition"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a set. By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "soH3xM9X-8yA2DAqieTKj",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g := \\Successor"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x := \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", write"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha + \\beta := \\Successor^{\\beta}(\\alpha)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "continues": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha + 0 = \\alpha"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha + \\Successor(\\beta) = \\Successor(\\alpha + \\beta)"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\beta \\in \\Ordinals"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for every limit ordinal "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\lambda"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ","
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\alpha + \\lambda = \\bigcup_{\\beta \\in \\lambda} (\\alpha + \\beta)."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrdinalSumIsAnOrdinal.lean"
+          ],
+          "kind": "lemma",
+          "id": "czVnbS8Raxlo3aC8Iu9HJ",
+          "aliases": [
+            "ordinal sum is an ordinal"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha, \\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha + \\beta \\in \\Ordinals."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Apply "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "w28Iu8juruOSb2kFzWsPe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to the formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta) :\\equiv (\\alpha + \\beta \\in \\Ordinals)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the zero clause, "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hpCMeHW598McjHnglHCQT",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha + 0 = \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the successor clause, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha + \\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hpCMeHW598McjHnglHCQT",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha + \\Successor(\\beta) = \\Successor(\\alpha + \\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The successor of an ordinal is an ordinal: "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(\\alpha + \\beta)"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is a set and inherits transitivity and well-orderedness by membership from "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha + \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha + \\Successor(\\beta) \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the limit clause, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a limit ordinal and assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha + \\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hpCMeHW598McjHnglHCQT",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha + \\lambda = \\bigcup_{\\beta \\in \\lambda} (\\alpha + \\beta)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "continues": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The values "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha + \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are the range of a function on the set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence a set of ordinals. Their union is a set by the axiom of union ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "GCL9SiHOKHkl63ir-roDm",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), is contained in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "AlwlWhTQ-Db4vx-ogYUnx",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and is transitive because each summand is transitive. Well-orderedness by membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " passes to this subclass. Hence the union is an ordinal, and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha + \\lambda \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Ordinals/OrdinalMultiplication.lean"
+          ],
+          "kind": "definition",
+          "id": "twId2W8Ge9zfJifgkNiat",
+          "aliases": [
+            "ordinal multiplication"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ordinal multiplication"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be given by "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(y) := y + \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "soH3xM9X-8yA2DAqieTKj",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with this "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x := \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", write"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha \\cdot \\beta := g^{\\beta}(\\emptyset)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "continues": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The sum is that of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "hpCMeHW598McjHnglHCQT",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha \\cdot 0 = \\emptyset"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha \\cdot \\Successor(\\beta) = \\alpha \\cdot \\beta + \\alpha"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\beta \\in \\Ordinals"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for every limit ordinal "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\lambda"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ","
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\alpha \\cdot \\lambda = \\bigcup_{\\beta \\in \\lambda} (\\alpha \\cdot \\beta)."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrdinalProductIsAnOrdinal.lean"
+          ],
+          "kind": "lemma",
+          "id": "D4L86qE-_MTL3RTW5T0un",
+          "aliases": [
+            "ordinal product is an ordinal"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha, \\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha \\cdot \\beta \\in \\Ordinals."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Apply "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "w28Iu8juruOSb2kFzWsPe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to the formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta) :\\equiv (\\alpha \\cdot \\beta \\in \\Ordinals)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the zero clause, "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "twId2W8Ge9zfJifgkNiat",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot 0 = \\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The empty class is an ordinal. It is a set by the axiom of infinity ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Gf1xe-iV2Cz1clpYr6Pte",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), which supplies a set having the empty class as a member. It is vacuously transitive, and it is well-ordered by membership, since it has no members. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot 0 \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the successor clause, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot \\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "twId2W8Ge9zfJifgkNiat",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot \\Successor(\\beta) = \\alpha \\cdot \\beta + \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "czVnbS8Raxlo3aC8Iu9HJ",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot \\beta + \\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", since both summands are ordinals. Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot \\Successor(\\beta) \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the limit clause, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a limit ordinal and assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot \\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "twId2W8Ge9zfJifgkNiat",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha \\cdot \\lambda = \\bigcup_{\\beta \\in \\lambda} (\\alpha \\cdot \\beta)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "continues": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The values "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot \\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are the range of a function on the set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence a set of ordinals. Their union is a set by the axiom of union ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "GCL9SiHOKHkl63ir-roDm",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), is contained in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "AlwlWhTQ-Db4vx-ogYUnx",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and is transitive because each earlier value is transitive. Well-orderedness by membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " passes to this subclass. Hence the union is an ordinal, and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\cdot \\lambda \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Ordinals/OrdinalExponentiation.lean"
+          ],
+          "kind": "definition",
+          "id": "TJ77Y0TfOiQkZZhS8dVVI",
+          "aliases": [
+            "ordinal exponentiation"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ordinal exponentiation"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and write "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 := \\Successor(\\emptyset)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The product is that of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "twId2W8Ge9zfJifgkNiat",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g : \\Universe \\to \\Universe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " satisfy, for every set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "y"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\begin{aligned}\n\tg(y) &:= y \\cdot \\alpha && \\text{if } y \\in \\Ordinals, \\\\\n\tg(y) &:= \\emptyset && \\text{if } y \\notin \\Ordinals.\n\\end{aligned}"
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "opens": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "soH3xM9X-8yA2DAqieTKj",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " with this "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and with "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "x := 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", write"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha^{\\beta} := g^{\\beta}(1)"
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "continues": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "start": 1,
+              "type": null,
+              "label": "(i)"
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha^{0} = 1"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\alpha^{\\Successor(\\beta)} = g(\\alpha^{\\beta})"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": " for every "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\beta \\in \\Ordinals"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ";"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "for every limit ordinal "
+                      },
+                      {
+                        "type": "inlineMath",
+                        "attrs": {
+                          "latex": "\\lambda"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "text": ","
+                      }
+                    ]
+                  },
+                  {
+                    "type": "blockMath",
+                    "attrs": {
+                      "latex": "\\alpha^{\\lambda} = \\bigcup_{\\beta \\in \\lambda} \\alpha^{\\beta}."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OrdinalPowerIsAnOrdinal.lean"
+          ],
+          "kind": "lemma",
+          "id": "nakv1D7u35O3AmhA14J9L",
+          "aliases": [
+            "ordinal power is an ordinal"
+          ]
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For all "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha, \\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha^{\\beta} \\in \\Ordinals\n\\quad\\text{and}\\quad\n\\alpha^{\\Successor(\\beta)} = \\alpha^{\\beta} \\cdot \\alpha."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fix "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Apply "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "w28Iu8juruOSb2kFzWsPe",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " to the formula "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\phi(\\beta) :\\equiv (\\alpha^{\\beta} \\in \\Ordinals)"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the zero clause, "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "TJ77Y0TfOiQkZZhS8dVVI",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{0} = 1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", where "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 := \\Successor(\\emptyset)"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "Wh-aeAba-ybaLptPccCeG",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "vYDRyXzcWMGhkCZ6_4tDH",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Successor(\\emptyset) \\in \\mathbb{N}"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "fqJiSOnkHSSZdwi4CBxKp",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1 \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the successor clause, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " and assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\beta} \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "TJ77Y0TfOiQkZZhS8dVVI",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\Successor(\\beta)} = g(\\alpha^{\\beta})"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and, since "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\beta} \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the clause for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "g(\\alpha^{\\beta}) = \\alpha^{\\beta} \\cdot \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "D4L86qE-_MTL3RTW5T0un",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\beta} \\cdot \\alpha \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Hence "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\Successor(\\beta)} \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The same equation is the second claim: for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", once "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\beta} \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is known, "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\Successor(\\beta)} = \\alpha^{\\beta} \\cdot \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the limit clause, let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a limit ordinal and assume "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\beta} \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "TJ77Y0TfOiQkZZhS8dVVI",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha^{\\lambda} = \\bigcup_{\\beta \\in \\lambda} \\alpha^{\\beta}."
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "continues": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The values "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\beta}"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": " are the range of a function on the set "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\lambda"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", hence a set of ordinals. Their union is a set by the axiom of union ("
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "GCL9SiHOKHkl63ir-roDm",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "), is contained in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " by "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "AlwlWhTQ-Db4vx-ogYUnx",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and is transitive because each earlier value is transitive. Well-orderedness by membership on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " passes to this subclass. Hence the union is an ordinal, and "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\lambda} \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The induction yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\beta} \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": " for every "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta \\in \\Ordinals"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The successor clause, applied at that "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", yields "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha^{\\Successor(\\beta)} = \\alpha^{\\beta} \\cdot \\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

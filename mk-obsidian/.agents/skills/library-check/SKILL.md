@@ -1,0 +1,49 @@
+---
+name: library-check
+description: Checks the wiki-nodes, review files, wikilinks, typography, and every Lean link in both directions of this vault, read-only. Use it after changing a wiki-node, a Lean header, or a module's location, and before reporting work as done.
+---
+
+# Library check
+
+The check reads the wiki-nodes, the review files, the discussions, and the Lean modules under `lean/MkLib/`, and reports where they disagree with `.agents/rules/wiki-node.md`, `.agents/rules/lean-link.md`, `.agents/rules/review.md`, and `.agents/rules/prose.md`. It never writes a file.
+
+## Run
+
+From the vault root:
+
+```bash
+python3 .agents/skills/library-check/scripts/check.py
+python3 .agents/skills/library-check/scripts/check.py --inventory
+python3 .agents/skills/library-check/scripts/check.py --json
+python3 .agents/skills/library-check/scripts/check.py --root /path/to/vault
+```
+
+The vault root defaults to the directory that contains this skill. `--inventory` lists every wiki-node with its type, its four flags `drafted`, `ready`, `reviewed`, and `published`, and its modules. `--json` prints `{"findings": [...], "inventory": [...]}` instead of the text report. Exit 0 means no error, 1 at least one error, and 2 a setup error. Warnings do not change the exit code. The last line of the text report is `N errors, M warnings`.
+
+## Checks
+
+| # | Check | Severity |
+| --- | --- | --- |
+| 1 | Front matter is present and holds exactly the configured fields: `aliases` and `lean` are lists, `type`, `drafted`, `ready`, `reviewed`, `published`, and `update` are scalars, the type is known, and each flag is `true` or `false`. `drafted` is `true`. `ready` is `true` only when `drafted` is, and `reviewed` only when `ready` is. `published` is not part of that sequence. `update` is a real calendar date. The opening note exists and is the only note of type opening. | error |
+| 2 | Aliases are non-empty, the first alias is the title, and the filename is the slug of that title. The slug is not an alias when it contains a hyphen. No alias is shared by two wiki-nodes, and every Markdown filename stem in the vault is unique. A wiki-node file stands in a subject directory. | error; a repeated alias inside one node is a warning |
+| 3 | A node with `ready` false lists no module, apart from the opening node, whose `lean` is the vault modules, and a node with `ready` true lists at least one. A type that requires a proof has a proof section when `ready` is `true`. | error |
+| 4 | The body of a node other than the opening node uses only the configured h2 sections, each at most once and in the configured order, with the required sections present and the forbidden sections absent. `Existence` is allowed on a definition and forbidden on an axiom and on a theorem; the rule that a definition with an existence module must carry it is read by the reviewer, not by this check. A remark section consists of h3 remarks. The opening node has no heading. | error |
+| 5 | Every Lean link holds in both directions. Each listed module exists and names that wiki-node, and each paired module is listed by the wiki-node it names. Each vault module names the opening node, the opening node lists exactly those modules, and no other node lists one. A `mklib:link vault` marker is obsolete. The barrel has no marker and is listed by no node. | error |
+| 6 | Every wikilink in a wiki-node, a review file, or a discussion has display text, and its target is a path relative to the linking note, without a leading `/` or `./` and without a `.md` suffix. The target resolves to a file in the vault, and the written path is the shortest relative path from the linking note. When the target is a wiki-node, the text equals one of its aliases, with any article outside the link, and in a review file it equals the first alias. No note links to the opening node. An embed is resolved and need not carry display text. | error |
+| 7 | In one node's module list, a module stands after every module it imports, directly or through other modules under `lean/MkLib/`. | error |
+| 8 | Text outside formulas and code contains no straight double quote, TeX quote, TeX dash, `\emph{`, `\textit{`, `\textbf{`, or tilde. A formula is wrapped in `$` or in `$$` on its own line; `\(...\)`, `\[...\]`, and `$$` on the same line as the formula are rejected. A display that continues the preceding sentence, or that the sentence continues after, is not set off by a blank line. | error; an ASCII apostrophe is a warning |
+| 9 | Each row of a review table links one wiki-node. Its Type cell equals that node’s `type`, and its Drafted, Ready, Reviewed, and Published cells are empty when that flag is `false` and hold ✅ when it is `true`. A list item in a review file is an error. Every node whose `ready` is `true` appears once across those files, a node whose `ready` is `false` appears in none, and the opening node appears in none and is exempt from the once-each rule. The order of rows within a file agrees with the imports. | error |
+| 10 | A discussion is checked only for its wikilinks. | none |
+| 11 | Every control word in a formula of a wiki-node, a review file, or a discussion is a macro from the macros file or a standard command. A macro is followed by as many brace groups as its definition takes. `\begin` and `\end` name an allowed environment. Escaped braces and a vertical bar are rejected, and the other listed control symbols are allowed. A local definition is rejected. The macros file must parse, and each entry has a non-empty name, definition, and usage, with a unique name of ASCII letters. | error; a macros file or spec.json that differs from HEAD is a warning |
+
+## Configuration
+
+The script reads `config/spec.json` on every run. That file holds the front-matter fields, the allowed types, the four status flags, the body sections in order, the sections every node must contain, the sections forbidden for a given type, the types that require a proof, the vault modules, and the barrel path. Under `opening` it holds the path and the type of the opening node. Under `notation` it holds the path of the macros file, the allowed environments, and the standard commands. The list of standard commands and data.json are changed by the human only.
+
+## Tests
+
+From the vault root:
+
+```bash
+python3 -m unittest discover -s .agents/skills/library-check/scripts -p 'test_*.py'
+```

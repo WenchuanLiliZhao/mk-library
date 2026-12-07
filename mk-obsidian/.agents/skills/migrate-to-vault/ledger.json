@@ -1,0 +1,659 @@
+{
+  "version": 1,
+  "milestones": [
+    {
+      "kind": "milestone",
+      "target": "Russell's Paradox",
+      "node": "wiki-nodes/set-theory/russells-paradox.md",
+      "named": "2026-12-07",
+      "reached": true
+    },
+    {
+      "kind": "section",
+      "target": "Classes and Membership",
+      "page": "qXziFfOtBIPkW76NlKMHb",
+      "named": "2026-12-07",
+      "reached": true
+    }
+  ],
+  "units": [
+    {
+      "node": "classes-and-sets.md",
+      "opening": true,
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "passage": "opening paragraphs before Extensionality"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/Primitives.lean",
+          "to": "lean/MkLib/Primitives.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/IsElement.lean",
+          "to": "lean/MkLib/IsElement.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/MemImpliesIsElement.lean",
+          "to": "lean/MkLib/MemImpliesIsElement.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Every declaration of the three vault modules is recovered in the body and conversely; the logic paragraphs are outside the agreement, and the Membership instance is encoding."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed on the third review, after the equality law, the definitions of set and proper class, and the display of proper subclass were made explicit; the intuition of a class as a collection stays, marked as such."
+        }
+      },
+      "deviations": [
+        "Written at the human's request as the opening node; it takes over the opening paragraphs formerly recorded under leftBehind, and adds the background logic, which the source page leaves implicit."
+      ]
+    },
+    {
+      "node": "wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "RdYkk6KGYNgYBEl6KlcPc",
+        "texLabel": "axiom: schema of class-comprehension"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean",
+          "to": "lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean"
+        }
+      ],
+      "vaultModules": [
+        "lean/MkLib/Primitives.lean",
+        "lean/MkLib/IsElement.lean",
+        "lean/MkLib/MemImpliesIsElement.lean"
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The node’s formula and Lean’s predicate on Fin (n+1) → Class are one encoding of the schema; neither side is wrong."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed after two rounds of fixes: the substitution of the schema, quantified notation, the closing step of the proof, and the layout of continuations after displays."
+        }
+      },
+      "deviations": [
+        "Statement: grammar repaired (“there exists a class Y whose members are exactly the sets x that satisfy”); the parenthesis on free variables became its own clause. Content unchanged.",
+        "Notation: the class-builder and finite-enumeration paragraphs that follow the statement on the page became ## _Notation_.",
+        "After the register review: “variables” became “free variables”, and a sentence defines φ(x, x_1, …, x_n) as the substitution of x for v_0 and x_i for v_i. In ## _Notation_, the uniqueness claim and the class-builder law are quantified over x_1, …, x_n and u."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/russells-paradox.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "B8x8pQw9WOprnXZtgWo2I",
+        "texLabel": "lemma: russell class not element"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/RussellClassNotElement.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/RussellClassNotElement.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The statement matches russellClass_not_element; the proof follows the Lean argument."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed after two rounds of fixes: the substitution of the schema, quantified notation, the closing step of the proof, and the layout of continuations after displays."
+        }
+      },
+      "deviations": [
+        "Kind lemma became type theorem.",
+        "The closing parenthesis of the proof, on why the schema restricts membership to sets, is exposition and became the remark “On the restriction to sets”.",
+        "After the register review: the last step of the proof displays R ∈ R ⟺ R ∉ R and cites that no statement is equivalent to its negation, in place of “each of these denies the other”; the remark writes the unrestricted membership law and its case at R."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/axiom-of-extensionality.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "r6EE4cfKP7k44hdw8BAdY",
+        "texLabel": "axiom: extensionality"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Axioms/Extensionality.lean",
+          "to": "lean/MkLib/SetTheory/Axioms/Extensionality.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The displayed implication is extensionality."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed on the first review."
+        }
+      },
+      "deviations": [
+        "Leftrightarrow in the source display was written iff, the command the library check admits."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/empty-class.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "E1tuCGtBjDGq6lvpZRtpW",
+        "texLabel": "definition: empty class"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/EmptyClassExists.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/EmptyClass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "emptyClass is the comprehension class for x ≠ x. emptyClass_exists licenses it and is not a second claim."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "EmptyClassExists.lean is the existence module that licenses the definition. The body states the defining equation and does not restate the existence."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/empty-class-subclass.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "sQdPaFoxMiT0ImFhVrvls",
+        "texLabel": "lemma: empty class subclass of everything"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/EmptyClassSubclass.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/EmptyClassSubclass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "emptyClass_subset is the claim, and the proof uses the membership law of the empty class."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "Kind lemma became type theorem.",
+        "The proof was shortened after the register review: the membership law is stated once, and the subclass implication is not spelled out again."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/universal-class.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "l9IKbI1G_qv0xIpsEn4ca",
+        "texLabel": "definition: universal class"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/UniversalClass.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/UniversalClass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "universeClass is the comprehension class for IsElement."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "The source “i.e.” was written as a clause."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/universal-class-superclass.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "vJ4jBto9LMb1xSuiKPhEY",
+        "texLabel": "lemma: universal class superclass of everything"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/UniversalClassSuperclass.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/UniversalClassSuperclass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "subset_universeClass is the claim."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "Kind lemma became type theorem."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/complement.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "Av1yaKQHjnV0bbYrfxDhv",
+        "texLabel": "definition: complement"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/Complement.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/Complement.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "classSDiff is comprehension of x ∈ Y ∧ x ∉ X."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "The defining equation is the ordinary class-builder. The restricted builder of the source is the abbreviation in Notation."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/axiom-of-foundation.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "byK6x1tksk-RJqEctOa4I",
+        "texLabel": "axiom: foundation"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Axioms/Foundation.lean",
+          "to": "lean/MkLib/SetTheory/Axioms/Foundation.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "foundation and epsilon_induction are both recovered."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed after the bound variable was made uppercase and the induction was introduced as a further axiom, not as a proved equivalent."
+        }
+      },
+      "deviations": [
+        "The nonempty class is bound as X.",
+        "The module’s second axiom, epsilon_induction, is stated in the same node. The page states only foundation."
+      ],
+      "sourceDisagreements": [
+        "The page and the TeX state only the axiom of foundation. Foundation.lean also states epsilon_induction. The node states both, because both are axioms of the module."
+      ]
+    },
+    {
+      "node": "wiki-nodes/set-theory/power-class.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "WTqCnw-4kpqtmeMFhAIEN",
+        "texLabel": "definition: power class"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/PowerClass.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/PowerClass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "powerClass is the comprehension class of sets subclass to the argument."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/axiom-of-power-set.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "PrXrQ9g_fJjG35EFTiO2M",
+        "texLabel": "axiom: power set"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Axioms/PowerSet.lean",
+          "to": "lean/MkLib/SetTheory/Axioms/PowerSet.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The display is powerSet. The closing sentence is isElement_powerClass."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "The node states the module’s axiom: every class with the same members as the power class of a set is a set. The closing sentence is the instance in which that class is the power class itself."
+      ],
+      "sourceDisagreements": [
+        "The page and the TeX hypothesize Y = Power(X). powerSet hypothesizes that Y and Power(X) have the same members. Equality is a stronger hypothesis, so the page weakens the axiom. The node follows the module. The source header already recorded this failure."
+      ]
+    },
+    {
+      "node": "wiki-nodes/set-theory/power-of-a-subclass.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "JbIkCa2yV7sgXBTbnv7cS",
+        "texLabel": "lemma: power of subclass"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/PowerOfSubclass.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/PowerOfSubclass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "powerClass_mono is the claim."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "Kind lemma became type theorem."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/power-class-equals-the-universe.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "pGS7izSa_HTQx_XE1fWvr",
+        "texLabel": "lemma: power class equals class iff universe"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/PowerIsIdenticalIffUniverse.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/PowerIsIdenticalIffUniverse.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "powerClass_eq_self_iff_universe is the claim, and the proof follows the module, including epsilon_induction."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed on the first review."
+        }
+      },
+      "deviations": [
+        "Kind lemma became type theorem.",
+        "The proof follows the module, including membership induction."
+      ],
+      "sourceDisagreements": [
+        "The page and the TeX stop the left-to-right direction short, and say that foundation does not yield induction along membership. The module proves the full biconditional from epsilon_induction. The node follows the module."
+      ]
+    },
+    {
+      "node": "wiki-nodes/set-theory/unordered-pair.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+        "statement": "GU1NtziOAP7wWInBNWMJy",
+        "texLabel": "definition: unordered pair class"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/PairClass.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/PairsAndProducts/PairClass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "pairClass is comprehension for w = x ∨ w = y."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "The historical essay and the figure that precede the definition on the page were left behind. They introduce the Cartesian product, which is not this definition."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/axiom-of-pairing.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+        "statement": "p-1guJW9nfu6_rfCliCO2",
+        "texLabel": "axiom: pairing"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Axioms/Pairing.lean",
+          "to": "lean/MkLib/SetTheory/Axioms/Pairing.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The display is pairing."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/ordered-pair.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+        "statement": "TcfTr_mHzRtbcgSCUOBIF",
+        "texLabel": "definition: ordered pair"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "orderedPair is {{x}, {x, y}}. The set-hood arguments are unused guards."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed after the first occurrence of “unordered pairs” was linked."
+        }
+      },
+      "deviations": [
+        "The historical comparison of Wiener, Hausdorff, and Kuratowski became the remark. The ordered-pair characterization is not yet in the vault, so it is named in plain text.",
+        "Lean’s orderedPair takes unused IsElement guards. They are not part of the defining term, and the node states the equation for classes."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/indexed-union-and-intersection.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "R3BAvLKYucuNUYr-hbqSV",
+        "texLabel": "definition: indexed union and intersection"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "indexedUnion and indexedInter are the two class-builders. binaryInter is the notation for the intersection of an unordered pair."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed."
+        }
+      },
+      "deviations": [
+        "The two clauses are one node, as on the page.",
+        "Binary intersection, defined in IndexedIntersection.lean, is stated in Notation, including the hypothesis that both classes are sets.",
+        "The paragraph that writes bigcup of mathcal A was not carried. It is not in the TeX of this definition, and no macro was added for that letter.",
+        "Binary union is defined in ClassUnion.lean, which is not a module of this node, so that abbreviation was not stated."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/de-morgans-laws.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": "UIYpvh4IfxvDVPruDNJH9",
+        "texLabel": "lemma: de morgan"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/DeMorgan.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/DeMorgan.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Both directions match, and the proof keeps the set-hood conjunct of indexed-intersection membership."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Passed after the proof stopped naming a direction of a biconditional."
+        }
+      },
+      "deviations": [
+        "Kind lemma became type theorem.",
+        "The proof was rewritten so that membership in an indexed intersection keeps the set-hood conjunct, which the module uses and the page’s chain omits."
+      ],
+      "sourceDisagreements": [
+        "The page and the TeX equate membership in an indexed intersection with the bare quantified formula. mem_indexedInter_iff' keeps set-hood. The node follows the module."
+      ]
+    }
+  ],
+  "pendingLinks": [
+    {
+      "note": "wiki-nodes/set-theory/ordered-pair.md",
+      "text": "the ordered pair characterization",
+      "target": {
+        "statement": "gHorWmKjASAXHQqQtCnIR",
+        "texLabel": "lemma: ordered pair characterization"
+      }
+    }
+  ],
+  "leftBehind": [
+    {
+      "source": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+      "passage": "The essay on coordinates, from Descartes through Cantor and Hausdorff, and the figure PmxcAFoTVi-CT-mq6xESU, standing before the unordered pair.",
+      "reason": "Exposition of the Cartesian product. It does not state the unordered pair, and examples and figures have no section in a wiki-node."
+    },
+    {
+      "source": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+      "passage": "The paragraph that sets bigcup mathcal A and bigcap mathcal A as the union and the intersection of the members of a class.",
+      "reason": "Not in the TeX of the indexed-union definition. The human rejected a new macro for the letter and asked that this notation not be invented. The axiom of union in the TeX still uses mathcal A; that axiom is outside this section and was not edited."
+    },
+    {
+      "source": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+      "passage": "The abbreviation X cup Y for the indexed union of the unordered pair.",
+      "reason": "Binary union is defined in ClassUnion.lean, which this section’s modules do not include."
+    },
+    {
+      "source": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+      "passage": "The paragraph before the axiom of pairing, that comprehension gives the unordered pair and the axiom makes it a set when the entries are sets.",
+      "reason": "Motivation for the axiom. The axiom’s statement is the stronger claim that every class with the same members is a set, and the paragraph was not copied as a weaker claim."
+    }
+  ]
+}

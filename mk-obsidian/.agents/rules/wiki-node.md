@@ -1,0 +1,142 @@
+# Wiki-nodes
+
+This rule states what a wiki-node is, its front matter, the structure of its body, how it pairs with Lean modules, and when it is complete. The comment forms of a pairing are in `lean-link.md`, the Lean side is governed by `lean-workflow.md` and `lean-trusted-base.md`, and the register of the prose is in `prose.md`.
+
+## What a wiki-node is
+
+A wiki-node is a note under `wiki-nodes/` that states one axiom, one definition, or one theorem of the theory, and that is checked in Lean. One further wiki-node, the opening node, stands at the vault root and states what every other node presupposes, as § The opening node states. Notes elsewhere in the vault are not wiki-nodes; in particular, a statement written in `discussions/` is prose, as `discussions.md` states.
+
+Wiki-nodes stand in one subdirectory per subject, such as `wiki-nodes/set-theory/`, and no note stands at the root of `wiki-nodes/`. The filename of a wiki-node is a lowercase slug followed by `.md`, and that slug is not the title. A slug is the node's title in lowercase, with each space replaced by a hyphen and with apostrophes omitted; a hyphen already in the title is kept. Thus the title Axiom Schema of Class-Comprehension has the filename `axiom-schema-of-class-comprehension.md`, and Russell’s Paradox has `russells-paradox.md`. A slug that contains a hyphen is not an alias. A filename is unique in the whole vault, so that a name in the switcher of Obsidian or in a report names one note.
+
+The anchor of a wiki-node is its path from the vault root, for instance `wiki-nodes/set-theory/russells-paradox.md`. When a wiki-node is renamed or moved, its anchor changes, and every Lean header that names it is updated in the same change.
+
+## Front matter
+
+Every wiki-node opens with front matter of exactly these fields:
+
+| Field | Value |
+| --- | --- |
+| `aliases` | A non-empty list of strings. |
+| `type` | `axiom`, `definition`, or `theorem`, and `opening` for the opening node only. A lemma or a corollary is a `theorem`. |
+| `lean` | A list of module paths from the vault root, such as `lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean`, in the order of their imports. |
+| `drafted` | `true` or `false`. |
+| `ready` | `true` or `false`. |
+| `reviewed` | `true` or `false`. |
+| `published` | `true` or `false`. |
+| `update` | The date of the last change of content, written `YYYY-MM-DD`. |
+
+### Aliases
+
+1. The first alias is the title of the node. The filename is the slug of that title. A slug that contains a hyphen is not an alias; when the title is one word, the lowercase form of that word may equal the filename.
+2. An alias is one grammatical form of the name, and the case belongs to the form. The list includes each form a sentence may use, and a link uses the form and the case that the sentence uses.
+3. A noun is listed in the singular and in the plural, each in title case and in lowercase, as in `Empty Class`, `empty class`, `Empty Classes`, and `empty classes`. A name that is not counted has no plural.
+4. A verb is listed in the base form, the third-person singular, the past participle, and the present participle, and in the past tense when that differs from the past participle. Each of these is listed in lowercase and with an initial capital, as in `define` and `Define`, `defines` and `Defines`, `defined` and `Defined`, `defining` and `Defining`. A preposition does not inflect; it is listed in lowercase and with an initial capital, as in `into` and `Into`.
+5. When the name has historical variants, rules 3 and 4 apply to each variant.
+6. No alias appears in two wiki-nodes.
+
+A link to a node has the form that `prose.md` § Links states, and its text is one of that node's aliases. A verb alias is the form by which the sentence invokes the node, as `define` in `We [[axiom-schema-of-class-comprehension|define]]`. The same verb, used for some other act, is not a link to the node.
+
+### Status
+
+`drafted`, `ready`, and `reviewed` light in that order, and a flag that has been lit stays `true`. `drafted` is `true` on every node. `ready` is `true` only when `drafted` is `true`. `reviewed` is `true` only when `ready` is `true`. `published` is not part of this sequence.
+
+| Flag | When it is true | Set by |
+| --- | --- | --- |
+| `drafted` | The node is under construction. A proof outline or a proof may be present, and, while `ready` is still `false`, `lean` is empty. | An agent or the human |
+| `ready` | Every module in `lean` exists and passes the trust audit, and a `theorem` has a proof. | An agent or the human |
+| `reviewed` | The human is reviewing the node. | The human |
+| `published` | The article is visible. | The human only |
+
+`published` is set by the human alone. It controls visibility after publication: the article is visible only when `published` is `true`. It does not light with the other three, and it does not require them.
+
+A small change leaves `drafted`, `ready`, `reviewed`, and `published` as they are, and leaves the review row as it is. A small change does not alter what the node asserts or the argument by which it is shown: an alias, the display text of a link, punctuation, the spacing of a formula, or a grammatical correction that preserves the assertion. A large change alters the claim, the argument of a proof or of an existence section, or the mathematical content of a notation or a remark. A large change to a node with `reviewed` or `published` true sets those two to `false` and leaves `drafted` and `ready` true. Either kind of change sets `update` to its date. A node whose `ready` is `false` has no row in its review file. A node whose `ready` is `true` has a row, and that row’s four checkboxes repeat `drafted`, `ready`, `reviewed`, and `published`. A change of `type` or of these flags updates the row in the same change, as `review.md` states.
+
+## Body
+
+The body of a node of type `axiom`, `definition`, or `theorem` consists of the h2 sections below, in this order, with their names in italics. A heading of the form `## _…_` marks one of these structured sections and is used nowhere else in the vault; the opening node, whose body is stated in its own section below, has none.
+
+| Section | Content | Presence |
+| --- | --- | --- |
+| `## _Statement_` | The axiom, the defining clause, or the claim of the theorem. | Required |
+| `## _Existence_` | The existence proof that licenses a definition, narrating the module that carries it. | Required for a definition that lists an existence module; absent from an axiom and from a theorem |
+| `## _Notation_` | Notation that belongs with the node, such as the value notation $f(x)$ with the definition of a function, or the class-builder notation with the axiom schema of class-comprehension. | Optional |
+| `## _Proof_` | The proof. | Required for a `theorem` whose `ready` is `true`; absent from an `axiom` |
+| `## _Remark_` | Further discussion of the node. | Optional |
+
+Under `## _Remark_`, every remark opens with an h3 title, even when there is only one:
+
+```markdown
+## _Remark_
+
+### On the quantifier of the axiom
+
+…
+```
+
+No other heading of level 1 or 2 stands in the body.
+
+## The opening node
+
+The opening node is the note `classes-and-sets.md` at the vault root. It states the background logic of MK, its primitives, and the abbreviations that every subject uses: class, membership, set, proper class, subclass, and proper subclass. A word that it defines is not linked when another note uses it, as `prose.md` § Links states. It stands at the vault root, outside `wiki-nodes/`, because it belongs to no subject and is read before every subject; it is nonetheless a wiki-node, paired with Lean modules and reviewed for coverage like every other.
+
+1. Its `type` is `opening`, and no other note has that type. Its front matter, aliases, and status follow the sections above.
+2. Its `lean` lists exactly the vault modules, in the order of their imports, and the header of each vault module names it.
+3. Its body is continuous prose, as the opening of a monograph is, and has no heading of any level. It treats four matters in this order. The first is the background logic: the logic and its sorts, how formulas are built, and what an axiom schema stands for. The second is the objects and the primitives of the theory and the place of identity; there the intuition of a class as a collection may stand, marked as an intuition, since the theory does not define the word. The third is the abbreviations of the metalanguage, each written as a formula of the primitive language with the words that read it, together with each claim of a vault module that is not a primitive and its reason. The last is how the Lean modules render the logic.
+4. Coverage is as for every node: every declaration of the vault modules is recoverable from the body, and everything the body claims is stated by one of them. The paragraphs on the background logic and on its rendering in Lean describe the framework in which the declarations are made and are not part of that agreement, and a word that only reads an abbreviation, such as “proper class” for a class that is not a set, is not a further claim.
+5. It stands in no review file; it is read before every review file.
+
+## Several proofs of one theorem
+
+A theorem that has several proofs is split into several wiki-nodes, one for each proof, and each has its own module. One proof is the main node: it is the proof that needs the fewest axioms, and it takes aliases by the rules above. Every other node has exactly one alias, the title of the main node followed by what distinguishes it, such as `… via Foundation`. Its `## _Statement_` is one sentence that links to the statement of the main node, and its `## _Proof_` gives its own proof. Its module is named after the main module with the same distinction, such as `NaturalNumbersAreNotSelfContainedViaFoundation.lean`.
+
+## Pairing
+
+Each wiki-node pairs with the modules listed in its `lean` field, and each such module pairs with exactly one wiki-node.
+
+| Constraint | Rule |
+| --- | --- |
+| A wiki-node | Lists in `lean` every module that it covers. |
+| A paired module | Names exactly one wiki-node in its header, as `lean-link.md` states. |
+| Helper lemmas in a paired module | Allowed, and not linked separately. |
+| Forbidden | A header that names two nodes; a node whose `ready` is `true` and that has no module; a paired module whose node is absent. |
+
+The barrel `lean/MkLib.lean`, companion API files, and verification modules are not paired; `lean-link.md` states the markers they carry instead.
+
+The vault modules are a closed list: `lean/MkLib/Primitives.lean`, `lean/MkLib/IsElement.lean`, and `lean/MkLib/MemImpliesIsElement.lean`. They hold the primitives of the theory and the conventions of its logical setup, and every node may rely on them. They are paired with the opening node and with no other node. A change to them is a review item of `lean-trusted-base.md`. Adding a module to this list needs the approval of the human, and `vaultModules` in `.agents/skills/library-check/config/spec.json` is changed in the same change.
+
+### Bundling
+
+One wiki-node may cover several modules when their declarations are of the same kind, short, and genuinely parallel, as with injective, surjective, and bijective functions, or with a function and a function from $X$ to $Y$. Do not bundle declarations of different kinds, a declaration that needs its own proof or discussion, or concepts that are merely adjacent. A bundled node has one anchor, and its parts are not separately linked. Each module's declaration is still recoverable from the body, for instance as one displayed formula per concept. When a bundled declaration later needs its own treatment, it becomes its own wiki-node, and its module's header is changed to name the new node.
+
+## Coverage
+
+The body of a wiki-node fully expresses the main declaration of every module it covers: its quantifiers, its hypotheses, and its conclusion. Lean may encode proof conveniences, such as `Fin n`, `Classical.choose`, or guard hypotheses; the node states the mathematical content.
+
+| The node expresses | The node need not express |
+| --- | --- |
+| The main declaration of each covered module | Proof scripts and tactics |
+| Side conditions that belong to the claim, such as $\IsElement(x)$ in comprehension | Helper lemmas in the same module |
+| | Encoding details of Lean |
+| | A lead-in of a definition that justifies the defining clause by citing an earlier wiki-node |
+
+The node and the main declarations make the same mathematical claim, and the agreement holds in both directions: everything the main declarations state is recoverable from the body, and everything the body claims, apart from such a lead-in, is stated by a main declaration of a covered module. The main declaration of an existence module is recovered in `## _Existence_`, and the defining declaration is recovered in `## _Statement_`. A lead-in counts as one only when each claim in it links to an earlier wiki-node. When they diverge, fix the side that is wrong before `ready` is set to `true`, and say which side it was. No tool decides coverage; it is decided by reading, and the human has the last word.
+
+### Existence that licenses a definition
+
+A definition is often licensed by an existence proof, such as an application of class-comprehension that produces the class being named. When that proof stands in its own module, the module is listed in the definition's `lean`, its header names the definition, and the node has `## _Existence_`. That section narrates the module. It gives the argument of that proof in the register of a proof, as `prose.md` states, and it does not state the existence as a claim of its own. A sentence such as “There is a class with no members”, placed before the argument, is not written. The existence is what the argument shows. The section is not a separate wiki-node. The attachment is not bundling: `## _Statement_` keeps the defining equation or biconditional and does not repeat the existence claim. The Existence section is part of the coverage agreement, for that module alone. When the necessity of the existence proof is itself under discussion, the proof is its own wiki-node, the definition has no `## _Existence_`, and the module is listed by that node. A definition whose witness is chosen inside the defining module has no existence module and no such section.
+
+## Order follows Lean dependencies
+
+If module B imports module A, the node of B is read after the node of A. Reading order is fixed by the review files, as `review.md` states. Within one node's `lean`, a module stands after every module it imports.
+
+## Naming of variables
+
+In notes and in Lean, classes are written with uppercase $X$, $Y$, $Z$, including witness classes; members are lowercase $x$, $z$; formula parameters are $x_1, \ldots, x_n$. In Lean, write `X Y : Class` and hypotheses `hX`, `hY`.
+
+## Checking
+
+```bash
+python3 .agents/skills/library-check/scripts/check.py
+```
+
+Run it after any change to a wiki-node, to a Lean header, or to the location of a module, and before reporting work as done.

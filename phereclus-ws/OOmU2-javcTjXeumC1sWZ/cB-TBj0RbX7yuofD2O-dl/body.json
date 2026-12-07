@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Ordinals/OmegaOne.lean"
+          ],
+          "kind": "definition",
+          "id": "fzEABqrRSkqLeGUh7Wopj"
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "The first uncountable ordinal"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Write"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\omega_1 := \\mathrm{Hartogs}(\\omega)."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Thus, for every class "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ","
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha \\in \\omega_1 \\iff \\alpha \\in \\Ordinals \\land \\alpha \\Embedto \\omega."
+            }
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "By "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "HYLGQzL643InzGQj7yX1b",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "comments": [
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Theorems/OmegaOneNotEmbeds.lean"
+          ],
+          "kind": "theorem",
+          "id": "GgUE5hKvH6XMOTdkfLBQU"
+        },
+        "content": [
+          {
+            "type": "statementName"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In symbols,"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\lnot(\\omega_1 \\Embedto \\omega)."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suppose "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega_1 \\Embedto \\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is an ordinal embedding into "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", so the membership law of "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "fzEABqrRSkqLeGUh7Wopj",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": " gives "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega_1 \\in \\omega_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". This contradicts "
+              },
+              {
+                "type": "statementRef",
+                "attrs": {
+                  "target": "4IzmunnRKkv8dZDIsfPEu",
+                  "form": "full"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "attrs": {
+          "kind": "theorem",
+          "id": "MekwukDZ_qGtwjyclvwp9"
+        },
+        "content": [
+          {
+            "type": "statementName",
+            "content": [
+              {
+                "type": "text",
+                "text": "Iterated operations preserve countability"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": " be a natural number, and let "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha, \\beta \\in \\omega_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Then"
+              }
+            ]
+          },
+          {
+            "type": "blockMath",
+            "attrs": {
+              "latex": "\\alpha *_n \\beta \\in \\omega_1."
+            }
+          }
+        ]
+      },
+      {
+        "type": "environment",
+        "attrs": {
+          "kind": "proof"
+        },
+        "content": [
+          {
+            "type": "environmentHead"
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The claim is proved by induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "n"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", and, for a fixed operation, by transfinite induction on "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\beta"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". The value at "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "0"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\emptyset"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", or "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", each of which lies in "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": " when "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\alpha"
+                }
+              },
+              {
+                "type": "text",
+                "text": " does. At a successor, the clause calls the preceding operation on a pair of members of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", which the outer induction supplies. At a limit ordinal "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\lambda \\in \\omega_1"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", the value is the supremum of the earlier values, each of which embeds into "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "opens": true
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The passage from those embeddings to an embedding of the supremum into "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": " is not discharged by any theorem now in force. It asks for an injection of "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega \\times \\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": " into "
+              },
+              {
+                "type": "inlineMath",
+                "attrs": {
+                  "latex": "\\omega"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", together with a choice of one embedding for each earlier value. Neither has been proved in this development."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

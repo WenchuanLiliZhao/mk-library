@@ -1,0 +1,10 @@
+{
+	"id": "inline-math-content",
+	"name": "Inline math content",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "In Live Preview, leave an empty $$ as text. Render $...$ only after it contains something, so the following text is not typeset as a formula.",
+	"author": "WenchuanLiliZhao",
+	"authorUrl": "https://github.com/WenchuanLiliZhao",
+	"isDesktopOnly": false
+}
