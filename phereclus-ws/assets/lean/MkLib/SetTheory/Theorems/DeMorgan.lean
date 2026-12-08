@@ -5,21 +5,21 @@
 -/
 
 import MkLib.SetTheory.Axioms.Extensionality
-import MkLib.SetTheory.Definitions.Classes.IndexedUnion
-import MkLib.SetTheory.Definitions.Classes.IndexedIntersection
+import MkLib.SetTheory.Definitions.Classes.ArbitraryUnion
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
 import MkLib.SetTheory.Definitions.Classes.Complement
 
 namespace MkLib
 
-/-- De Morgan (i): complementing a union of an inhabited-indexed family gives the
+/-- De Morgan (i): complementing a union of an inhabited arbitrary family gives the
     intersection of the complements. The existence hypothesis is genuinely needed:
     if no `X` satisfies `φ`, the left side is `Y` while the right side is `𝒰`. -/
-theorem sdiff_indexedUnion (φ : Class → Prop) (E : Class → Class) (Y : Class)
+theorem sdiff_arbitraryUnion (φ : Class → Prop) (E : Class → Class) (Y : Class)
     (h : ∃ X, φ X) :
-    Y \ indexedUnion φ E = indexedInter φ (fun X => Y \ E X) := by
+    Y \ arbitraryUnion φ E = arbitraryInter φ (fun X => Y \ E X) := by
   apply extensionality
   intro x
-  rw [mem_sdiff_iff', mem_indexedUnion_iff', mem_indexedInter_iff']
+  rw [mem_sdiff_iff', mem_arbitraryUnion_iff', mem_arbitraryInter_iff']
   constructor
   · rintro ⟨hxY, hxU⟩
     refine ⟨?_, mem_implies_isElement x Y hxY⟩
@@ -35,11 +35,11 @@ theorem sdiff_indexedUnion (φ : Class → Prop) (E : Class → Class) (Y : Clas
 
 /-- De Morgan (ii): complementing an intersection always gives the union of the
     complements, no existence hypothesis needed. -/
-theorem sdiff_indexedInter (φ : Class → Prop) (E : Class → Class) (Y : Class) :
-    Y \ indexedInter φ E = indexedUnion φ (fun X => Y \ E X) := by
+theorem sdiff_arbitraryInter (φ : Class → Prop) (E : Class → Class) (Y : Class) :
+    Y \ arbitraryInter φ E = arbitraryUnion φ (fun X => Y \ E X) := by
   apply extensionality
   intro x
-  rw [mem_sdiff_iff', mem_indexedInter_iff', mem_indexedUnion_iff']
+  rw [mem_sdiff_iff', mem_arbitraryInter_iff', mem_arbitraryUnion_iff']
   constructor
   · rintro ⟨hxY, hNot⟩
     have hNotAll : ¬ ∀ X, φ X → x ∈ E X :=

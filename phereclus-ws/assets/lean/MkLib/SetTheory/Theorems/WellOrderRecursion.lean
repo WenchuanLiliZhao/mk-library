@@ -21,8 +21,8 @@ import MkLib.SetTheory.Definitions.Classes.ClassUnion
 import MkLib.SetTheory.Definitions.Classes.EmptyClass
 import MkLib.SetTheory.Definitions.Functions.FunctionFrom
 import MkLib.SetTheory.Definitions.Functions.FunctionFromInto
-import MkLib.SetTheory.Definitions.Classes.IndexedIntersection
-import MkLib.SetTheory.Definitions.Classes.IndexedUnion
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
+import MkLib.SetTheory.Definitions.Classes.ArbitraryUnion
 import MkLib.SetTheory.Definitions.Orderings.InitialSegment
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
 import MkLib.SetTheory.Definitions.PairsAndProducts.PairClass
@@ -491,9 +491,9 @@ private theorem approximationAlong_spec_seg {prec X G a : Class} (seg : Class)
 private theorem mem_approximationUnion_iff {prec X G a : Class} (seg : Class)
     (ih : ∀ b (_hb : b ∈ seg), ∃ h, h ∈ wellOrderApproximationsClass prec X G ∧ b ∈ relationDomain h)
     (p : Class) :
-    p ∈ indexedUnion (fun b => b ∈ seg) (approximationAlong (prec := prec) (X := X) (G := G) (a := a) seg ih) ↔
+    p ∈ arbitraryUnion (fun b => b ∈ seg) (approximationAlong (prec := prec) (X := X) (G := G) (a := a) seg ih) ↔
       ∃ b, b ∈ seg ∧ p ∈ approximationAlong (prec := prec) (X := X) (G := G) (a := a) seg ih b := by
-  simpa using mem_indexedUnion_iff' (fun b => b ∈ seg) (approximationAlong (prec := prec) (X := X) (G := G) (a := a) seg ih) p
+  simpa using mem_arbitraryUnion_iff' (fun b => b ∈ seg) (approximationAlong (prec := prec) (X := X) (G := G) (a := a) seg ih) p
 
 private theorem not_mem_initialSegment_self {prec X a : Class} (hstrict : IsStrictOrderingOn prec X)
     (ha : a ∈ X) : a ∉ initialSegment prec X a := by
@@ -517,7 +517,7 @@ private theorem mem_empty_universeClass : (∅ : Class) ∈ universeClass :=
 
 private noncomputable def approximationUnion (prec X G seg : Class)
     (ih : ∀ b (_hb : b ∈ seg), ∃ h, h ∈ wellOrderApproximationsClass prec X G ∧ b ∈ relationDomain h) : Class :=
-  indexedUnion (fun b => b ∈ seg) (approximationAlong (prec := prec) (X := X) (G := G) (a := seg) seg ih)
+  arbitraryUnion (fun b => b ∈ seg) (approximationAlong (prec := prec) (X := X) (G := G) (a := seg) seg ih)
 
 private theorem mem_approximationUnion_iff' {prec X G seg : Class}
     (ih : ∀ b (_hb : b ∈ seg), ∃ h, h ∈ wellOrderApproximationsClass prec X G ∧ b ∈ relationDomain h)

@@ -33,6 +33,7 @@ LOCAL_DEFINITIONS = frozenset(
 )
 ALLOWED_CONTROL_SYMBOLS = frozenset({",", ";", ":", "!", " ", "\\", "&", "_", "#", "%"})
 ENV_COMMANDS = frozenset({"begin", "end"})
+ALPHABET_COMMANDS = frozenset({"mathcal", "mathscr", "mathfrak", "mathbb", "mathbf", "mathrm", "mathsf", "mathit"})
 ENV_TOKEN = re.compile(r"\\(begin|end)\{([^}]+)\}")
 LABEL_TOKEN = re.compile(r"\\label\{([^}]*)\}")
 LEAN_LINK = re.compile(r"mklib:link\s+lean=assets/lean/(\S+)")
@@ -222,7 +223,14 @@ def gap_tokens(latex: str, rules: NotationRules) -> list[tuple[str, str, str | N
             elif arg not in rules.environments:
                 found.append((shown, token, arg))
             continue
-        if token in rules.macros or token in rules.standard:
+        if token in rules.macros:
+            continue
+        if token in rules.standard:
+            if arg is not None and (
+                candidate_macros(rules, token, arg)
+                or (token in ALPHABET_COMMANDS and len(re.sub(r"\s+", "", arg)) > 1)
+            ):
+                found.append((shown, token, arg))
             continue
         found.append((shown, token, arg))
     return found

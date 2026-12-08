@@ -3,7 +3,7 @@
 -/
 import MkLib.SetTheory.Definitions.Classes.Complement
 import MkLib.SetTheory.Definitions.Classes.EmptyClass
-import MkLib.SetTheory.Definitions.Classes.IndexedIntersection
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
 import MkLib.MemImpliesIsElement
 import MkLib.SetTheory.Definitions.Numbers.NaturalNumber
@@ -237,32 +237,32 @@ theorem succMk_isWellFoundedOn_of_isOrdinal {m : Class} (hm : IsOrdinal m) :
   · by_cases hYm : ∃ y, y ∈ Y ∧ y ∈ m
     · obtain ⟨y, hyY, hy_m⟩ := hYm
       let hYe : IsElement Y := subset_of_element hse hYS
-      have hY_m : binaryInter Y m ⊆ m := fun z hz =>
-        (mem_binaryInter_iff Y m z hYe hm.1).mp hz |>.2
-      have hne_m : ∃ z, z ∈ binaryInter Y m :=
-        ⟨y, (mem_binaryInter_iff Y m y hYe hm.1).mpr ⟨hyY, hy_m⟩⟩
+      have hY_m : binaryIntersection Y m ⊆ m := fun z hz =>
+        (mem_binaryIntersection_iff Y m z hYe hm.1).mp hz |>.2
+      have hne_m : ∃ z, z ∈ binaryIntersection Y m :=
+        ⟨y, (mem_binaryIntersection_iff Y m y hYe hm.1).mpr ⟨hyY, hy_m⟩⟩
       obtain ⟨x, hx_int, hmin_m⟩ := hmWF.2 hY_m hne_m
-      have hxY : x ∈ Y := (mem_binaryInter_iff Y m x hYe hm.1).mp hx_int |>.1
+      have hxY : x ∈ Y := (mem_binaryIntersection_iff Y m x hYe hm.1).mp hx_int |>.1
       refine ⟨x, hxY, fun w hw => ?_⟩
       by_cases heq : w = m
       · cases heq
         left
         have hm_s : m ∈ s := hYS m hmY
         exact (mem_membershipRelationOn_iff' s (hYS x hxY) hm_s).mpr
-          ((mem_binaryInter_iff Y m x hYe hm.1).mp hx_int |>.2)
+          ((mem_binaryIntersection_iff Y m x hYe hm.1).mp hx_int |>.2)
       · have hw' : w ∈ succMk m hm.1 := hYS w hw
         have hw_m : w ∈ m := by
           rcases mem_succMk_imp_mem_or_eq hm.1 hw' with hw_m | hw_eq
           · exact hw_m
           · subst hw_eq
             exact absurd rfl heq
-        have hw_int : w ∈ binaryInter Y m :=
-          (mem_binaryInter_iff Y m w hYe hm.1).mpr ⟨hw, hw_m⟩
+        have hw_int : w ∈ binaryIntersection Y m :=
+          (mem_binaryIntersection_iff Y m w hYe hm.1).mpr ⟨hw, hw_m⟩
         rcases hmin_m hw_int with h | h
         · left
           exact (mem_membershipRelationOn_iff' s (hYS x hxY) hw').mpr
             ((mem_membershipRelationOn_iff' m
-              ((mem_binaryInter_iff Y m x hYe hm.1).mp hx_int |>.2)
+              ((mem_binaryIntersection_iff Y m x hYe hm.1).mp hx_int |>.2)
               hw_m).mp h)
         · right
           exact h

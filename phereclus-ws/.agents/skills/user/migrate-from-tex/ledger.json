@@ -397,7 +397,7 @@
     "remark: on the term universe": {
       "status": "skipped"
     },
-    "definition: indexed union and intersection": {
+    "definition: arbitrary union and intersection": {
       "notebook": "OOmU2-javcTjXeumC1sWZ",
       "statement": "R3BAvLKYucuNUYr-hbqSV",
       "status": "migrated"
@@ -1410,16 +1410,16 @@
       "label": "lemma: universal class superclass of everything",
       "sourceSha256": "e12d806d0b84a2108ff3dad579fdc9e30eb044194d3b609c4a4c36135dbf65af"
     },
-    "lean/MkTex/SetTheory/Definitions/Classes/IndexedUnion.lean": {
-      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean",
+    "lean/MkTex/SetTheory/Definitions/Classes/ArbitraryUnion.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean",
       "marker": "node",
-      "label": "definition: indexed union and intersection",
+      "label": "definition: arbitrary union and intersection",
       "sourceSha256": "450445e74310713ab8e67f631d50e923a43e13add31b470e6ab9a52c4a227f14"
     },
-    "lean/MkTex/SetTheory/Definitions/Classes/IndexedIntersection.lean": {
-      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean",
+    "lean/MkTex/SetTheory/Definitions/Classes/ArbitraryIntersection.lean": {
+      "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryIntersection.lean",
       "marker": "node",
-      "label": "definition: indexed union and intersection",
+      "label": "definition: arbitrary union and intersection",
       "sourceSha256": "58ae5fb991cfb39c1c6cd249d21f4e41319a02e100c6eb5e5b805eaa66344e49"
     },
     "lean/MkTex/SetTheory/Definitions/Classes/Complement.lean": {
@@ -1432,7 +1432,7 @@
       "path": "assets/lean/MkLib/SetTheory/Theorems/DeMorgan.lean",
       "marker": "node",
       "label": "lemma: de morgan",
-      "sourceSha256": "8e4333f11a15753ec0d527705dfed7daa397513e4cf9c0109d6624e71cc045ca"
+      "sourceSha256": "6bdf0bcf419e65751ca69671a4d9f09149a9f20e1702b0dd2f43d37c2898311d"
     },
     "lean/MkTex/SetTheory/Axioms/Pairing.lean": {
       "path": "assets/lean/MkLib/SetTheory/Axioms/Pairing.lean",
@@ -1473,7 +1473,7 @@
     "lean/MkTex/SetTheory/Definitions/Classes/ClassUnion.lean": {
       "path": "assets/lean/MkLib/SetTheory/Definitions/Classes/ClassUnion.lean",
       "marker": "companion",
-      "label": "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean",
+      "label": "assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean",
       "sourceSha256": "d268a301dd8a229b8ecabff7c1cc3dd45271b3d69081aa6802a0a202fd231663"
     },
     "lean/MkTex/SetTheory/Theorems/BinaryUnionIsElement.lean": {
@@ -1894,7 +1894,7 @@
       "path": "assets/lean/MkLib/SetTheory/Theorems/FoundationOnNaturalNumbers.lean",
       "marker": "node",
       "label": "lemma: foundation on natural numbers",
-      "sourceSha256": "2f5ce8affd9f7315c8867b02f1d881116b38ed037b1a70d698854eedd28e3d95"
+      "sourceSha256": "0a88cbb4099797bf33c10f9970ac91eda6e06ef3847de75a58b0023a7b23074a"
     },
     "lean/MkTex/SetTheory/Theorems/RegularityOfMembershipOnNaturalNumbers.lean": {
       "path": "assets/lean/MkLib/SetTheory/Theorems/RegularityOfMembershipOnNaturalNumbers.lean",
@@ -1960,7 +1960,7 @@
       "path": "assets/lean/MkLib/SetTheory/Theorems/PrimitiveRecursion.lean",
       "marker": "node",
       "label": "theorem: primitive recursion",
-      "sourceSha256": "aca8846122bcba6580337b24f7f580cd17dbb6bf12edd9cb2ba689570f90e2de"
+      "sourceSha256": "6a266b03721f0245a73cade537ea5925d30873025fbcd147efa1658310745233"
     },
     "lean/MkTex/SetTheory/Definitions/Recursion/IterationOfRelation.lean": {
       "path": "assets/lean/MkLib/SetTheory/Definitions/Recursion/IterationOfRelation.lean",
@@ -2386,7 +2386,7 @@
     {
       "section": "section: extensionality and class-comprehension",
       "texLine": null,
-      "what": "lean/MkTex/SetTheory/Definitions/Classes/IndexedIntersection.lean imports OrderedPair, which belongs to the next section and is not used in the file. The import was kept; Pairing, PairClass, and OrderedPair were migrated ahead of their section with pending markers. The human decides whether the import is removed."
+      "what": "lean/MkTex/SetTheory/Definitions/Classes/ArbitraryIntersection.lean imports OrderedPair, which belongs to the next section and is not used in the file. The import was kept; Pairing, PairClass, and OrderedPair were migrated ahead of their section with pending markers. The human decides whether the import is removed."
     },
     {
       "section": "section: extensionality and class-comprehension",
@@ -2401,7 +2401,7 @@
     {
       "section": "section: cartesian product",
       "texLine": null,
-      "what": "The module lean/MkTex/SetTheory/Definitions/Classes/ClassUnion.lean has no TeX label. Its header is mklib:companion of=assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean.",
+      "what": "The module lean/MkTex/SetTheory/Definitions/Classes/ClassUnion.lean has no TeX label. Its header is mklib:companion of=assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean.",
       "module": "assets/lean/MkLib/SetTheory/Definitions/Classes/ClassUnion.lean"
     },
     {
@@ -2518,7 +2518,7 @@
     {
       "section": "section: ordinal arithmetic",
       "texLine": 1877,
-      "what": "Ordinal arithmetic is one section of Ordinal Numbers, the page Ordinal Arithmetic (aLIu-fzkcHyXzCqbig5ED), placed after Restriction-Form Recursion and before Representation of Well-Ordered Sets. The chapter Ordinal Operations and the separate pages for multiplication, exponentiation, and iterated operations are removed. The prose states the skeleton's iteration form. Each operation has the lemma that the result on two ordinals is an ordinal, with the thin module the skeleton links. The product lemma's zero clause follows the argument that the empty class is an ordinal: the axiom of infinity supplies a set of which it is a member, and the empty class is vacuously transitive and well-ordered by membership. The exponentiation module gains the helper mem_ordinalExp_limit_iff', so the indexed union in the limit clause has the same membership reading as the helpers already present for addition and multiplication. The countability theorem stands at the end of The first uncountable ordinal (cB-TBj0RbX7yuofD2O-dl) and remains unpaired, because the skeleton does not link it."
+      "what": "Ordinal arithmetic is one section of Ordinal Numbers, the page Ordinal Arithmetic (aLIu-fzkcHyXzCqbig5ED), placed after Restriction-Form Recursion and before Representation of Well-Ordered Sets. The chapter Ordinal Operations and the separate pages for multiplication, exponentiation, and iterated operations are removed. The prose states the skeleton's iteration form. Each operation has the lemma that the result on two ordinals is an ordinal, with the thin module the skeleton links. The product lemma's zero clause follows the argument that the empty class is an ordinal: the axiom of infinity supplies a set of which it is a member, and the empty class is vacuously transitive and well-ordered by membership. The exponentiation module gains the helper mem_ordinalExp_limit_iff', so the arbitrary union in the limit clause has the same membership reading as the helpers already present for addition and multiplication. The countability theorem stands at the end of The first uncountable ordinal (cB-TBj0RbX7yuofD2O-dl) and remains unpaired, because the skeleton does not link it."
     }
   ],
   "reviews": {
@@ -2593,14 +2593,14 @@
       }
     },
     "OOmU2-javcTjXeumC1sWZ/R3BAvLKYucuNUYr-hbqSV": {
-      "label": "definition: indexed union and intersection",
+      "label": "definition: arbitrary union and intersection",
       "verdict": "pass",
       "findings": [],
       "reviewed": "2026-11-26T05:57:34Z",
-      "statementSha256": "112e28b0e7510d0fcdd12b3faf7c1b54d86000763e9b6b58dd3e1113b7588191",
+      "statementSha256": "6df9ed93f72fa9d48cf5f77d6a6e18cfe43ba58c9d0f86e4522a6c763bc212c1",
       "modules": {
-        "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean": "8b55562303d588660e3bd333412d30f24ce09e3387fbeefe7747baec8ee2f5c9",
-        "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean": "a157dbda7a43b531a7efed500ac7ef6770f2bd688fd8067aa3d3edf02d916b2b"
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean": "8b55562303d588660e3bd333412d30f24ce09e3387fbeefe7747baec8ee2f5c9",
+        "assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryIntersection.lean": "a157dbda7a43b531a7efed500ac7ef6770f2bd688fd8067aa3d3edf02d916b2b"
       }
     },
     "OOmU2-javcTjXeumC1sWZ/Av1yaKQHjnV0bbYrfxDhv": {
@@ -3263,7 +3263,7 @@
       "label": "definition: natural numbers",
       "verdict": "fail",
       "findings": [
-        "The inference that the empty class belongs to the natural numbers omits the elementhood side condition required for membership in the indexed intersection.",
+        "The inference that the empty class belongs to the natural numbers omits the elementhood side condition required for membership in the arbitrary intersection.",
         "The body sets 0 equal to the empty class. The linked module defines no zero constant.",
         "The body claims that the natural numbers are a subclass of every inductive element. No declaration in the module states that subset."
       ],
@@ -4138,7 +4138,7 @@
     {
       "section": "section: cartesian product",
       "texLine": null,
-      "question": "The module lean/MkTex/SetTheory/Definitions/Classes/ClassUnion.lean has no mk-tex:link and is imported by a theory-node. It is copied with mklib:companion of=assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean.",
+      "question": "The module lean/MkTex/SetTheory/Definitions/Classes/ClassUnion.lean has no mk-tex:link and is imported by a theory-node. It is copied with mklib:companion of=assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean.",
       "status": "open"
     },
     {

@@ -85,25 +85,22 @@ def review_link(node_path: str, text: str) -> str:
     return f"[[../{stem}|{text}]]"
 
 
-def review_checks(status: str) -> str:
+def review_entry(node_path: str, text: str, type_: str, status: str) -> str:
+    link = review_link(node_path, text)
+    label = type_[:1].upper() + type_[1:]
     chain = ("drafted", "ready", "reviewed")
     lit = set(chain[: chain.index(status) + 1]) if status in chain else set()
-    boxes = []
-    for flag in (*chain, "published"):
+    lines = [f"{label}: {link}"]
+    for flag, name in zip((*chain, "published"), ("Drafted", "Ready", "Reviewed", "Published"), strict=True):
         on = flag in lit or (flag == "published" and status == "published")
-        boxes.append("✅" if on else "")
-    return " | ".join(boxes)
+        mark = "x" if on else " "
+        lines.append(f"\t- [{mark}] {name}")
+    return "\n".join(lines)
 
 
-def review_entry(node_path: str, text: str, type_: str, status: str) -> str:
-    link = review_link(node_path, text).replace("|", "\\|")
-    return f"| {link} | {type_} | {review_checks(status)} |"
-
-
-def review_table(rows: list[str]) -> str:
-    header = "| Node | Type | Drafted | Ready | Reviewed | Published |"
-    separator = "| --- | --- | --- | --- | --- | --- |"
-    return "\n".join([header, separator, *rows, ""])
+def review_list(entries: list[str]) -> str:
+    blocks = [f"{number}. {entry}" for number, entry in enumerate(entries, 1)]
+    return "\n".join(blocks) + "\n"
 
 
 def write_opening(
@@ -285,10 +282,12 @@ See [[russells-paradox|{PARADOX}]].
                         "",
                         "### Paradoxes",
                         "",
-                        "| Node | Type | Drafted | Ready | Reviewed | Published |",
-                        "| --- | --- | --- | --- | --- | --- |",
-                        review_entry(EXT_PATH, "Extensionality", "axiom", "ready"),
-                        review_entry(PARADOX_PATH, PARADOX, "theorem", "ready"),
+                        review_list(
+                            [
+                                review_entry(EXT_PATH, "Extensionality", "axiom", "ready"),
+                                review_entry(PARADOX_PATH, PARADOX, "theorem", "ready"),
+                            ]
+                        ).rstrip("\n"),
                         "",
                     ]
                 ),
@@ -431,7 +430,7 @@ See [[russells-paradox|{PARADOX}]].
             rel = "wiki-nodes/set-theory/claim.md"
             module = "lean/MkLib/SetTheory/Claim.lean"
             paired(root, rel, "Claim", "theorem", "ready", module, body="## _Statement_\n\nA claim.\n")
-            write(root, "review/Topics.md", review_table([review_entry(rel, "Claim", "theorem", "ready")]))
+            write(root, "review/Topics.md", review_list([review_entry(rel, "Claim", "theorem", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 3)
@@ -496,7 +495,7 @@ See [[russells-paradox|{PARADOX}]].
 
     def test_check_4_order(self) -> None:
         def build(root: Path) -> None:
-            body = "## _Notation_\n\nSome notation.\n\n## _Statement_\n\nA statement.\n"
+            body = "## _Convention_\n\nSome convention.\n\n## _Statement_\n\nA statement.\n"
             write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
 
         findings, _inventory, _root = self.vault(build)
@@ -514,7 +513,7 @@ See [[russells-paradox|{PARADOX}]].
             gap = "wiki-nodes/set-theory/gap.md"
             write(root, gap, node_text("Gap", "axiom", "ready", ["lean/MkLib/Missing.lean"]))
             write(root, "lean/MkLib/Extra.lean", lean_module(f"mklib:link node={gap}"))
-            write(root, "review/Topics.md", review_table([review_entry(gap, "Gap", "axiom", "ready")]))
+            write(root, "review/Topics.md", review_list([review_entry(gap, "Gap", "axiom", "ready")]))
 
         findings, _inventory, root = self.vault(build)
         self.assert_only(findings, 5)
@@ -554,7 +553,7 @@ See [[russells-paradox|{PARADOX}]].
             write(root, first, lean_module(f"mklib:link node={rel}"))
             write(root, mid, lean_module(f"mklib:companion of={first}", ["MkLib.Order.First"]))
             write(root, second, lean_module(f"mklib:link node={rel}", ["MkLib.Order.Mid"]))
-            write(root, "review/Topics.md", review_table([review_entry(rel, "Order", "axiom", "ready")]))
+            write(root, "review/Topics.md", review_list([review_entry(rel, "Order", "axiom", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 7)
@@ -660,7 +659,7 @@ See [[russells-paradox|{PARADOX}]].
             write(
                 root,
                 "review/Topics.md",
-                review_table(
+                review_list(
                     [
                         review_entry(late, "Late", "axiom", "ready"),
                         review_entry(early, "Early", "axiom", "ready"),
@@ -686,7 +685,7 @@ See [[russells-paradox|{PARADOX}]].
             write(
                 root,
                 "review/Topics.md",
-                review_table([review_entry("wiki-nodes/set-theory/alpha.md", "Alpha", "axiom", "drafted")]),
+                review_list([review_entry("wiki-nodes/set-theory/alpha.md", "Alpha", "axiom", "drafted")]),
             )
 
         findings, _inventory, _root = self.vault(build)
@@ -699,24 +698,28 @@ See [[russells-paradox|{PARADOX}]].
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 9)
-        self.assertIn("not a list item", findings[0]["message"])
+        self.assertIn("has the form", findings[0]["message"])
 
     def test_check_9_type_and_status(self) -> None:
         def build(root: Path) -> None:
             rel = "wiki-nodes/set-theory/named.md"
             paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean")
-            write(root, "review/Topics.md", review_table([review_entry(rel, "Named", "definition", "drafted")]))
+            write(root, "review/Topics.md", review_list([review_entry(rel, "Named", "definition", "drafted")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 9)
         text = "\n".join(item["message"] for item in findings)
-        self.assertIn("Type cell is 'definition' but the node has type axiom", text)
-        self.assertIn("ready cell is '' but ready is true on the node", text)
+        self.assertIn("type label is 'Definition' but the node has type axiom", text)
+        self.assertIn("ready is unchecked but ready is true on the node", text)
 
     def test_check_9_not_a_node(self) -> None:
         def build(root: Path) -> None:
             write(root, "notes/Essay.md", "Hello.\n")
-            write(root, "review/Topics.md", "| Node | Type | Drafted | Ready | Reviewed | Published |\n| --- | --- | --- | --- | --- | --- |\n| [[../notes/Essay\\|Essay]] | axiom | ✅ | ✅ |  |  |\n")
+            write(
+                root,
+                "review/Topics.md",
+                "1. Axiom: [[../notes/Essay|Essay]]\n\t- [x] Drafted\n\t- [x] Ready\n\t- [ ] Reviewed\n\t- [ ] Published\n",
+            )
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 9)
@@ -797,7 +800,10 @@ Symbols $\#\%\_\&\:\;\!\ \\q$ stay allowed.
                     ]
                 ),
             )
-            body = "## _Statement_\n\nAngle $\\langle$ and fraktur $\\mathfrak$.\n"
+            body = (
+                "## _Statement_\n\nAngle $\\langle$, fraktur $\\mathfrak{M}$ and $\\mathfrak { s }$, "
+                "the letter $\\mathfrak{A}$, and the name $\\mathrm{Min}$.\n"
+            )
             write(root, "wiki-nodes/set-theory/angle.md", node_text("Angle", "axiom", "drafted", [], body=body))
 
         findings, _inventory, _root = self.vault(build)
@@ -806,7 +812,9 @@ Symbols $\#\%\_\&\:\;\!\ \\q$ stay allowed.
             [item["message"] for item in findings],
             [
                 "`\\langle` is not allowed in a formula; write the macro `\\Tuple` (data.json)",
-                "`\\mathfrak` is not allowed in a formula; write the macro `\\IsElement` or `\\Successor` (data.json)",
+                "`\\mathfrak{M}` is not allowed in a formula; write the macro `\\IsElement` (data.json)",
+                "`\\mathfrak{s}` is not allowed in a formula; write the macro `\\Successor` (data.json)",
+                "`\\mathrm{Min}` sets a name, not a letter; a name is a macro, and only the human adds notation",
             ],
         )
 
@@ -985,7 +993,7 @@ $\foo$
             module = check.load_spec()["vaultModules"][0]
             write(root, rel, node_text("Other", "axiom", "ready", [module]))
             write(root, module, lean_module(f"mklib:link node={rel}"))
-            write(root, "review/Topics.md", review_table([review_entry(rel, "Other", "axiom", "ready")]))
+            write(root, "review/Topics.md", review_list([review_entry(rel, "Other", "axiom", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 5)
@@ -1005,7 +1013,7 @@ $\foo$
             rel = "wiki-nodes/set-theory/borrow.md"
             module = check.load_spec()["vaultModules"][0]
             write(root, rel, node_text("Borrow", "axiom", "ready", [module]))
-            write(root, "review/Topics.md", review_table([review_entry(rel, "Borrow", "axiom", "ready")]))
+            write(root, "review/Topics.md", review_list([review_entry(rel, "Borrow", "axiom", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 5)
@@ -1076,7 +1084,7 @@ $\foo$
         def build(root: Path) -> None:
             rel = "wiki-nodes/set-theory/named.md"
             paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean", extra_aliases=("other name",))
-            write(root, "review/Topics.md", review_table([review_entry(rel, "other name", "axiom", "ready")]))
+            write(root, "review/Topics.md", review_list([review_entry(rel, "other name", "axiom", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 6)
@@ -1097,7 +1105,7 @@ $\foo$
         def build(root: Path) -> None:
             rel = "wiki-nodes/set-theory/named.md"
             paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean")
-            write(root, "review/Topics.md", review_table([review_entry(rel, "the Named", "axiom", "ready")]))
+            write(root, "review/Topics.md", review_list([review_entry(rel, "the Named", "axiom", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 6)
@@ -1161,7 +1169,7 @@ $\foo$
 
     def test_opening_in_review(self) -> None:
         def build(root: Path) -> None:
-            write(root, "review/Topics.md", review_table([review_entry(OPENING, "Classes and Sets", "opening", "drafted")]))
+            write(root, "review/Topics.md", review_list([review_entry(OPENING, "Classes and Sets", "opening", "drafted")]))
 
         findings, _inventory, _root = self.vault(build)
         messages = [item["message"] for item in findings]

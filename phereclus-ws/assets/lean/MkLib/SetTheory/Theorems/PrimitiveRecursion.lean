@@ -20,14 +20,14 @@ import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
 import MkLib.SetTheory.Definitions.Classes.Complement
 import MkLib.SetTheory.Definitions.PairsAndProducts.PairClass
 import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
-import MkLib.SetTheory.Definitions.Classes.IndexedIntersection
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
 import MkLib.SetTheory.Definitions.Relations.RelationFrom
 
 namespace MkLib
 
 /-- Intersection of all recursion-closed graphs for `(f,g)`. -/
 noncomputable def primRecIntersect (X Y f g : Class) : Class :=
-  indexedInter (fun H => IsRecursionClosed X Y f g H) id
+  arbitraryInter (fun H => IsRecursionClosed X Y f g H) id
 
 theorem isRelationFrom_nXYGraph (X Y : Class) : IsRelationFrom (nXYGraph X Y) (nXProduct X) Y := by
   intro p hp
@@ -49,7 +49,7 @@ theorem ambient_recursionClosed (X Y f g : Class) (_hX : IsElement X) (_hY : IsE
 theorem mem_primRecIntersect_iff (X Y f g p : Class) :
     p ∈ primRecIntersect X Y f g ↔
       (∀ H, IsRecursionClosed X Y f g H → p ∈ H) ∧ IsElement p := by
-  simpa [primRecIntersect] using mem_indexedInter_iff' (fun H => IsRecursionClosed X Y f g H) id p
+  simpa [primRecIntersect] using mem_arbitraryInter_iff' (fun H => IsRecursionClosed X Y f g H) id p
 
 theorem primRecIntersect_recursionClosed (X Y f g : Class) (hX : IsElement X) (hY : IsElement Y)
     (hf : IsFunctionFromInto f X Y) (hg : IsFunctionFromInto g (nXYProduct X Y) Y) :

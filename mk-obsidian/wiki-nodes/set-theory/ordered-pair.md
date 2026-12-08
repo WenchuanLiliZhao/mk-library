@@ -13,7 +13,7 @@ drafted: true
 ready: true
 reviewed: false
 published: false
-update: 2026-12-07
+update: 2026-12-08
 ---
 
 ## _Statement_
@@ -36,4 +36,4 @@ Hausdorff, in the same year, took $\Class{\Class{x, 1}, \Class{y, 2}}$, where $1
 $$
 \Class{\Class{x, \emptyset}, \Class{y, \Class{\emptyset}}},
 $$
-which still tells the entries apart when $x$ or $y$ is one of these two sets. Kuratowski, in 1921, took $\Class{\Class{x}, \Class{x, y}}$: the first entry is the one that lies in both members, and the second is whatever else $\Class{x, y}$ contains, or $x$ again when $x = y$. This development adopts Kuratowski’s definition, which is built from the two entries and [[unordered-pair|unordered pairs]] alone. Any of the three would serve, because a definition of the ordered pair is judged by one property only: two pairs are identical exactly when their first entries are identical and their second entries are identical. For Kuratowski’s definition this property is the ordered pair characterization. What else the pair contains as a set is an artifact of the chosen definition, and nothing later depends on it.
+which still tells the entries apart when $x$ or $y$ is one of these two sets. Kuratowski, in 1921, took $\Class{\Class{x}, \Class{x, y}}$: the first entry is the one that lies in both members, and the second is whatever else $\Class{x, y}$ contains, or $x$ again when $x = y$. This development adopts Kuratowski’s definition, which is built from the two entries by finite enumeration alone. Any of the three would serve, because a definition of the ordered pair is judged by one property only: two pairs are identical if and only if their first entries are identical and their second entries are identical. For Kuratowski’s definition this property is the [[ordered-pair-characterization|ordered pair characterization]]. What else the pair contains as a set is an artifact of the chosen definition, and nothing later depends on it.

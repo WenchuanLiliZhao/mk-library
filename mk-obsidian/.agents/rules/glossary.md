@@ -1,12 +1,12 @@
 # Glossary
 
-This glossary fixes the sense of the terms used in this vault, in its rules, its skills, its notes, and its Lean. Use a term here in the sense given. When a term is used in a new sense, or a new term is coined, add an entry in the same change.
+This glossary records the terms of the vault’s construction: the objects an agent must find in order to read or change the notes, the Lean, and the checks. Each entry names the file that fixes the term, so that a prompt can point there. Use a term here in the sense given. When a term of the construction is used in a new sense, or a new such term is coined, add an entry in the same change. A mathematical term is not entered here; § Mathematics states where its sense is read.
 
 ## How to write an entry
 
 1. Entries are in English and in alphabetical order within each section. The heading of an entry is the term in lowercase, unless it is a proper name or a code identifier.
 2. The first sentence defines the term as a complete sentence with a finite verb: “A wiki-node is …”, not “Wiki-node: …”.
-3. A workflow term then names where it is enacted, as a path from the vault root, for instance `.agents/rules/wiki-node.md`. A mathematical term names the wiki-node that defines it, by its path, and its macro in `.obsidian/plugins/latex-macros-preamble/data.json` when it has one. A term whose wiki-node is not yet in the vault says so, and the path is added when the node arrives.
+3. An entry names where the term is enacted, as a path from the vault root, for instance `.agents/rules/wiki-node.md`.
 4. An entry may add one sentence on what the term is not, when a confusion is likely.
 5. An entry states usage and does not argue. A rule is changed in its rule file, not here.
 
@@ -20,13 +20,17 @@ An anchor is the identifier by which one side of a Lean link names the other: th
 
 A companion API file is a new Lean module, named `<OldModule>Api.lean`, that states public lemmas derived from an old module without editing it. Enacted in `.agents/rules/lean-workflow.md`. It is not paired with a wiki-node.
 
+### convention
+
+A convention of a wiki-node is an entry of its section `## _Convention_`: a notation, an eliminable shorthand, or an appellation tied to a notion the statement has already laid down. An eliminable shorthand may carry the equivalence that eliminates it, and that equivalence is mathematical content of the section. An appellation adds no symbol and no assertion. Enacted in `.agents/rules/wiki-node.md` § Body. The convention of reading in `classes-and-sets.md`, by which uppercase and lowercase mark no second sort, is a convention with no eliminating equivalence. The word does not name the macros of formulas; those are fixed in `.agents/rules/prose.md` § Notation.
+
 ### opening node
 
 The opening node is the wiki-node `classes-and-sets.md` at the vault root, of type `opening`, which states the background logic, the primitives, and the basic abbreviations of MK, and which is paired with the vault modules. Enacted in `.agents/rules/wiki-node.md` § The opening node. It stands in no review file.
 
 ### review file
 
-A review file is a note in `review/` that orders the wiki-nodes of one subject as the table of contents of a book. Enacted in `.agents/rules/review.md`. Each row names a node, repeats its `type`, and repeats `drafted`, `ready`, `reviewed`, and `published` as four checkboxes.
+A review file is a note in `review/` that orders the wiki-nodes of one subject as the table of contents of a book. Enacted in `.agents/rules/review.md`. Each numbered item names a node, repeats its `type` as a capitalized word, and repeats `drafted`, `ready`, `reviewed`, and `published` as four task boxes.
 
 ### trusted axiom
 
@@ -34,42 +38,12 @@ A trusted axiom is a constant listed in `lean/trusted-axioms.txt`, on which a de
 
 ### vault module
 
-A vault module is one of the three Lean modules that hold the primitives of the theory and the conventions of its logical setup, `Primitives.lean`, `IsElement.lean`, and `MemImpliesIsElement.lean`, and on which every wiki-node may rely. Enacted in `.agents/rules/wiki-node.md` § Pairing. It is paired with the opening node and with no other node.
+A vault module is one of the three Lean modules that hold the primitives of the theory and the conventions of its logical setup, `Primitives.lean`, `IsElement.lean`, and `MemImpliesIsElement.lean`, and on which every wiki-node may rely. Enacted in `.agents/rules/wiki-node.md` § Pairing. It is paired with the opening node and with no other node. That sense of convention is the logical setup, not the section `## _Convention_`.
 
 ### wiki-node
 
 A wiki-node is a note under `wiki-nodes/` that states one axiom, definition, or theorem, or is the opening node, and is paired with one or more Lean modules. Enacted in `.agents/rules/wiki-node.md`. A note in `discussions/` is not a wiki-node, whatever it states.
 
-## Mathematical terms
+## Mathematics
 
-### class
-
-A class is an object of MK; every variable of the theory ranges over classes. Defined in `classes-and-sets.md` at the vault root. There are no objects of MK that are not classes.
-
-### element
-
-An element of a class is a member of that class. Running text uses this word when an object belongs to a class or lies in one. The word is not a bare predicate for $\IsElement(x)$; that use belongs to set. The phrase is fixed in `.agents/rules/prose.md`.
-
-### image
-
-The image of a class $A$ under a class $R$ is the class $R[A] := \Class{y : \exists x\,(x \in A \land \Tuple{x, y} \in R)}$. Its wiki-node is not yet in the vault. It is not the value of a function at a set.
-
-### preimage
-
-The preimage of a class $A$ under a class $R$ is the image of $A$ under the inverse relation, the class $R^{-1}[A]$. It is defined with the image, and it has no separate Lean declaration.
-
-### set
-
-A set is a class that is an element of some class; $\IsElement(x)$ abbreviates $\exists Y\,(x \in Y)$. Defined in `classes-and-sets.md` at the vault root, with the vault module `lean/MkLib/IsElement.lean`; macro `\IsElement`. Running text calls such a class a set.
-
-### subclass
-
-A class $X$ is a subclass of a class $Y$, written $X \subseteq Y$, when every member of $X$ is a member of $Y$. Defined in `classes-and-sets.md` at the vault root, with the vault module `lean/MkLib/Primitives.lean`. A proper subclass, written $X \subsetneq Y$, is a subclass that is not equal to $Y$.
-
-### universal class
-
-The universal class is the class of all elements, $\Universe := \Class{x : \IsElement(x)}$; macro `\Universe`. Its wiki-node is not yet in the vault. It is not the domain of discourse, which is not an object of MK.
-
-### value
-
-The value of a function $f$ at a set $x$ in the domain of $f$ is the unique class $y$ such that $\Tuple{x, y} \in f$. This is written $y = f(x)$. Its wiki-node is not yet in the vault. Running text sometimes calls this value the image of $x$ under $f$; that name and the image of a class are different objects.
+A mathematical term is read from the vault, and this glossary does not define one. The primitives and the basic abbreviations are stated in the opening node `classes-and-sets.md`. Every later notion is stated in its wiki-node under `wiki-nodes/`; the review file of the subject gives the order in which those nodes are read, and the filename is the slug of the node’s title. The notation of a formula is the entry of that symbol in `.obsidian/plugins/latex-macros-preamble/data.json`, as `.agents/rules/prose.md` § Notation states. An agent takes the sense and the wording from those notes.

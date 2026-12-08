@@ -13,9 +13,9 @@ import MkLib.SetTheory.Definitions.Classes.EmptyClass
 import MkLib.SetTheory.Definitions.Classes.EmptyClassSubclass
 import MkLib.SetTheory.Definitions.Classes.UniversalClass
 import MkLib.SetTheory.Definitions.Classes.UniversalClassSuperclass
-import MkLib.SetTheory.Definitions.Classes.IndexedUnion
+import MkLib.SetTheory.Definitions.Classes.ArbitraryUnion
 import MkLib.SetTheory.Definitions.Classes.ClassUnion
-import MkLib.SetTheory.Definitions.Classes.IndexedIntersection
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
 import MkLib.SetTheory.Definitions.Classes.Complement
 import MkLib.SetTheory.Theorems.DeMorgan
 import MkLib.SetTheory.Definitions.PairsAndProducts.PairClass

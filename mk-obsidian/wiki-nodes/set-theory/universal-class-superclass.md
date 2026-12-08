@@ -9,12 +9,15 @@ drafted: true
 ready: true
 reviewed: true
 published: true
-update: 2026-12-07
+update: 2026-12-08
 ---
 
 ## _Statement_
 
-For every class $X$, $X \subseteq \Universe$.
+Every class is a subclass of the [[universal-class|universal class]]; i.e.,
+$$
+\forall X\, (X \subseteq \Universe).
+$$
 
 ## _Proof_
 

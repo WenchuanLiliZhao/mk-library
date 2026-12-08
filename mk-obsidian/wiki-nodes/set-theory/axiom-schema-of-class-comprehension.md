@@ -18,6 +18,14 @@ aliases:
   - defined
   - Defining
   - defining
+  - Class-Builder
+  - class-builder
+  - Class-Builders
+  - class-builders
+  - Singleton
+  - singleton
+  - Singletons
+  - singletons
 type: axiom
 lean:
   - lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean
@@ -25,7 +33,7 @@ drafted: true
 ready: true
 reviewed: true
 published: true
-update: 2026-12-07
+update: 2026-12-08
 ---
 
 ## _Statement_
@@ -35,7 +43,7 @@ $$
 \forall x_1 \ldots \forall x_n\, \exists Y\, \forall x\, \bigl(x \in Y \iff (\phi(x, x_1, \ldots, x_n) \land \IsElement(x))\bigr).
 $$
 
-## _Notation_
+## _Convention_
 
 For all classes $x_1, \ldots, x_n$, the statement provides a class $Y$ such that, for every class $u$,
 $$
@@ -48,7 +56,7 @@ $$
 
 When $\phi$ has no parameters, that is, when $n = 0$, we write $\Class{x : \phi(x)}$.
 
-For any fixed $k$, the finite enumeration $\Class{a_1, \ldots, a_k}$ abbreviates $\Class{x : x = a_1 \lor \cdots \lor x = a_k}$; thus $\Class{a, b}$ is the case $k = 2$. A notation such as $\Class{a_1, a_2, \ldots}$, with no fixed final term, is sometimes used informally, but only as a stand-in for some formula $\phi$ that has not been written out. An infinite disjunction $x = a_1 \lor x = a_2 \lor \cdots$ is not itself a formula, since formulas are finite strings of symbols, so infinite enumeration is not formally permitted.
+For any fixed $k$, the finite enumeration $\Class{a_1, \ldots, a_k}$ abbreviates $\Class{x : x = a_1 \lor \cdots \lor x = a_k}$; thus $\Class{a, b}$ is the case $k = 2$. The case $k = 1$, $\Class{a}$, is the _singleton_ of $a$; its only member is $a$ when $a$ is a set, and it has no member when $a$ is a proper class. A notation such as $\Class{a_1, a_2, \ldots}$, with no fixed final term, is sometimes used informally, but only as a stand-in for some formula $\phi$ that has not been written out. An infinite disjunction $x = a_1 \lor x = a_2 \lor \cdots$ is not itself a formula, since formulas are finite strings of symbols, so infinite enumeration is not formally permitted.
 
 ## _Remark_
 

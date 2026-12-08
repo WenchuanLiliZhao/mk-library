@@ -2,14 +2,14 @@
   mklib:link node=OOmU2-javcTjXeumC1sWZ/Wh-aeAba-ybaLptPccCeG
 
   Coverage failed. The inference that the empty class belongs to the natural numbers omits the
-  elementhood side condition required for membership in the indexed intersection. The body sets
+  elementhood side condition required for membership in the arbitrary intersection. The body sets
   0 equal to the empty class. The linked module defines no zero constant. The body claims that
   the natural numbers are a subclass of every inductive element. No declaration in the module
   states that subset. The coverage review is stale: the statement changed since the review.
 -/
 
 import MkLib.SetTheory.Definitions.Classes.EmptyClass
-import MkLib.SetTheory.Definitions.Classes.IndexedIntersection
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
 import MkLib.SetTheory.Definitions.Classes.InductiveClass
 import MkLib.SetTheory.Axioms.Infinity
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
@@ -24,11 +24,11 @@ namespace MkLib
   Matches Definition ``natural numbers'' in `the theory-node`.
 -/
 noncomputable def naturalNumbers : Class :=
-  indexedInter IsInductiveClass id
+  arbitraryInter IsInductiveClass id
 
 theorem mem_naturalNumbers_iff (n : Class) :
     n ∈ naturalNumbers ↔ (∀ X, IsInductiveClass X → n ∈ X) ∧ IsElement n :=
-  mem_indexedInter_iff' IsInductiveClass id n
+  mem_arbitraryInter_iff' IsInductiveClass id n
 
 theorem isElement_emptyClass : IsElement ∅ := by
   obtain ⟨I, hI, hempty, _⟩ := infinity

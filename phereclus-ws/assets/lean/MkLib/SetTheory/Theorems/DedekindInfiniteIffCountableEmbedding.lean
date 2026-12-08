@@ -18,7 +18,7 @@ import MkLib.SetTheory.Definitions.Functions.EmbedsInto
 import MkLib.SetTheory.Definitions.Classes.EmptyClass
 import MkLib.SetTheory.Definitions.Functions.FunctionFrom
 import MkLib.SetTheory.Definitions.Functions.FunctionFromInto
-import MkLib.SetTheory.Definitions.Classes.IndexedIntersection
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
 import MkLib.SetTheory.Definitions.Functions.Injective
 import MkLib.SetTheory.Definitions.Relations.RelationCompose
 import MkLib.SetTheory.Definitions.Relations.RelationDomain
@@ -382,17 +382,17 @@ theorem isInjectionFromInto_relationInverse_of_injection {g B A : Class}
     (relationImage_subset_codomain hfun a' haIm')
     hg₁ hg₂
 
-theorem false_of_mem_binaryInter_empty {U V y : Class} (h : binaryInter U V = emptyClass)
+theorem false_of_mem_binaryIntersection_empty {U V y : Class} (h : binaryIntersection U V = emptyClass)
     (hUe : IsElement U) (hVe : IsElement V) (hyU : y ∈ U) (hyV : y ∈ V) : False := by
-  have hi : y ∈ binaryInter U V := (mem_binaryInter_iff U V y hUe hVe).mpr ⟨hyU, hyV⟩
+  have hi : y ∈ binaryIntersection U V := (mem_binaryIntersection_iff U V y hUe hVe).mpr ⟨hyU, hyV⟩
   rw [h] at hi
   rcases (mem_emptyClass_iff y).1 hi with ⟨hne, _⟩
   exact hne rfl
 
 theorem isInjectionFromInto_binaryUnion_disjoint {A B C f g : Class}
-    (hdisj : binaryInter A B = emptyClass)
+    (hdisj : binaryIntersection A B = emptyClass)
     (hf : IsInjectionFromInto f A C) (hg : IsInjectionFromInto g B C)
-    (hIm : binaryInter (relationImage f A) (relationImage g B) = emptyClass)
+    (hIm : binaryIntersection (relationImage f A) (relationImage g B) = emptyClass)
     (hAe : IsElement A) (hBe : IsElement B) (hCe : IsElement C) (hfe : IsElement f) (hge : IsElement g) :
     IsInjectionFromInto (binaryUnion f g) (binaryUnion A B) C := by
   obtain ⟨hffun, hfInj⟩ := hf
@@ -427,7 +427,7 @@ theorem isInjectionFromInto_binaryUnion_disjoint {A B C f g : Class}
           have hzB : z ∈ B := dom_mem_of_memRelPair hgfun
             (mem_implies_isElement z (binaryUnion A B) hz)
             (mem_implies_isElement y' C hYC') hmg
-          exact False.elim (false_of_mem_binaryInter_empty hdisj hAe hBe hzA hzB)
+          exact False.elim (false_of_mem_binaryIntersection_empty hdisj hAe hBe hzA hzB)
     | inr hzB =>
       obtain ⟨y, hYC, hmem, huniq⟩ := hgfun.2 z hzB
       refine ⟨y, hYC, ?_, ?_⟩
@@ -441,7 +441,7 @@ theorem isInjectionFromInto_binaryUnion_disjoint {A B C f g : Class}
           have hzA : z ∈ A := dom_mem_of_memRelPair hffun
             (mem_implies_isElement z (binaryUnion A B) hz)
             (mem_implies_isElement y' C hYC') hmf
-          exact False.elim (false_of_mem_binaryInter_empty hdisj hAe hBe hzA hzB)
+          exact False.elim (false_of_mem_binaryIntersection_empty hdisj hAe hBe hzA hzB)
         | inr hmg => exact huniq y' hYC' hmg
   · intro x x' y hx hx' hy hmem hmem'
     rw [mem_binaryUnion_iff f g _ hfe hge] at hmem hmem'
@@ -457,7 +457,7 @@ theorem isInjectionFromInto_binaryUnion_disjoint {A B C f g : Class}
         have hIge : IsElement (relationImage g B) := subset_of_element hCe (relationImage_subset_codomain hgfun)
         have hyf := mem_relationImage_of_memRel hxx' hx hy hmxf
         have hyg := mem_relationImage_of_memRel hxx'' hx' hy hmx'g
-        exact False.elim (false_of_mem_binaryInter_empty hIm hIfe hIge hyf hyg)
+        exact False.elim (false_of_mem_binaryIntersection_empty hIm hIfe hIge hyf hyg)
     | inr hmxg =>
       cases hmem' with
       | inl hmx'f =>
@@ -467,7 +467,7 @@ theorem isInjectionFromInto_binaryUnion_disjoint {A B C f g : Class}
         have hIge : IsElement (relationImage g B) := subset_of_element hCe (relationImage_subset_codomain hgfun)
         have hyf := mem_relationImage_of_memRel hxx'' hx' hy hmx'f
         have hyg := mem_relationImage_of_memRel hxx' hx hy hmxg
-        exact False.elim (false_of_mem_binaryInter_empty hIm hIfe hIge hyf hyg)
+        exact False.elim (false_of_mem_binaryIntersection_empty hIm hIfe hIge hyf hyg)
       | inr hmx'g =>
         exact hgInj hx hx' hy hmxg hmx'g
 
@@ -476,18 +476,18 @@ theorem isInjectionFromInto_of_eq_dom {f X X' Y : Class} (hXX : X = X')
   cases hXX
   exact hf
 
-theorem classInter_eq_empty_of_image_subsets {C₁ C₂ I₁ I₂ : Class}
-    (h₁ : I₁ ⊆ C₁) (h₂ : I₂ ⊆ C₂) (hempty : binaryInter C₁ C₂ = emptyClass)
+theorem binaryIntersection_eq_empty_of_image_subsets {C₁ C₂ I₁ I₂ : Class}
+    (h₁ : I₁ ⊆ C₁) (h₂ : I₂ ⊆ C₂) (hempty : binaryIntersection C₁ C₂ = emptyClass)
     (hC₁e : IsElement C₁) (hC₂e : IsElement C₂) :
-    binaryInter I₁ I₂ = emptyClass := by
+    binaryIntersection I₁ I₂ = emptyClass := by
   apply extensionality
   intro z
   constructor
   · intro hz
     have hI₁e : IsElement I₁ := subset_of_element hC₁e h₁
     have hI₂e : IsElement I₂ := subset_of_element hC₂e h₂
-    rcases (mem_binaryInter_iff I₁ I₂ z hI₁e hI₂e).mp hz with ⟨hzI₁, hzI₂⟩
-    exact False.elim (false_of_mem_binaryInter_empty hempty hC₁e hC₂e (h₁ z hzI₁) (h₂ z hzI₂))
+    rcases (mem_binaryIntersection_iff I₁ I₂ z hI₁e hI₂e).mp hz with ⟨hzI₁, hzI₂⟩
+    exact False.elim (false_of_mem_binaryIntersection_empty hempty hC₁e hC₂e (h₁ z hzI₁) (h₂ z hzI₂))
   · intro hz
     exfalso
     rcases (mem_emptyClass_iff z).1 hz with ⟨hne, _⟩
@@ -551,14 +551,14 @@ theorem succMk_injective {x y : Class} (hx : IsElement x) (hy : IsElement y)
     | inr hyx' => exact hne hyx'.symm
   | inr hxy' => exact hne hxy'
 
-theorem binaryInter_sdiff_self_empty (Y F : Class) (hY : IsElement Y) (hF : IsElement F) :
-    binaryInter F (Y \ F) = emptyClass := by
+theorem binaryIntersection_sdiff_self_empty (Y F : Class) (hY : IsElement Y) (hF : IsElement F) :
+    binaryIntersection F (Y \ F) = emptyClass := by
   have hYF : IsElement (Y \ F) := subset_of_element hY (fun z hz => (mem_sdiff_iff' Y F z).mp hz |>.1)
   apply extensionality
   intro z
   constructor
   · intro hz
-    rcases (mem_binaryInter_iff F (Y \ F) z hF hYF).mp hz with ⟨hzF, hz_sdiff⟩
+    rcases (mem_binaryIntersection_iff F (Y \ F) z hF hYF).mp hz with ⟨hzF, hz_sdiff⟩
     rcases (mem_sdiff_iff' Y F z).mp hz_sdiff with ⟨_, hzn⟩
     exact False.elim (hzn hzF)
   · intro hz
@@ -566,11 +566,11 @@ theorem binaryInter_sdiff_self_empty (Y F : Class) (hY : IsElement Y) (hF : IsEl
     rcases (mem_emptyClass_iff z).1 hz with ⟨hne, _⟩
     exact hne rfl
 
-theorem binaryInter_comm (X Y : Class) (hX : IsElement X) (hY : IsElement Y) :
-    binaryInter X Y = binaryInter Y X := by
+theorem binaryIntersection_comm (X Y : Class) (hX : IsElement X) (hY : IsElement Y) :
+    binaryIntersection X Y = binaryIntersection Y X := by
   apply extensionality
   intro z
-  rw [mem_binaryInter_iff X Y z hX hY, mem_binaryInter_iff Y X z hY hX]
+  rw [mem_binaryIntersection_iff X Y z hX hY, mem_binaryIntersection_iff Y X z hY hX]
   exact ⟨fun h => ⟨h.2, h.1⟩, fun h => ⟨h.2, h.1⟩⟩
 
 theorem mem_binaryUnion_of_mem_sdiff_or {a A F : Class} (_hF : F ⊆ A) (ha : a ∈ A)
@@ -656,9 +656,9 @@ theorem emb_nat_implies_dedekind_infinite {A : Class} (hA : IsElement A) (h : em
   have hFe : IsElement F := subset_of_element hA hFsub
   have hCe : IsElement C := subset_of_element hA hCsub
   have hAe : IsElement A := hA
-  have hCFe : binaryInter C F = emptyClass := by
-    rw [binaryInter_comm C F hCe hFe]
-    exact binaryInter_sdiff_self_empty A F hAe hFe
+  have hCFe : binaryIntersection C F = emptyClass := by
+    rw [binaryIntersection_comm C F hCe hFe]
+    exact binaryIntersection_sdiff_self_empty A F hAe hFe
   have hdiag : IsInjectionFromInto (diagonalOn C) C A :=
     isInjectionFromInto_diagonalOn hA (fun z hz => (mem_sdiff_iff' A F z).mp hz |>.1)
   let succR := relRestrict successorFunction naturalNumbers
@@ -697,8 +697,8 @@ theorem emb_nat_implies_dedekind_infinite {A : Class} (hA : IsElement A) (h : em
         (dom_mem_of_memRelPair hgRes.1 hw hyelem hgResm)) hyelem hgResm
     rw [mem_relationImage_iff']
     refine ⟨w, hw, hyelem, hzNat, hgz⟩
-  have hImDisj : binaryInter (relationImage (diagonalOn C) C) (relationImage shift F) = emptyClass :=
-    classInter_eq_empty_of_image_subsets hImDiag_sub_C hImShift_sub_F hCFe hCe hFe
+  have hImDisj : binaryIntersection (relationImage (diagonalOn C) C) (relationImage shift F) = emptyClass :=
+    binaryIntersection_eq_empty_of_image_subsets hImDiag_sub_C hImShift_sub_F hCFe hCe hFe
   have hdiagElem : IsElement (diagonalOn C) := isElement_diagonalOn C hCe
   have hshiftElem : IsElement shift :=
     isElement_relationCompose hmid.1 hgRes.1 hFe

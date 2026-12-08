@@ -32,11 +32,10 @@ IMPORT_RE = re.compile(r"^[ \t]*import[ \t]+(\S+)")
 WIKILINK_RE = re.compile(r"\[\[([^\]\n]+)\]\]")
 WIKILINK_ONLY_RE = re.compile(r"\[\[[^\]\n]+\]\]\Z")
 LIST_ITEM_RE = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]+\S")
-SEPARATOR_CELL_RE = re.compile(r"^:?-+:?$")
-REVIEW_HEADER = ["Node", "Type", "Drafted", "Ready", "Reviewed", "Published"]
+REVIEW_ITEM_RE = re.compile(r"^(\d+)\. ([A-Za-z]+): (\[\[[^\]\n]+\]\])$")
+REVIEW_BOX_RE = re.compile(r"^\t- \[([ x])\] (Drafted|Ready|Reviewed|Published)$")
 REVIEW_FLAGS = ["drafted", "ready", "reviewed", "published"]
-CHECKBOX_TRUE = "✅"
-CHECKBOX_FALSE = ""
+REVIEW_LABELS = ["Drafted", "Ready", "Reviewed", "Published"]
 MODULE_REST_RE = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\Z")
 
 TEX_COMMANDS = ("\\emph{", "\\textit{", "\\textbf{")
@@ -54,6 +53,7 @@ LOCAL_DEFINITIONS = frozenset(
 )
 ALLOWED_CONTROL_SYMBOLS = frozenset({",", ";", ":", "!", " ", "\\", "&", "_", "#", "%"})
 ENV_COMMANDS = frozenset({"begin", "end"})
+ALPHABET_COMMANDS = frozenset({"mathcal", "mathscr", "mathfrak", "mathbb", "mathbf", "mathrm", "mathsf", "mathit"})
 MACRO_NAME_RE = re.compile(r"^[A-Za-z]+$")
 HASH_ARG_RE = re.compile(r"(?<!\\)#(\d+)")
 NOTATION_DRIFT = "notation changed since HEAD; the human reviews it"
@@ -1428,54 +1428,27 @@ def check_lean_order(findings: list[dict], nodes: list[Node], reach: dict[str, s
                 )
 
 
-def table_cells(line: str) -> list[str] | None:
-    """Split a Markdown table row on unescaped bars. ``None`` when ``line`` is not a row."""
-    stripped = line.strip()
-    if not stripped.startswith("|"):
-        return None
-    body = stripped[1:-1] if stripped.endswith("|") else stripped[1:]
-    cells: list[str] = []
-    current: list[str] = []
-    index = 0
-    while index < len(body):
-        if body.startswith("\\|", index):
-            current.append("\\|")
-            index += 2
-            continue
-        if body[index] == "|":
-            cells.append("".join(current).strip())
-            current = []
-            index += 1
-            continue
-        current.append(body[index])
-        index += 1
-    cells.append("".join(current).strip())
-    return cells
+def type_label(type_name: str) -> str:
+    return type_name[:1].upper() + type_name[1:]
 
 
-def is_separator_row(cells: list[str]) -> bool:
-    return len(cells) == len(REVIEW_HEADER) and all(SEPARATOR_CELL_RE.fullmatch(cell) for cell in cells)
-
-
-def record_review_row(
+def record_review_item(
     findings: list[dict],
     rel: str,
     file_line: int,
-    cells: list[str],
+    label: str,
+    link: str,
+    boxes: list[tuple[int, str, str]],
     nodes: dict[str, Node],
     index: FileIndex,
     spec: dict,
     counts: dict[str, int],
     sequence: list[tuple[int, str]],
 ) -> None:
-    if len(cells) != len(REVIEW_HEADER):
-        add(findings, "error", 9, rel, file_line, "a review table row has the cells Node, Type, Drafted, Ready, Reviewed, and Published")
+    if not WIKILINK_ONLY_RE.fullmatch(link):
+        add(findings, "error", 9, rel, file_line, "a review item contains exactly one wikilink")
         return
-    node_cell, type_cell, *flag_cells = cells
-    if not WIKILINK_ONLY_RE.fullmatch(node_cell):
-        add(findings, "error", 9, rel, file_line, "the Node cell must be exactly one wikilink")
-        return
-    inner = node_cell[2:-2]
+    inner = link[2:-2]
     path_part, _display = link_path_part(inner)
     resolved = None
     if path_part and not path_part.startswith(("/", "./")) and not path_part.endswith(".md"):
@@ -1488,15 +1461,44 @@ def record_review_row(
         return
     node = nodes[resolved]
     type_field = field_scalar(node, "type")
-    if type_field is None or type_cell != type_field[0]:
+    if type_field is None or label != type_label(type_field[0]):
         shown = type_field[0] if type_field else "absent"
-        add(findings, "error", 9, rel, file_line, f"Type cell is '{type_cell}' but the node has type {shown}")
-    for name, cell in zip(REVIEW_FLAGS, flag_cells, strict=True):
-        on = flag_on(node, name)
-        expected = CHECKBOX_TRUE if on else CHECKBOX_FALSE
-        if on is None or cell != expected:
-            shown = "true" if on else "false" if on is False else "not a boolean"
-            add(findings, "error", 9, rel, file_line, f"{name} cell is '{cell}' but {name} is {shown} on the node")
+        add(findings, "error", 9, rel, file_line, f"type label is '{label}' but the node has type {shown}")
+    if len(boxes) != 4:
+        add(
+            findings,
+            "error",
+            9,
+            rel,
+            file_line,
+            "a review item is followed by the four boxes Drafted, Ready, Reviewed, and Published",
+        )
+    else:
+        names = [name for _box_line, _mark, name in boxes]
+        if names != REVIEW_LABELS:
+            add(
+                findings,
+                "error",
+                9,
+                rel,
+                file_line,
+                "the four boxes are Drafted, Ready, Reviewed, and Published, in that order",
+            )
+        else:
+            for (box_line, mark, _name), flag in zip(boxes, REVIEW_FLAGS, strict=True):
+                on = flag_on(node, flag)
+                checked = mark == "x"
+                if on is None or checked != on:
+                    state = "checked" if checked else "unchecked"
+                    shown = "true" if on else "false" if on is False else "not a boolean"
+                    add(
+                        findings,
+                        "error",
+                        9,
+                        rel,
+                        box_line,
+                        f"{flag} is {state} but {flag} is {shown} on the node",
+                    )
     counts[resolved] = counts.get(resolved, 0) + 1
     sequence.append((file_line, resolved))
 
@@ -1526,47 +1528,64 @@ def check_review(
             if not line_ignored(ignore, offset, line)
         ]
         index_row = 0
+        expect_number = 1
         while index_row < len(rows):
             offset, line = rows[index_row]
             file_line = line_number(text, offset)
-            if LIST_ITEM_RE.match(line):
-                add(findings, "error", 9, rel, file_line, "a review entry is a row of a table, not a list item")
+            if ATX_RE.match(line) or line.strip() == "":
+                expect_number = 1
                 index_row += 1
                 continue
-            cells = table_cells(line)
-            if cells is None:
-                index_row += 1
-                continue
-            if cells != REVIEW_HEADER:
-                add(findings, "error", 9, rel, file_line, "a review table begins with the columns Node, Type, Drafted, Ready, Reviewed, and Published")
-                index_row += 1
-                continue
-            if index_row + 1 >= len(rows):
-                add(findings, "error", 9, rel, file_line, "a review table has no separator row")
-                break
-            sep_cells = table_cells(rows[index_row + 1][1])
-            if sep_cells is None or not is_separator_row(sep_cells):
-                add(findings, "error", 9, rel, file_line, "a review table has no separator row")
-                index_row += 1
-                continue
-            index_row += 2
-            while index_row < len(rows):
-                row_offset, row_line = rows[index_row]
-                row_cells = table_cells(row_line)
-                if row_cells is None:
-                    break
-                record_review_row(
+            item = REVIEW_ITEM_RE.fullmatch(line)
+            if item is not None:
+                number = int(item.group(1))
+                if number != expect_number:
+                    add(
+                        findings,
+                        "error",
+                        9,
+                        rel,
+                        file_line,
+                        f"a review list numbers this item {number}, where {expect_number} is next",
+                    )
+                cursor = index_row + 1
+                boxes: list[tuple[int, str, str]] = []
+                while len(boxes) < 4 and cursor < len(rows):
+                    box_offset, box_line = rows[cursor]
+                    box = REVIEW_BOX_RE.fullmatch(box_line)
+                    if box is None:
+                        break
+                    boxes.append((line_number(text, box_offset), box.group(1), box.group(2)))
+                    cursor += 1
+                record_review_item(
                     findings,
                     rel,
-                    line_number(text, row_offset),
-                    row_cells,
+                    file_line,
+                    item.group(2),
+                    item.group(3),
+                    boxes,
                     nodes,
                     index,
                     spec,
                     counts,
                     sequence,
                 )
+                expect_number = number + 1
+                index_row = cursor
+                continue
+            if REVIEW_BOX_RE.fullmatch(line):
+                add(findings, "error", 9, rel, file_line, "a task box stands under a numbered review item")
                 index_row += 1
+                continue
+            if line.lstrip().startswith("|"):
+                add(findings, "error", 9, rel, file_line, "a review entry is a numbered item, not a table row")
+                index_row += 1
+                continue
+            if LIST_ITEM_RE.match(line):
+                add(findings, "error", 9, rel, file_line, "a review item has the form N. Type: [[path|text]]")
+                index_row += 1
+                continue
+            index_row += 1
         for earlier, (line, left) in enumerate(sequence):
             for _later, right in sequence[earlier + 1 :]:
                 if left == right:
@@ -1778,13 +1797,30 @@ def formula_spans(text: str) -> list[tuple[int, int]]:
     return spans
 
 
+def braced_key(text: str, token: str, index: int, limit: int) -> str | None:
+    """Return ``token{arg}`` for the brace group after ``index``, ignoring whitespace."""
+    cursor = skip_spaces(text, index, limit)
+    closing = match_group(text, cursor, limit)
+    if closing is None:
+        return None
+    return token + "{" + re.sub(r"\s+", "", text[cursor + 1 : closing - 1]) + "}"
+
+
 def index_definition(defined_in: dict[str, list[str]], definition: str, macro: str) -> None:
-    for _offset, kind, token in iter_controls(definition, 0, len(definition)):
+    """Index each command of ``definition``, and each ``command{arg}`` form, by macro."""
+    limit = len(definition)
+    for offset, kind, token in iter_controls(definition, 0, limit):
         if kind == "trailing":
             continue
-        names = defined_in.setdefault(token, [])
-        if macro not in names:
-            names.append(macro)
+        keys = [token]
+        if kind == "word":
+            key = braced_key(definition, token, offset + 1 + len(token), limit)
+            if key is not None:
+                keys.append(key)
+        for key in keys:
+            names = defined_in.setdefault(key, [])
+            if macro not in names:
+                names.append(macro)
 
 
 def name_line(text: str, name: str, cursor: int) -> tuple[int, int]:
@@ -1933,6 +1969,14 @@ def check_control(
         check_environment(findings, path, text, line, token, after, limit, environments)
     if token not in arity and token not in standard:
         add(findings, "error", 11, path, line, forbidden_message(token, defined_in))
+        return
+    if token in standard and token not in ENV_COMMANDS:
+        key = braced_key(text, token, after, limit)
+        if key is not None and key in defined_in:
+            add(findings, "error", 11, path, line, forbidden_message(key, defined_in))
+        elif key is not None and token in ALPHABET_COMMANDS and len(key) - len(token) - 2 > 1:
+            message = spell(key) + " sets a name, not a letter; a name is a macro, and only the human adds notation"
+            add(findings, "error", 11, path, line, message)
 
 
 def arity_message(name: str, count: int) -> str:

@@ -14,6 +14,13 @@
       "page": "qXziFfOtBIPkW76NlKMHb",
       "named": "2026-12-07",
       "reached": true
+    },
+    {
+      "kind": "chapter",
+      "target": "Fundamentals",
+      "named": "2026-12-07",
+      "reached": false,
+      "note": "Every unit except minimum, uniqueness of minimal elements, the order-isomorphism properties, and the unique order isomorphism. Those four wait on the macros \\Min and \\Id."
     }
   ],
   "units": [
@@ -461,7 +468,8 @@
       ]
     },
     {
-      "node": "wiki-nodes/set-theory/unordered-pair.md",
+      "node": null,
+      "reason": "Redundant: the finite enumeration {x, y} is notation of the axiom schema of class-comprehension; pairClass is a helper of OrderedPair.lean.",
       "source": {
         "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
         "statement": "GU1NtziOAP7wWInBNWMJy",
@@ -470,7 +478,8 @@
       "modules": [
         {
           "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/PairClass.lean",
-          "to": "lean/MkLib/SetTheory/Definitions/PairsAndProducts/PairClass.lean"
+          "to": "lean/MkLib/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean",
+          "note": "The module was deleted on 2026-12-08. Its declarations are helpers in OrderedPair.lean."
         }
       ],
       "reviews": {
@@ -486,7 +495,8 @@
         }
       },
       "deviations": [
-        "The historical essay and the figure that precede the definition on the page were left behind. They introduce the Cartesian product, which is not this definition."
+        "The historical essay and the figure that precede the definition on the page were left behind. They introduce the Cartesian product, which is not this definition.",
+        "The node was dropped on 2026-12-08. Redundant: the finite enumeration {x, y} is notation of the axiom schema of class-comprehension; pairClass is a helper of OrderedPair.lean."
       ],
       "sourceDisagreements": []
     },
@@ -515,7 +525,9 @@
           "note": "Passed."
         }
       },
-      "deviations": [],
+      "deviations": [
+        "On 2026-12-08 the axiom was restated so that the membership condition is written out, and the module no longer imports PairClass. The module path is unchanged."
+      ],
       "sourceDisagreements": []
     },
     {
@@ -545,32 +557,29 @@
       },
       "deviations": [
         "The historical comparison of Wiener, Hausdorff, and Kuratowski became the remark. The ordered-pair characterization is not yet in the vault, so it is named in plain text.",
-        "Lean’s orderedPair takes unused IsElement guards. They are not part of the defining term, and the node states the equation for classes."
+        "Lean’s orderedPair takes unused IsElement guards. They are not part of the defining term, and the node states the equation for classes.",
+        "On 2026-12-08 the declarations of PairClass.lean, together with isElement_pairClass, were moved into this module. The module path is unchanged."
       ],
       "sourceDisagreements": []
     },
     {
-      "node": "wiki-nodes/set-theory/indexed-union-and-intersection.md",
+      "node": "wiki-nodes/set-theory/union.md",
       "source": {
         "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
         "statement": "R3BAvLKYucuNUYr-hbqSV",
-        "texLabel": "definition: indexed union and intersection"
+        "texLabel": "definition: arbitrary union and intersection"
       },
       "modules": [
         {
-          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean",
-          "to": "lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean"
-        },
-        {
-          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean",
-          "to": "lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean"
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean"
         }
       ],
       "reviews": {
         "coverage": {
           "verdict": "pass",
           "date": "2026-12-07",
-          "note": "indexedUnion and indexedInter are the two class-builders. binaryInter is the notation for the intersection of an unordered pair."
+          "note": "arbitraryUnion and arbitraryInter are the two class-builders. binaryUnion and binaryIntersection are the two-class notations, defined by Z = X or Z = Y."
         },
         "register": {
           "verdict": "pass",
@@ -579,10 +588,9 @@
         }
       },
       "deviations": [
-        "The two clauses are one node, as on the page.",
-        "Binary intersection, defined in IndexedIntersection.lean, is stated in Notation, including the hypothesis that both classes are sets.",
-        "The paragraph that writes bigcup of mathcal A was not carried. It is not in the TeX of this definition, and no macro was added for that letter.",
-        "Binary union is defined in ClassUnion.lean, which is not a module of this node, so that abbreviation was not stated."
+        "The source definition’s two clauses now stand on union.md and intersection.md, under those names. The two-class forms are notation for the case Z = X or Z = Y.",
+        "The paragraph that writes bigcup of mathcal A is carried as notation on union.md and intersection.md, for the case in which X ranges over the members of a class mathcal A.",
+        "The two-class forms are not written as bigcup or bigcap of the unordered pair, because a proper class is a member of no class."
       ],
       "sourceDisagreements": []
     },
@@ -603,7 +611,7 @@
         "coverage": {
           "verdict": "pass",
           "date": "2026-12-07",
-          "note": "Both directions match, and the proof keeps the set-hood conjunct of indexed-intersection membership."
+          "note": "Both directions match, and the proof keeps the set-hood conjunct of arbitrary-intersection membership."
         },
         "register": {
           "verdict": "pass",
@@ -613,23 +621,1455 @@
       },
       "deviations": [
         "Kind lemma became type theorem.",
-        "The proof was rewritten so that membership in an indexed intersection keeps the set-hood conjunct, which the module uses and the page’s chain omits."
+        "The proof was rewritten so that membership in an arbitrary intersection keeps the set-hood conjunct, which the module uses and the page’s chain omits."
       ],
       "sourceDisagreements": [
-        "The page and the TeX equate membership in an indexed intersection with the bare quantified formula. mem_indexedInter_iff' keeps set-hood. The node follows the module."
+        "The page and the TeX equate membership in an arbitrary intersection with the bare quantified formula. mem_arbitraryInter_iff' keeps set-hood. The node follows the module."
       ]
-    }
-  ],
-  "pendingLinks": [
+    },
     {
-      "note": "wiki-nodes/set-theory/ordered-pair.md",
-      "text": "the ordered pair characterization",
-      "target": {
-        "statement": "gHorWmKjASAXHQqQtCnIR",
-        "texLabel": "lemma: ordered pair characterization"
-      }
+      "node": "wiki-nodes/set-theory/antisymmetric-asymmetric-and-antireflexive.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "l3EfrU3qTrpkF723s0JRm"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Antisymmetric.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/RelationProperties/Antisymmetric.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Asymmetric.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/RelationProperties/Asymmetric.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Antireflexive.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/RelationProperties/Antireflexive.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/axiom-of-limitation-of-size.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/8Slbu7TVFufuKpV3jkYbD",
+        "statement": "0LStg56B_Ji9LkvpphkgA"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Axioms/LimitationOfSize.lean",
+          "to": "lean/MkLib/SetTheory/Axioms/LimitationOfSize.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/axiom-of-union.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+        "statement": "GCL9SiHOKHkl63ir-roDm"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Axioms/Union.lean",
+          "to": "lean/MkLib/SetTheory/Axioms/Union.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/cantors-theorem.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/8Slbu7TVFufuKpV3jkYbD",
+        "statement": "xq4IgDWGGDlIcrlEFkIWu"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/CantorTheorem.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/CantorTheorem.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/cartesian-product-is-a-set.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+        "statement": "2NADqM7eJvcA0J9eAZh12"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/CartesianProductIsElement.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/CartesianProductIsElement.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/cartesian-product.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+        "statement": "fB-BZPCGuKdkSY--D7UdN"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/CartesianProduct.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/PairsAndProducts/CartesianProduct.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/composition-of-functions.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "XRX79srisu9mGAU0qMWHp"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/RelationComposeIsFunction.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/RelationComposeIsFunction.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "fail",
+          "date": "2026-12-07",
+          "note": "The proof still omits the definition of a function from and of the domain at several membership steps."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/composition-preserves-injectivity.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "hXQv2OceIEyGbEVBjCciv"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/RelationComposeInjective.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/RelationComposeInjective.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/relation.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "LCcTukIxlCB2hm2RBleyy"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Relations/RelationDomain.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Relations/RelationDomain.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Relations/RelationRange.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Relations/RelationRange.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/embedding-is-transitive.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "u83s3yGtwSKsruP4i2LNX"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/EmbedsIntoTransitive.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/EmbedsIntoTransitive.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/embedding.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "nQBTHK5779vKNviZRm45t"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Functions/EmbedsInto.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Functions/EmbedsInto.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/equivalence-class-contains-its-representative.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "TXMZOiEoxIFvs2XKG97xm"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/EquivalenceClassSelf.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/EquivalenceClassSelf.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/equivalence-class.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "q8ki6s82u3KYF-gWUUwCR"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/RelationProperties/EquivalenceClass.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/RelationProperties/EquivalenceClass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/equivalence-classes-of-related-classes.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "TXMZOiEoxIFvs2XKG97xm"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/EquivalenceClassCharacterization.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/EquivalenceClassCharacterization.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/equivalence-relation-is-a-symmetric-preorder.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "15c7UojTtwNWqtIxoW9Qt"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/EquivalenceRelationIsSymmetricPreorder.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/EquivalenceRelationIsSymmetricPreorder.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/equivalence-relation.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "bdKnvkf1u-3JXsSYUC7Cr"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/RelationProperties/EquivalenceRelation.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/RelationProperties/EquivalenceRelation.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/function-on-a-set-is-a-set.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/8Slbu7TVFufuKpV3jkYbD",
+        "statement": "c7FnQ2wL9sP4mR8tK1aHd"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/FunctionOnSetIsElement.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/FunctionOnSetIsElement.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/function.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "MNE4cr6fJuhC6PZCXqEXd"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Functions/FunctionValue.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Functions/FunctionValue.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [
+        "On 2026-12-08, at the human's request, the node wiki-nodes/set-theory/function-value.md was merged into wiki-nodes/set-theory/function.md, whose statement now defines the value; the module's header names that node."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/function.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "xb7TC0zg412LM4xFAO0pa"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Functions/Function.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Functions/Function.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/induced-ordering.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "crLklbCGxxRJSASvwsxMX"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/OrderingInduced.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/OrderingInduced.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/initial-segment.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "78FO_TCvU9enIL3XMfjd4"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/InitialSegment.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/InitialSegment.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/injective.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "9_V_gvid_BKWY3Fx9GYBH"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Functions/Injective.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Functions/Injective.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-08",
+          "note": "A function f is injective if and only if the ordered-pair condition holds. The opening declaration is the IsFunction conjunct."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-08",
+          "note": "Split from the bundled node injective-surjective-and-bijective."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/surjective.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "9_V_gvid_BKWY3Fx9GYBH"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Functions/Surjective.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Functions/Surjective.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-08",
+          "note": "A function f is surjective onto Y if and only if the range of f is Y. The opening declaration is the IsFunction witness."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-08",
+          "note": "Split from the bundled node injective-surjective-and-bijective."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/bijective.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "9_V_gvid_BKWY3Fx9GYBH"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Functions/Bijective.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Functions/Bijective.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-08",
+          "note": "A function f is bijective from X to Y if and only if f is a function from X to Y, injective, and surjective onto Y."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-08",
+          "note": "Split from the bundled node injective-surjective-and-bijective."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/inverse-of-an-injective-function.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "jqri5jdL8X1HCaJGPFwiw"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/InverseOfInjective.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/InverseOfInjective.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "fail",
+          "date": "2026-12-07",
+          "note": "The proof still omits the definition of a function from, of the range, of the domain, and of the inverse at several membership steps."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/order-isomorphism.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "TKaAxgcKp3BEq3pEiKZB_"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/OrderIsomorphism.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/OrderIsomorphism.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/ordered-pair-characterization.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+        "statement": "gHorWmKjASAXHQqQtCnIR"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/OrderedPairCharacterization.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/OrderedPairCharacterization.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/ordered-pair-is-a-set.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
+        "statement": "uA2wtxdxfA0HupiukXP70"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/OrderedPairIsElement.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/OrderedPairIsElement.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/ordering-characterization.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "e3cJ2WJNbann8wRfHO0SM"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/OrderingCharacterization.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/OrderingCharacterization.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "fail",
+          "date": "2026-12-07",
+          "note": "The proof uses ordering, preorder, strict ordering, and the induced ordering without naming those definitions at the steps that depend on them."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/ordering-is-an-antisymmetric-preorder.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "GKXPmj8bzksurgCdMuTo0"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/OrderingIsAntisymmetricPreorder.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/OrderingIsAntisymmetricPreorder.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/ordering.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "ms1gy94Frozhae51C0iBJ"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/Ordering.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/Ordering.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/preorder.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "8DXqxbffUOlNk0NyG3Ub_"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/Preorder.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/Preorder.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/proper-restriction-of-an-order-isomorphism.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "RbhiXQsDvhE18KPg6fsaU"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/CorollaryProperRestrictionOrderIsomorphism.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/CorollaryProperRestrictionOrderIsomorphism.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "fail",
+          "date": "2026-12-07",
+          "note": "The proof uses an order isomorphism, a function from, the value, and a proper subclass without naming those definitions at the steps that depend on them."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/reflexive.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "bdKnvkf1u-3JXsSYUC7Cr",
+        "note": "The source statement also held symmetry and transitivity. Those stand in symmetric.md and transitive.md."
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Reflexive.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/RelationProperties/Reflexive.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [
+        "On 2026-12-08 the bundled node was split. This entry keeps only reflexivity."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/symmetric.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "bdKnvkf1u-3JXsSYUC7Cr",
+        "note": "Split from the bundled reflexivity statement on 2026-12-08."
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Symmetric.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/RelationProperties/Symmetric.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The clause was reviewed with the bundled node."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The clause was reviewed with the bundled node."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/transitive.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "bdKnvkf1u-3JXsSYUC7Cr",
+        "note": "Split from the bundled reflexivity statement on 2026-12-08."
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/RelationProperties/Transitive.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/RelationProperties/Transitive.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The clause was reviewed with the bundled node."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The clause was reviewed with the bundled node."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/relation-composition.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "0aw4bqwQ9JJ3j2IQ6SAzN"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Relations/RelationCompose.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Relations/RelationCompose.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/relation.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "UznC42IVS3ACdSpsO2euB"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Relations/RelationFrom.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Relations/RelationFrom.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/relation-image.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "Vt3pN8wKqL2mR6sY0aHcE"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Relations/RelationImage.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Relations/RelationImage.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/relation.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/wi5PlrxsUzuLMtr91PY_4",
+        "statement": "SJHChPYHrrRlpOnTdGDyg"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Relations/RelationInverse.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Relations/RelationInverse.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/relation-restriction.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "fGyuQHp6jH92K2ESE9nY1"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Relations/RelationRestrictionToSubclass.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Relations/RelationRestrictionToSubclass.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/replacement.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/8Slbu7TVFufuKpV3jkYbD",
+        "statement": "itaWBRfchuDTLw646QO2y"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/Replacement.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/Replacement.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/schroder-bernstein.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
+        "statement": "k5QB2nPPdyXyP5Tgq1c8C"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/SchroederBernstein.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/SchroederBernstein.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "fail",
+          "date": "2026-12-07",
+          "note": "The construction is indexed by the natural numbers, which are plain text because that node is not in the vault. Several membership steps still do not name the domain, the range, or the image."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/strict-ordering-is-antireflexive-and-transitive.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "W0rIh9tgX2FPypMdMiAmC"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/StrictOrderingAntireflexive.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/StrictOrderingAntireflexive.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/strict-ordering.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "jqqQ0pK0ph7ysb37K0R6_"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/StrictOrdering.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/StrictOrdering.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/subset-of-a-set.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/8Slbu7TVFufuKpV3jkYbD",
+        "statement": "Zm3s6EQrOf5O5ObFoYzS8"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/SubsetOfElement.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/SubsetOfElement.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/total-ordering.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "ZFGamjEH1O1z52Y_l0PF-"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/TotalOrdering.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/TotalOrdering.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/uniqueness-of-an-induced-ordering.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "ALcsyULbOOzGHa2w80eOS"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Theorems/UniquenessOfInducementOfOrdering.lean",
+          "to": "lean/MkLib/SetTheory/Theorems/UniquenessOfInducementOfOrdering.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/well-founded.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "ftw0TZ2tvKUuPTGVIVo-7"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/WellFounded.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/WellFounded.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/well-ordering.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
+        "statement": "8wXcY-co0M6mzP6kVR6IT"
+      },
+      "modules": [
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Orderings/WellOrdering.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Orderings/WellOrdering.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+        }
+      },
+      "deviations": [],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/intersection.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": null,
+        "note": "No source statement. Written at the human's request, by comprehension, before foundation."
+      },
+      "modules": [
+        {
+          "from": null,
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/Intersection.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryIntersection.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/ArbitraryIntersection.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The membership law matches mem_binaryIntersection_iff'."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The membership sentence now states the biconditional, and the display quantifies X, Y, and x."
+        }
+      },
+      "deviations": [
+        "New node. Not the arbitrary intersection of an unordered pair, and not restricted to sets."
+      ],
+      "sourceDisagreements": []
+    },
+    {
+      "node": "wiki-nodes/set-theory/union.md",
+      "source": {
+        "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
+        "statement": null,
+        "note": "No source statement. Written at the human's request, by comprehension. ClassUnion.lean was not copied."
+      },
+      "modules": [
+        {
+          "from": null,
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/Union.lean"
+        },
+        {
+          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean",
+          "to": "lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean"
+        }
+      ],
+      "reviews": {
+        "coverage": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The membership law matches mem_binaryUnion_iff'."
+        },
+        "register": {
+          "verdict": "pass",
+          "date": "2026-12-07",
+          "note": "The membership sentence now states the biconditional, and the display quantifies X, Y, and x."
+        }
+      },
+      "deviations": [
+        "New node. Binary union is not the arbitrary union of an unordered pair, and the arguments need not be sets."
+      ],
+      "sourceDisagreements": []
     }
   ],
+  "pendingLinks": [],
   "leftBehind": [
     {
       "source": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
@@ -638,13 +2078,8 @@
     },
     {
       "source": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
-      "passage": "The paragraph that sets bigcup mathcal A and bigcap mathcal A as the union and the intersection of the members of a class.",
-      "reason": "Not in the TeX of the indexed-union definition. The human rejected a new macro for the letter and asked that this notation not be invented. The axiom of union in the TeX still uses mathcal A; that axiom is outside this section and was not edited."
-    },
-    {
-      "source": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
-      "passage": "The abbreviation X cup Y for the indexed union of the unordered pair.",
-      "reason": "Binary union is defined in ClassUnion.lean, which this section’s modules do not include."
+      "passage": "The abbreviation X cup Y for the arbitrary union of the unordered pair.",
+      "reason": "A proper class is not a member of the unordered pair, so that abbreviation fails for arbitrary classes. X cup Y is notation on union.md for the union of the classes Z with Z = X or Z = Y, and ClassUnion.lean was not copied."
     },
     {
       "source": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/F1IZECBGp6BE1px5a-2jV",
@@ -652,5 +2087,30 @@
       "reason": "Motivation for the axiom. The axiom’s statement is the stronger claim that every class with the same members is a set, and the paragraph was not copied as a weaker claim."
     }
   ],
-  "licenses": []
+  "licenses": [
+    {
+      "module": "lean/MkLib/SetTheory/Definitions/Relations/RelationInverse.lean",
+      "declaration": "mem_relationInverse_iff''",
+      "node": "wiki-nodes/set-theory/relation.md",
+      "note": "For sets a and b, the pair (a,b) lies in the inverse iff the swapped pair lies in the relation, by the ordered-pair characterization. More than class-comprehension."
+    },
+    {
+      "module": "lean/MkLib/SetTheory/Definitions/Functions/FunctionValue.lean",
+      "declaration": "functionValue_eq_of_mem",
+      "node": "wiki-nodes/set-theory/function.md",
+      "note": "A set on the graph equals the chosen value, using the function property. Together with existence from the domain, it licenses the value."
+    },
+    {
+      "module": "lean/MkLib/SetTheory/Definitions/PairsAndProducts/CartesianProduct.lean",
+      "declaration": "mem_cartesianProduct_iff'",
+      "node": "wiki-nodes/set-theory/cartesian-product.md",
+      "note": "Drops the set-guard on the object by isElement_orderedPair. The node displays the cleaned biconditional."
+    },
+    {
+      "module": "lean/MkLib/SetTheory/Definitions/Relations/RelationRestrictionToSubclass.lean",
+      "declaration": "isRelationFrom_relCapSquare",
+      "node": "wiki-nodes/set-theory/relation-restriction.md",
+      "note": "The auxiliary class of pairs in a relation with both entries in a class is a relation on that class. More than the comprehension instance for the restriction."
+    }
+  ]
 }

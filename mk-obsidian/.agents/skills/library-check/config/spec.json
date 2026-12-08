@@ -2,7 +2,7 @@
   "fields": ["aliases", "type", "lean", "drafted", "ready", "reviewed", "published", "update"],
   "types": ["axiom", "definition", "theorem", "opening"],
   "statuses": ["drafted", "ready", "reviewed", "published"],
-  "sections": ["Statement", "Notation", "Proof", "Remark"],
+  "sections": ["Statement", "Convention", "Proof", "Remark"],
   "requiredSections": ["Statement"],
   "forbiddenSections": {"axiom": ["Proof"]},
   "proofRequiredFor": ["theorem"],
@@ -16,10 +16,11 @@
     "standardCommands": [
       "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta", "vartheta", "iota", "kappa", "lambda", "mu", "nu", "xi", "pi", "rho", "sigma", "tau", "upsilon", "phi", "varphi", "chi", "psi", "omega", "Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega",
       "forall", "exists", "nexists", "neg", "lnot", "land", "lor", "wedge", "vee", "to", "rightarrow", "leftarrow", "leftrightarrow", "Rightarrow", "Leftarrow", "Leftrightarrow", "iff", "implies", "impliedby", "top", "bot", "vdash", "models", "equiv", "mapsto",
-      "in", "notin", "ni", "subseteq", "subsetneq", "subset", "supseteq", "supsetneq", "supset", "ne", "neq", "le", "leq", "ge", "geq", "lt", "gt", "prec", "preceq", "succ", "succeq", "sim", "simeq", "cong", "approx", "mid", "nmid", "not", "restriction", "colon",
+      "in", "notin", "ni", "subseteq", "subsetneq", "subset", "supseteq", "supsetneq", "supset", "ne", "neq", "le", "leq", "ge", "geq", "lt", "gt", "prec", "preceq", "succ", "succeq", "sim", "simeq", "cong", "approx", "mid", "nmid", "parallel", "not", "restriction", "colon",
       "cup", "cap", "setminus", "complement", "times", "cdot", "circ", "bigcup", "bigcap", "sum", "prod", "infty", "ell", "prime",
       "ldots", "cdots", "dots", "vdots", "ddots", "quad", "qquad",
       "left", "right", "middle", "big", "Big", "bigl", "bigr", "Bigl", "Bigr", "biggl", "biggr", "Biggl", "Biggr",
+      "mathcal", "mathscr", "mathfrak", "mathbb", "mathbf", "mathrm", "mathsf", "mathit",
       "text", "textstyle", "displaystyle", "scriptstyle", "limits", "nolimits", "begin", "end"
     ]
   }

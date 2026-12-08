@@ -8,14 +8,17 @@ lean:
   - lean/MkLib/SetTheory/Theorems/PowerOfSubclass.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
-update: 2026-12-07
+reviewed: true
+published: true
+update: 2026-12-08
 ---
 
 ## _Statement_
 
-For classes $X$ and $Y$, if $X \subseteq Y$, then $\Power{X} \subseteq \Power{Y}$.
+For classes $X$ and $Y$, if $X$ is a subclass of $Y$, then the [[power-class|power class]] of $X$ is a subclass of the power class of $Y$; i.e.,
+$$
+\forall X\, \forall Y\, \bigl( X \subseteq Y \implies \Power{X} \subseteq \Power{Y} \bigr).
+$$
 
 ## _Proof_
 

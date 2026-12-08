@@ -37,6 +37,22 @@ aliases:
   - proper superclasses
   - Proper Superclass
   - Proper Superclasses
+  - subset
+  - subsets
+  - Subset
+  - Subsets
+  - superset
+  - supersets
+  - Superset
+  - Supersets
+  - proper subset
+  - proper subsets
+  - Proper Subset
+  - Proper Subsets
+  - proper superset
+  - proper supersets
+  - Proper Superset
+  - Proper Supersets
 type: opening
 lean:
   - lean/MkLib/Primitives.lean
@@ -46,7 +62,7 @@ drafted: true
 ready: true
 reviewed: false
 published: false
-update: 2026-12-07
+update: 2026-12-08
 ---
 
 Morse–Kelley set theory (MK) is a theory in classical first-order logic with equality, and it is single-sorted: every variable ranges over one and the same domain. The formulas of its language are built from the atomic formulas $x \in Y$ and $x = Y$, where $x$ and $Y$ are variables, by the connectives $\lnot$, $\land$, $\lor$, $\implies$, and $\iff$ and by the quantifiers $\forall$ and $\exists$. A formula is a finite string of symbols. The logical axioms and rules are those of classical first-order logic with equality. In particular, every formula of the form $\phi \lor \lnot \phi$ is provable, and equal classes satisfy the same formulas: for every formula $\phi$ and all variables $x$ and $Y$,
@@ -85,7 +101,7 @@ and we say that $X$ is a _subclass_ of $Y$, or that $Y$ is a _superclass_ of $X$
 $$
 \bigl(\forall z\,(z \in X \implies z \in Y)\bigr) \land X \ne Y,
 $$
-that is, for $X \subseteq Y \land X \ne Y$, and we say that $X$ is a _proper subclass_ of $Y$, or that $Y$ is a _proper superclass_ of $X$.
+that is, for $X \subseteq Y \land X \ne Y$, and we say that $X$ is a _proper subclass_ of $Y$, or that $Y$ is a _proper superclass_ of $X$. When $X$ and $Y$ are sets and $X \subseteq Y$, we say that $X$ is a _subset_ of $Y$, or that $Y$ is a _superset_ of $X$. When $X$ and $Y$ are sets and $X \subsetneq Y$, we say that $X$ is a _proper subset_ of $Y$, or that $Y$ is a _proper superset_ of $X$. Subset and superset, together with proper subset and proper superset, name those two abbreviations in the case where both classes are sets.
 
 The Lean modules of this note postulate the domain of classes as a type and membership as a relation on it; identity is the equality of Lean, and the abbreviations of this note are definitions that Lean unfolds, so they add nothing to what is assumed. The logic of Lean is classical, by its axiom of choice. A formula of MK whose free variables are among $v_0, \ldots, v_n$ is rendered in Lean as a property of $n + 1$ classes. Such a property need not be expressible by a formula of the language, and an axiom schema of MK therefore becomes, in Lean, a single axiom about all properties. That axiom asserts more than the schema, and every instance of the schema follows from it.
 

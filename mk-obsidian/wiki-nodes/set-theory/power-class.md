@@ -13,8 +13,8 @@ lean:
   - lean/MkLib/SetTheory/Definitions/Classes/PowerClass.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
+reviewed: true
+published: true
 update: 2026-12-07
 ---
 
@@ -25,4 +25,4 @@ $$
 \Power{X} := \Class{S : S \subseteq X \land \IsElement(S)}.
 $$
 
-$\Power{X}$ is called a power set when $\Power{X}$ is a set.
+$\Power{X}$ is called a *power set* when $\Power{X}$ is a set.

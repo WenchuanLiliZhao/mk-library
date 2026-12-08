@@ -12,4 +12,4 @@ Add a rule as `.agents/rules/<name>.md`, and register it in the table below.
 | [lean-trusted-base.md](lean-trusted-base.md) | Closed dependencies, the axiom whitelist, the one placeholder, banned constructs, the guarded files, and who commits. Guarded. Read it before writing Lean. |
 | [example-verification.md](example-verification.md) | When an example is checked in Lean and how verification modules stay apart from the theory; where examples stand is not yet decided. |
 | [prose.md](prose.md) | The register of statements, proofs, and exposition; notation through the macros file; proofs, formulas, links, headings, and typography in notes. Read it before writing a note. |
-| [glossary.md](glossary.md) | The sense of the terms used in this vault, and how to add an entry. |
+| [glossary.md](glossary.md) | The terms of the vault’s construction, each pointing to the file that fixes it, and where a mathematical term is read. |

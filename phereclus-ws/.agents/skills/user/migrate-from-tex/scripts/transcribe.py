@@ -33,7 +33,7 @@ KIND_WORD = {
 }
 BLOCK_ENVS = {"enumerate", "itemize", "center", "tabular", "figure", "tikzpicture", "proof"}
 HELPER_OF = {
-    "lean/MkTex/SetTheory/Definitions/Classes/ClassUnion.lean": "assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean",
+    "lean/MkTex/SetTheory/Definitions/Classes/ClassUnion.lean": "assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean",
     "lean/MkTex/SetTheory/Definitions/Functions/FunctionFromInto.lean": "assets/lean/MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean",
     "lean/MkTex/SetTheory/Definitions/PairsAndProducts/MemRelPair.lean": "assets/lean/MkLib/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean",
 }

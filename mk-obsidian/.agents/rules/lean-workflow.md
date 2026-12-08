@@ -10,7 +10,7 @@ This rule states how a wiki-node and its modules are enrolled, how one Lean modu
 4. The human commits each validated pair on its own, so that review and rollback concern one node.
 5. Existing Lean is not edited. New work adds new `.lean` files only; the proofs, declarations, and imports of committed modules are left as they are, whether for refactoring, style, or cleanup. The one exception restores the semantic parity of `wiki-node.md` § Coverage between a node and its module: it is its own change, it is flagged to the human, and its description says which side was wrong and why. Helper lemmas for a new node belong in that node's new file.
 
-The copies that the temporary migration skill states, which bring a module over from the source, replace its header, and rewrite the imports that its configuration names, are not edits in the sense of item 5.
+The copies that the temporary migration skill states are not edits in the sense of item 5. Bringing a module over includes its header, the imports that the skill's configuration names, and the reformulation of its declarations and proofs that the skill requires so the module meets the rules of this vault. Once the unit is recorded in the ledger, the module is existing Lean.
 
 ## Drafting a module
 

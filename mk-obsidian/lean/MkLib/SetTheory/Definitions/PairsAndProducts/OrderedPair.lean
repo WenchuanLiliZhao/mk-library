@@ -3,10 +3,44 @@
 -/
 
 import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
 import MkLib.SetTheory.Axioms.Pairing
-import MkLib.SetTheory.Definitions.PairsAndProducts.PairClass
 
 namespace MkLib
+
+def pairClassFormula (v : Fin 3 → Class) : Prop :=
+  v 0 = v 1 ∨ v 0 = v 2
+
+def pairClassParams (x y : Class) : Fin 2 → Class :=
+  fun i => match i with | 0 => x | 1 => y
+
+theorem pairClassFormula_iff (x y w : Class) :
+    pairClassFormula (Fin.cases w (pairClassParams x y)) ↔ w = x ∨ w = y := by
+  simp only [pairClassFormula, pairClassParams, Fin.cases]
+  rfl
+
+/--
+  Helper for `orderedPair`: comprehension for $\phi(w, x, y) := w = x \lor w = y$
+  with parameters $x$, $y$. Finite enumeration is notation of class-comprehension.
+  The $\IsElement$ guard comes from the comprehension schema, not from $\phi$.
+-/
+noncomputable def pairClass (x y : Class) : Class :=
+  Classical.choose
+    (schemaOfClassComprehension (n := 2) pairClassFormula (pairClassParams x y))
+
+theorem mem_pairClass_iff (x y w : Class) :
+    w ∈ pairClass x y ↔ pairClassFormula (Fin.cases w (pairClassParams x y)) ∧ IsElement w :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 2) pairClassFormula (pairClassParams x y)) w
+
+theorem mem_pairClass_iff' (x y w : Class) :
+    w ∈ pairClass x y ↔ (w = x ∨ w = y) ∧ IsElement w := by
+  rw [mem_pairClass_iff, pairClassFormula_iff]
+
+/-- `{x, y}` is an element when `x` and `y` are, by `pairing` and `mem_pairClass_iff'`. -/
+theorem isElement_pairClass (x y : Class) (hx : IsElement x) (hy : IsElement y) :
+    IsElement (pairClass x y) :=
+  pairing x y hx hy (pairClass x y) (mem_pairClass_iff' x y)
 
 theorem pairClass_unique {x y X : Class} (hX : ∀ w, w ∈ X ↔ w ∈ pairClass x y) : X = pairClass x y :=
   extensionality hX
@@ -24,7 +58,7 @@ theorem mem_pairClass_right (x y : Class) (hy : IsElement y) :
 /--
   Kuratowski ordered pair `⟨x, y⟩ := {{x}, {x, y}}` for elements `x`, `y`.
 
-  Matches $\tuple{x,y} := \class{\class{x}, \class{x,y}}$ in its theory-node.
+  Matches $\tuple{x,y} := \class{\class{x}, \class{x,y}}$ in its wiki-node.
 -/
 noncomputable def orderedPair (x y : Class) (_hx : IsElement x) (_hy : IsElement y) : Class :=
   pairClass (pairClass x x) (pairClass x y)

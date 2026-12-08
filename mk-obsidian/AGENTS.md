@@ -15,7 +15,7 @@ This folder is an Obsidian vault that states the theory of Morse–Kelley set th
 
 At the root stands the opening node, `classes-and-sets.md`, which states the background logic, the primitives, and the basic abbreviations of MK, and is paired with the vault modules. Read it before any subject.
 
-The notation of every formula is the list `macros` in `.obsidian/plugins/latex-macros-preamble/data.json`, which the plugin `latex-macros-preamble` loads. That file is the only source of notation in the vault, and only the human changes it. A formula uses its macros and the standard symbols that the library check admits, and nothing else; `.agents/rules/prose.md` § Notation states the details.
+The notation of every formula is the list `macros` in `.obsidian/plugins/latex-macros-preamble/data.json`, which the plugin `latex-macros-preamble` loads. That file is the only source of notation in the vault, and only the human changes it. A formula uses its macros and the standard symbols that the library check admits, and nothing else; `.agents/rules/prose.md` § Notation states the details. A wiki-node records a notation, an eliminable shorthand, or an appellation in `## _Convention_`, as `.agents/rules/wiki-node.md` states. That section is not the macros file.
 
 ## Rules and skills
 

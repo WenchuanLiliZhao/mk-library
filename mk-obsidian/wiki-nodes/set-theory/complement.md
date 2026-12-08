@@ -11,7 +11,7 @@ drafted: true
 ready: true
 reviewed: true
 published: true
-update: 2026-12-07
+update: 2026-12-08
 ---
 
 ## _Statement_
@@ -21,7 +21,7 @@ $$
 Y \setminus X := \Class{x : x \in Y \land x \notin X}.
 $$
 
-## _Notation_
+## _Convention_
 
 For a class $Y$ and a formula $\psi(x)$, the notation $\Class{x \in Y : \psi(x)}$ abbreviates $\Class{x : x \in Y \land \psi(x)}$.
 

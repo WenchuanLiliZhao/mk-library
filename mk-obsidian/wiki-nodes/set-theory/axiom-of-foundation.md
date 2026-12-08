@@ -16,7 +16,7 @@ update: 2026-12-07
 
 ## _Statement_
 
-Every non-[[empty-class|empty]] class has a member disjoint from it. In symbols,
+Every non-[[empty-class|empty]] class has a member disjoint from it, that is, a member whose [[intersection|intersection]] with the class is empty. In symbols,
 $$
-\forall X\,\bigl(X \ne \emptyset \implies \exists y\,(y \in X \land \forall w\,(w \in y \implies w \notin X))\bigr).
+\forall X\,\bigl(X \ne \emptyset \implies \exists y\,(y \in X \land y \cap X = \emptyset)\bigr).
 $$

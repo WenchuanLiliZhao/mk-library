@@ -3,35 +3,49 @@
 -/
 
 import MkLib.MemImpliesIsElement
-import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Axioms.Extensionality
 import MkLib.SetTheory.Axioms.Foundation
+import MkLib.SetTheory.Definitions.Classes.Complement
+import MkLib.SetTheory.Definitions.Classes.EmptyClass
+import MkLib.SetTheory.Definitions.Classes.Intersection
+import MkLib.SetTheory.Definitions.Classes.UniversalClass
+import MkLib.SetTheory.Definitions.Classes.UniversalClassSuperclass
 
 namespace MkLib
 
 /--
-  Membership induction: if $\varphi$ holds of a set $z$ whenever it holds of every member of $z$,
-  then $\varphi$ holds of every set. Proved from foundation, applied to the class of sets that fail $\varphi$.
+  Membership induction: if every set contained in $X$ belongs to $X$, then $X$ is the universal class.
+  Proved from foundation, applied to the complement of $X$.
 -/
-theorem epsilon_induction {φ : Class → Prop}
-    (h : ∀ z, IsElement z → (∀ w, w ∈ z → φ w) → φ z) :
-    ∀ z, IsElement z → φ z := by
-  obtain ⟨C, hC⟩ := schemaOfClassComprehension (n := 0) (fun v => ¬ φ (v 0)) Fin.elim0
-  have hmem : ∀ x, x ∈ C ↔ ¬ φ x ∧ IsElement x := fun x => by simpa using hC x
-  intro z hz
-  apply Classical.byContradiction
-  intro hφ
-  have hne : C ≠ emptyClass := by
-    intro hCe
-    apply not_mem_emptyClass z
-    rw [← hCe]
-    exact (hmem z).mpr ⟨hφ, hz⟩
-  obtain ⟨y, hy, hdisj⟩ := foundation C hne
-  obtain ⟨hny, hyset⟩ := (hmem y).mp hy
-  apply hny
-  apply h y hyset
-  intro w hw
-  apply Classical.byContradiction
-  intro hw'
-  exact hdisj w hw ((hmem w).mpr ⟨hw', mem_implies_isElement w y hw⟩)
+theorem epsilon_induction (X : Class)
+    (hX : ∀ z, IsElement z → z ⊆ X → z ∈ X) : X = universeClass := by
+  have hC : universeClass \ X = emptyClass := by
+    apply Classical.byContradiction
+    intro hne
+    obtain ⟨y, hy, hdisj⟩ := foundation (universeClass \ X) hne
+    have hyUX : y ∈ universeClass ∧ y ∉ X := (mem_sdiff_iff' universeClass X y).mp hy
+    have hySet : IsElement y := (mem_universeClass_iff_isElement y).mp hyUX.1
+    have hySub : y ⊆ X := by
+      intro w hw
+      apply Classical.byContradiction
+      intro hwX
+      have hwU : w ∈ universeClass :=
+        (mem_universeClass_iff_isElement w).mpr (mem_implies_isElement w y hw)
+      have hwC : w ∈ universeClass \ X := (mem_sdiff_iff' universeClass X w).mpr ⟨hwU, hwX⟩
+      have hwI : w ∈ y ∩ (universeClass \ X) := (mem_binaryIntersection_iff' y _ w).mpr ⟨hw, hwC⟩
+      rw [hdisj] at hwI
+      exact not_mem_emptyClass w hwI
+    exact hyUX.2 (hX y hySet hySub)
+  apply extensionality
+  intro z
+  constructor
+  · intro hz
+    exact subset_universeClass X z hz
+  · intro hz
+    apply Classical.byContradiction
+    intro hzX
+    have hzC : z ∈ universeClass \ X := (mem_sdiff_iff' universeClass X z).mpr ⟨hz, hzX⟩
+    rw [hC] at hzC
+    exact not_mem_emptyClass z hzC
 
 end MkLib

@@ -21,7 +21,7 @@ The human states only the goal for a stretch of a note. Fill that stretch so tha
 2. Finish the text: repair the grammar and complete truncated sentences.
 3. Supply only what the goal needs in order to be coherent. If a symbol is mentioned, it lives in some stated set; if strings are formed, say on which alphabet and where concatenation lands. Add no further theory or onboarding unless the goal or the surrounding draft already requires it.
 4. A shorthand is introduced with “for”, not with $:=$ or $=$. Juxtaposition of metavariables is concatenation; `\StringOf` is used only when a display mixes `\String{…}` with metavariables, as its `usage` in the macros file states.
-5. Use the existing macros, as their `usage` states. A symbol that the list lacks is not added by you and is not imitated with a font command; propose it to the human as `prose.md` § Notation states, or say it in words.
+5. Use the existing macros, as their `usage` states. A symbol that a macro denotes is not written with a font command instead. A symbol that the list lacks is not added by you; propose it to the human as `prose.md` § Notation states, or say it in words.
 6. Stay inside the stretch. Do not rewrite later parts of the note.
 
 ## After

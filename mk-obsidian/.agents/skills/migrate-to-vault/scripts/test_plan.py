@@ -730,6 +730,22 @@ Late.
         solo = self.run_plan(["show", "S_solo"])
         self.assertIn("## notation\nnone", solo.stdout)
 
+    def test_standard_command_covered_by_macro(self):
+        sys.path.insert(0, str(PLAN.parent))
+        try:
+            import plan
+        finally:
+            sys.path.pop(0)
+        rules = plan.NotationRules(
+            {"Power"},
+            {"mathcal", "mathrm", "in"},
+            set(),
+            {"mathcal": ["Power"]},
+            {("mathcal", "P"): ["Power"]},
+        )
+        found = plan.gap_tokens("\\mathcal{P}(x) \\in \\mathcal{A} \\in \\mathrm{Min}", rules)
+        self.assertEqual([shown for shown, _command, _arg in found], ["\\mathcal{P}", "\\mathrm{Min}"])
+
     def test_unresolved_suggestions(self):
         missing = self.run_plan(["plan", "Zorn"])
         self.assertEqual(missing.returncode, 2)

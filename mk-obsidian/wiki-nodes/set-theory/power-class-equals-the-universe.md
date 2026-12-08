@@ -8,16 +8,16 @@ lean:
   - lean/MkLib/SetTheory/Theorems/PowerIsIdenticalIffUniverse.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
-update: 2026-12-07
+reviewed: true
+published: true
+update: 2026-12-08
 ---
 
 ## _Statement_
 
-For every class $X$,
+For every class $X$, the [[power-class|power class]] of $X$ equals $X$ if and only if $X$ is the [[universal-class|universal class]]; i.e.,
 $$
-\Power{X} = X \iff X = \Universe.
+\forall X\, \bigl( \Power{X} = X \iff X = \Universe \bigr).
 $$
 
 ## _Proof_
@@ -29,12 +29,8 @@ $$
 
 By the definition of the [[universal-class|universal class]], a class belongs to $\Universe$ if and only if it is a set.
 
-($\Rightarrow$) Assume $\Power{X} = X$. Let $z \in X$. Then $z \in \Power{X}$, so $z$ is a set, and therefore $z \in \Universe$.
-
-Let $z \in \Universe$, so $z$ is a set. We apply [[membership-induction|membership induction]] to the formula $t \in X$. If $u$ is a set and every member of $u$ belongs to $X$, then $u \subseteq X$, so $u \in \Power{X}$, and the hypothesis gives $u \in X$. Hence every set belongs to $X$, and $z \in X$.
-
-Thus $X$ and $\Universe$ have the same members. By the [[axiom-of-extensionality|axiom of extensionality]], $X = \Universe$.
+($\Rightarrow$) Assume $\Power{X} = X$. By the definition of the [[power-class|power class]], every set that is a subclass of $X$ belongs to $\Power{X}$, and therefore to $X$. By [[membership-induction|membership induction]], $X = \Universe$.
 
 ($\Leftarrow$) Assume $X = \Universe$. Let $z$ be a class. If $z \in \Power{\Universe}$, then $z$ is a set, so $z \in \Universe$. If $z \in \Universe$, then $z$ is a set, and every member of $z$ is a set, hence belongs to $\Universe$. Therefore $z \subseteq \Universe$, and $z \in \Power{\Universe}$.
 
-Thus $\Power{\Universe}$ and $\Universe$ have the same members. By extensionality, $\Power{\Universe} = \Universe$, and so $\Power{X} = X$.
+Thus $\Power{\Universe}$ and $\Universe$ have the same members. By the [[axiom-of-extensionality|axiom of extensionality]], $\Power{\Universe} = \Universe$, and so $\Power{X} = X$.

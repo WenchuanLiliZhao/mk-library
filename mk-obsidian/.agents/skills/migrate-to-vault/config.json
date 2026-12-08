@@ -10,6 +10,7 @@
   "typeOfKind": {"axiom": "axiom", "definition": "definition", "theorem": "theorem", "lemma": "theorem", "corollary": "theorem"},
   "importRewrites": {
     "MkLib.SetTheory.Theorems.EmptyClassExists": "MkLib.SetTheory.Definitions.Classes.EmptyClass",
-    "MkLib.SetTheory.Axioms.Foundation": "MkLib.SetTheory.Theorems.MembershipInduction"
+    "MkLib.SetTheory.Axioms.Foundation": "MkLib.SetTheory.Theorems.MembershipInduction",
+    "MkLib.SetTheory.Definitions.PairsAndProducts.PairClass": "MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair"
   }
 }

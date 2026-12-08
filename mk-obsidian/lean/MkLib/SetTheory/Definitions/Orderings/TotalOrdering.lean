@@ -1,0 +1,21 @@
+/-
+  mklib:link node=wiki-nodes/set-theory/total-ordering.md
+-/
+
+import MkLib.SetTheory.Definitions.Orderings.Ordering
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.MemImpliesIsElement
+
+namespace MkLib
+
+def IsConnectedOn (R X : Class) : Prop :=
+  ∀ ⦃x y⦄ (hxX : x ∈ X) (hyX : y ∈ X), x ≠ y →
+    let hx := mem_implies_isElement x X hxX
+    let hy := mem_implies_isElement y X hyX
+    orderedPair x y hx hy ∈ R ∨ orderedPair y x hy hx ∈ R
+
+def IsTotalOrderingOn (R X : Class) : Prop :=
+  IsOrderingOn R X ∧ IsConnectedOn R X
+
+end MkLib
+

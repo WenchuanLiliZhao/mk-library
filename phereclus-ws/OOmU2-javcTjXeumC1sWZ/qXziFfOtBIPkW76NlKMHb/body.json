@@ -1573,7 +1573,7 @@
           },
           {
             "type": "text",
-            "text": ". It is not a new term of the formal language, but a convenient abbreviation whose occurrences can be eliminated in favor of the defining formula. The indexed unions and intersections that follow are the first systematic use of this device; ordinary binary operations such as "
+            "text": ". It is not a new term of the formal language, but a convenient abbreviation whose occurrences can be eliminated in favor of the defining formula. The arbitrary unions and intersections that follow are the first systematic use of this device; ordinary binary operations such as "
           },
           {
             "type": "inlineMath",
@@ -1591,14 +1591,14 @@
         "type": "statement",
         "attrs": {
           "comments": [
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedUnion.lean",
-            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/IndexedIntersection.lean"
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean",
+            "mklib:link lean=assets/lean/MkLib/SetTheory/Definitions/Classes/ArbitraryIntersection.lean"
           ],
           "kind": "definition",
           "id": "R3BAvLKYucuNUYr-hbqSV",
           "aliases": [
-            "indexed union",
-            "indexed intersection"
+            "arbitrary union",
+            "arbitrary intersection"
           ]
         },
         "content": [

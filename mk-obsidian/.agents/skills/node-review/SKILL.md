@@ -23,7 +23,7 @@ Launch one subagent per count, in parallel, following the standing delegation pr
 ## The parent
 
 1. Launch both subagents and merge their reports.
-2. Apply fixes only when the human asked for edits. Prefer fixing the note, both for register and for most gaps of coverage. Committed Lean is not edited to fit a weak statement; a true fault on the Lean side is its own change, as `lean-workflow.md` § Enrollment states.
+2. Apply fixes only when the human asked for edits. Prefer fixing the note, both for register and for most gaps of coverage. Committed Lean is not edited to fit a weak statement; a true fault on the Lean side is its own change, as `lean-workflow.md` § Enrollment states. While a unit is being migrated under `migrate-to-vault`, that skill rewrites the note and its new modules together to the rules of this vault; that rewriting is the migration, not an edit of committed Lean.
 3. After a fix, run the subagent whose count failed again.
 4. Set `ready` to `true` and leave `drafted` true, with its modules in `lean` and their headers naming it, only when both verdicts are pass.
 5. While the migration skill `migrate-to-vault` exists, record every coverage verdict of a migrated node in its ledger, as that skill states.
