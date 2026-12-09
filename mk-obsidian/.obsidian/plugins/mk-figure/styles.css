@@ -1,0 +1,111 @@
+/* The inlined SVG reads these four properties. Fallbacks live in the file itself. */
+.callout[data-callout="figure"],
+.mk-figure-frame {
+	--mk-figure-ink: var(--text-normal);
+	--mk-figure-ink-muted: var(--text-muted);
+	--mk-figure-ink-faint: var(--text-faint);
+	--mk-figure-paper: var(--background-primary);
+}
+
+/* A figure is not a boxed callout. The title is the caption, and it stands under the image. */
+.callout[data-callout="figure"] {
+	--callout-padding: 0;
+	--callout-title-padding: 0;
+	--callout-content-padding: 0;
+	--callout-title-size: var(--font-smaller);
+	--callout-title-weight: var(--font-weight);
+	--callout-title-color: var(--text-muted);
+	--callout-color: var(--text-muted);
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+	padding: 0;
+	background: none;
+	border: none;
+	mix-blend-mode: normal;
+}
+
+.callout[data-callout="figure"] > .callout-content {
+	order: 1;
+	padding: 0;
+}
+
+.callout[data-callout="figure"] > .callout-content p {
+	margin-block: 0;
+}
+
+.callout[data-callout="figure"] > .callout-title {
+	order: 2;
+	gap: 0;
+	color: var(--text-muted);
+	line-height: var(--line-height-normal);
+}
+
+.callout[data-callout="figure"] > .callout-title > .callout-icon,
+.callout[data-callout="figure"] > .callout-title > .callout-fold {
+	display: none;
+}
+
+/* An omitted title is empty. Obsidian then writes the word Figure, which is hidden with it. */
+.callout[data-callout="figure"] > .callout-title:has(> .callout-title-inner:empty),
+.callout[data-callout="figure"][data-mk-figure-caption="empty"] > .callout-title {
+	display: none;
+}
+
+.mk-figure-frame {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	max-width: min(100%, 700px);
+	margin-inline: auto;
+}
+
+.callout[data-callout="figure"] .mk-figure-frame > svg,
+.callout[data-callout="figure"] .mk-figure-frame > img,
+.mk-figure-frame > svg,
+.mk-figure-frame > img {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: 100%;
+	background: none;
+	background-color: transparent;
+	border: none;
+	box-shadow: none;
+	outline: none;
+}
+
+/* The embed stays in the tree because Live Preview owns it; a theme may force it visible. */
+.callout[data-callout="figure"] [data-mk-figure-hidden="1"] {
+	display: none !important;
+}
+
+.mk-figure-handle {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+	box-sizing: border-box;
+	width: 20px;
+	height: 20px;
+	border-right: 2px solid var(--text-faint);
+	border-bottom: 2px solid var(--text-faint);
+	cursor: nwse-resize;
+	opacity: 0;
+	touch-action: none;
+}
+
+.mk-figure-frame:hover > .mk-figure-handle,
+.mk-figure-frame.is-resizing > .mk-figure-handle {
+	opacity: 1;
+}
+
+.mk-figure-width-modal input[type="text"] {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.mk-figure-width-actions {
+	margin-top: 1em;
+	text-align: end;
+}

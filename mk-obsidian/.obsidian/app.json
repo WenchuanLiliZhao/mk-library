@@ -3,7 +3,7 @@
   "readableLineLength": true,
   "strictLineBreaks": false,
   "showInlineTitle": false,
-  "showLineNumber": true,
+  "showLineNumber": false,
   "newFileLocation": "current",
   "newLinkFormat": "relative",
   "useMarkdownLinks": false,

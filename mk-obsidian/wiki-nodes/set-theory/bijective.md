@@ -27,14 +27,14 @@ lean:
   - lean/MkLib/SetTheory/Definitions/Functions/Bijective.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
+reviewed: true
+published: true
 update: 2026-12-08
 ---
 
 ## _Statement_
 
-A [[function|function]] $f$ is _bijective_ (or a *bijection*) from a class $X$ to a class $Y$ if and only if $f$ is a [[function|function from]] $X$ to $Y$, $f$ is [[injective|injective]], and $f$ is [[surjective|surjective]] [[surjective|onto]] $Y$.
+A [[function|function]] $f$ is _bijective_ (or a *bijection*) from a class $X$ to a class $Y$ if and only if $f$ is [[injective|injective]] and [[surjective|surjective]].
 
 ## _Convention_
 

@@ -11,8 +11,8 @@ lean:
   - lean/MkLib/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
+reviewed: true
+published: true
 update: 2026-12-08
 ---
 

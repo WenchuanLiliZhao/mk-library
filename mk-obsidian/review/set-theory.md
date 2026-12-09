@@ -98,8 +98,8 @@
 2. Definition: [[../wiki-nodes/set-theory/ordered-pair|Ordered Pair]]
 	- [x] Drafted
 	- [x] Ready
-	- [ ] Reviewed
-	- [ ] Published
+	- [x] Reviewed
+	- [x] Published
 3. Theorem: [[../wiki-nodes/set-theory/ordered-pair-is-a-set|Ordered Pair Is a Set]]
 	- [x] Drafted
 	- [x] Ready
@@ -163,6 +163,11 @@
 	- [x] Ready
 	- [x] Reviewed
 	- [x] Published
+9. Definition: [[../wiki-nodes/set-theory/relation-restriction|Relation Restriction]]
+	- [x] Drafted
+	- [x] Ready
+	- [ ] Reviewed
+	- [ ] Published
 
 ### Functions
 
@@ -184,14 +189,13 @@
 4. Definition: [[../wiki-nodes/set-theory/bijective|Bijective]]
 	- [x] Drafted
 	- [x] Ready
-	- [ ] Reviewed
-	- [ ] Published
+	- [x] Reviewed
+	- [x] Published
 5. Theorem: [[../wiki-nodes/set-theory/inverse-of-an-injective-function|Inverse of an Injective Function]]
 	- [x] Drafted
 	- [x] Ready
 	- [x] Reviewed
 	- [x] Published
-	- Unused
 6. Definition: [[../wiki-nodes/set-theory/embedding|Embedding]]
 	- [x] Drafted
 	- [x] Ready
@@ -300,12 +304,7 @@
 	- [x] Ready
 	- [ ] Reviewed
 	- [ ] Published
-16. Definition: [[../wiki-nodes/set-theory/relation-restriction|Relation Restriction]]
-	- [x] Drafted
-	- [x] Ready
-	- [ ] Reviewed
-	- [ ] Published
-17. Theorem: [[../wiki-nodes/set-theory/proper-restriction-of-an-order-isomorphism|Proper Restriction of an Order Isomorphism]]
+16. Theorem: [[../wiki-nodes/set-theory/proper-restriction-of-an-order-isomorphism|Proper Restriction of an Order Isomorphism]]
 	- [x] Drafted
 	- [x] Ready
 	- [ ] Reviewed

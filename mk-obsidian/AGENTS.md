@@ -12,6 +12,7 @@ This folder is an Obsidian vault that states the theory of Morse–Kelley set th
 | `wiki-nodes/` | The wiki-nodes, one subdirectory per subject. Each states one axiom, definition, or theorem and is paired with Lean modules. |
 | `review/` | One review file per subject: the reading order of its wiki-nodes, as the table of contents of a book. |
 | `discussions/` | Discussions in prose, which are not paired with Lean. |
+| `figures/` | The figures of the notes, one subdirectory per subject and one directory per figure, each holding its script and the SVG it writes. The skill `figures` governs them. |
 
 At the root stands the opening node, `classes-and-sets.md`, which states the background logic, the primitives, and the basic abbreviations of MK, and is paired with the vault modules. Read it before any subject.
 
