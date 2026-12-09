@@ -1,49 +1,52 @@
 /-
-  mklib:link node=wiki-nodes/set-theory/schroder-bernstein.md
+  mklib:link node=wiki-nodes/set-theory/schröder–bernstein-theorem.md
 -/
 
-import MkLib.SetTheory.Definitions.Classes.Complement
-import MkLib.SetTheory.Definitions.Functions.EmbedsInto
-import MkLib.SetTheory.Definitions.Functions.FunctionValue
-import MkLib.SetTheory.Definitions.Relations.RelationCompose
-import MkLib.SetTheory.Definitions.Relations.RelationImage
-import MkLib.SetTheory.Definitions.Relations.RelationInverse
-import MkLib.SetTheory.Definitions.Functions.Bijective
+import MkLib.MemImpliesIsElement
 import MkLib.SetTheory.Axioms.Extensionality
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
+import MkLib.SetTheory.Definitions.Classes.Complement
+import MkLib.SetTheory.Definitions.Classes.Union
+import MkLib.SetTheory.Definitions.Functions.Bijective
+import MkLib.SetTheory.Definitions.Functions.EmbedsInto
 import MkLib.SetTheory.Definitions.Functions.FunctionFrom
-import MkLib.SetTheory.Theorems.RelationComposeIsFunction
-import MkLib.SetTheory.Theorems.OrderedPairIsElement
+import MkLib.SetTheory.Definitions.Functions.FunctionValue
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Definitions.Relations.RelationImage
+import MkLib.SetTheory.Definitions.Relations.RelationRange
 import MkLib.SetTheory.Theorems.OrderedPairCharacterization
-import MkLib.SetTheory.Theorems.InverseOfInjective
+import MkLib.SetTheory.Theorems.OrderedPairIsElement
+import MkLib.SetTheory.Theorems.RelationComposeIsFunction
 
 namespace MkLib
 
-noncomputable def sbIter (f g X Y : Class)
-    (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y X) : Nat → Class
-  | 0 => X \ relationRange g (isRelation g Y X hg)
-  | n + 1 => relationImage g Y X hg (relationImage f X Y hf (sbIter f g X Y hf hg n))
+/-- The members of `X` that lie outside the range of `g`. -/
+noncomputable def sbD (g X Y : Class) (hg : IsRelationFrom g Y X) : Class :=
+  X \ relationRange g (isRelation g Y X hg)
 
-def chainUnionFormula (sb : Nat → Class) (v : Fin 1 → Class) : Prop :=
-  ∃ n : Nat, v 0 ∈ sb n
+/-- The image of `C` under `g` after `f`. -/
+noncomputable def sbImage (f g X Y : Class) (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (C : Class) : Class :=
+  relationImage g Y X hg (relationImage f X Y hf C)
 
-theorem chainUnionFormula_iff (sb : Nat → Class) (x : Class) :
-    chainUnionFormula sb (Fin.cases x Fin.elim0) ↔ ∃ n : Nat, x ∈ sb n := by
-  simp [chainUnionFormula]
+/-- `C` contains `X \ ran(g)` and is closed under `g ∘ f`. -/
+def sbClosed (f g X Y : Class) (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y X)
+    (C : Class) : Prop :=
+  sbD g X Y hg ⊆ C ∧ sbImage f g X Y hf hg C ⊆ C
 
-noncomputable def chainUnion (sb : Nat → Class) : Class :=
-  Classical.choose (schemaOfClassComprehension (n := 0) (chainUnionFormula sb) Fin.elim0)
+/-- The intersection of every closed class. -/
+noncomputable def sbChain (f g X Y : Class) (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) : Class :=
+  arbitraryInter (sbClosed f g X Y hf hg) (fun C => C)
 
-theorem mem_chainUnion_iff (sb : Nat → Class) (x : Class) :
-    x ∈ chainUnion sb ↔ chainUnionFormula sb (Fin.cases x Fin.elim0) ∧ IsElement x :=
-  Classical.choose_spec (schemaOfClassComprehension (n := 0) (chainUnionFormula sb) Fin.elim0) x
-
-theorem mem_chainUnion_iff' (sb : Nat → Class) (x : Class) :
-    x ∈ chainUnion sb ↔ ∃ n : Nat, x ∈ sb n := by
-  rw [mem_chainUnion_iff, chainUnionFormula_iff]
-  refine Iff.intro (fun h => h.1) (fun h => ⟨h, ?_⟩)
-  rcases h with ⟨n, hx⟩
-  exact mem_implies_isElement x (sb n) hx
+theorem mem_sbChain_iff' (f g X Y : Class) (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (x : Class) :
+    x ∈ sbChain f g X Y hf hg ↔
+      (∀ C, sbClosed f g X Y hf hg C → x ∈ C) ∧ IsElement x := by
+  rw [sbChain, mem_arbitraryInter_iff']
 
 def schroederBernsteinFormula (f g _X chain : Class) (v : Fin 1 → Class) : Prop :=
   ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
@@ -80,124 +83,124 @@ theorem mem_schroederBernsteinMap_iff' (f g X chain : Class) {x y : Class} (hx :
   · intro h
     exact ⟨⟨x, y, hx, hy, rfl, h⟩, isElement_orderedPair x y hx hy⟩
 
-theorem mem_sbIter_zero_iff (f g X Y : Class)
-    (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y X) (x : Class) :
-    x ∈ sbIter f g X Y hf hg 0 ↔ x ∈ X ∧ x ∉ relationRange g (isRelation g Y X hg) := by
-  simp [sbIter, mem_sdiff_iff']
+theorem relationImage_mono {R X Y A B : Class} (hR : IsRelationFrom R X Y) (hAB : A ⊆ B) :
+    relationImage R X Y hR A ⊆ relationImage R X Y hR B := by
+  intro y hy
+  rcases (mem_relationImage_iff' R X Y hR A y).mp hy with ⟨x, hx, hyE, hxA, hxy⟩
+  exact (mem_relationImage_iff' R X Y hR B y).mpr ⟨x, hx, hyE, hAB x hxA, hxy⟩
 
-theorem sbIter_subset_X {f g X Y : Class} (n : Nat) (hf : IsFunctionFrom f X Y)
-    (hg : IsFunctionFrom g Y X) :
-    sbIter f g X Y hf.1 hg.1 n ⊆ X := by
-  induction n with
-  | zero =>
-    intro x hx
-    exact (mem_sbIter_zero_iff f g X Y hf.1 hg.1 x).mp hx |>.1
-  | succ n ih =>
-    intro x hx
-    rcases (mem_relationImage_iff' g Y X hg.1 _ x).mp hx with ⟨y, hy, hx', _, hyx⟩
-    exact mem_isRelationFrom_right hy hx' hg.1 hyx
+theorem sbChain_subset_closed {f g X Y C : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (hC : sbClosed f g X Y hf hg C) :
+    sbChain f g X Y hf hg ⊆ C := by
+  intro x hx
+  exact ((mem_sbChain_iff' f g X Y hf hg x).mp hx).1 C hC
 
-theorem mem_chainUnion_of_mem_sbIter {sb : Nat → Class} {x : Class} {n : Nat}
-    (hx : x ∈ sb n) : x ∈ chainUnion sb :=
-  (mem_chainUnion_iff' sb x).mpr ⟨n, hx⟩
+theorem sbD_subset_sbChain {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbD g X Y hg ⊆ sbChain f g X Y hf hg := by
+  intro x hx
+  have hxX : x ∈ X := ((mem_sdiff_iff' X (relationRange g (isRelation g Y X hg)) x).mp hx).1
+  refine (mem_sbChain_iff' f g X Y hf hg x).mpr
+    ⟨fun C hC => hC.1 x hx, mem_implies_isElement x X hxX⟩
 
-theorem not_mem_chainUnion_zero_imp_mem_range {f g X Y : Class}
-    (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y X)
-    {x : Class} (hxX : x ∈ X)
-    (hx : x ∉ chainUnion (sbIter f g X Y hf hg)) :
+theorem sbChain_closed_step {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbImage f g X Y hf hg (sbChain f g X Y hf hg) ⊆ sbChain f g X Y hf hg := by
+  intro x hx
+  refine (mem_sbChain_iff' f g X Y hf hg x).mpr ⟨?_, mem_implies_isElement x _ hx⟩
+  intro C hC
+  exact hC.2 x (relationImage_mono hg (relationImage_mono hf (sbChain_subset_closed hf hg hC)) x hx)
+
+/-- `X \ ran(g)` together with one application of `g ∘ f` to the chain. -/
+noncomputable def sbCover (f g X Y : Class) (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) : Class :=
+  sbD g X Y hg ∪ sbImage f g X Y hf hg (sbChain f g X Y hf hg)
+
+theorem sbCover_subset_sbChain {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbCover f g X Y hf hg ⊆ sbChain f g X Y hf hg := by
+  intro x hx
+  rcases (mem_binaryUnion_iff' (sbD g X Y hg)
+      (sbImage f g X Y hf hg (sbChain f g X Y hf hg)) x).mp hx with h0 | himg
+  · exact sbD_subset_sbChain hf hg x h0
+  · exact sbChain_closed_step hf hg x himg
+
+theorem sbCover_closed {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbClosed f g X Y hf hg (sbCover f g X Y hf hg) := by
+  refine ⟨?_, ?_⟩
+  · intro x hx
+    exact (mem_binaryUnion_iff' (sbD g X Y hg)
+      (sbImage f g X Y hf hg (sbChain f g X Y hf hg)) x).mpr (Or.inl hx)
+  · intro x hx
+    have hmono : sbImage f g X Y hf hg (sbCover f g X Y hf hg) ⊆
+        sbImage f g X Y hf hg (sbChain f g X Y hf hg) :=
+      relationImage_mono hg (relationImage_mono hf (sbCover_subset_sbChain hf hg))
+    exact (mem_binaryUnion_iff' (sbD g X Y hg)
+      (sbImage f g X Y hf hg (sbChain f g X Y hf hg)) x).mpr (Or.inr (hmono x hx))
+
+theorem mem_image_of_mem_sbChain_not_sbD {f g X Y x : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (hx : x ∈ sbChain f g X Y hf hg) (h0 : x ∉ sbD g X Y hg) :
+    x ∈ sbImage f g X Y hf hg (sbChain f g X Y hf hg) := by
+  have hxB : x ∈ sbCover f g X Y hf hg := sbChain_subset_closed hf hg (sbCover_closed hf hg) x hx
+  rcases (mem_binaryUnion_iff' (sbD g X Y hg)
+      (sbImage f g X Y hf hg (sbChain f g X Y hf hg)) x).mp hxB with hbase | himg
+  · exact absurd hbase h0
+  · exact himg
+
+theorem mem_range_of_not_mem_sbChain {f g X Y x : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (hxX : x ∈ X) (hxA : x ∉ sbChain f g X Y hf hg) :
     x ∈ relationRange g (isRelation g Y X hg) := by
-  have h0 : x ∉ sbIter f g X Y hf hg 0 := fun h =>
-    hx (mem_chainUnion_of_mem_sbIter (sb := sbIter f g X Y hf hg) (n := 0) h)
-  rw [mem_sbIter_zero_iff] at h0
-  rcases Classical.em (x ∈ relationRange g (isRelation g Y X hg)) with hr | hnr
+  by_cases hr : x ∈ relationRange g (isRelation g Y X hg)
   · exact hr
-  · exact absurd ⟨hxX, hnr⟩ h0
+  · exact absurd (sbD_subset_sbChain hf hg x
+      ((mem_sdiff_iff' X (relationRange g (isRelation g Y X hg)) x).mpr ⟨hxX, hr⟩)) hxA
 
-theorem mem_relationImage_of_mem_f {f X Y A x y : Class} (hf : IsRelationFrom f X Y)
-    (hx : IsElement x) (hy : IsElement y)
-    (hmem : x ∈ A) (hxy : orderedPair x y hx hy ∈ f) : y ∈ relationImage f X Y hf A :=
-  (mem_relationImage_iff' f X Y hf A y).mpr ⟨x, hx, hy, hmem, hxy⟩
+theorem sb_mem_domain {g X Y y : Class} (hg : IsFunctionFrom g Y X) (hyY : y ∈ Y) :
+    y ∈ relationDomain g (isRelation g Y X hg.1) :=
+  hg.domain_eq.symm ▸ hyY
 
-theorem mem_sbIter_succ_of_mem_f {f g X Y : Class}
-    (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y X)
-    {n : Nat} {x y : Class} (hx : IsElement x)
-    (hy : IsElement y) (hmem : x ∈ sbIter f g X Y hf hg n) (hxy : orderedPair x y hx hy ∈ f) :
-    y ∈ relationImage f X Y hf (sbIter f g X Y hf hg n) :=
-  mem_relationImage_of_mem_f hf hx hy hmem hxy
+theorem not_mem_sbChain_of_not_mem_image {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsFunctionFrom g Y X) (hInj : IsInjective g) {y : Class} (hyY : y ∈ Y)
+    (hy : IsElement y) (hnot : y ∉ relationImage f X Y hf (sbChain f g X Y hf hg.1)) :
+    functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY) ∉
+      sbChain f g X Y hf hg.1 := by
+  intro hxA
+  obtain ⟨hx, hyx⟩ :=
+    mem_functionValue_iff g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY)
+  have hx0 : functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY) ∉
+      sbD g X Y hg.1 := by
+    intro hbase
+    exact ((mem_sdiff_iff' X (relationRange g (isRelation g Y X hg.1))
+        (functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY))).mp hbase).2
+      ((mem_relationRange_iff' g (isRelation g Y X hg.1)
+        (functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY))).mpr
+        ⟨y, hy, hx, hyx⟩)
+  have hxImg := mem_image_of_mem_sbChain_not_sbD hf hg.1 hxA hx0
+  rcases (mem_relationImage_iff' g Y X hg.1 (relationImage f X Y hf (sbChain f g X Y hf hg.1))
+      (functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY))).mp hxImg with
+    ⟨z, hz, hx', hzF, hzx⟩
+  have hzy : z = y :=
+    IsInjective.eq_of_mem hInj hz hy hx (orderedPair_mem_right hz hx' hx rfl hzx) hyx
+  rw [hzy] at hzF
+  exact hnot hzF
 
-theorem mem_sbIter_succ_of_mem_g {f g X Y : Class}
-    (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y X)
-    {n : Nat} {y x : Class} (hy : IsElement y)
-    (hx : IsElement x) (hyf : y ∈ relationImage f X Y hf (sbIter f g X Y hf hg n))
-    (hyx : orderedPair y x hy hx ∈ g) :
-    x ∈ sbIter f g X Y hf hg (n + 1) := by
-  dsimp [sbIter]
-  exact (mem_relationImage_iff' g Y X hg _ x).mpr ⟨y, hy, hx, hyf, hyx⟩
-
-theorem mem_relationImage_chainUnion {f X Y : Class} (hf : IsRelationFrom f X Y)
-    (sbFun : Nat → Class) {x y : Class}
-    (hx : IsElement x) (hy : IsElement y) {n : Nat} (hn : x ∈ sbFun n)
-    (hxy : orderedPair x y hx hy ∈ f) : y ∈ relationImage f X Y hf (chainUnion sbFun) :=
-  mem_relationImage_of_mem_f hf hx hy (mem_chainUnion_of_mem_sbIter hn) hxy
-
-theorem mem_chainUnion_of_mem_g_f_sbIter {f g X Y : Class}
-    (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y X)
-    {n : Nat} {y x : Class} (hy : IsElement y)
-    (hx : IsElement x) (hyf : y ∈ relationImage f X Y hf (sbIter f g X Y hf hg n))
-    (hyx : orderedPair y x hy hx ∈ g) :
-    x ∈ chainUnion (sbIter f g X Y hf hg) :=
-  mem_chainUnion_of_mem_sbIter (mem_sbIter_succ_of_mem_g hf hg hy hx hyf hyx)
-
-theorem mem_relationImage_f_chain_of_mem_sbIter_succ {f g X Y : Class}
-    (hf : IsFunctionFrom f X Y) (hg : IsFunctionFrom g Y X)
-    (hInj : IsInjective g) {n : Nat} {y x : Class} (hy : IsElement y) (hx : IsElement x)
-    (hxSucc : x ∈ sbIter f g X Y hf.1 hg.1 (n + 1)) (hyx : orderedPair y x hy hx ∈ g) :
-    y ∈ relationImage f X Y hf.1 (chainUnion (sbIter f g X Y hf.1 hg.1)) := by
-  rcases (mem_relationImage_iff' g Y X hg.1 (relationImage f X Y hf.1 (sbIter f g X Y hf.1 hg.1 n)) x).mp hxSucc with
-    ⟨z, hz, hx', hz', hzx⟩
-  have zy : z = y :=
-    IsInjective.eq_of_mem hInj hz hy hx' hzx hyx
-  rcases (mem_relationImage_iff' f X Y hf.1 (sbIter f g X Y hf.1 hg.1 n) y).mp (by simpa [zy] using hz') with
-    ⟨w, hw, hyw, hmem, hxyw⟩
-  exact (mem_relationImage_iff' f X Y hf.1 (chainUnion (sbIter f g X Y hf.1 hg.1)) y).mpr
-    ⟨w, hw, hyw, mem_chainUnion_of_mem_sbIter hmem, hxyw⟩
-
-theorem g_dom_mem {g X Y y : Class} (hg : IsFunctionFrom g Y X)
-    (hdomg : relationDomain g (isRelation g Y X hg.1) = Y)
-    (hyY : y ∈ Y) (_hy : IsElement y) : y ∈ relationDomain g (isRelation g Y X hg.1) :=
-  hdomg.symm ▸ hyY
-
-theorem not_mem_chainUnion_of_mem_g_not_mem_f_image {f g X Y : Class} (hf : IsFunctionFrom f X Y)
-    (hg : IsFunctionFrom g Y X) (hInj : IsInjective g)
-    (hdomg : relationDomain g (isRelation g Y X hg.1) = Y)
-    {y : Class} (hyY : y ∈ Y) (hy : IsElement y)
-    (hnot : y ∉ relationImage f X Y hf.1 (chainUnion (sbIter f g X Y hf.1 hg.1))) :
-    functionValue g (isRelation g Y X hg.1) y hy hg.2 (g_dom_mem hg hdomg hyY hy) ∉
-      chainUnion (sbIter f g X Y hf.1 hg.1) := by
-  intro hchain
-  let hRg := isRelation g Y X hg.1
-  let x := functionValue g hRg y hy hg.2 (g_dom_mem hg hdomg hyY hy)
-  rcases (mem_chainUnion_iff' _ _).mp hchain with ⟨n, hx⟩
-  rcases n with _ | n
-  · have hx0 := (mem_sbIter_zero_iff f g X Y hf.1 hg.1 x).mp hx
-    have hxElem : IsElement x := mem_implies_isElement x (sbIter f g X Y hf.1 hg.1 0) hx
-    have hxRange := (mem_relationRange_iff' g hRg x).mpr ⟨y, hy, hxElem, by
-      obtain ⟨_, hxy⟩ := mem_functionValue_iff g hRg y hy hg.2 (g_dom_mem hg hdomg hyY hy)
-      simpa [x] using hxy⟩
-    exact hx0.2 hxRange
-  · have hxElem : IsElement x := mem_implies_isElement x (sbIter f g X Y hf.1 hg.1 (n + 1)) hx
-    have hyx : orderedPair y x hy hxElem ∈ g := by
-      obtain ⟨_, hxy⟩ := mem_functionValue_iff g hRg y hy hg.2 (g_dom_mem hg hdomg hyY hy)
-      simpa [x] using hxy
-    have hyF := mem_relationImage_f_chain_of_mem_sbIter_succ hf hg hInj hy hxElem hx hyx
-    exact hnot hyF
+theorem mem_sbChain_of_gf {f g X Y x y x' : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (hx : IsElement x) (hy : IsElement y) (hx' : IsElement x')
+    (hxA : x ∈ sbChain f g X Y hf hg) (hxy : orderedPair x y hx hy ∈ f)
+    (hyx' : orderedPair y x' hy hx' ∈ g) :
+    x' ∈ sbChain f g X Y hf hg := by
+  have hyImg : y ∈ relationImage f X Y hf (sbChain f g X Y hf hg) :=
+    (mem_relationImage_iff' f X Y hf (sbChain f g X Y hf hg) y).mpr ⟨x, hx, hy, hxA, hxy⟩
+  exact sbChain_closed_step hf hg x'
+    ((mem_relationImage_iff' g Y X hg (relationImage f X Y hf (sbChain f g X Y hf hg)) x').mpr
+      ⟨y, hy, hx', hyImg, hyx'⟩)
 
 theorem schroeder_bernstein {X Y : Class} (hXY : embedsInto X Y) (hYX : embedsInto Y X) :
     ∃ h, IsBijectiveFrom h X Y := by
   rcases hXY with ⟨f, hfXY, hfInj⟩
   rcases hYX with ⟨g, hgYX, hgInj⟩
-  let sbFn := sbIter f g X Y hfXY.1 hgYX.1
-  let chain := chainUnion sbFn
+  let chain := sbChain f g X Y hfXY.1 hgYX.1
   let h := schroederBernsteinMap f g X chain
   have hrel : IsRelationFrom h X Y := by
     intro p hp
@@ -231,16 +234,18 @@ theorem schroeder_bernstein {X Y : Class} (hXY : embedsInto X Y) (hYX : embedsIn
     · intro hxX
       have hx : IsElement x := mem_implies_isElement x X hxX
       by_cases hxChain : x ∈ chain
-      · have hxdomf : x ∈ relationDomain f (isRelation f X Y hfXY.1) := hfXY.domain_eq.symm ▸ hxX
+      · have hxdomf : x ∈ relationDomain f (isRelation f X Y hfXY.1) :=
+          hfXY.domain_eq.symm ▸ hxX
         rcases mem_functionValue_iff f (isRelation f X Y hfXY.1) x hx hfXY.2 hxdomf with ⟨hy, hxy⟩
         exact (mem_relationDomain_iff' h (isRelation h X Y hrel) x).mpr
           ⟨functionValue f (isRelation f X Y hfXY.1) x hx hfXY.2 hxdomf, hx, hy,
             (mem_schroederBernsteinMap_iff' f g X chain hx hy).mpr (Or.inl ⟨hxChain, hxy⟩)⟩
       · have hxran : x ∈ relationRange g (isRelation g Y X hgYX.1) :=
-          not_mem_chainUnion_zero_imp_mem_range hfXY.1 hgYX.1 hxX hxChain
+          mem_range_of_not_mem_sbChain hfXY.1 hgYX.1 hxX hxChain
         rcases (mem_relationRange_iff' g (isRelation g Y X hgYX.1) x).mp hxran with ⟨y, hy, hx', hyx⟩
         exact (mem_relationDomain_iff' h (isRelation h X Y hrel) x).mpr
-          ⟨y, hx', hy, (mem_schroederBernsteinMap_iff' f g X chain hx' hy).mpr (Or.inr ⟨hxChain, hyx⟩)⟩
+          ⟨y, hx', hy, (mem_schroederBernsteinMap_iff' f g X chain hx' hy).mpr
+            (Or.inr ⟨hxChain, hyx⟩)⟩
   have hinj : IsInjective h := by
     refine ⟨hfn, ?_⟩
     intro _ x x' hx hx' hxdom hx'dom hval
@@ -256,15 +261,9 @@ theorem schroeder_bernstein {X Y : Class} (hXY : embedsInto X Y) (hYX : embedsIn
     match case1, case2 with
     | .inl caseF, .inl case2F => exact IsInjective.eq_of_mem hfInj hx hx' hy caseF.2 case2F.2
     | .inl caseF, .inr case2G =>
-      rcases (mem_chainUnion_iff' sbFn x).mp caseF.1 with ⟨n, hxn⟩
-      have hyImg := mem_sbIter_succ_of_mem_f hfXY.1 hgYX.1 hx hy hxn caseF.2
-      exact absurd (mem_chainUnion_of_mem_sbIter <|
-        mem_sbIter_succ_of_mem_g hfXY.1 hgYX.1 hy hx' hyImg case2G.2) case2G.1
+      exact absurd (mem_sbChain_of_gf hfXY.1 hgYX.1 hx hy hx' caseF.1 caseF.2 case2G.2) case2G.1
     | .inr caseG, .inl case2F =>
-      rcases (mem_chainUnion_iff' sbFn x').mp case2F.1 with ⟨n, hxn⟩
-      have hyImg := mem_sbIter_succ_of_mem_f hfXY.1 hgYX.1 hx' hy hxn case2F.2
-      exact absurd (mem_chainUnion_of_mem_sbIter <|
-        mem_sbIter_succ_of_mem_g hfXY.1 hgYX.1 hy hx hyImg caseG.2) caseG.1
+      exact absurd (mem_sbChain_of_gf hfXY.1 hgYX.1 hx' hy hx case2F.1 case2F.2 caseG.2) caseG.1
     | .inr caseG, .inr case2G => exact hgYX.2.2 hy hx hx' caseG.2 case2G.2
   have hsurj : IsSurjectiveOnto h Y := by
     refine ⟨hfn, ?_⟩
@@ -280,15 +279,16 @@ theorem schroeder_bernstein {X Y : Class} (hXY : embedsInto X Y) (hYX : embedsIn
     · intro hyY
       by_cases himg : y ∈ relationImage f X Y hfXY.1 chain
       · rcases (mem_relationImage_iff' f X Y hfXY.1 chain y).mp himg with ⟨x, hx, hy, hxChain, hxy⟩
-        refine ⟨x, hx, hy, (mem_schroederBernsteinMap_iff' f g X chain hx hy).mpr (Or.inl ⟨hxChain, hxy⟩)⟩
+        refine ⟨x, hx, hy, (mem_schroederBernsteinMap_iff' f g X chain hx hy).mpr
+          (Or.inl ⟨hxChain, hxy⟩)⟩
       · have hy : IsElement y := mem_implies_isElement y Y hyY
-        let hRg := isRelation g Y X hgYX.1
-        let x := functionValue g hRg y hy hgYX.2 (g_dom_mem hgYX hgYX.domain_eq hyY hy)
-        rcases mem_functionValue_iff g hRg y hy hgYX.2 (g_dom_mem hgYX hgYX.domain_eq hyY hy) with
-          ⟨hx, hxyg⟩
-        have hxNot : x ∉ chain :=
-          not_mem_chainUnion_of_mem_g_not_mem_f_image hfXY hgYX hgInj hgYX.domain_eq hyY hy himg
-        refine ⟨x, hx, hy, (mem_schroederBernsteinMap_iff' f g X chain hx hy).mpr (Or.inr ⟨hxNot, hxyg⟩)⟩
+        obtain ⟨hx, hxyg⟩ := mem_functionValue_iff g (isRelation g Y X hgYX.1) y hy hgYX.2
+          (sb_mem_domain hgYX hyY)
+        have hxNot : functionValue g (isRelation g Y X hgYX.1) y hy hgYX.2
+            (sb_mem_domain hgYX hyY) ∉ chain :=
+          not_mem_sbChain_of_not_mem_image hfXY.1 hgYX hgInj hyY hy himg
+        refine ⟨functionValue g (isRelation g Y X hgYX.1) y hy hgYX.2 (sb_mem_domain hgYX hyY),
+          hx, hy, (mem_schroederBernsteinMap_iff' f g X chain hx hy).mpr (Or.inr ⟨hxNot, hxyg⟩)⟩
   exact ⟨h, ⟨⟨hrel, hfn, hdomEq⟩, hinj, hsurj⟩⟩
 
 end MkLib

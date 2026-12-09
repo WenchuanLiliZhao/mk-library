@@ -3,6 +3,7 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -766,6 +767,172 @@ Late.
         chapter = self.run_plan(["plan", "Chapter"])
         self.assertEqual(chapter.returncode, 2)
         self.assertIn("chapter CH Book Chapter", chapter.stderr)
+
+    def test_redesign_marks_conflicts(self):
+        clean = self.run_plan(["show", "S_mid"])
+        self.assertEqual(clean.returncode, 0, clean.stderr)
+        self.assertIn("## source modules (reference)", clean.stdout)
+        self.assertNotIn("## lean", clean.stdout)
+        self.assertIn("## notation\nnone", clean.stdout)
+        self.assertIn("## redesign\nredesign: none", clean.stdout)
+        shown = json.loads(self.run_plan(["show", "S_mid"], json_out=True).stdout)
+        self.assertEqual(shown["redesign"], [])
+        self.assertIn("lean", shown)
+        mid = self.plan("S_mid")
+        self.assertEqual(mid["units"][0]["redesign"], [])
+        planned = self.run_plan(["plan", "S_mid"])
+        self.assertNotIn("[redesign:", planned.stdout)
+        self.assertNotIn("\nredesign\n", planned.stdout)
+        untouched = json.loads(self.run_plan(["remaining"], json_out=True).stdout)
+        self.assertNotIn("redesign", untouched)
+        self.assertNotIn("redesignCount", untouched)
+
+        solo = self.source / "assets" / "lean" / "MkLib" / "Solo.lean"
+        prim = self.source / "assets" / "lean" / "MkLib" / "Prim.lean"
+        solo_text = solo.read_text(encoding="utf-8")
+        prim_text = prim.read_text(encoding="utf-8")
+        try:
+            solo.write_text(solo_text + "def witness : Nat := by omega\n", encoding="utf-8")
+            prim.write_text(prim_text + "axiom Marker : Type\n", encoding="utf-8")
+            solo_line = solo_text.count("\n") + 1
+            prim_line = prim_text.count("\n") + 1
+            data = self.plan("S_solo")
+            unit = next(item for item in data["units"] if item.get("id") == "S_solo")
+            self.assertEqual(
+                unit["redesign"],
+                [
+                    {"module": "assets/lean/MkLib/Solo.lean", "line": solo_line, "token": "Nat"},
+                    {"module": "assets/lean/MkLib/Solo.lean", "line": solo_line, "token": "omega"},
+                ],
+            )
+            text = self.run_plan(["plan", "S_solo"]).stdout
+            self.assertIn(f"{unit['position']}. S_solo [redesign: 2 conflicts]", text)
+            self.assertIn("redesign\nS_solo\n", text)
+            self.assertIn(f"  assets/lean/MkLib/Solo.lean:{solo_line} Nat", text)
+            self.assertIn(f"  assets/lean/MkLib/Solo.lean:{solo_line} omega", text)
+            show_text = self.run_plan(["show", "S_solo"]).stdout
+            self.assertIn("## source modules (reference)", show_text)
+            self.assertIn(f"assets/lean/MkLib/Solo.lean:{solo_line} Nat", show_text)
+            self.assertNotIn("redesign: none", show_text)
+            ext = self.plan("S_ext")
+            vault = next(
+                item for item in ext["units"] if item.get("source") == "assets/lean/MkLib/Prim.lean"
+            )
+            self.assertEqual(
+                vault["redesign"],
+                [{"module": "assets/lean/MkLib/Prim.lean", "line": prim_line, "token": "Type"}],
+            )
+            ext_text = self.run_plan(["plan", "S_ext"]).stdout
+            self.assertIn(f"{vault['position']}. vault-module [redesign: 1 conflicts]", ext_text)
+            self.assertIn(
+                f"assets/lean/MkLib/Prim.lean\n  assets/lean/MkLib/Prim.lean:{prim_line} Type",
+                ext_text,
+            )
+            remaining = self.run_plan(["remaining"]).stdout.splitlines()
+            self.assertEqual(remaining[-2:], ["redesign: 2", "remaining: 14"])
+            payload = json.loads(self.run_plan(["remaining"], json_out=True).stdout)
+            self.assertNotIn("redesign", payload)
+            self.assertEqual(payload["remaining"], 14)
+        finally:
+            solo.write_text(solo_text, encoding="utf-8")
+            prim.write_text(prim_text, encoding="utf-8")
+
+
+def _lakefile_list(text: str, name: str) -> tuple[str, ...]:
+    start = text.index(f"def {name}")
+    end = text.index("]", start)
+    return tuple(re.findall(r'"([^"]*)"', text[start : end + 1]))
+
+
+def _lakefile_exemptions(text: str) -> tuple[tuple[str, str], ...]:
+    start = text.index("def metaLanguageExemptions")
+    end = text.index("def isIdentChar")
+    return tuple(re.findall(r'\("([^"]+)",\s*"([^"]*)"\)', text[start:end]))
+
+
+class RuleConflictTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(PLAN.parent))
+        import plan
+
+        cls.plan = plan
+        cls.lakefile = (VAULT_ROOT / "lean" / "lakefile.lean").read_text(encoding="utf-8")
+
+    def conflicts(self, text, path="MkLib/Elsewhere.lean"):
+        return self.plan.rule_conflicts(text, path)
+
+    def test_tables_match_lakefile(self):
+        text = self.lakefile
+        self.assertEqual(self.plan.META_LANGUAGE_IDENTS, _lakefile_list(text, "metaLanguageIdents"))
+        self.assertEqual(self.plan.CHOICE_IDENTS, _lakefile_list(text, "choiceIdents"))
+        self.assertEqual(
+            self.plan.DESCRIPTION_WITNESSES, _lakefile_list(text, "descriptionWitnesses")
+        )
+        self.assertEqual(self.plan.META_LANGUAGE_EXEMPTIONS, _lakefile_exemptions(text))
+        self.assertIn('["choose", "choose_spec"]', text)
+        self.assertEqual(self.plan.CHOOSE_IDENTS, ("choose", "choose_spec"))
+
+    def test_nat_is_a_hit(self):
+        self.assertEqual(self.conflicts("def n : Nat := n"), [(1, "Nat")])
+        self.assertEqual(self.conflicts("-- Nat stays forbidden in a comment"), [(1, "Nat")])
+        self.assertEqual(self.conflicts("ℕNat"), [(1, "Nat")])
+        self.assertEqual(
+            self.conflicts("by decide (n : Nat)"),
+            [(1, "Nat"), (1, "decide")],
+        )
+
+    def test_ordinary_names_are_not_hits(self):
+        for line in ("Fin.cases", "hNat", "X × Y", "ℕ"):
+            self.assertEqual(self.conflicts(line), [], line)
+
+    def test_unique_description_is_not_a_hit(self):
+        self.assertEqual(
+            self.conflicts("Classical.choose (schemaOfClassComprehension …)"),
+            [],
+        )
+        self.assertEqual(
+            self.conflicts(
+                "Classical.choose_spec\n(exists_output_of_mem_relationDomain …)\n"
+            ),
+            [],
+        )
+        self.assertEqual(
+            self.conflicts(
+                "Classical.choose_spec\n  (exists_output_of_mem_relationDomain …)\n"
+            ),
+            [],
+        )
+        self.assertEqual(
+            self.conflicts("Classical.choose (schemaOfClassComprehension (n : Nat))"),
+            [(1, "Nat")],
+        )
+
+    def test_choice_is_a_hit(self):
+        self.assertEqual(self.conflicts("Classical.choose hf.1"), [(1, "choose")])
+        self.assertEqual(self.conflicts("hiso.choose.1"), [(1, "choose")])
+        self.assertEqual(self.conflicts("Classical.epsilon p"), [(1, "epsilon")])
+        self.assertEqual(
+            self.conflicts("Classical.choice (x : Type)"),
+            [(1, "Type"), (1, "choice")],
+        )
+
+    def test_exemptions_are_path_and_line(self):
+        for suffix, line in self.plan.META_LANGUAGE_EXEMPTIONS:
+            self.assertEqual(self.conflicts(line, suffix), [])
+            self.assertEqual(self.conflicts(f"  {line}  ", f"/src/{suffix}"), [])
+            self.assertEqual(self.conflicts(line, suffix.replace("/", "\\")), [])
+            elsewhere = self.conflicts(line, "MkLib/Elsewhere.lean")
+            self.assertTrue(elsewhere, line)
+        class_line = self.plan.META_LANGUAGE_EXEMPTIONS[0][1]
+        schema_line = self.plan.META_LANGUAGE_EXEMPTIONS[1][1]
+        self.assertEqual(self.conflicts(class_line), [(1, "Type")])
+        self.assertEqual(self.conflicts(schema_line), [(1, "Nat")])
+        suffix = self.plan.META_LANGUAGE_EXEMPTIONS[0][0]
+        self.assertEqual(
+            self.conflicts(class_line + "\ndef n : Nat := n\n", suffix),
+            [(2, "Nat")],
+        )
 
 
 if __name__ == "__main__":

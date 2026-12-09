@@ -16,6 +16,18 @@ import MkLib.SetTheory.Axioms.Extensionality
 import MkLib.SetTheory.Definitions.Relations.RelationRestrictionToSubclass
 import MkLib.SetTheory.Theorems.RelationComposeIsFunction
 
+namespace Exists
+
+/-- The witness of an existential whose witness is a proposition. -/
+private theorem fst {p : Prop} {q : p → Prop} (h : ∃ hp : p, q hp) : p :=
+  h.elim fun hp _ => hp
+
+/-- The property proved of that witness. -/
+private theorem snd {p : Prop} {q : p → Prop} (h : ∃ hp : p, q hp) : q (fst h) :=
+  h.elim fun hp hq => proof_irrel hp (fst h) ▸ hq
+
+end Exists
+
 namespace MkLib
 
 theorem relationDomain_relRestrict {f X S cod : Class} (hR : ∃ X Y, IsRelationFrom f X Y)
@@ -147,8 +159,8 @@ theorem functionValue_relRestrict_eq {f X Y S x : Class} (hf : IsFunctionFrom f 
 
 theorem properRestriction_orderIso {f X Y S R_X R_Y : Class}
     (hiso : IsOrderIsomorphismFrom f X Y R_X R_Y) (hS : S ⊊ X) :
-    IsOrderIsomorphismFrom (relRestrict f (isRelation f X Y hiso.choose.1.1) S) S
-      (relationImage f X Y hiso.choose.1.toRelationFrom S) R_X R_Y := by
+    IsOrderIsomorphismFrom (relRestrict f (isRelation f X Y hiso.fst.1.1) S) S
+      (relationImage f X Y hiso.fst.1.toRelationFrom S) R_X R_Y := by
   rcases hiso with ⟨hf, hdom, hiff⟩
   refine ⟨isBijectiveFrom_relRestrict hf hdom hS.1,
     (isBijectiveFrom_relRestrict hf hdom hS.1).1.domain_eq, ?_⟩
@@ -194,10 +206,10 @@ theorem relationImage_relRestrict_ssubset {f X Y S : Class} (hf : IsBijectiveFro
 
 theorem properRestriction_orderIso_and_proper {f X Y S R_X R_Y : Class}
     (hiso : IsOrderIsomorphismFrom f X Y R_X R_Y) (hS : S ⊊ X) :
-    IsOrderIsomorphismFrom (relRestrict f (isRelation f X Y hiso.choose.1.1) S) S
-        (relationImage f X Y hiso.choose.1.toRelationFrom S) R_X R_Y ∧
-      relationImage f X Y hiso.choose.1.toRelationFrom S ⊊ Y :=
+    IsOrderIsomorphismFrom (relRestrict f (isRelation f X Y hiso.fst.1.1) S) S
+        (relationImage f X Y hiso.fst.1.toRelationFrom S) R_X R_Y ∧
+      relationImage f X Y hiso.fst.1.toRelationFrom S ⊊ Y :=
   ⟨properRestriction_orderIso hiso hS,
-    relationImage_relRestrict_ssubset hiso.choose hiso.choose_spec.choose hS⟩
+    relationImage_relRestrict_ssubset hiso.fst hiso.snd.fst hS⟩
 
 end MkLib

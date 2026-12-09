@@ -15,7 +15,7 @@ theorem exists_output_of_mem_relationDomain (f : Class) (hR : ∃ X Y, IsRelatio
   exact ⟨y, hy, hxy⟩
 
 /--
-  The value of a function `f` at `x ∈ dom(f)`, via `Classical.choose`.
+  The value of a function `f` at `x ∈ dom(f)`: the unique second component of a pair in `f` whose first component is `x`.
 -/
 noncomputable def functionValue (f : Class) (hR : ∃ X Y, IsRelationFrom f X Y)
     (x : Class) (hx : IsElement x) (_hf : IsFunction f)

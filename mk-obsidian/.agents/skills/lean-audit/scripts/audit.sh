@@ -34,7 +34,7 @@ awk '
       open=0
     }
   }
-' $(rg -l . "$LEAN_DIR" -g "*.lean") || true
+' $(find "$LEAN_DIR" -name '*.lean' | sort) || true
 echo "(nothing above means OK)"
 
 section "5. private declarations (candidates for companion API files)"

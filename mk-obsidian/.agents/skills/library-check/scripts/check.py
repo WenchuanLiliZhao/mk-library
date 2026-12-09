@@ -34,6 +34,7 @@ WIKILINK_ONLY_RE = re.compile(r"\[\[[^\]\n]+\]\]\Z")
 LIST_ITEM_RE = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]+\S")
 REVIEW_ITEM_RE = re.compile(r"^(\d+)\. ([A-Za-z]+): (\[\[[^\]\n]+\]\])$")
 REVIEW_BOX_RE = re.compile(r"^\t- \[([ x])\] (Drafted|Ready|Reviewed|Published)$")
+REVIEW_UNUSED_RE = re.compile(r"^\t- Unused$")
 REVIEW_FLAGS = ["drafted", "ready", "reviewed", "published"]
 REVIEW_LABELS = ["Drafted", "Ready", "Reviewed", "Published"]
 MODULE_REST_RE = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\Z")
@@ -1432,6 +1433,77 @@ def type_label(type_name: str) -> str:
     return type_name[:1].upper() + type_name[1:]
 
 
+def listed_modules(node: Node) -> set[str]:
+    entries = field_list(node, "lean")
+    if not entries:
+        return set()
+    return {path for path, _line in entries}
+
+
+def direct_import_user(
+    node_path: str,
+    nodes: dict[str, Node],
+    modules: dict[str, ModuleInfo],
+    barrel: str,
+) -> tuple[str, str] | None:
+    """The first module of another wiki-node that imports one of this node's modules."""
+    node = nodes.get(node_path)
+    if node is None:
+        return None
+    own = listed_modules(node)
+    if not own:
+        return None
+    for mod_path in sorted(modules):
+        if mod_path == barrel:
+            continue
+        info = modules[mod_path]
+        if info.kind != "node" or not info.target or info.target == node_path or info.target not in nodes:
+            continue
+        if info.imports & own:
+            return mod_path, info.target
+    return None
+
+
+def body_links_to(node: Node, target: str, index: FileIndex) -> bool:
+    """Whether the node's body contains a wikilink that resolves to ``target``."""
+    scan = node.text[node.body_offset :]
+    ignore = mask_regions(scan, inline_code=True, display_math=False, inline_math=False)
+    for _offset, inner in iter_wikilinks(scan, ignore):
+        path_part, _display = link_path_part(inner)
+        if path_part == "" or path_part.startswith("/") or path_part.startswith("./") or path_part.endswith(".md"):
+            continue
+        if resolve_relative_md(node.path, path_part, index) == target:
+            return True
+    return False
+
+
+def wikilink_user(node_path: str, nodes: dict[str, Node], index: FileIndex) -> str | None:
+    """The first other wiki-node whose body links to ``node_path``."""
+    for path in sorted(nodes):
+        if path == node_path:
+            continue
+        if body_links_to(nodes[path], node_path, index):
+            return path
+    return None
+
+
+def unused_use_message(
+    node_path: str,
+    nodes: dict[str, Node],
+    index: FileIndex,
+    modules: dict[str, ModuleInfo],
+    barrel: str,
+) -> str | None:
+    imported = direct_import_user(node_path, nodes, modules, barrel)
+    if imported is not None:
+        module, owner = imported
+        return f"marked Unused but imported by {module} of {owner}"
+    linker = wikilink_user(node_path, nodes, index)
+    if linker is not None:
+        return f"marked Unused but linked from {linker}"
+    return None
+
+
 def record_review_item(
     findings: list[dict],
     rel: str,
@@ -1444,9 +1516,31 @@ def record_review_item(
     spec: dict,
     counts: dict[str, int],
     sequence: list[tuple[int, str]],
+    unused_line: int | None,
+    modules: dict[str, ModuleInfo],
 ) -> None:
+    def report_unused(node: Node | None) -> None:
+        if unused_line is None:
+            return
+        if label != "Theorem":
+            add(
+                findings,
+                "error",
+                9,
+                rel,
+                unused_line,
+                "marked Unused but the type label is not Theorem",
+            )
+            return
+        if node is None:
+            return
+        message = unused_use_message(node.path, nodes, index, modules, spec["barrel"])
+        if message is not None:
+            add(findings, "error", 9, rel, unused_line, message)
+
     if not WIKILINK_ONLY_RE.fullmatch(link):
         add(findings, "error", 9, rel, file_line, "a review item contains exactly one wikilink")
+        report_unused(None)
         return
     inner = link[2:-2]
     path_part, _display = link_path_part(inner)
@@ -1455,9 +1549,11 @@ def record_review_item(
         resolved = resolve_relative_md(rel, path_part, index)
     if resolved is None or resolved not in nodes:
         add(findings, "error", 9, rel, file_line, "wikilink does not resolve to a wiki-node")
+        report_unused(None)
         return
     if resolved == spec["opening"]["path"]:
         add(findings, "error", 9, rel, file_line, "opening node appears in a review file")
+        report_unused(nodes[resolved])
         return
     node = nodes[resolved]
     type_field = field_scalar(node, "type")
@@ -1499,6 +1595,7 @@ def record_review_item(
                         box_line,
                         f"{flag} is {state} but {flag} is {shown} on the node",
                     )
+    report_unused(node)
     counts[resolved] = counts.get(resolved, 0) + 1
     sequence.append((file_line, resolved))
 
@@ -1511,6 +1608,7 @@ def check_review(
     index: FileIndex,
     reach: dict[str, set[str]],
     spec: dict,
+    modules: dict[str, ModuleInfo],
 ) -> None:
     counts: dict[str, int] = {path: 0 for path in nodes}
     for rel in review_paths:
@@ -1557,6 +1655,12 @@ def check_review(
                         break
                     boxes.append((line_number(text, box_offset), box.group(1), box.group(2)))
                     cursor += 1
+                unused_line = None
+                if len(boxes) == 4 and cursor < len(rows):
+                    unused_offset, unused_text = rows[cursor]
+                    if REVIEW_UNUSED_RE.fullmatch(unused_text):
+                        unused_line = line_number(text, unused_offset)
+                        cursor += 1
                 record_review_item(
                     findings,
                     rel,
@@ -1569,6 +1673,8 @@ def check_review(
                     spec,
                     counts,
                     sequence,
+                    unused_line,
+                    modules,
                 )
                 expect_number = number + 1
                 index_row = cursor
@@ -1579,6 +1685,17 @@ def check_review(
                 continue
             if line.lstrip().startswith("|"):
                 add(findings, "error", 9, rel, file_line, "a review entry is a numbered item, not a table row")
+                index_row += 1
+                continue
+            if REVIEW_UNUSED_RE.fullmatch(line):
+                add(
+                    findings,
+                    "error",
+                    9,
+                    rel,
+                    file_line,
+                    "a line - Unused stands directly under the four boxes of a theorem",
+                )
                 index_row += 1
                 continue
             if LIST_ITEM_RE.match(line):
@@ -2171,7 +2288,7 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
     check_modules(findings, root, modules, nodes_by_path, spec, barrel_info)
     reach = transitive(direct)
     check_lean_order(findings, nodes, reach)
-    check_review(findings, root, review_paths, nodes_by_path, index, reach, spec)
+    check_review(findings, root, review_paths, nodes_by_path, index, reach, spec, modules)
     for path, text, body_offset in link_files:
         origin = 0 if body_offset is None else body_offset
         check_notation_text(findings, path, text, origin, arity, standard, environments, defined_in)

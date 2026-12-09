@@ -23,6 +23,6 @@ $$
 
 ## _Proof_
 
-Let $f : X \to Y$, where $X$ is a set. By the definition of a [[function|function from]] $X$ to $Y$, $f$ is a function, the [[relation|domain]] of $f$ is $X$, and $f$ is a relation from $X$ to $Y$. The [[replacement|replacement theorem]] therefore gives that the range of $f$ is a set. Since $X$ and $\Ran(f)$ are sets, the theorem that a [[cartesian-product-is-a-set|Cartesian product is a set]] gives that $X \times \Ran(f)$ is a set.
+Let $f : X \to Y$, where $X$ is a set. By the definition of a [[function|function from]] $X$ to $Y$, $f$ is a function, the [[relation|domain]] of $f$ is $X$, and $f$ is a relation from $X$ to $Y$. The [[replacement-theorem|replacement theorem]] therefore gives that the range of $f$ is a set. Since $X$ and $\Ran(f)$ are sets, the theorem that a [[cartesian-product-is-a-set|Cartesian product is a set]] gives that $X \times \Ran(f)$ is a set.
 
 Let $p \in f$. Since $f$ is a [[relation|relation]] from $X$ to $Y$, one has $p \in X \times Y$. By the definition of the [[cartesian-product|Cartesian product]], $p = \Tuple{x, y}$ for sets $x \in X$ and $y \in Y$. Since $p \in f$, the [[ordered-pair|ordered pair]] $\Tuple{x, y}$ lies in $f$. By the definition of the [[relation|range]], $y \in \Ran(f)$, so $p \in X \times \Ran(f)$. Thus $f$ is a subclass of $X \times \Ran(f)$. The [[subset-of-a-set|subset theorem]] gives that $f$ is a set.

@@ -70,8 +70,9 @@ if [ "$SKIP_BUILD" = 1 ]; then warn "build skipped (--skip-build); results below
 else
   # Draft mode builds only the library: the lakefile's checkNoSorry target fails by design while sorry remains.
   TARGET=""; [ "$MODE" = draft ] && TARGET="MkLib"
-  if (cd "$LEAN_DIR" && lake build $TARGET > /tmp/trust-audit-build.log 2>&1); then echo "  ok   lake build ${TARGET:-<default targets>}"
-  else fail "lake build ${TARGET:-<default targets>} failed (log: /tmp/trust-audit-build.log)"; tail -n 30 /tmp/trust-audit-build.log | sed 's/^/         /'; fi
+  BUILD_LOG=$(mktemp "${TMPDIR:-/tmp}/trust-audit-build.XXXXXX")
+  if (cd "$LEAN_DIR" && lake build $TARGET > "$BUILD_LOG" 2>&1); then echo "  ok   lake build ${TARGET:-<default targets>}"; rm -f "$BUILD_LOG"
+  else fail "lake build ${TARGET:-<default targets>} failed (log: $BUILD_LOG)"; tail -n 30 "$BUILD_LOG" | sed 's/^/         /'; fi
 fi
 
 # ---------------------------------------------------------------------------
@@ -107,6 +108,38 @@ GUARD_DIFF=$(cd "$ROOT" && git status --porcelain -- "${GUARDED[@]}" 2>/dev/null
 if [ -z "$GUARD_DIFF" ]; then echo "  ok   guarded paths match HEAD"
 elif [ "$MODE" = draft ] || [ "$ALLOW_GUARD" = 1 ]; then warn "guarded paths differ from HEAD (human review required):"; echo "$GUARD_DIFF" | sed 's/^/         /'
 else fail "guarded paths differ from HEAD; a human must review them and rerun with --allow-guard-diff:"; echo "$GUARD_DIFF" | sed 's/^/         /'; fi
+
+# ---------------------------------------------------------------------------
+section "8. Self-test of the logic check (.agents/rules/lean-trusted-base.md § The logic only)"
+# The test module is compiled outside the library as the module AuditSelfTest, which the build
+# and sections 1-3 never see; TrustAudit.lean scans it because it is named on the command line.
+FIXTURE="$SCRIPT_DIR/../tests/LogicOnlySelfTest.lean"
+SELF_DIR=$(mktemp -d "${TMPDIR:-/tmp}/trust-audit-selftest.XXXXXX")
+mkdir -p "$SELF_DIR/src" "$SELF_DIR/olean"
+cp "$FIXTURE" "$SELF_DIR/src/AuditSelfTest.lean"
+EXPECT=$(awk '/^-- (reject|accept)$/ { v = $2; getline; if (match($0, /(theorem|def) [^ ]+/)) { split(substr($0, RSTART, RLENGTH), a, " "); print v, a[2] } }' "$FIXTURE")
+if [ -z "$EXPECT" ]; then fail "no verdicts found in $FIXTURE"
+elif ! (cd "$LEAN_DIR" && lake env lean --root="$SELF_DIR/src" -o "$SELF_DIR/olean/AuditSelfTest.olean" \
+          "$SELF_DIR/src/AuditSelfTest.lean" > "$SELF_DIR/compile.log" 2>&1); then
+  fail "the self-test module does not compile:"; tail -n 20 "$SELF_DIR/compile.log" | sed 's/^/         /'
+else
+  SELF_OUT=$(cd "$LEAN_DIR" && lake env sh -c 'LEAN_PATH="$1:$LEAN_PATH" exec lean --run "$2" final "$3" AuditSelfTest' \
+               sh "$SELF_DIR/olean" "$SCRIPT_DIR/TrustAudit.lean" "$WHITELIST" 2>&1)
+  WRONG=""; REJECTED=0; ACCEPTED=0
+  while read -r verdict name; do
+    pattern="\[logic\] MkLib\.$(echo "$name" | sed 's/\./\\./g')[:.]"
+    if echo "$SELF_OUT" | grep -qE "$pattern"; then got=reject; else got=accept; fi
+    if [ "$got" = "$verdict" ]; then
+      [ "$verdict" = reject ] && REJECTED=$((REJECTED + 1)) || ACCEPTED=$((ACCEPTED + 1))
+    else WRONG="$WRONG
+MkLib.$name: expected $verdict, got $got"; fi
+  done <<EOF
+$EXPECT
+EOF
+  if [ -z "$WRONG" ]; then echo "  ok   $REJECTED declarations rejected and $ACCEPTED accepted, as the test module states"
+  else fail "the logic check disagrees with the test module:"; echo "$WRONG" | sed '/^$/d; s/^/         /'; fi
+fi
+rm -rf "$SELF_DIR"
 
 # ---------------------------------------------------------------------------
 echo

@@ -1,6 +1,6 @@
 ---
 name: lean-audit
-description: Audits the Lean modules of lean against the statement style of lean-workflow.md (statement size, let in a proposition, missing iff' lemmas, reuse of private lemmas, sorry and TODO residue) and produces a classified report, read-only. Use it after a pair is complete, when a section is finished, or when the human asks for a style audit of Lean.
+description: Audits the Lean modules of lean against the statement style of lean-workflow.md (statement size, let in a proposition, missing iff' lemmas, reuse of private lemmas, Fin outside the schema's encoding, sorry and TODO residue) and produces a classified report, read-only. Use it after a pair is complete, when a section is finished, or when the human asks for a style audit of Lean.
 ---
 
 # Lean audit
@@ -17,6 +17,7 @@ The audit reads `lean/MkLib/` and reports departures from `.agents/rules/lean-wo
    - Section 2 (`let`): only a `let` in a definition body or a statement type is a finding. A `let` inside a tactic proof, after `:= by`, is allowed.
    - Section 4 (long statements): the measure is approximate; confirm it by reading the declaration.
    - Section 5 (`private`): a private declaration is a finding only when a later file duplicates it. Search `lean/MkLib/` for its name or the shape of its statement.
+   - The types of the metalanguage of statement style 7 are not searched here; `lake build` rejects them. The build does not search for `Fin`, which the schema's encoding uses everywhere, so a `Fin` that indexes a family of classes outside that encoding is a finding when the reading meets it.
 3. A file is old when `git log -1 -- <file>` shows a commit from before the current session, and new otherwise.
 4. Put every confirmed finding in exactly one tier and write the report.
 

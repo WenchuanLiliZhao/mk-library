@@ -4,9 +4,9 @@ This directory is where the plugins of `../mk-obsidian` are kept. The vault does
 
 ## latex-macros-preamble
 
-`latex-macros-preamble/` is a clone of <https://github.com/WenchuanLiliZhao/latex-macros-preamble>. The plugin id is `latex-macros-preamble`. Obsidian loads it from `../mk-obsidian/.obsidian/plugins/latex-macros-preamble/`.
+`latex-macros-preamble/` is a git submodule of this repository, cloned from <https://github.com/WenchuanLiliZhao/latex-macros-preamble>; a fresh clone fetches it with `git submodule update --init`. The plugin id is `latex-macros-preamble`. Obsidian loads it from `../mk-obsidian/.obsidian/plugins/latex-macros-preamble/`.
 
-The install copies three files: `main.js`, `manifest.json`, and `styles.css`. The file `data.json` in the vault folder is not part of the plugin. It holds the macros of `notation.macros` in `../phereclus-ws/settings.json`. An install or an update leaves it in place.
+The install copies three files: `main.js`, `manifest.json`, and `styles.css`. The file `data.json` in the vault folder is not part of the plugin. It holds the macros of the vault, and it is the only place where they are defined; the library check reads them from there. An install or an update leaves it in place.
 
 `../mk-obsidian/.obsidian/community-plugins.json` lists `latex-macros-preamble`. Without that entry the copied files do not load.
 

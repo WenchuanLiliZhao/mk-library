@@ -38,7 +38,7 @@ The [[relation|domain]] of $e$ is $X$. By the definition of the [[relation|domai
 
 The class $e$ is [[injective|injective]]. If $x$ and $x'$ lie in the domain of $e$ and the [[function|value]] of $e$ at $x$ equals its value at $x'$, then $\Class{x} = \Class{x'}$. Since $x \in X$, the set $x$ equals itself, and a set belongs to $\Class{x}$ if and only if it equals $x$, so $x \in \Class{x}$, hence $x \in \Class{x'}$, and therefore $x = x'$. Thus $e$ is an injective [[function|function from]] $X$ to $\Power{X}$, and $X$ [[embedding|embeds into]] $\Power{X}$.
 
-Suppose that $\Power{X}$ embeds into $X$. By the [[schroder-bernstein|Schröder–Bernstein]] theorem, there is a [[bijective|bijection from]] $X$ to $\Power{X}$. Let $f$ be such a bijection. Then $f$ is a [[function|function from]] $X$ to $\Power{X}$, and $f$ is [[surjective|surjective]] [[surjective|onto]] $\Power{X}$, so $\Ran(f) = \Power{X}$.
+Suppose that $\Power{X}$ embeds into $X$. By the [[schröder–bernstein-theorem|Schröder–Bernstein theorem]], there is a [[bijective|bijection from]] $X$ to $\Power{X}$. Let $f$ be such a bijection. Then $f$ is a [[function|function from]] $X$ to $\Power{X}$, and $f$ is [[surjective|surjective]] [[surjective|onto]] $\Power{X}$, so $\Ran(f) = \Power{X}$.
 
 We [[axiom-schema-of-class-comprehension|define]] $D$ by
 $$

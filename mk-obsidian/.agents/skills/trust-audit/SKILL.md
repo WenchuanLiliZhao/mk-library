@@ -1,6 +1,6 @@
 ---
 name: trust-audit
-description: Verifies the Lean trusted base of lean, read-only. It checks closed imports, banned constructs, placeholder text, the build, the axiom whitelist through collectAxioms, the placement of sorry, kernel replay module by module, notation and instance changes for review, and the guarded files. Use it with --draft while drafting, and without flags before every commit or when the human asks whether a green build can be trusted.
+description: Verifies the Lean trusted base of lean, read-only. It checks closed imports, banned constructs, placeholder text, the build, the axiom whitelist through collectAxioms, the placement of sorry, kernel replay module by module, notation and instance changes for review, the guarded files, and a self-test of its own logic check. Use it with --draft while drafting, and without flags before every commit or when the human asks whether a green build can be trusted.
 ---
 
 # Trust audit
@@ -25,10 +25,11 @@ bash .agents/skills/trust-audit/scripts/trust-audit.sh           # before a comm
 | 1 | `lake-manifest.json` has no packages, there is no `require`, and every import is `MkLib.*` | yes | yes |
 | 2 | Banned text: `native_decide`, `implemented_by`, `@[extern`, `unsafe`, `partial def`, `debug.*`, `#eval`, `run_cmd`, `run_elab`, `run_meta`, `elab`, `macro`, `syntax`, `addDecl`, `Lean.Elab`, `Lean.Meta` | yes | yes |
 | 3 | `sorry`, `admit`, and `TODO(review)` in text | no, listed | yes |
-| 4 | `lake build MkLib` in draft mode, `lake build` in final mode, which includes the lakefile's no-sorry target | yes | yes |
-| 5 | `TrustAudit.lean`: the axioms of every `MkLib` constant lie in `trusted-axioms.txt`; no undeclared `axiom`; no public `unsafe`, `partial`, `implemented_by`, or `extern`; `sorry` never in a definition body or a statement type; dependents of `sorryAx` listed in draft mode and rejected in final mode; kernel replay of every module over its own imports | yes | yes |
+| 4 | `lake build MkLib` in draft mode, `lake build` in final mode, which includes the lakefile's no-sorry and metalanguage targets | yes | yes |
+| 5 | `TrustAudit.lean`: the axioms of every `MkLib` constant lie in `trusted-axioms.txt`; no undeclared `axiom`; no public `unsafe`, `partial`, `implemented_by`, or `extern`; `sorry` never in a definition body or a statement type; dependents of `sorryAx` listed in draft mode and rejected in final mode; kernel replay of every module over its own imports; every declaration uses the logic only, read from its elaborated terms (`lean-trusted-base.md` § The logic only) | yes | yes |
 | 6 | Notation, instance, attribute, `set_option`, and `open … in` lines added since `HEAD`, and changes to the primitives or the axiom files | no, listed | no, listed |
 | 7 | Guarded paths that differ from `HEAD` | no, a warning | yes, unless `--allow-guard-diff` |
+| 8 | Self-test of the logic check: `tests/LogicOnlySelfTest.lean` is compiled outside the library and scanned, and every declaration it marks `-- reject` must draw a violation while every one it marks `-- accept` draws none | yes | yes |
 
 ## Reading the result
 

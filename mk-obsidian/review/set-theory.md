@@ -98,8 +98,8 @@
 2. Definition: [[../wiki-nodes/set-theory/ordered-pair|Ordered Pair]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 3. Theorem: [[../wiki-nodes/set-theory/ordered-pair-is-a-set|Ordered Pair Is a Set]]
 	- [x] Drafted
 	- [x] Ready
@@ -184,13 +184,14 @@
 4. Definition: [[../wiki-nodes/set-theory/bijective|Bijective]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 5. Theorem: [[../wiki-nodes/set-theory/inverse-of-an-injective-function|Inverse of an Injective Function]]
 	- [x] Drafted
 	- [x] Ready
 	- [x] Reviewed
 	- [x] Published
+	- Unused
 6. Definition: [[../wiki-nodes/set-theory/embedding|Embedding]]
 	- [x] Drafted
 	- [x] Ready
@@ -204,19 +205,19 @@
 8. Theorem: [[../wiki-nodes/set-theory/composition-of-functions|Composition of Functions]]
 	- [x] Drafted
 	- [x] Ready
-	- [ ] Reviewed
-	- [ ] Published
+	- [x] Reviewed
+	- [x] Published
 9. Theorem: [[../wiki-nodes/set-theory/composition-preserves-injectivity|Composition Preserves Injectivity]]
 	- [x] Drafted
 	- [x] Ready
-	- [ ] Reviewed
-	- [ ] Published
+	- [x] Reviewed
+	- [x] Published
 10. Theorem: [[../wiki-nodes/set-theory/embedding-is-transitive|Embedding Is Transitive]]
 	- [x] Drafted
 	- [x] Ready
-	- [ ] Reviewed
-	- [ ] Published
-11. Theorem: [[../wiki-nodes/set-theory/schroder-bernstein|Schroder-Bernstein]]
+	- [x] Reviewed
+	- [x] Published
+11. Theorem: [[../wiki-nodes/set-theory/schröder–bernstein-theorem|Schröder–Bernstein Theorem]]
 	- [x] Drafted
 	- [x] Ready
 	- [ ] Reviewed
@@ -317,12 +318,12 @@
 	- [x] Ready
 	- [ ] Reviewed
 	- [ ] Published
-2. Theorem: [[../wiki-nodes/set-theory/replacement|Replacement]]
+2. Theorem: [[../wiki-nodes/set-theory/subset-of-a-set|Subset of a Set]]
 	- [x] Drafted
 	- [x] Ready
 	- [ ] Reviewed
 	- [ ] Published
-3. Theorem: [[../wiki-nodes/set-theory/subset-of-a-set|Subset of a Set]]
+3. Theorem: [[../wiki-nodes/set-theory/replacement-theorem|Replacement Theorem]]
 	- [x] Drafted
 	- [x] Ready
 	- [ ] Reviewed

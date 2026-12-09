@@ -12,12 +12,11 @@ def pairClassFormula (v : Fin 3 → Class) : Prop :=
   v 0 = v 1 ∨ v 0 = v 2
 
 def pairClassParams (x y : Class) : Fin 2 → Class :=
-  fun i => match i with | 0 => x | 1 => y
+  Fin.cases x (Fin.cases y Fin.elim0)
 
 theorem pairClassFormula_iff (x y w : Class) :
-    pairClassFormula (Fin.cases w (pairClassParams x y)) ↔ w = x ∨ w = y := by
-  simp only [pairClassFormula, pairClassParams, Fin.cases]
-  rfl
+    pairClassFormula (Fin.cases w (pairClassParams x y)) ↔ w = x ∨ w = y :=
+  Iff.rfl
 
 /--
   Helper for `orderedPair`: comprehension for $\phi(w, x, y) := w = x \lor w = y$

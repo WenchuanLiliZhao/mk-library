@@ -338,6 +338,128 @@ def strip_lean_comments(text: str) -> str:
     return text
 
 
+# Same tokenization as checkNoMetaLanguage in lean/lakefile.lean. Comments are included.
+META_LANGUAGE_IDENTS = (
+    "Nat",
+    "Int",
+    "List",
+    "Array",
+    "Finset",
+    "Multiset",
+    "Vector",
+    "Option",
+    "Bool",
+    "String",
+    "Char",
+    "Prod",
+    "Sum",
+    "Sigma",
+    "PSigma",
+    "Subtype",
+    "Type",
+    "Sort",
+    "omega",
+    "decide",
+)
+CHOICE_IDENTS = ("choice", "epsilon", "indefiniteDescription", "some_spec")
+CHOOSE_IDENTS = ("choose", "choose_spec")
+DESCRIPTION_WITNESSES = (
+    "(schemaOfClassComprehension",
+    "(exists_output_of_mem_relationDomain",
+)
+META_LANGUAGE_EXEMPTIONS = (
+    ("MkLib/Primitives.lean", "axiom Class : Type"),
+    (
+        "MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean",
+        "axiom schemaOfClassComprehension {n : Nat} (φ : (Fin (n + 1) → Class) → Prop) :",
+    ),
+)
+_LEAN_SPACE = " \t\r\n"
+
+
+def _is_ident_char(char: str) -> bool:
+    """Lean ``Char.isAlphanum`` plus the extra letters ``isIdentChar`` names."""
+    code = ord(char)
+    if 48 <= code <= 57 or 65 <= code <= 90 or 97 <= code <= 122:
+        return True
+    if char in "_'!?":
+        return True
+    if 0x370 <= code <= 0x3FF or 0x1D00 <= code <= 0x1DBF or 0x2080 <= code <= 0x209C:
+        return True
+    return False
+
+
+def _lean_trim(value: str) -> str:
+    """Lean ``String.trim``: only space, tab, carriage return, and newline."""
+    start = 0
+    end = len(value)
+    while start < end and value[start] in _LEAN_SPACE:
+        start += 1
+    while end > start and value[end - 1] in _LEAN_SPACE:
+        end -= 1
+    return value[start:end]
+
+
+def _ident_components(line: str) -> list[str]:
+    components: list[str] = []
+    chunk: list[str] = []
+
+    def flush() -> None:
+        if not chunk:
+            return
+        for piece in "".join(chunk).split("."):
+            if piece != "":
+                components.append(piece)
+        chunk.clear()
+
+    for char in line:
+        if _is_ident_char(char) or char == ".":
+            chunk.append(char)
+        else:
+            flush()
+    flush()
+    return components
+
+
+def _is_meta_exempt(path: str, line: str) -> bool:
+    trimmed = _lean_trim(line)
+    return any(path.endswith(suffix) and trimmed == exact for suffix, exact in META_LANGUAGE_EXEMPTIONS)
+
+
+def _is_description_use(line: str, nxt: str) -> bool:
+    after = line.split("choose")[-1]
+    if after.startswith("_spec"):
+        after = after[5:]
+    rest = _lean_trim(nxt) if _lean_trim(after) == "" else _lean_trim(after)
+    return any(rest.startswith(prefix) for prefix in DESCRIPTION_WITNESSES)
+
+
+def rule_conflicts(text: str, path: str | Path) -> list[tuple[int, str]]:
+    """Return ``(line, token)`` for each metalanguage hit ``checkNoMetaLanguage`` would report.
+
+    ``line`` is 1-based. ``path`` is matched by suffix against the exempt lines.
+    """
+    if isinstance(path, Path):
+        path_text = path.as_posix()
+    else:
+        path_text = str(path).replace("\\", "/")
+    lines = text.split("\n")
+    last = len(lines) - 1
+    found: list[tuple[int, str]] = []
+    for index, line in enumerate(lines):
+        nxt = lines[index + 1] if index < last else ""
+        if _is_meta_exempt(path_text, line):
+            continue
+        idents = set(_ident_components(line))
+        hits = [name for name in META_LANGUAGE_IDENTS if name in idents]
+        hits.extend(name for name in CHOICE_IDENTS if name in idents)
+        chooses = [name for name in CHOOSE_IDENTS if name in idents]
+        if chooses and not _is_description_use(line, nxt):
+            hits.extend(chooses)
+        found.extend((index + 1, token) for token in hits)
+    return found
+
+
 @dataclass
 class Page:
     notebook: str
@@ -391,6 +513,7 @@ class Library:
     migrated: dict[str, str]
     spans: dict[str, dict] = field(default_factory=dict)
     import_rewrites: dict[str, str] = field(default_factory=dict)
+    _conflict_cache: dict[str, list[dict]] = field(default_factory=dict)
     _owned: dict[str, set[str]] | None = None
     _reach: dict[str, frozenset[str]] = field(default_factory=dict)
     _visiting: set[str] = field(default_factory=set)
@@ -1495,11 +1618,79 @@ def plan_units(library: Library, targets: list[str]) -> tuple[list[dict], str | 
     return units, None
 
 
+def conflicts_for_module(library: Library, rel: str) -> list[dict]:
+    """Hits in one source module, as ``module``, ``line``, and ``token``."""
+    if not rel:
+        return []
+    cache = library._conflict_cache
+    cached = cache.get(rel)
+    if cached is not None:
+        return cached
+    path = library.source / "assets" / "lean" / rel
+    if not path.is_file():
+        cache[rel] = []
+        return []
+    module = f"assets/lean/{rel}"
+    text = path.read_text(encoding="utf-8")
+    hits = [
+        {"module": module, "line": line, "token": token}
+        for line, token in rule_conflicts(text, path.as_posix())
+    ]
+    cache[rel] = hits
+    return hits
+
+
+def conflicts_for_unit(library: Library, unit: dict) -> list[dict]:
+    """Hits in the source modules a plan unit or a ``show`` listing names."""
+    if unit.get("role") == "vault-module":
+        source = unit.get("source") or ""
+        prefix = "assets/lean/"
+        rel = source[len(prefix) :] if source.startswith(prefix) else source
+        return list(conflicts_for_module(library, rel))
+    found: list[dict] = []
+    for mod in unit.get("modules") or []:
+        source = mod.get("from") or ""
+        prefix = "assets/lean/"
+        rel = source[len(prefix) :] if source.startswith(prefix) else source
+        found.extend(conflicts_for_module(library, rel))
+    return found
+
+
+def annotate_redesign(library: Library, units: list[dict]) -> None:
+    for unit in units:
+        unit["redesign"] = conflicts_for_unit(library, unit)
+
+
+def remaining_flagged(library: Library) -> list[tuple[str, list[dict]]]:
+    """Remaining statements and missing vault modules whose source Lean conflicts."""
+    flagged: list[tuple[str, list[dict]]] = []
+    for statement in library.reading:
+        if statement.id in library.migrated:
+            continue
+        hits: list[dict] = []
+        for rel in statement.module_rels:
+            hits.extend(conflicts_for_module(library, rel))
+        if hits:
+            flagged.append((statement.id, hits))
+    for rel in library.all_missing_vaults():
+        hits = conflicts_for_module(library, rel)
+        if hits:
+            flagged.append((f"assets/lean/{rel}", hits))
+    return flagged
+
+
+def _redesign_suffix(unit: dict) -> str:
+    count = len(unit.get("redesign") or [])
+    if not count:
+        return ""
+    return f" [redesign: {count} conflicts]"
+
+
 def format_unit(unit: dict) -> str:
     if unit["role"] == "vault-module":
         return "\n".join(
             [
-                f"{unit['position']}. vault-module",
+                f"{unit['position']}. vault-module{_redesign_suffix(unit)}",
                 f"   source: {unit['source']} -> {unit['target']}",
                 f"   reason: {unit['reason']}",
             ]
@@ -1509,7 +1700,7 @@ def format_unit(unit: dict) -> str:
     aliases = ", ".join(unit["aliases"]) if unit["aliases"] else "(none)"
     depends = ", ".join(unit["depends"]) if unit["depends"] else "(none)"
     lines = [
-        f"{unit['position']}. {unit['id']}",
+        f"{unit['position']}. {unit['id']}{_redesign_suffix(unit)}",
         f"   kind: {unit['kind']}",
         f"   type: {unit['type']}",
         f"   name: {unit['name']}",
@@ -1529,6 +1720,22 @@ def format_unit(unit: dict) -> str:
     return "\n".join(lines)
 
 
+def format_hit(hit: dict) -> str:
+    return f"{hit['module']}:{hit['line']} {hit['token']}"
+
+
+def format_redesign(units: list[dict]) -> str:
+    flagged = [unit for unit in units if unit.get("redesign")]
+    if not flagged:
+        return ""
+    lines = ["redesign"]
+    for unit in flagged:
+        label = unit["source"] if unit["role"] == "vault-module" else unit["id"]
+        lines.append(label)
+        lines.extend(f"  {format_hit(hit)}" for hit in unit["redesign"])
+    return "\n".join(lines) + "\n"
+
+
 def format_plan(units: list[dict], message: str | None, gaps: list[dict]) -> str:
     if message:
         head = message + "\n"
@@ -1536,7 +1743,7 @@ def format_plan(units: list[dict], message: str | None, gaps: list[dict]) -> str
         head = "\n\n".join(format_unit(unit) for unit in units) + "\n"
     else:
         head = ""
-    return head + format_notation_gaps(gaps)
+    return head + format_notation_gaps(gaps) + format_redesign(units)
 
 
 def group_counts(library: Library, pred) -> tuple[int, int, int]:
@@ -1663,7 +1870,7 @@ def remaining_data(library: Library) -> dict:
     return data
 
 
-def format_remaining(data: dict) -> str:
+def format_remaining(data: dict, redesign_count: int = 0) -> str:
     lines = []
     for group in data["groups"]:
         if group["role"] == "vault-modules":
@@ -1678,6 +1885,8 @@ def format_remaining(data: dict) -> str:
         lines.append(f"  unpaired: {group['unpaired']}")
     if data["remaining"] == 0:
         lines.append("nothing to migrate")
+    if redesign_count:
+        lines.append(f"redesign: {redesign_count}")
     lines.append(f"remaining: {data['remaining']}")
     return "\n".join(lines) + "\n"
 
@@ -1718,6 +1927,9 @@ def show_statement(library: Library, sid: str, rules: NotationRules) -> tuple[di
     remark_md = [renderer.statement(block) for block in span.get("remarks") or []]
     before_md = renderer.flow(span.get("before") or [])
     after_md = renderer.flow(span.get("after") or [])
+    redesign: list[dict] = []
+    for rel in st.module_rels:
+        redesign.extend(conflicts_for_module(library, rel))
     bundle = tex_for_statement(library, st.id)
     if not bundle:
         tex = None
@@ -1776,6 +1988,7 @@ def show_statement(library: Library, sid: str, rules: NotationRules) -> tuple[di
         "tex": tex,
         "lean": lean,
         "notationGaps": notation_gaps(library, rules, [st.id]),
+        "redesign": redesign,
     }
     text = format_show(data)
     return data, text
@@ -1839,7 +2052,7 @@ def format_show(data: dict) -> str:
         else:
             lines.append("(none)")
     lines.append("")
-    lines.append("## lean")
+    lines.append("## source modules (reference)")
     if not data["lean"]:
         lines.append("(none)")
     else:
@@ -1865,6 +2078,13 @@ def format_show(data: dict) -> str:
         lines.extend(format_gap_line(gap) for gap in gaps)
     else:
         lines.append("none")
+    lines.append("")
+    lines.append("## redesign")
+    hits = data.get("redesign") or []
+    if hits:
+        lines.extend(format_hit(hit) for hit in hits)
+    else:
+        lines.append("redesign: none")
     return "\n".join(lines) + "\n"
 
 
@@ -1897,7 +2117,8 @@ def command_outline(library: Library, as_json: bool) -> None:
 
 def command_remaining(library: Library, as_json: bool) -> None:
     data = remaining_data(library)
-    emit(as_json, data, format_remaining(data))
+    redesign_count = 0 if as_json else len(remaining_flagged(library))
+    emit(as_json, data, format_remaining(data, redesign_count))
 
 
 def command_plan(library: Library, targets: list[str], as_json: bool) -> None:
@@ -1905,6 +2126,7 @@ def command_plan(library: Library, targets: list[str], as_json: bool) -> None:
         raise PlanError("plan requires a target")
     rules = load_notation(library.vault)
     units, message = plan_units(library, targets)
+    annotate_redesign(library, units)
     sids = [unit["id"] for unit in units if unit.get("role") == "statement"]
     gaps = notation_gaps(library, rules, sids)
     data = {"units": units, "notationGaps": gaps}

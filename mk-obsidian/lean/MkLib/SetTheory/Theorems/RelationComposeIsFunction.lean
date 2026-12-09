@@ -38,12 +38,12 @@ theorem isRelationFrom_relationCompose {f g X Y Z : Class}
 
 theorem isFunction_relationCompose {f g : Class} (hf : IsFunction f) (hg : IsFunction g) :
     IsFunction (relationCompose f g hf.1 hg.1) := by
-  refine ⟨⟨Classical.choose hf.1, Classical.choose (Classical.choose_spec hg.1), ?_⟩, ?_⟩
+  obtain ⟨X, _, hrelf⟩ := hf.1
+  obtain ⟨_, Z, hrelg⟩ := hg.1
+  refine ⟨⟨X, Z, ?_⟩, ?_⟩
   · intro p hp
     rcases (mem_relationCompose_iff f g hf.1 hg.1 p).mp hp with ⟨hform, _⟩
     rcases hform with ⟨x, z, hx, hz, rfl, y, hy, hxy, hyz⟩
-    have hrelf := Classical.choose_spec (Classical.choose_spec hf.1)
-    have hrelg := Classical.choose_spec (Classical.choose_spec hg.1)
     exact (mem_cartesianProduct_iff' _ _ _).mpr ⟨x, z, hx, hz, rfl,
       mem_isRelationFrom_left hx hy hrelf hxy, mem_isRelationFrom_right hy hz hrelg hyz⟩
   · intro x z z' hx hz hz' hxz hxz'

@@ -9,8 +9,8 @@ lean:
   - lean/MkLib/SetTheory/Theorems/RelationComposeInjective.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
+reviewed: true
+published: true
 update: 2026-12-08
 ---
 

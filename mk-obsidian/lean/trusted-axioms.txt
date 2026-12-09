@@ -21,9 +21,5 @@ MkLib.schemaOfClassComprehension
 MkLib.pairing
 MkLib.union
 MkLib.powerSet
-MkLib.infinity
 MkLib.foundation
 MkLib.limitationOfSize_iff
-
-# Provable, pending human decision
-MkLib.mem_implies_isElement   # derivable: IsElement x unfolds to ∃ Y, x ∈ Y, so the proof is ⟨Y, h⟩
