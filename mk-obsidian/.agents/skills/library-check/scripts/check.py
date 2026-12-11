@@ -1148,15 +1148,50 @@ def check_display_attachment(findings: list[dict], path: str, text: str, first_l
         index = close + 1
 
 
+CLAIM_OPEN = "**Claim: "
+
+
+def proof_span(text: str) -> tuple[int, int]:
+    match = re.search(r"^## _Proof_[ \t]*$", text, flags=re.M)
+    if match is None:
+        return (-1, -1)
+    following = re.search(r"^#{1,2} ", text[match.end():], flags=re.M)
+    end = match.end() + following.start() if following else len(text)
+    return (match.end(), end)
+
+
+def claim_end(text: str, ignore: list[bool], index: int) -> int:
+    line_end = text.find("\n", index)
+    if line_end < 0:
+        line_end = len(text)
+    cursor = index + len(CLAIM_OPEN)
+    while cursor < line_end - 1:
+        if not ignore[cursor] and text.startswith("**", cursor):
+            return cursor + 2 if text[cursor - 1] == "." else -1
+        cursor += 1
+    return -1
+
+
 def check_typography(findings: list[dict], node: Node) -> None:
     check_formula_delimiters(findings, node.path, node.body, line_number(node.text, node.body_offset))
     ignore = mask_regions(node.body, inline_code=True, display_math=True, inline_math=True)
     text = node.body
+    proof_start, proof_end = proof_span(text)
     index = 0
     limit = len(text)
     while index < limit:
         if ignore[index]:
             index += 1
+            continue
+        if starts(text, ignore, index, "**"):
+            at_line_start = index == 0 or text[index - 1] == "\n"
+            in_proof = proof_start <= index < proof_end
+            end = claim_end(text, ignore, index) if at_line_start and in_proof and text.startswith(CLAIM_OPEN, index) else -1
+            if end > 0:
+                index = end
+            else:
+                report_type(findings, node, index, "bold other than a claim sentence **Claim: ….** opening a paragraph of a proof")
+                index += 2
             continue
         if starts(text, ignore, index, "''"):
             report_type(findings, node, index, "TeX closing quote")
@@ -1307,6 +1342,19 @@ def module_lists(node: Node, rel: str) -> bool:
     if listed is None:
         return False
     return any(item == rel for item, _line in listed)
+
+
+HUMAN_NOTE = re.compile(r"^\s*-- mklib:note human \d{4}-\d{2}-\d{2}: \S.*$")
+
+
+def check_human_notes(findings: list[dict], path: str, text: str, info: ModuleInfo) -> None:
+    for number, line in enumerate(text.splitlines(), start=1):
+        if "mklib:note" not in line:
+            continue
+        if not HUMAN_NOTE.match(line):
+            add(findings, "error", 13, path, number, "a note comment has the form -- mklib:note human YYYY-MM-DD: <reason>")
+        elif info.kind != "node":
+            add(findings, "error", 13, path, number, "a note comment stands only in a module paired with a wiki-node")
 
 
 def check_linked_module(findings: list[dict], path: str, info: ModuleInfo, nodes: dict[str, Node]) -> None:
@@ -2267,6 +2315,7 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
             barrel_info = info
         else:
             modules[rel] = info
+            check_human_notes(findings, rel, text, info)
 
     for node in nodes:
         check_front_matter(findings, node, spec)

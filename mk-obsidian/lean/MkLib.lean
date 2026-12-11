@@ -48,12 +48,14 @@ import MkLib.SetTheory.Definitions.Functions.Injective
 import MkLib.SetTheory.Definitions.Functions.Surjective
 import MkLib.SetTheory.Definitions.Functions.Bijective
 import MkLib.SetTheory.Theorems.InverseOfInjective
-import MkLib.SetTheory.Definitions.Functions.EmbedsInto
 import MkLib.SetTheory.Definitions.Relations.RelationCompose
 import MkLib.SetTheory.Definitions.Functions.FunctionValue
 import MkLib.SetTheory.Theorems.RelationComposeIsFunction
 import MkLib.SetTheory.Theorems.RelationComposeInjective
 import MkLib.SetTheory.Theorems.EmbedsIntoTransitive
+import MkLib.SetTheory.Theorems.UnionOfInjectionsIsInjective
+import MkLib.SetTheory.Theorems.UnionOfSurjectionsIsSurjective
+import MkLib.SetTheory.Theorems.UnionOfBijectionsIsBijective
 import MkLib.SetTheory.Theorems.SchroederBernstein
 import MkLib.SetTheory.Definitions.RelationProperties.Antisymmetric
 import MkLib.SetTheory.Definitions.RelationProperties.Asymmetric

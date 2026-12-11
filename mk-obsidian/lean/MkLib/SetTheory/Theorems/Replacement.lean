@@ -236,8 +236,8 @@ theorem replacement {F : Class} (hf : IsFunction F) (hdom : IsElement (relationD
     IsElement (relationRange F hf.1) := by
   apply Classical.byContradiction
   intro hran
-  obtain ⟨I, hI, hIinj⟩ := embedsUniverseInto_of_not_isElement hran
-  exact not_isElement_of_embedsUniverseInto
+  obtain ⟨I, hI, hIinj⟩ := injection_from_universe_of_not_isElement hran
+  exact not_isElement_of_injection_from_universe
       ⟨replacementFibreGraph F I hf hI,
         isFunctionFrom_replacementFibreGraph hf hI hdom,
         isInjective_replacementFibreGraph hf hI hIinj⟩

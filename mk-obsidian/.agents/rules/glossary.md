@@ -24,6 +24,10 @@ A companion API file is a new Lean module, named `<OldModule>Api.lean`, that sta
 
 A convention of a wiki-node is an entry of its section `## _Convention_`: a notation, an eliminable shorthand, or an appellation tied to a notion the statement has already laid down. An eliminable shorthand may carry the equivalence that eliminates it, and that equivalence is mathematical content of the section. An appellation adds no symbol and no assertion. Enacted in `.agents/rules/wiki-node.md` § Body. The convention of reading in `classes-and-sets.md`, by which uppercase and lowercase mark no second sort, is a convention with no eliminating equivalence. The word does not name the macros of formulas; those are fixed in `.agents/rules/prose.md` § Notation.
 
+### host node
+
+The host node of a shorthand is the wiki-node whose notion the shorthand abbreviates, and in whose `## _Convention_` the shorthand stands. Enacted in `.agents/rules/wiki-node.md` § Shorthands in a convention. The injective node is the host node of embedding.
+
 ### opening node
 
 The opening node is the wiki-node `classes-and-sets.md` at the vault root, of type `opening`, which states the background logic, the primitives, and the basic abbreviations of MK, and which is paired with the vault modules. Enacted in `.agents/rules/wiki-node.md` § The opening node. It stands in no review file.
@@ -31,6 +35,10 @@ The opening node is the wiki-node `classes-and-sets.md` at the vault root, of ty
 ### review file
 
 A review file is a note in `review/` that orders the wiki-nodes of one subject as the table of contents of a book. Enacted in `.agents/rules/review.md`. Each numbered item names a node, repeats its `type` as a capitalized word, and repeats `drafted`, `ready`, `reviewed`, and `published` as four task boxes.
+
+### shorthand
+
+A shorthand is a predicate obtained from the notion of one wiki-node by existential quantification alone, or a second name for that notion, which has no wiki-node and no Lean declaration of its own. Enacted in `.agents/rules/wiki-node.md` § Shorthands in a convention and `.agents/rules/lean-workflow.md` § Statement style. The eliminable shorthand of the entry convention is the wider term; a shorthand in this sense is one kind of it.
 
 ### trusted axiom
 

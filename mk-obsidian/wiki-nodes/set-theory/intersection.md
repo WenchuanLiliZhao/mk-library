@@ -4,6 +4,8 @@ aliases:
   - intersection
   - Intersections
   - intersections
+  - Disjoint
+  - disjoint
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/Classes/ArbitraryIntersection.lean
@@ -12,7 +14,7 @@ drafted: true
 ready: true
 reviewed: true
 published: true
-update: 2026-12-08
+update: 2026-12-10
 ---
 
 ## _Statement_
@@ -41,9 +43,4 @@ A class is an element of $X \cap Y$ if and only if it is an element of $X$ and a
 $$
 \forall X\, \forall Y\, \forall x\, \bigl(x \in X \cap Y \iff (x \in X \land x \in Y)\bigr).
 $$
-
-## _Remark_
-
-### On the two classes
-
-The formula $Z = X \lor Z = Y$ holds of $X$ and of $Y$ whether or not they are sets. The class $X \cap Y$ is therefore not written $\bigcap \mathcal{A}$ for a class $\mathcal{A}$ whose members are $X$ and $Y$: a proper class is a member of no class, so such a class $\mathcal{A}$ exists only when $X$ and $Y$ are both sets.
+For classes $X$ and $Y$, $X$ and $Y$ are _disjoint_ when $X \cap Y$ is the [[empty-class|empty class]].

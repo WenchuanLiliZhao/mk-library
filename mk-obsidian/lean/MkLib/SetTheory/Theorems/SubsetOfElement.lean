@@ -2,8 +2,8 @@
   mklib:link node=wiki-nodes/set-theory/subset-of-a-set.md
 -/
 
-import MkLib.SetTheory.Definitions.Functions.EmbedsInto
 import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.Injective
 import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
 import MkLib.SetTheory.Definitions.Relations.RelationFrom
 import MkLib.SetTheory.Definitions.Classes.UniversalClass
@@ -23,9 +23,10 @@ theorem isFunctionFrom_of_codomain_subset {f A B C : Class}
     (hf : IsFunctionFrom f A B) (hBC : B ⊆ C) : IsFunctionFrom f A C :=
   ⟨isRelationFrom_of_codomain_subset hf.toRelationFrom hBC, hf.isFunction, hf.domain_eq⟩
 
-/-- If `A` embeds into `Y` and `Y ⊆ X`, then `A` embeds into `X`, by the same injection. -/
-theorem embedsInto_of_subset {A Y X : Class} (hYX : Y ⊆ X) (h : embedsInto A Y) :
-    embedsInto A X := by
+/-- If there is an injection from `A` to `Y` and `Y ⊆ X`, the same injection runs from `A` to `X`. In the note, `A` embeds into `Y`. -/
+theorem injection_of_codomain_subset {A Y X : Class} (hYX : Y ⊆ X)
+    (h : ∃ f, IsFunctionFrom f A Y ∧ IsInjective f) :
+    ∃ f, IsFunctionFrom f A X ∧ IsInjective f := by
   obtain ⟨I, hI, hInj⟩ := h
   exact ⟨I, isFunctionFrom_of_codomain_subset hI hYX, hInj⟩
 
@@ -35,7 +36,7 @@ theorem embedsInto_of_subset {A Y X : Class} (hYX : Y ⊆ X) (h : embedsInto A Y
 theorem subset_of_element {X Y : Class} (hX : IsElement X) (hY : Y ⊆ X) : IsElement Y := by
   apply Classical.byContradiction
   intro hYnot
-  exact not_isElement_of_embedsUniverseInto
-      (embedsInto_of_subset hY (embedsUniverseInto_of_not_isElement hYnot)) hX
+  exact not_isElement_of_injection_from_universe
+      (injection_of_codomain_subset hY (injection_from_universe_of_not_isElement hYnot)) hX
 
 end MkLib

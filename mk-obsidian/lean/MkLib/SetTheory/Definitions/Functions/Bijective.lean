@@ -1,5 +1,10 @@
 /-
   mklib:link node=wiki-nodes/set-theory/bijective.md
+
+  In the note, classes `X` and `Y` are equipotent, written `X ≈ Y`,
+  when there is a bijection from `X` to `Y`.
+  The word is not defined here. It is read as
+  `∃ f, IsBijectiveFrom f X Y`.
 -/
 
 import MkLib.SetTheory.Definitions.Functions.FunctionFrom

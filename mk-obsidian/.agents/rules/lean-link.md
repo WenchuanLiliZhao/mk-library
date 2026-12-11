@@ -42,6 +42,16 @@ The path after `node=` runs to the end of the line. A wiki-node filename is a sl
 
 The barrel `lean/MkLib.lean` only imports, and it has no marker.
 
+## Comments on revisions by the human
+
+When the human revises the proof of a wiki-node so that it leaves out, merges, or reorders a part of the Lean proof, and gives the reason, the reason is recorded in the paired module by one line comment directly above the `have`, the helper lemma, or the case concerned:
+
+```lean
+    -- mklib:note human 2026-12-10: the note does not state that the union is a relation
+```
+
+The comment gives the date of the revision and the reason in a short English clause, in the human's words as far as they go. An agent writes such a comment only when the human gives the reason, and never on its own judgment. A comment changes no declaration, proof, or import, and it names none of the types that the target `checkNoMetaLanguage` rejects, since that target reads comments too. The library check verifies the form.
+
 ## Agreement
 
 A link holds when both sides name each other: every module in a node's `lean` exists and its header names that node, and the node named by a header exists and lists that module. The library check verifies this in both directions:

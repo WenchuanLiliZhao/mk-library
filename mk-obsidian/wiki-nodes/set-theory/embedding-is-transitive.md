@@ -9,16 +9,16 @@ drafted: true
 ready: true
 reviewed: true
 published: true
-update: 2026-12-07
+update: 2026-12-10
 ---
 
 ## _Statement_
 
-If $X$ [[embedding|embeds into]] $Y$ and $Y$ embeds into $Z$, then $X$ embeds into $Z$; i.e.,
+If $X$ [[injective|embeds into]] $Y$ and $Y$ embeds into $Z$, then $X$ embeds into $Z$; i.e.,
 $$
-\forall X \forall Y \forall Z\, \bigl( (X \Embedto Y \land Y \Embedto Z) \implies X \Embedto Z \bigr).
+(X \Embedto Y \land Y \Embedto Z) \implies X \Embedto Z.
 $$
 
 ## _Proof_
 
-Since $X$ [[embedding|embeds into]] $Y$ and $Y$ embeds into $Z$, there is an [[injective|injective]] [[function|function from]] $X$ to $Y$ and an injective function from $Y$ to $Z$. Denote them by $f$ and $g$. By [[composition-of-functions|composition of functions]], $g \circ f$ is a function from $X$ to $Z$. By [[composition-preserves-injectivity|composition preserves injectivity]], $g \circ f$ is injective. Hence $X$ [[embedding|embeds into]] $Z$.
+Since $X \Embedto Y$ and $Y \Embedto Z$, there is an [[injective|injection]] mapping from $X$ to $Y$ and an injection mapping from $Y$ to $Z$. Denote them by $f$ and $g$. By [[composition-of-functions|composition of functions]], $g \circ f$ is a function from $X$ to $Z$. By [[composition-preserves-injectivity|composition preserves injectivity]], $g \circ f$ is injective. Hence $X \Embedto Z$.

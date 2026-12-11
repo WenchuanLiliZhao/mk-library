@@ -21,7 +21,7 @@ $$
 
 ## _Proof_
 
-Let $F$ be a function whose domain is a set. Suppose that $\Ran(F)$ is not a set. By the [[axiom-of-limitation-of-size|axiom of limitation of size]], the [[universal-class|universal class]] [[embedding|embeds into]] $\Ran(F)$, so there is an [[injective|injective]] function $I$ from $\Universe$ to $\Ran(F)$.
+Let $F$ be a function whose domain is a set. Suppose that $\Ran(F)$ is not a set. By the [[axiom-of-limitation-of-size|axiom of limitation of size]], the [[universal-class|universal class]] [[injective|embeds into]] $\Ran(F)$, so there is an [[injective|injective]] function $I$ from $\Universe$ to $\Ran(F)$.
 
 By the definition of the [[universal-class|universal class]], a class belongs to $\Universe$ if and only if it is a set. By the definition of a [[function|function from]] $\Universe$ to $\Ran(F)$, the domain of $I$ is $\Universe$. For each set $v$, one therefore has $v \in \Universe$, so $I(v)$ is defined, and we [[axiom-schema-of-class-comprehension|define]] $S_v$, the fibre of $I(v)$, by
 $$
@@ -53,4 +53,4 @@ By the definition of a [[function|function from]] $\Universe$ to $\Power{\Dom(F)
 
 The class $G$ is injective. Let $v$ and $v'$ be sets, and suppose $G(v) = G(v')$. Since $\Dom(G) = \Universe$, both sets lie in $\Dom(G)$. By the definition of the [[function|value]], $\Tuple{v, G(v)} \in G$ and $\Tuple{v', G(v)} \in G$, so the membership law of $G$ gives that $G(v)$ has the same members as $S_v$ and as $S_{v'}$. Since $I$ is a [[relation|relation]] from $\Universe$ to $\Ran(F)$, one has $I(v) \in \Ran(F)$. By the definition of the [[relation|range]], there is a set $x$ with $\Tuple{x, I(v)} \in F$; then $x \in \Dom(F)$, and $F(x) = I(v)$ by the definition of the value. The membership law of $S_v$ therefore gives $x \in S_v$. Since $x \in S_v$ and $G(v)$ has the same members as $S_v$, one has $x \in G(v)$. Since $G(v)$ has the same members as $S_{v'}$, one has $x \in S_{v'}$, and therefore $F(x) = I(v')$. Hence $I(v) = F(x) = I(v')$. Since $I$ is [[injective|injective]], $v = v'$.
 
-Thus $G$ is an injective function from $\Universe$ to $\Power{\Dom(F)}$, and the universal class [[embedding|embeds into]] $\Power{\Dom(F)}$. By the [[axiom-of-limitation-of-size|axiom of limitation of size]], $\Power{\Dom(F)}$ is not a set. Since $\Dom(F)$ is a set, the [[axiom-of-power-set|axiom of power set]] gives that $\Power{\Dom(F)}$ is a set. This contradiction shows that $\Ran(F)$ is a set.
+Thus $G$ is an [[injective|injection]] mapping from $\Universe$ to $\Power{\Dom(F)}$, and the universal class [[injective|embeds into]] $\Power{\Dom(F)}$. By the [[axiom-of-limitation-of-size|axiom of limitation of size]], $\Power{\Dom(F)}$ is not a set. Since $\Dom(F)$ is a set, the [[axiom-of-power-set|axiom of power set]] gives that $\Power{\Dom(F)}$ is a set. This contradiction shows that $\Ran(F)$ is a set.

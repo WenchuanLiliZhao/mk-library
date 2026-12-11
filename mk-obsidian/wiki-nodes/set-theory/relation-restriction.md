@@ -13,8 +13,8 @@ lean:
   - lean/MkLib/SetTheory/Definitions/Relations/RelationRestrictionToSubclass.lean
 drafted: true
 ready: true
-reviewed: false
-published: false
+reviewed: true
+published: true
 update: 2026-12-08
 ---
 
@@ -22,5 +22,5 @@ update: 2026-12-08
 
 Let $R$ be a [[relation|relation]] from a class $X$ to a class $Y$, and let $S$ be a class. The _restriction_ of $R$ to $S$, written $R \restriction_S$, is [[axiom-schema-of-class-comprehension|defined]] by
 $$
-R \restriction_S := \Class{\Tuple{x, y} : \Tuple{x, y} \in R \land x \in S}.
+R \restriction_S := \Class{\Tuple{x, y} : xRy \land x \in S}.
 $$

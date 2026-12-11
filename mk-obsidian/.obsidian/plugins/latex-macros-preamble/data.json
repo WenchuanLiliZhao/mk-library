@@ -85,6 +85,12 @@
       "usage": "$X \\Embedto Y$ iff there exists an injective $f : X \\to Y$ (mk-skeleton, definition: embedding)."
     },
     {
+      "name": "Equipotent",
+      "definition": "\\sim",
+      "previewTex": "\\displaystyle X \\Equipotent Y",
+      "usage": "$X \\Equipotent Y$ when there is a bijection from the class $X$ to the class $Y$. The classes are then called equipotent. The symbol is recorded in the convention of the bijection node, and it adds no assertion beyond that existence."
+    },
+    {
       "name": "Ordinals",
       "definition": "\\mathscr{O}",
       "previewTex": "\\displaystyle \\Ordinals",

@@ -73,6 +73,8 @@ A proof is organized by its claims. It may open with one sentence that states th
 
 The proof of a wiki-node follows the argument of its Lean proof: the same constructions, the intermediate claims of the helper lemmas, and an order compatible with their dependence. It does not follow the tactics. No sentence corresponds to a single `obtain`, `.mp`, or `.mpr`, and an unfolding of a definition is not narrated. A simplification or an intuitive wording, as `.agents/skills/writing/config/proof.md` allows, may compress several Lean steps into one sentence; it does not replace a construction or an intermediate claim of the Lean proof by another argument. When a clearer argument would take another route, ask the human whether the note or the Lean should change.
 
+In a proof that an agent writes, each intermediate claim at the top level of the Lean proof that the proof states, a `have`, a helper lemma, or a case, opens its own paragraph with a bold sentence that states the claim and nothing else, as in `**Claim: The union $f \cup g$ is a [[function|function]].**`. Its reason or its proof follows in the same paragraph, after the bold sentence; a sentence of the form “Since $A$, the theorem gives $B$” becomes the claim “$B$” followed by its reason. A construction, a membership law, the conclusion of the theorem, and a step inside the proof of a claim, a nested `have` among them, are not set in bold. Claim sentences are needed only in a longer proof, one that states three or more such claims; a shorter proof is written without them. Claim sentences that the human has added, changed, or removed stay as the human left them.
+
 ## Links
 
 Every link in the vault is a wikilink of the form `[[path|text]]`, with both parts present.
@@ -107,4 +109,4 @@ Text outside formulas holds typeset characters, not TeX input conventions.
 | Italics, `_…_` | `\emph{…}`, `\textit{…}` |
 | An inline formula in `$…$`, a display with `$$` on its own lines, and no blank line where the sentence continues | `\(...\)`, `\[...\]`, Unicode symbols, TeX outside `$…$`, `$$` on the same line as the formula, or a blank line between a display and the sentence it continues |
 
-Bold is not used in running text. Inside a formula, quotation marks are written as the macros write them. The library check reports straight quotation marks, TeX quotes and dashes, leftover TeX commands in text, a formula delimiter other than `$` and `$$` on its own line, and a blank line between a display and the sentence it continues.
+Bold is not used in running text, except for the claim sentences of a proof that § Statements, proofs, and formulas describes. Inside a formula, quotation marks are written as the macros write them. The library check reports any other bold, straight quotation marks, TeX quotes and dashes, leftover TeX commands in text, a formula delimiter other than `$` and `$$` on its own line, and a blank line between a display and the sentence it continues.

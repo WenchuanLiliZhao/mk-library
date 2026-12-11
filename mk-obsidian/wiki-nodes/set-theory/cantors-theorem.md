@@ -14,7 +14,7 @@ update: 2026-12-08
 
 ## _Statement_
 
-If $X$ is a set, then the [[power-class|power class]] of $X$ does not [[embedding|embed into]] $X$; i.e.,
+If $X$ is a set, then the [[power-class|power class]] of $X$ does not [[injective|embed into]] $X$; i.e.,
 $$
 \forall X\, \bigl( \IsElement(X) \implies \lnot (\Power{X} \Embedto X) \bigr).
 $$
@@ -36,7 +36,7 @@ The class $e$ is a [[function|function]]. If $\Tuple{x, y} \in e$ and $\Tuple{x,
 
 The [[relation|domain]] of $e$ is $X$. By the definition of the [[relation|domain]], if $x \in \Dom(e)$, then $\Tuple{x, y} \in e$ for some $y$, and the membership law of $e$ gives $x \in X$. If $x \in X$, then $x$ is a set and $\Tuple{x, \Class{x}} \in e$, so $x \in \Dom(e)$. By the [[axiom-of-extensionality|axiom of extensionality]], $\Dom(e) = X$.
 
-The class $e$ is [[injective|injective]]. If $x$ and $x'$ lie in the domain of $e$ and the [[function|value]] of $e$ at $x$ equals its value at $x'$, then $\Class{x} = \Class{x'}$. Since $x \in X$, the set $x$ equals itself, and a set belongs to $\Class{x}$ if and only if it equals $x$, so $x \in \Class{x}$, hence $x \in \Class{x'}$, and therefore $x = x'$. Thus $e$ is an injective [[function|function from]] $X$ to $\Power{X}$, and $X$ [[embedding|embeds into]] $\Power{X}$.
+The class $e$ is [[injective|injective]]. If $x$ and $x'$ lie in the domain of $e$ and the [[function|value]] of $e$ at $x$ equals its value at $x'$, then $\Class{x} = \Class{x'}$. Since $x \in X$, the set $x$ equals itself, and a set belongs to $\Class{x}$ if and only if it equals $x$, so $x \in \Class{x}$, hence $x \in \Class{x'}$, and therefore $x = x'$. Thus $e$ is an injective [[function|function from]] $X$ to $\Power{X}$, and $X$ [[injective|embeds into]] $\Power{X}$.
 
 Suppose that $\Power{X}$ embeds into $X$. By the [[schröder–bernstein-theorem|Schröder–Bernstein theorem]], there is a [[bijective|bijection from]] $X$ to $\Power{X}$. Let $f$ be such a bijection. Then $f$ is a [[function|function from]] $X$ to $\Power{X}$, and $f$ is [[surjective|surjective]] [[surjective|onto]] $\Power{X}$, so $\Ran(f) = \Power{X}$.
 

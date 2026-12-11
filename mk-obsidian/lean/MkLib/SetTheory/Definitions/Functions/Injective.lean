@@ -1,5 +1,10 @@
 /-
   mklib:link node=wiki-nodes/set-theory/injective.md
+
+  In the note, a class `X` embeds into a class `Y`, written `X ↪ Y`,
+  when there is an injective function from `X` to `Y`.
+  The phrase is not defined here. It is read as
+  `∃ f, IsFunctionFrom f X Y ∧ IsInjective f`.
 -/
 
 import MkLib.SetTheory.Definitions.Functions.FunctionValue

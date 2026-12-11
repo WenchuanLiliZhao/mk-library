@@ -108,8 +108,8 @@
 4. Theorem: [[../wiki-nodes/set-theory/ordered-pair-characterization|Ordered Pair Characterization]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 5. Definition: [[../wiki-nodes/set-theory/cartesian-product|Cartesian Product]]
 	- [x] Drafted
 	- [x] Ready
@@ -166,8 +166,8 @@
 9. Definition: [[../wiki-nodes/set-theory/relation-restriction|Relation Restriction]]
 	- [x] Drafted
 	- [x] Ready
-	- [ ] Reviewed
-	- [ ] Published
+	- [x] Reviewed
+	- [x] Published
 
 ### Functions
 
@@ -194,34 +194,44 @@
 5. Theorem: [[../wiki-nodes/set-theory/inverse-of-an-injective-function|Inverse of an Injective Function]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
-6. Definition: [[../wiki-nodes/set-theory/embedding|Embedding]]
+	- [ ] Reviewed
+	- [ ] Published
+6. Definition: [[../wiki-nodes/set-theory/relation-composition|Relation Composition]]
 	- [x] Drafted
 	- [x] Ready
 	- [x] Reviewed
 	- [x] Published
-7. Definition: [[../wiki-nodes/set-theory/relation-composition|Relation Composition]]
+7. Theorem: [[../wiki-nodes/set-theory/composition-of-functions|Composition of Functions]]
+	- [x] Drafted
+	- [x] Ready
+	- [ ] Reviewed
+	- [x] Published
+8. Theorem: [[../wiki-nodes/set-theory/composition-preserves-injectivity|Composition Preserves Injectivity]]
 	- [x] Drafted
 	- [x] Ready
 	- [x] Reviewed
 	- [x] Published
-8. Theorem: [[../wiki-nodes/set-theory/composition-of-functions|Composition of Functions]]
+9. Theorem: [[../wiki-nodes/set-theory/embedding-is-transitive|Embedding Is Transitive]]
 	- [x] Drafted
 	- [x] Ready
 	- [x] Reviewed
 	- [x] Published
-9. Theorem: [[../wiki-nodes/set-theory/composition-preserves-injectivity|Composition Preserves Injectivity]]
+10. Theorem: [[../wiki-nodes/set-theory/union-of-injections-is-injective|Union of Injections Is Injective]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
-10. Theorem: [[../wiki-nodes/set-theory/embedding-is-transitive|Embedding Is Transitive]]
+	- [ ] Reviewed
+	- [ ] Published
+11. Theorem: [[../wiki-nodes/set-theory/union-of-surjections-is-surjective|Union of Surjections Is Surjective]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
-11. Theorem: [[../wiki-nodes/set-theory/schröder–bernstein-theorem|Schröder–Bernstein Theorem]]
+	- [ ] Reviewed
+	- [ ] Published
+12. Theorem: [[../wiki-nodes/set-theory/union-of-bijections-is-bijective|Union of Bijections Is Bijective]]
+	- [x] Drafted
+	- [x] Ready
+	- [ ] Reviewed
+	- [ ] Published
+13. Theorem: [[../wiki-nodes/set-theory/schröder–bernstein-theorem|Schröder–Bernstein Theorem]]
 	- [x] Drafted
 	- [x] Ready
 	- [ ] Reviewed

@@ -8,7 +8,6 @@ import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
 import MkLib.SetTheory.Definitions.Classes.Complement
 import MkLib.SetTheory.Definitions.Classes.Union
 import MkLib.SetTheory.Definitions.Functions.Bijective
-import MkLib.SetTheory.Definitions.Functions.EmbedsInto
 import MkLib.SetTheory.Definitions.Functions.FunctionFrom
 import MkLib.SetTheory.Definitions.Functions.FunctionValue
 import MkLib.SetTheory.Definitions.Functions.Injective
@@ -20,6 +19,7 @@ import MkLib.SetTheory.Definitions.Relations.RelationRange
 import MkLib.SetTheory.Definitions.Relations.RelationRestrictionToSubclass
 import MkLib.SetTheory.Theorems.InverseOfInjective
 import MkLib.SetTheory.Theorems.RelationComposeIsFunction
+import MkLib.SetTheory.Theorems.UnionOfBijectionsIsBijective
 
 namespace MkLib
 
@@ -388,126 +388,9 @@ theorem sbImage_union_inverseImage {f g X Y : Class}
       exact (mem_binaryUnion_iff' img pre y).mpr (Or.inr
         ((mem_relationImage_iff' inv ran Y hInv.1 (X \ A) y).mpr ⟨x, hx, hyE, hxComp, hinv⟩))
 
-/-- A union of bijections on disjoint classes, onto disjoint classes, is a bijection of the unions. -/
-theorem isBijectiveFrom_binaryUnion {F G S S' T T' : Class}
-    (hF : IsBijectiveFrom F S T) (hG : IsBijectiveFrom G S' T')
-    (hdisjS : ∀ x, x ∈ S → x ∉ S') (hdisjT : ∀ y, y ∈ T → y ∉ T') :
-    IsBijectiveFrom (F ∪ G) (S ∪ S') (T ∪ T') := by
-  have hrel : IsRelationFrom (F ∪ G) (S ∪ S') (T ∪ T') := by
-    intro p hp
-    rcases (mem_binaryUnion_iff' F G p).mp hp with hpF | hpG
-    · rcases (mem_cartesianProduct_iff' S T p).mp (hF.1.1 hpF) with
-        ⟨x, y, hx, hy, rfl, hxS, hyT⟩
-      exact (mem_cartesianProduct_iff' (S ∪ S') (T ∪ T') (orderedPair x y hx hy)).mpr
-        ⟨x, y, hx, hy, rfl,
-          (mem_binaryUnion_iff' S S' x).mpr (Or.inl hxS),
-          (mem_binaryUnion_iff' T T' y).mpr (Or.inl hyT)⟩
-    · rcases (mem_cartesianProduct_iff' S' T' p).mp (hG.1.1 hpG) with
-        ⟨x, y, hx, hy, rfl, hxS, hyT⟩
-      exact (mem_cartesianProduct_iff' (S ∪ S') (T ∪ T') (orderedPair x y hx hy)).mpr
-        ⟨x, y, hx, hy, rfl,
-          (mem_binaryUnion_iff' S S' x).mpr (Or.inr hxS),
-          (mem_binaryUnion_iff' T T' y).mpr (Or.inr hyT)⟩
-  have hfun : IsFunction (F ∪ G) := by
-    refine ⟨isRelation (F ∪ G) (S ∪ S') (T ∪ T') hrel, ?_⟩
-    intro x y y' hx hy hy' hxy hxy'
-    rcases (mem_binaryUnion_iff' F G (orderedPair x y hx hy)).mp hxy with hFxy | hGxy
-    · rcases (mem_binaryUnion_iff' F G (orderedPair x y' hx hy')).mp hxy' with hFxy' | hGxy'
-      · exact hF.1.2.2 hx hy hy' hFxy hFxy'
-      · exact False.elim ((hdisjS x (mem_isRelationFrom_left hx hy hF.1.1 hFxy))
-          (mem_isRelationFrom_left hx hy' hG.1.1 hGxy'))
-    · rcases (mem_binaryUnion_iff' F G (orderedPair x y' hx hy')).mp hxy' with hFxy' | hGxy'
-      · exact False.elim ((hdisjS x (mem_isRelationFrom_left hx hy' hF.1.1 hFxy'))
-          (mem_isRelationFrom_left hx hy hG.1.1 hGxy))
-      · exact hG.1.2.2 hx hy hy' hGxy hGxy'
-  have hdom : relationDomain (F ∪ G) (isRelation (F ∪ G) (S ∪ S') (T ∪ T') hrel) =
-      S ∪ S' := by
-    apply extensionality
-    intro x
-    constructor
-    · intro hxdom
-      rcases (mem_relationDomain_iff' (F ∪ G)
-          (isRelation (F ∪ G) (S ∪ S') (T ∪ T') hrel) x).mp hxdom with ⟨y, hx, hy, hxy⟩
-      rcases (mem_binaryUnion_iff' F G (orderedPair x y hx hy)).mp hxy with hFxy | hGxy
-      · have hxdomF : x ∈ relationDomain F (isRelation F S T hF.1.1) :=
-          (mem_relationDomain_iff' F (isRelation F S T hF.1.1) x).mpr ⟨y, hx, hy, hFxy⟩
-        exact (mem_binaryUnion_iff' S S' x).mpr (Or.inl (hF.1.domain_eq ▸ hxdomF))
-      · have hxdomG : x ∈ relationDomain G (isRelation G S' T' hG.1.1) :=
-          (mem_relationDomain_iff' G (isRelation G S' T' hG.1.1) x).mpr ⟨y, hx, hy, hGxy⟩
-        exact (mem_binaryUnion_iff' S S' x).mpr (Or.inr (hG.1.domain_eq ▸ hxdomG))
-    · intro hx
-      rcases (mem_binaryUnion_iff' S S' x).mp hx with hxS | hxS'
-      · have hxE : IsElement x := mem_implies_isElement x S hxS
-        have hxdomF : x ∈ relationDomain F (isRelation F S T hF.1.1) :=
-          hF.1.domain_eq.symm ▸ hxS
-        obtain ⟨hy, hxy⟩ :=
-          mem_functionValue_iff F (isRelation F S T hF.1.1) x hxE hF.1.2 hxdomF
-        exact (mem_relationDomain_iff' (F ∪ G)
-            (isRelation (F ∪ G) (S ∪ S') (T ∪ T') hrel) x).mpr
-          ⟨functionValue F (isRelation F S T hF.1.1) x hxE hF.1.2 hxdomF, hxE, hy,
-            (mem_binaryUnion_iff' F G
-              (orderedPair x (functionValue F (isRelation F S T hF.1.1) x hxE hF.1.2 hxdomF)
-                hxE hy)).mpr (Or.inl hxy)⟩
-      · have hxE : IsElement x := mem_implies_isElement x S' hxS'
-        have hxdomG : x ∈ relationDomain G (isRelation G S' T' hG.1.1) :=
-          hG.1.domain_eq.symm ▸ hxS'
-        obtain ⟨hy, hxy⟩ :=
-          mem_functionValue_iff G (isRelation G S' T' hG.1.1) x hxE hG.1.2 hxdomG
-        exact (mem_relationDomain_iff' (F ∪ G)
-            (isRelation (F ∪ G) (S ∪ S') (T ∪ T') hrel) x).mpr
-          ⟨functionValue G (isRelation G S' T' hG.1.1) x hxE hG.1.2 hxdomG, hxE, hy,
-            (mem_binaryUnion_iff' F G
-              (orderedPair x (functionValue G (isRelation G S' T' hG.1.1) x hxE hG.1.2 hxdomG)
-                hxE hy)).mpr (Or.inr hxy)⟩
-  have hinj : IsInjective (F ∪ G) := by
-    refine ⟨hfun, ?_⟩
-    intro hfun' x x' hx hx' hxdom hx'dom hval
-    obtain ⟨hy, hmem⟩ := mem_functionValue_iff (F ∪ G) hfun'.1 x hx hfun' hxdom
-    obtain ⟨hy', hmem'⟩ := mem_functionValue_iff (F ∪ G) hfun'.1 x' hx' hfun' hx'dom
-    have hmem' :=
-      orderedPair_mem_right (x := x')
-        (y := functionValue (F ∪ G) hfun'.1 x' hx' hfun' hx'dom)
-        (y' := functionValue (F ∪ G) hfun'.1 x hx hfun' hxdom)
-        hx' hy' hy hval.symm hmem'
-    let y := functionValue (F ∪ G) hfun'.1 x hx hfun' hxdom
-    rcases (mem_binaryUnion_iff' F G (orderedPair x y hx hy)).mp hmem with hFx | hGx
-    · rcases (mem_binaryUnion_iff' F G (orderedPair x' y hx' hy)).mp hmem' with hFx' | hGx'
-      · exact IsInjective.eq_of_mem hF.2.1 hx hx' hy hFx hFx'
-      · exact False.elim ((hdisjT y (mem_isRelationFrom_right hx hy hF.1.1 hFx))
-          (mem_isRelationFrom_right hx' hy hG.1.1 hGx'))
-    · rcases (mem_binaryUnion_iff' F G (orderedPair x' y hx' hy)).mp hmem' with hFx' | hGx'
-      · exact False.elim ((hdisjT y (mem_isRelationFrom_right hx' hy hF.1.1 hFx'))
-          (mem_isRelationFrom_right hx hy hG.1.1 hGx))
-      · exact IsInjective.eq_of_mem hG.2.1 hx hx' hy hGx hGx'
-  have hsurj : IsSurjectiveOnto (F ∪ G) (T ∪ T') := by
-    refine ⟨hfun, ?_⟩
-    apply extensionality
-    intro y
-    constructor
-    · intro hyRan
-      rcases (mem_relationRange_iff' (F ∪ G) hfun.1 y).mp hyRan with ⟨x, hx, hy, hxy⟩
-      rcases (mem_binaryUnion_iff' F G (orderedPair x y hx hy)).mp hxy with hFxy | hGxy
-      · rcases hF.2.2 with ⟨hFf, hFr⟩
-        exact (mem_binaryUnion_iff' T T' y).mpr (Or.inl
-          (hFr ▸ (mem_relationRange_iff' F hFf.1 y).mpr ⟨x, hx, hy, hFxy⟩))
-      · rcases hG.2.2 with ⟨hGf, hGr⟩
-        exact (mem_binaryUnion_iff' T T' y).mpr (Or.inr
-          (hGr ▸ (mem_relationRange_iff' G hGf.1 y).mpr ⟨x, hx, hy, hGxy⟩))
-    · intro hyU
-      rcases (mem_binaryUnion_iff' T T' y).mp hyU with hyT | hyT'
-      · rcases hF.2.2 with ⟨hFf, hFr⟩
-        have hyF : y ∈ relationRange F hFf.1 := hFr.symm ▸ hyT
-        rcases (mem_relationRange_iff' F hFf.1 y).mp hyF with ⟨x, hx, hy, hxy⟩
-        exact (mem_relationRange_iff' (F ∪ G) hfun.1 y).mpr
-          ⟨x, hx, hy, (mem_binaryUnion_iff' F G (orderedPair x y hx hy)).mpr (Or.inl hxy)⟩
-      · rcases hG.2.2 with ⟨hGf, hGr⟩
-        have hyG : y ∈ relationRange G hGf.1 := hGr.symm ▸ hyT'
-        rcases (mem_relationRange_iff' G hGf.1 y).mp hyG with ⟨x, hx, hy, hxy⟩
-        exact (mem_relationRange_iff' (F ∪ G) hfun.1 y).mpr
-          ⟨x, hx, hy, (mem_binaryUnion_iff' F G (orderedPair x y hx hy)).mpr (Or.inr hxy)⟩
-  exact ⟨⟨hrel, hfun, hdom⟩, hinj, hsurj⟩
-
-theorem schroeder_bernstein {X Y : Class} (hXY : embedsInto X Y) (hYX : embedsInto Y X) :
+theorem schroeder_bernstein {X Y : Class}
+    (hXY : ∃ f, IsFunctionFrom f X Y ∧ IsInjective f)
+    (hYX : ∃ g, IsFunctionFrom g Y X ∧ IsInjective g) :
     ∃ h, IsBijectiveFrom h X Y := by
   rcases hXY with ⟨f, hf, hfInj⟩
   rcases hYX with ⟨g, hg, hgInj⟩

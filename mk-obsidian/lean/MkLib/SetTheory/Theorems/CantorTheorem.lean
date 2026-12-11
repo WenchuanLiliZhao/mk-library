@@ -4,8 +4,8 @@
 
 import MkLib.SetTheory.Definitions.Functions.Bijective
 import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
-import MkLib.SetTheory.Definitions.Functions.EmbedsInto
 import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.Injective
 import MkLib.SetTheory.Definitions.Functions.Function
 import MkLib.SetTheory.Definitions.Functions.FunctionValue
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
@@ -143,7 +143,8 @@ private theorem not_surjectiveOnto_powerClass {X : Class} (hX : IsElement X) (f 
       exact hfaX.symm ▸ hmem
     exact hmem haInD
 
-theorem embedsInto_singletonMap (X : Class) : embedsInto X (powerClass X) := by
+theorem exists_injection_singletonIntoPowerMap (X : Class) :
+    ∃ f, IsFunctionFrom f X (powerClass X) ∧ IsInjective f := by
   have hrel : IsRelationFrom (singletonIntoPowerMap X) X (powerClass X) := by
     intro p hp
     rcases (mem_singletonIntoPowerMap_iff X p).mp hp with ⟨hform, _⟩
@@ -207,9 +208,9 @@ theorem embedsInto_singletonMap (X : Class) : embedsInto X (powerClass X) := by
     exact eq_of_pairClass_singleton hx hx' (hyx.symm.trans hyx')
 
 theorem cantor_theorem {X : Class} (hX : IsElement X) :
-    ¬ embedsInto (powerClass X) X := by
+    ¬ ∃ f, IsFunctionFrom f (powerClass X) X ∧ IsInjective f := by
   intro hPX
-  rcases schroeder_bernstein (embedsInto_singletonMap X) hPX with ⟨h, hbij⟩
+  rcases schroeder_bernstein (exists_injection_singletonIntoPowerMap X) hPX with ⟨h, hbij⟩
   rcases hbij with ⟨hf, _, hsurj⟩
   exact not_surjectiveOnto_powerClass hX h hf hsurj
 

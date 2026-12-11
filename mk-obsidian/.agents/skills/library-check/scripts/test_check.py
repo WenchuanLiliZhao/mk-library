@@ -571,6 +571,42 @@ See [[russells-paradox|{PARADOX}]].
         for phrase in ("straight double quote", "TeX closing quote", "TeX opening quote", "TeX dash", "TeX command \\emph{", "tilde"):
             self.assertIn(phrase, text)
 
+    def test_check_8_claim_sentences(self) -> None:
+        def build(root: Path) -> None:
+            good = (
+                "## _Statement_\n\nA statement.\n\n## _Proof_\n\n"
+                "**Claim: The union $f \\cup g$ is a function.** Let $x$ be a set.\n\n"
+                "**Claim: Its domain is $X$.**\n"
+            )
+            write(root, "wiki-nodes/set-theory/good.md", node_text("Good", "theorem", "drafted", [], body=good))
+            bad = (
+                "## _Statement_\n\nA **strong** statement.\n\n## _Proof_\n\n"
+                "Then **Claim: inline.** here.\n\n"
+                "**Claim:** The label alone.\n\n"
+                "**Claim: No closing period**\n"
+            )
+            write(root, "wiki-nodes/set-theory/bad.md", node_text("Bad", "theorem", "drafted", [], body=bad))
+
+        findings, _inventory, _root = self.vault(build)
+        bold = [item for item in findings if "bold" in item["message"]]
+        self.assertEqual({item["path"] for item in bold}, {"wiki-nodes/set-theory/bad.md"})
+        self.assertEqual({item["check"] for item in bold}, {8})
+        self.assertGreaterEqual(len(bold), 4)
+
+    def test_check_13_human_notes(self) -> None:
+        def build(root: Path) -> None:
+            text = lean_module(f"mklib:link node={PARADOX_PATH}")
+            text += "\n-- mklib:note human 2026-12-10: the note does not state that the class is a relation\n"
+            text += "-- mklib:note unfolds: an agent's own reason\n"
+            write(root, "lean/MkLib/SetTheory/Theorems/Noted.lean", text)
+            write(root, "lean/MkLib/SetTheory/Theorems/NotedApi.lean", lean_module("mklib:companion of=lean/MkLib/SetTheory/Theorems/Noted.lean") + "\n-- mklib:note human 2026-12-10: misplaced\n")
+
+        findings, _inventory, _root = self.vault(build)
+        notes = [item for item in findings if item["check"] == 13]
+        self.assertEqual(len(notes), 2)
+        self.assertTrue(any("form" in item["message"] for item in notes))
+        self.assertTrue(any("paired" in item["message"] for item in notes))
+
     def test_check_8_formula_delimiters(self) -> None:
         def build(root: Path) -> None:
             body = "\n".join(

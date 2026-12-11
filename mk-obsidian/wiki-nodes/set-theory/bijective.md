@@ -22,6 +22,8 @@ aliases:
   - one-to-one
   - One-One
   - one-one
+  - Equipotent
+  - equipotent
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/Functions/Bijective.lean
@@ -29,7 +31,7 @@ drafted: true
 ready: true
 reviewed: true
 published: true
-update: 2026-12-08
+update: 2026-12-10
 ---
 
 ## _Statement_
@@ -38,4 +40,6 @@ A [[function|function]] $f$ is _bijective_ (or a *bijection*) from a class $X$ t
 
 ## _Convention_
 
-For classes $X$ and $Y$, a bijection from $X$ to $Y$ is called a _one-to-one correspondence_ between $X$ and $Y$, and also a _one-one correspondence_ between $X$ and $Y$. The same bijection is called a _one-to-one_ [[function|mapping]] from $X$ [[surjective|onto]] $Y$, and a _one-one_ mapping from $X$ onto $Y$. These names read the notion the statement has already laid down, and they add no symbol and no assertion.
+For classes $X$ and $Y$, a bijection from $X$ to $Y$ is called a _one-to-one correspondence_ between $X$ and $Y$, and also a _one-one correspondence_ between $X$ and $Y$. The same bijection is called a _one-to-one_ [[function|mapping]] from $X$ [[surjective|onto]] $Y$, and a _one-one_ mapping from $X$ onto $Y$.
+
+For classes $X$ and $Y$, $X$ and $Y$ are _equipotent_, written $X \Equipotent Y$, when there is a bijection from $X$ to $Y$. The symbol reads that existence, and it adds no further assertion.

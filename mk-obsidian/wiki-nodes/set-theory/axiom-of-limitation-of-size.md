@@ -16,7 +16,7 @@ update: 2026-12-08
 
 ## _Statement_
 
-A class is not a set if and only if the [[universal-class|universal class]] [[embedding|embeds into]] it; i.e.,
+A class is not a set if and only if the [[universal-class|universal class]] [[injective|embeds into]] it; i.e.,
 $$
 \forall C\, \bigl( \lnot \IsElement(C) \iff \Universe \Embedto C \bigr).
 $$

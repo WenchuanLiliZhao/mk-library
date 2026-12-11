@@ -19,7 +19,7 @@ figures/<subject>/<figure-name>/
     <figure-name>.svg    written by figure.mjs; never edited by hand
 ```
 
-The name of a figure is unique in the vault, because Obsidian resolves an embed by its file name, and it begins with the slug of its note written in ASCII, as `schroeder-bernstein-chains`. The head of `figure.mjs` is a comment that states what the figure draws, the instance it draws, and which marks stand for what; this comment is the brief of the figure, and it is kept true when the figure changes.
+The variants of one drawing may share one directory and one `figure.mjs`. The script writes one SVG for each variant, by a change of variables or of a similar parameter. Each SVG name is still unique in the vault, because Obsidian resolves an embed by its file name, and it begins with the slug of its note written in ASCII, as `schroeder-bernstein-segments`. The head of `figure.mjs` is a comment that states what the figure draws, the instance it draws, and which marks stand for what; this comment is the brief of the figure, and it is kept true when the figure changes.
 
 The shared code stands in `.agents/skills/figures/scripts/`:
 
@@ -50,7 +50,7 @@ A figure stands in a callout of the type `figure`. The title of the callout is t
 
 ```markdown
 > [!figure] Caption
-> ![[../../figures/set-theory/schroeder-bernstein-chains/schroeder-bernstein-chains.svg]]
+> ![[../../figures/set-theory/schroeder-bernstein/schroeder-bernstein-segments.svg]]
 ```
 
 The width of the figure is the metadata of the callout, written after a bar: a number of pixels, as `[!figure|420]`, or a share of the column, as `[!figure|60%]`. Without it the figure takes the plugin's default, the whole column up to 700 px. The plugin sets the width from that metadata, and its handle and its command write the metadata back; the embed itself carries no width. One callout holds one image.

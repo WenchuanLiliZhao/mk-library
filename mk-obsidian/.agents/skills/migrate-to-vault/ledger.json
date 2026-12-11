@@ -910,17 +910,12 @@
       "sourceDisagreements": []
     },
     {
-      "node": "wiki-nodes/set-theory/embedding.md",
+      "node": "wiki-nodes/set-theory/injective.md",
       "source": {
         "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
         "statement": "nQBTHK5779vKNviZRm45t"
       },
-      "modules": [
-        {
-          "from": "phereclus-ws/assets/lean/MkLib/SetTheory/Definitions/Functions/EmbedsInto.lean",
-          "to": "lean/MkLib/SetTheory/Definitions/Functions/EmbedsInto.lean"
-        }
-      ],
+      "modules": [],
       "reviews": {
         "coverage": {
           "verdict": "pass",
@@ -933,7 +928,9 @@
           "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
         }
       },
-      "deviations": [],
+      "deviations": [
+        "The source definition of embedding is a shorthand of the injective node under wiki-node.md § Shorthands in a convention. It stands in the convention of wiki-nodes/set-theory/injective.md, and no module is written for it; the source module Definitions/Functions/EmbedsInto.lean is not carried over."
+      ],
       "sourceDisagreements": []
     },
     {

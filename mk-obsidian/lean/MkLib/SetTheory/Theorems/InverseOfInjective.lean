@@ -26,6 +26,7 @@ theorem isFunctionFrom_relationInverse_of_injective {f X Y : Class}
       (relationRange f (isRelation f X Y hf.toRelationFrom)) X := by
   have hR : IsRelationFrom f X Y := hf.toRelationFrom
   have hRan : ∃ A B, IsRelationFrom f A B := isRelation f X Y hR
+  -- mklib:note human 2026-12-11: the first step is cumbersome, and f ⊆ X × Y already yields an inverse contained in Y × X
   have hInvRel : IsRelationFrom (relationInverse f X Y hR) (relationRange f hRan) X := by
     intro p hp
     obtain ⟨x, y, hx, hy, rfl, hxy⟩ := (mem_relationInverse_iff' f X Y hR p).mp hp
