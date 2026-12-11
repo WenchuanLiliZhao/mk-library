@@ -7,8 +7,8 @@ lean:
   - lean/MkLib/SetTheory/Theorems/MembershipInduction.lean
 drafted: true
 ready: true
-reviewed: true
-published: true
+reviewed: false
+published: false
 update: 2026-12-07
 ---
 

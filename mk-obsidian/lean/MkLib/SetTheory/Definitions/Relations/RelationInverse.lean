@@ -21,11 +21,11 @@ theorem relationInverseFormulaFor_iff (R p : Class) :
   simp [relationInverseFormulaFor, Fin.cases]
 
 /--
-  Inverse of a relation from `X` to `Y`: comprehension for
+  Inverse of a relation between `X` and `Y`: comprehension for
   $\psi(p) := \exists x\,\exists y\,(p = \tuple{y,x} \land \tuple{x,y} \in R)$.
   The hypothesis is not used by the class-builder; it records that `R` is a relation.
 
-  Matches $R^{-1} := \class{\tuple{y, x} : xRy}$, for $R$ a relation from $X$ to $Y$,
+  Matches $R^{-1} := \class{\tuple{y, x} : xRy}$, for $R$ a relation between $X$ and $Y$,
   in its theory-node.
 -/
 noncomputable def relationInverse (R X Y : Class) (_hR : IsRelationFrom R X Y) : Class :=

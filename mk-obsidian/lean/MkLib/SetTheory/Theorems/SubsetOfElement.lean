@@ -11,7 +11,7 @@ import MkLib.SetTheory.Axioms.LimitationOfSize
 
 namespace MkLib
 
-/-- A relation from `A` to `B` remains a relation from `A` to any superclass of `B`. -/
+/-- A relation between `A` and `B` remains a relation between `A` and any superclass of `B`. -/
 theorem isRelationFrom_of_codomain_subset {R A B C : Class}
     (hR : IsRelationFrom R A B) (hBC : B ⊆ C) : IsRelationFrom R A C := by
   intro p hp
@@ -23,7 +23,7 @@ theorem isFunctionFrom_of_codomain_subset {f A B C : Class}
     (hf : IsFunctionFrom f A B) (hBC : B ⊆ C) : IsFunctionFrom f A C :=
   ⟨isRelationFrom_of_codomain_subset hf.toRelationFrom hBC, hf.isFunction, hf.domain_eq⟩
 
-/-- If there is an injection from `A` to `Y` and `Y ⊆ X`, the same injection runs from `A` to `X`. In the note, `A` embeds into `Y`. -/
+/-- If there is an injection between `A` and `Y` whose domain is `A` and `Y ⊆ X`, the same injection is an injection between `A` and `X` whose domain is `A`. In the note, `A` embeds into `Y`. -/
 theorem injection_of_codomain_subset {A Y X : Class} (hYX : Y ⊆ X)
     (h : ∃ f, IsFunctionFrom f A Y ∧ IsInjective f) :
     ∃ f, IsFunctionFrom f A X ∧ IsInjective f := by

@@ -35,12 +35,40 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki-nodes/set-theory/inverse-of-an-injective-function.md",
-                "mode": "preview",
+                "file": "wiki-nodes/set-theory/function.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "inverse-of-an-injective-function"
+              "title": "function"
+            }
+          },
+          {
+            "id": "47a66ceb72921563",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki-nodes/set-theory/relation.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "relation"
+            }
+          },
+          {
+            "id": "6c9fe3861f445ea0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "discussions/2026/12/11-relations-and-functions-between-classes.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "11-relations-and-functions-between-classes"
             }
           }
         ]
@@ -195,11 +223,25 @@
   },
   "active": "6a8a1b84bf866e87",
   "lastOpenFiles": [
-    "wiki-nodes/set-theory/axiom-of-extensionality.md",
-    "review/set-theory.md",
-    "wiki-nodes/set-theory/inverse-of-an-injective-function.md",
-    "wiki-nodes/set-theory/ordered-pair-characterization.md",
+    "wiki-nodes/set-theory/relation.md",
     "wiki-nodes/set-theory/function.md",
+    "draft/trial.md",
+    "discussions/2026/12/11-relations-and-functions-between-classes.md",
+    "wiki-nodes/set-theory/function-whose-domain-is-a-set-is-a-set.md",
+    "discussions/AGENTS.md",
+    "discussions/2026/12/11-a.md",
+    "authors/wenchuan-zhao.md",
+    "authors/Untitled",
+    "authors",
+    "authors",
+    "discussions/2026/12",
+    "discussions/2026",
+    "draft",
+    "discussions/func.md",
+    "wiki-nodes/set-theory/inverse-of-an-injective-function.md",
+    "review/set-theory.md",
+    "wiki-nodes/set-theory/axiom-of-extensionality.md",
+    "wiki-nodes/set-theory/ordered-pair-characterization.md",
     "wiki-nodes/set-theory/injective.md",
     "wiki-nodes/set-theory/equivalence-classes-of-related-classes.md",
     "wiki-nodes/set-theory/composition-of-functions.md",
@@ -213,30 +255,16 @@
     "wiki-nodes/set-theory/bijective.md",
     "wiki-nodes/set-theory/relation-restriction.md",
     "wiki-nodes/set-theory/intersection.md",
-    "discussions/formal-definitions-in-formal-systems.md",
-    "discussions/primitive-notions-and-primitive-symbols.md",
-    "wiki-nodes/set-theory/relation.md",
-    "discussions/semantics-and-syntax.md",
-    "handoff.md",
-    "wiki-nodes/set-theory/embedding.md",
-    "wiki-nodes/set-theory/union-of-bijections-is-bijective.md",
-    "discussions/trial.md",
     "lean/MkLib/SetTheory/Theorems/UnionOfBijectionsIsBijective.lean",
     "lean/MkLib/SetTheory/Theorems/UnionOfSurjectionsIsSurjective.lean",
     "figures/set-theory/schroeder-bernstein/schroeder-bernstein-iterates.svg",
     "figures/set-theory/schroeder-bernstein/schroeder-bernstein-segments.svg",
     "figures/set-theory/schroeder-bernstein/figure.mjs",
     "figures/set-theory/schroeder-bernstein",
-    "lean/MkLib/SetTheory/Theorems/UnionOfInjectionsIsInjective.lean",
-    "issues",
     "figures/set-theory/schroeder-bernstein-chains/schroeder-bernstein-chains.svg",
     "figures/set-theory/schroeder-bernstein-bijection/schroeder-bernstein-bijection.svg",
     "figures/set-theory/schroeder-bernstein-least-closed-class/schroeder-bernstein-least-closed-class.svg",
     "figures/set-theory/schroeder-bernstein-closed-class/schroeder-bernstein-closed-class.svg",
-    "figures/set-theory/schroeder-bernstein-injections/schroeder-bernstein-injections.svg",
-    "figures/set-theory/schroeder-bernstein-chains/figure.mjs",
-    "figures/set-theory/schroeder-bernstein-chains",
-    "figures/set-theory/schroeder-bernstein-bijection/figure.mjs",
-    "figures/set-theory/schroeder-bernstein-bijection"
+    "figures/set-theory/schroeder-bernstein-injections/schroeder-bernstein-injections.svg"
   ]
 }

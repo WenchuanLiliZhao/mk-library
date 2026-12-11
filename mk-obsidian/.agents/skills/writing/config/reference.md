@@ -2,7 +2,7 @@
 
 This file is the scene of a link hung on a clause that already says the thing.
 
-When a sentence already states a concept in ordinary words, do not add a link to the definition of that concept in parentheses after it. The clause “$f$ is a function”, and the clause “$f$ is a function from $X$ to $Y$”, stand without a parenthetical link to the definition. The same holds for any other concept the sentence has already named. The name itself may be the link, on the occurrence `.agents/rules/prose.md` § Links marks: the first occurrence in running text, and a later phrase that invokes the node as the ground of a step. What is not added is a second link after a clause that has already named the concept.
+When a sentence already states a concept in ordinary words, do not add a link to the definition of that concept in parentheses after it. The clause “$f$ is a function”, and the clause “$f$ is a function between $X$ and $Y$”, stand without a parenthetical link to the definition. The same holds for any other concept the sentence has already named. The name itself may be the link, on the occurrence `.agents/rules/prose.md` § Links marks: the first occurrence in running text, and a later phrase that invokes the node as the ground of a step. What is not added is a second link after a clause that has already named the concept.
 
 A link remains where the sentence uses an earlier wiki-node as the ground of a step that the words do not themselves discharge. An axiom or a famous theorem is cited in the form below. Any other such step links to the node it rests on, as `.agents/rules/prose.md` § Links asks. That link is not a label for a word just used.
 

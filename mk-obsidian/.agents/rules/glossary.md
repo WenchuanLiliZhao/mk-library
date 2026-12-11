@@ -16,6 +16,10 @@ This glossary records the terms of the vault’s construction: the objects an ag
 
 An anchor is the identifier by which one side of a Lean link names the other: the path of a wiki-node from the vault root, and the path of a Lean module from the vault root. Enacted in `.agents/rules/lean-link.md`. A printed name or number is never an anchor.
 
+### author node
+
+An author node is a note `authors/<slug>.md` for one person who speaks in a discussion, whose first alias is the name that the discussion prints. Enacted in `discussions/AGENTS.md` § Authors. It is not a wiki-node, and an AI has no author node.
+
 ### companion API file
 
 A companion API file is a new Lean module, named `<OldModule>Api.lean`, that states public lemmas derived from an old module without editing it. Enacted in `.agents/rules/lean-workflow.md`. It is not paired with a wiki-node.
@@ -23,6 +27,10 @@ A companion API file is a new Lean module, named `<OldModule>Api.lean`, that sta
 ### convention
 
 A convention of a wiki-node is an entry of its section `## _Convention_`: a notation, an eliminable shorthand, or an appellation tied to a notion the statement has already laid down. An eliminable shorthand may carry the equivalence that eliminates it, and that equivalence is mathematical content of the section. An appellation adds no symbol and no assertion. Enacted in `.agents/rules/wiki-node.md` § Body. The convention of reading in `classes-and-sets.md`, by which uppercase and lowercase mark no second sort, is a convention with no eliminating equivalence. The word does not name the macros of formulas; those are fixed in `.agents/rules/prose.md` § Notation.
+
+### discussion
+
+A discussion is a note `discussions/<YYYY>/<MM>/<DD>-<slug>.md` that records an important exchange between the author and an AI or other people. Its chat is a sequence of turns under speaker headings, and its decision states what was decided and the changes made because of it. Enacted in `.agents/rules/discussions.md` and `discussions/AGENTS.md`. It is not a wiki-node, whatever it states.
 
 ### host node
 

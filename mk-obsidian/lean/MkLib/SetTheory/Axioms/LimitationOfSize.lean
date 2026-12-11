@@ -10,8 +10,8 @@ namespace MkLib
 
 /--
   Axiom of Limitation of Size (von Neumann): a class is a proper class iff there is an
-  injection from the universal class into it. In the note this is “the universal class
-  embeds into it”.
+  injection between the universal class and it whose domain is the universal class.
+  In the note this is “the universal class embeds into it”.
 -/
 axiom limitationOfSize_iff (C : Class) :
     (¬IsElement C) ↔ ∃ f, IsFunctionFrom f universeClass C ∧ IsInjective f

@@ -11,7 +11,7 @@ namespace MkLib
 
 /--
   `R` is an equivalence relation on `X` iff `R` is a relation on `X`
-  (i.e. from `X` to `X`) that is reflexive on `X`, symmetric, and transitive.
+  (i.e. between `X` and `X`) that is reflexive on `X`, symmetric, and transitive.
 
   Matches Definition ``equivalence relation'' in `the theory-node`.
 -/

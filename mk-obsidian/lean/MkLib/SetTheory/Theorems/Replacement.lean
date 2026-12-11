@@ -23,7 +23,7 @@ import MkLib.SetTheory.Theorems.SubsetOfElement
 
 namespace MkLib
 
-/-- The value of an injection from the universal class at a set. -/
+/-- The value at a set of an injection between the universal class and `C` whose domain is the universal class. -/
 noncomputable def embeddedAt (I C : Class) (hI : IsFunctionFrom I universeClass C)
     (v : Class) (hv : IsElement v) : Class :=
   functionValue I (isRelation I universeClass C hI.toRelationFrom) v hv hI.isFunction

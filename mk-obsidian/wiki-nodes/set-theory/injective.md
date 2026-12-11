@@ -6,8 +6,6 @@ aliases:
   - injection
   - Injections
   - injections
-  - into
-  - Into
   - Embedding
   - embedding
   - Embeddings
@@ -27,7 +25,7 @@ drafted: true
 ready: true
 reviewed: false
 published: false
-update: 2026-12-10
+update: 2026-12-11
 ---
 
 ## _Statement_
@@ -40,6 +38,4 @@ for all elements $x$ and $x'$ of the [[relation|domain]] of $f$.
 
 ## _Convention_
 
-For classes $X$ and $Y$, a [[function|function]] from $X$ to $Y$ that is injective is called a function from $X$ _into_ $Y$.
-
-For classes $X$ and $Y$, $X$ _embeds into_ $Y$, written $X \Embedto Y$, when there is an injection from $X$ to $Y$. The phrase reads that existence, and it adds no further assertion.
+For classes $X$ and $Y$, $X$ _embeds into_ $Y$, written $X \Embedto Y$, when there is an injection between $X$ and $Y$ whose domain is $X$. The phrase reads that existence, and it adds no further assertion.

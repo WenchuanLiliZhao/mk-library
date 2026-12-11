@@ -36,6 +36,7 @@ REVIEW_ITEM_RE = re.compile(r"^(\d+)\. ([A-Za-z]+): (\[\[[^\]\n]+\]\])$")
 REVIEW_BOX_RE = re.compile(r"^\t- \[([ x])\] (Drafted|Ready|Reviewed|Published)$")
 REVIEW_UNUSED_RE = re.compile(r"^\t- Unused$")
 REVIEW_FLAGS = ["drafted", "ready", "reviewed", "published"]
+AGENT_FILE_STEM = "AGENTS"
 REVIEW_LABELS = ["Drafted", "Ready", "Reviewed", "Published"]
 MODULE_REST_RE = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\Z")
 
@@ -850,7 +851,7 @@ def check_names(findings: list[dict], nodes: list[Node], index: FileIndex) -> No
                 f"alias '{alias}' is also used by {others[0]}",
             )
     for stem, paths in sorted(index.md_by_stem.items()):
-        if len(paths) < 2:
+        if len(paths) < 2 or stem == AGENT_FILE_STEM:
             continue
         ordered = sorted(paths)
         for path in ordered[1:]:
@@ -2267,7 +2268,11 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
     review_paths = sorted(
         path for path in index.files if path.startswith("review/") and "/" not in path[len("review/") :] and path.endswith(".md")
     )
-    discussion_paths = sorted(path for path in index.files if path.startswith("discussions/") and path.endswith(".md"))
+    discussion_paths = sorted(
+        path
+        for path in index.files
+        if path.startswith("discussions/") and path.endswith(".md") and Path(path).stem != AGENT_FILE_STEM
+    )
     nodes: list[Node] = []
     for rel in wiki_paths:
         full = root / rel

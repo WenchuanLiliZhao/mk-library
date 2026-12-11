@@ -7,7 +7,7 @@ import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
 namespace MkLib
 
 /--
-  `R` is a relation from `X` to `Y` iff `R ⊆ X × Y`.
+  `R` is a relation between `X` and `Y` iff `R ⊆ X × Y`.
   `R` is a relation on `X` iff `IsRelationFrom R X X`.
 -/
 def IsRelationFrom (R X Y : Class) : Prop :=

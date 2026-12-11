@@ -8,8 +8,8 @@ lean:
   - lean/MkLib/SetTheory/Theorems/PowerIsIdenticalIffUniverse.lean
 drafted: true
 ready: true
-reviewed: true
-published: true
+reviewed: false
+published: false
 update: 2026-12-08
 ---
 

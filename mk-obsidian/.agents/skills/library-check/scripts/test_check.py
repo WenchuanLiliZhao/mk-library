@@ -415,6 +415,14 @@ See [[russells-paradox|{PARADOX}]].
         self.assert_only(findings, 2)
         self.assertTrue(any("filename stem" in item["message"] for item in findings))
 
+    def test_check_2_agents_file_exempt(self) -> None:
+        def build(root: Path) -> None:
+            write(root, "AGENTS.md", "Vault instructions.\n")
+            write(root, "discussions/AGENTS.md", "See `[[missing|text]]`, and [[missing|text]].\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(findings, [])
+
     def test_check_2_repeated_alias_warning(self) -> None:
         def build(root: Path) -> None:
             write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", [], extra_aliases=("Alpha",)))

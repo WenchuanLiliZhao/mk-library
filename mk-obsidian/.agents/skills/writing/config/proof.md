@@ -24,7 +24,7 @@ In the part that depends on the intuition, say the reading in ordinary words. In
 
 The remaining steps cite the statements they rest on. They are written as a traditional argument, as `.agents/rules/prose.md` § Statements, proofs, and formulas states: the proof is organized by its claims, and it follows the argument of its Lean proof without narrating the tactics. Say which direction of a biconditional is applied only when the reader could not see it at once.
 
-A definition may be divided into numbered clauses. Do not cite one of them by its mark, as in “clause (i)” or “clause (ii)”. Write the property that clause states, for instance that $f : X \to Y$ gives that $f$ is a function, that $\Dom(f) = X$, and that $f \subseteq X \times Y$. The definition is still linked when the sentence uses it as the ground of a step. A clause number remains only when the property has no short statement of its own and writing it out would repeat a display already in the note; even then the property is preferred.
+A definition may be divided into numbered clauses. Do not cite one of them by its mark, as in “clause (i)” or “clause (ii)”. Write the property that clause states, for instance that a function $f$ between $X$ and $Y$ whose domain is $X$ gives that $f$ is a function, that $\Dom(f) = X$, and that $f \subseteq X \times Y$. The definition is still linked when the sentence uses it as the ground of a step. A clause number remains only when the property has no short statement of its own and writing it out would repeat a display already in the note; even then the property is preferred.
 
 ## Following the Lean proof
 

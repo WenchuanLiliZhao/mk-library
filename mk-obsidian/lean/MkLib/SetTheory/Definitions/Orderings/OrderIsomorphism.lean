@@ -24,7 +24,7 @@ theorem functionValue_mem_codomain {f X Y x : Class} (hf : IsFunctionFrom f X Y)
   exact hyY
 
 /--
-  `f` is an order isomorphism from `(X, R_X)` to `(Y, R_Y)` iff `f` is a bijection from `X` to `Y`
+  `f` is an order isomorphism between `(X, R_X)` and `(Y, R_Y)` iff `f` is a bijection between `X` and `Y`
   with domain `X` and preserves the order relation on pairs.
 -/
 def IsOrderIsomorphismFrom (f X Y R_X R_Y : Class) : Prop :=

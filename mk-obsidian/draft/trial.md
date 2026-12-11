@@ -1,3 +1,8 @@
+若 $f$ 是一个 injection，$f^{-1}$ 亦然。当理解 injection 的基本性质之后
+
+
+
+
 Let $E$ be a class valued expression, and let $D$ be a class. By the informal induction, we define:
 
 1. $C_0 = D$;

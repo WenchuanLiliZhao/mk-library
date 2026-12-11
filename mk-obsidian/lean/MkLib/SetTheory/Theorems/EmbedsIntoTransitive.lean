@@ -9,7 +9,7 @@ import MkLib.SetTheory.Theorems.RelationComposeIsFunction
 
 namespace MkLib
 
-/-- If there is an injection from `X` to `Y` and from `Y` to `Z`, there is one from `X` to `Z`. In the note, `X` embeds into `Y`. -/
+/-- If there is an injection between `X` and `Y` whose domain is `X` and an injection between `Y` and `Z` whose domain is `Y`, there is an injection between `X` and `Z` whose domain is `X`. In the note, `X` embeds into `Y`. -/
 theorem exists_injection_trans {X Y Z : Class}
     (hXY : ∃ f, IsFunctionFrom f X Y ∧ IsInjective f)
     (hYZ : ∃ g, IsFunctionFrom g Y Z ∧ IsInjective g) :

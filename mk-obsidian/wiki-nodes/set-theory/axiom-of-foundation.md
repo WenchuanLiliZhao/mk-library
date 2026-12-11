@@ -9,8 +9,8 @@ lean:
   - lean/MkLib/SetTheory/Axioms/Foundation.lean
 drafted: true
 ready: true
-reviewed: true
-published: true
+reviewed: false
+published: false
 update: 2026-12-07
 ---
 

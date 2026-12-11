@@ -11,7 +11,8 @@ This folder is an Obsidian vault that states the theory of Morse–Kelley set th
 | `lean/` | The Lean project: `lakefile.lean`, `lean-toolchain`, `trusted-axioms.txt`, the barrel `MkLib.lean`, and the modules under `MkLib/`. Build it with `cd lean && lake build`. |
 | `wiki-nodes/` | The wiki-nodes, one subdirectory per subject. Each states one axiom, definition, or theorem and is paired with Lean modules. |
 | `review/` | One review file per subject: the reading order of its wiki-nodes, as the table of contents of a book. |
-| `discussions/` | Discussions in prose, which are not paired with Lean. |
+| `discussions/` | The record of important discussions between the author and an AI or other people, in prose and not paired with Lean. `discussions/AGENTS.md` fixes their structure. |
+| `authors/` | One note per person who speaks in a discussion. Its first alias is the name that the discussion prints. |
 | `figures/` | The figures of the notes, one subdirectory per subject. A figure usually has its own directory. The variants of one drawing may share one directory and one script, which writes one SVG for each variant. Each SVG name is unique in the vault. The skill `figures` governs them. |
 
 At the root stands the opening node, `classes-and-sets.md`, which states the background logic, the primitives, and the basic abbreviations of MK, and is paired with the vault modules. Read it before any subject.

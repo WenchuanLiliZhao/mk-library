@@ -1,5 +1,5 @@
 /-
-  mklib:link node=wiki-nodes/set-theory/function-on-a-set-is-a-set.md
+  mklib:link node=wiki-nodes/set-theory/function-whose-domain-is-a-set-is-a-set.md
 -/
 
 import MkLib.SetTheory.Definitions.Functions.FunctionFrom
@@ -24,7 +24,7 @@ theorem subset_cartesianProduct_relationRange {f X Y : Class} (hf : IsFunctionFr
     ⟨x, y, hx, hy, heq, hxX, hyRan⟩
 
 /--
-  If `f : X → Y` and `X` is a set, then `f` is a set.
+  If `f` is a function between `X` and `Y` whose domain is `X` and `X` is a set, then `f` is a set.
 -/
 theorem isElement_of_isFunctionFrom {f X Y : Class}
     (hf : IsFunctionFrom f X Y) (hX : IsElement X) : IsElement f := by

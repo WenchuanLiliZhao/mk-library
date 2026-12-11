@@ -13,7 +13,7 @@ drafted: true
 ready: true
 reviewed: false
 published: false
-update: 2026-12-09
+update: 2026-12-11
 ---
 
 ## _Statement_
@@ -25,10 +25,10 @@ $$
 
 ## _Proof_
 
-Suppose that $X$ is a set, that $Y \subseteq X$, and that $Y$ is not a set. By the [[axiom-of-limitation-of-size|axiom of limitation of size]], the [[universal-class|universal class]] [[injective|embeds into]] $Y$, so there is an [[injective|injective]] [[function|function]] $I$ from $\Universe$ to $Y$.
+Suppose that $X$ is a set, that $Y \subseteq X$, and that $Y$ is not a set. By the [[axiom-of-limitation-of-size|axiom of limitation of size]], the [[universal-class|universal class]] [[injective|embeds into]] $Y$, so there is an [[injective|injective]] [[function|function]] $I$ between $\Universe$ and $Y$ whose domain is $\Universe$.
 
-By the definition of a [[function|function from]] $\Universe$ to $Y$, the class $I$ is a [[relation|relation]] from $\Universe$ to $Y$, so $I$ is contained in the [[cartesian-product|Cartesian product]] $\Universe \times Y$. Let $p \in I$. Then $p \in \Universe \times Y$, so, by the definition of the [[cartesian-product|Cartesian product]], there are sets $x$ and $y$ such that $p = \Tuple{x, y}$, $x \in \Universe$, and $y \in Y$. Since $Y \subseteq X$, one has $y \in X$, and, by the definition of the [[cartesian-product|Cartesian product]], $p \in \Universe \times X$. Thus $I$ is a relation from $\Universe$ to $X$.
+By the definition of a [[function|function]] between $\Universe$ and $Y$, the class $I$ is a [[relation|relation]] between $\Universe$ and $Y$, so $I$ is contained in the [[cartesian-product|Cartesian product]] $\Universe \times Y$. Let $p \in I$. Then $p \in \Universe \times Y$, so, by the definition of the [[cartesian-product|Cartesian product]], there are sets $x$ and $y$ such that $p = \Tuple{x, y}$, $x \in \Universe$, and $y \in Y$. Since $Y \subseteq X$, one has $y \in X$, and, by the definition of the [[cartesian-product|Cartesian product]], $p \in \Universe \times X$. Thus $I$ is a relation between $\Universe$ and $X$.
 
-Since $I : \Universe \to Y$, the class $I$ is a function and the domain of $I$ is $\Universe$. The class $I$ is a relation from $\Universe$ to $X$. By the definition of a [[function|function from]] $\Universe$ to $X$, one has $I : \Universe \to X$. The class $I$ is still injective, so, by the definition of an [[injective|embedding]], the universal class embeds into $X$.
+Since $I$ is a function between $\Universe$ and $Y$ whose domain is $\Universe$, the class $I$ is a function and the domain of $I$ is $\Universe$. The class $I$ is a relation between $\Universe$ and $X$. By the definition of a [[function|function]] between $\Universe$ and $X$ whose domain is $\Universe$, one has that $I$ is a function between $\Universe$ and $X$ whose domain is $\Universe$. The class $I$ is still injective, so, by the definition of an [[injective|embedding]], the universal class embeds into $X$.
 
 By the [[axiom-of-limitation-of-size|axiom of limitation of size]], $X$ is not a set. This contradicts the hypothesis that $X$ is a set, so $Y$ is a set.

@@ -19,7 +19,7 @@ theorem relationImageFormulaFor_iff (f A y : Class) :
   simp [relationImageFormulaFor]
 
 /--
-  Image of `A` under a relation `R` from `X` to `Y`:
+  Image of `A` under a relation `R` between `X` and `Y`:
   comprehension for $\psi(y) := \exists x\,(x \in A \land xRy)$.
   The hypothesis is not used by the class-builder; it records that `R` is a relation.
 

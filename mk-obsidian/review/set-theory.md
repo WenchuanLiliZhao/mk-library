@@ -5,106 +5,106 @@
 1. Axiom: [[../wiki-nodes/set-theory/axiom-of-extensionality|Axiom of Extensionality]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 2. Axiom: [[../wiki-nodes/set-theory/axiom-schema-of-class-comprehension|Axiom Schema of Class-Comprehension]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 3. Theorem: [[../wiki-nodes/set-theory/russells-paradox|Russell’s Paradox]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 4. Definition: [[../wiki-nodes/set-theory/empty-class|Empty Class]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 5. Theorem: [[../wiki-nodes/set-theory/empty-class-subclass|Empty Class Subclass]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 6. Definition: [[../wiki-nodes/set-theory/universal-class|Universal Class]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 7. Theorem: [[../wiki-nodes/set-theory/universal-class-superclass|Universal Class Superclass]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 8. Definition: [[../wiki-nodes/set-theory/complement|Complement]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 9. Definition: [[../wiki-nodes/set-theory/union|Union]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 10. Definition: [[../wiki-nodes/set-theory/intersection|Intersection]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 11. Theorem: [[../wiki-nodes/set-theory/de-morgans-laws|De Morgan’s Laws]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 12. Axiom: [[../wiki-nodes/set-theory/axiom-of-foundation|Axiom of Foundation]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 13. Theorem: [[../wiki-nodes/set-theory/membership-induction|Membership Induction]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 14. Definition: [[../wiki-nodes/set-theory/power-class|Power Class]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 15. Axiom: [[../wiki-nodes/set-theory/axiom-of-power-set|Axiom of Power Set]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 16. Theorem: [[../wiki-nodes/set-theory/power-of-a-subclass|Power of a Subclass]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 17. Theorem: [[../wiki-nodes/set-theory/power-class-equals-the-universe|Power Class Equals the Universe]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 
 ### Cartesian product
 
 1. Axiom: [[../wiki-nodes/set-theory/axiom-of-pairing|Axiom of Pairing]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 2. Definition: [[../wiki-nodes/set-theory/ordered-pair|Ordered Pair]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 3. Theorem: [[../wiki-nodes/set-theory/ordered-pair-is-a-set|Ordered Pair Is a Set]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 4. Theorem: [[../wiki-nodes/set-theory/ordered-pair-characterization|Ordered Pair Characterization]]
 	- [x] Drafted
 	- [x] Ready
@@ -113,84 +113,84 @@
 5. Definition: [[../wiki-nodes/set-theory/cartesian-product|Cartesian Product]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 6. Axiom: [[../wiki-nodes/set-theory/axiom-of-union|Axiom of Union]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 
 ### Relations and Functions
 
 1. Definition: [[../wiki-nodes/set-theory/relation|Relation]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 2. Definition: [[../wiki-nodes/set-theory/reflexive|Reflexive]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 3. Definition: [[../wiki-nodes/set-theory/symmetric|Symmetric]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 4. Definition: [[../wiki-nodes/set-theory/transitive|Transitive]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 5. Definition: [[../wiki-nodes/set-theory/equivalence-relation|Equivalence Relation]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 6. Definition: [[../wiki-nodes/set-theory/equivalence-class|Equivalence Class]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 7. Theorem: [[../wiki-nodes/set-theory/equivalence-class-contains-its-representative|Equivalence Class Contains Its Representative]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 8. Theorem: [[../wiki-nodes/set-theory/equivalence-classes-of-related-classes|Equivalence Classes of Related Classes]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 9. Definition: [[../wiki-nodes/set-theory/relation-restriction|Relation Restriction]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 
 ### Functions
 
 1. Definition: [[../wiki-nodes/set-theory/function|Function]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 2. Definition: [[../wiki-nodes/set-theory/injective|Injective]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 3. Definition: [[../wiki-nodes/set-theory/surjective|Surjective]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 4. Definition: [[../wiki-nodes/set-theory/bijective|Bijective]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 5. Theorem: [[../wiki-nodes/set-theory/inverse-of-an-injective-function|Inverse of an Injective Function]]
 	- [x] Drafted
 	- [x] Ready
@@ -199,23 +199,23 @@
 6. Definition: [[../wiki-nodes/set-theory/relation-composition|Relation Composition]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 7. Theorem: [[../wiki-nodes/set-theory/composition-of-functions|Composition of Functions]]
 	- [x] Drafted
 	- [x] Ready
 	- [ ] Reviewed
-	- [x] Published
+	- [ ] Published
 8. Theorem: [[../wiki-nodes/set-theory/composition-preserves-injectivity|Composition Preserves Injectivity]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 9. Theorem: [[../wiki-nodes/set-theory/embedding-is-transitive|Embedding Is Transitive]]
 	- [x] Drafted
 	- [x] Ready
-	- [x] Reviewed
-	- [x] Published
+	- [ ] Reviewed
+	- [ ] Published
 10. Theorem: [[../wiki-nodes/set-theory/union-of-injections-is-injective|Union of Injections Is Injective]]
 	- [x] Drafted
 	- [x] Ready
@@ -342,7 +342,7 @@
 	- [x] Ready
 	- [ ] Reviewed
 	- [ ] Published
-5. Theorem: [[../wiki-nodes/set-theory/function-on-a-set-is-a-set|Function on a Set Is a Set]]
+5. Theorem: [[../wiki-nodes/set-theory/function-whose-domain-is-a-set-is-a-set|Function Whose Domain Is a Set Is a Set]]
 	- [x] Drafted
 	- [x] Ready
 	- [ ] Reviewed
