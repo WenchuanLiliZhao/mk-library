@@ -1,0 +1,955 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "本页依据罗素本人的表述，记录他的一个明确转折：从相信存在“所有项的类”（the class of all terms），且该类必有最大基数，转向断定——在某些情况下，一个可定义的汇集并不构成总体。以下英文均核对于原文；中文为忠实移译。凡未能亲自核对的出处，会在文中或“参考”中标明。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "一、先前的信念：所有项的类具有最大的数"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "转折之前，罗素曾公开主张存在一个最大的无穷数，即“一切事物的数目”，并一度认为康托尔“不存在最大数”的证明含有谬误。最直白的陈述出现在 1901 年的文章"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "《数学与形而上学家》"
+          },
+          {
+            "type": "text",
+            "text": "（“Mathematics and the Metaphysicians”，后收入"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": " Mysticism and Logic"
+          },
+          {
+            "type": "text",
+            "text": "第五章）："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "There is a greatest of all infinite numbers, which is the number of things altogether, of every sort and kind. It is obvious that there cannot be a greater number than this, because, if everything has been taken, there is nothing left to add. Cantor has a proof that there is no greatest number, and if this proof were valid, the contradictions of infinity would reappear in a sublimated form. But in this one point, the master has been guilty of a very subtle fallacy, which I hope to explain in some future work."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "存在着一个最大的无穷数，那就是一切事物——无论何种种类——的数目。显然不可能有比这更大的数，因为既然一切都已取尽，便没有什么可以再添。康托尔有一个证明，说不存在最大的数；若此证明成立，无穷的种种矛盾就会以一种升华的形式重新出现。但在这一点上，这位大师犯了一个极为微妙的谬误，我希望在将来的著作中加以说明。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1903 年的"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "《数学原理》"
+          },
+          {
+            "type": "text",
+            "text": "（The Principles of Mathematics）§100 把同一信念称为“非常合理的假设”，并说明正是试图调和它与康托尔的证明，才把他引向了悖论："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "I may mention that I was led to it in the endeavour to reconcile Cantor's proof that there can be no greatest cardinal number with the very plausible supposition that the class of all terms (which we have seen to be essential to all formal propositions) has necessarily the greatest possible number of members."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "我不妨说明：我是在试图调和康托尔“不存在最大基数”的证明，与“所有项的类（我们已看到它对一切形式命题都是必需的）必然具有尽可能多的成员”这一非常合理的假设时，被引向这一矛盾的。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "《自传》"
+          },
+          {
+            "type": "text",
+            "text": "第一卷（The Autobiography of Bertrand Russell, vol. 1, 1967）把发现放在 1901 年四旬学期（Lent Term）结束、回到 Fernhurst 之后的“五月”（in the month of May）。因此“1901 年 5 月”与原文一致。他写道："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "Cantor had a proof that there is no greatest number, and it seemed to me that the number of all the things in the world ought to be the greatest possible. Accordingly, I examined his proof with some minuteness, and endeavoured to apply it to the class of all the things there are. This led me to consider those classes which are not members of themselves, and to ask whether the class of such classes is or is not a member of itself. I found that either answer implies its contradictory. At first I supposed that I should be able to overcome the contradiction quite easily, and that probably there was some trivial error in the reasoning. Gradually, however, it became clear that this was not the case."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "康托尔有一个证明，说不存在最大的数；而在我看来，世界上一切事物的数目应当是最大可能的。于是我相当细致地检查了他的证明，并试图把它应用于“一切存在之物的类”。这使我去考虑那些不是自身成员的类，并追问这样的类所成之类究竟是不是它自身的成员。我发现无论哪种回答都蕴涵其反面。起初我以为自己很快就能克服这一矛盾，大概只是推理中有某个琐碎的错误。然而渐渐地，事情变得清楚了：情况并非如此。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "《数理哲学导论》"
+          },
+          {
+            "type": "text",
+            "text": "（Introduction to Mathematical Philosophy, 1919）第十三章以事后的口吻，再次描述他当时如何试图在康托尔的证明里找出漏洞："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "When I first came upon this contradiction, in the year 1901, I attempted to discover some flaw in Cantor's proof that there is no greatest cardinal, which we gave in Chapter VIII. Applying this proof to the supposed class of all imaginable objects, I was led to a new and simpler contradiction, namely, the following:—"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "当我在 1901 年第一次遇到这一矛盾时，我试图在康托尔“不存在最大基数”的证明中找出某种漏洞（该证明见第八章）。把这一证明应用于所谓“一切可想象对象的类”，我却被引向一个新的、更简单的矛盾，即如下所述："
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "同一章还写道：“由一切可计数对象——无论属于何种种类——所组成的类，如果确有这样一个类，其基数必须是最大可能的。”（The class consisting of all objects that can be counted, of whatever sort, must, if there be such a class, have a cardinal number which is the greatest possible.）这正是他后来放弃的那个假设。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "二、转折：可定义的汇集不必构成总体"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1902 年 6 月 16 日致弗雷格的信，是这一转折最早的书面表述。罗素先陈述谓词悖论，随即转向类，并得出关于“总体”的结论。下面英文据麦克马斯特大学罗素档案馆 BRACERS 所刊 Woodward 译、Griffin 编订的译文；关键结句与 van Heijenoort《从弗雷格到哥德尔》所收译文相同。德文原句为：Daraus schliesse ich dass unter gewissen Umständen eine definierbare Menge kein Ganzes bildet。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "Likewise there is no class (as a totality) of those classes which, each taken as a totality, do not belong to themselves. From this I conclude that under certain circumstances a definable collection does not form a totality."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "同样，也不存在由那些（各自作为总体）不属于自身的类所组成的类（作为总体）。由此我断定：在某些情况下，一个可定义的汇集并不构成一个总体。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "需要注意的是，1903 年出版的"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "《数学原理》"
+          },
+          {
+            "type": "text",
+            "text": "对这一步仍然犹豫。§344（1903 年版第 367–368 页）承认“所有项的类、所有类的类、或所有命题的类”似乎具有尽可能多的项，因而康托尔的证明在这些情形下仿佛含有未获满足的假定。同节稍后，他几乎要否定“事物的总体”，却仍称之为过于决绝的办法："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "But there are certain classes concerning which it is easy to give an apparently valid proof that they have as many terms as possible. Such are the class of all terms, the class of all classes, or the class of all propositions. Thus it would seem as though Cantor's proof must contain some assumption which is not verified in the case of such classes."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "然而有某些类，对它们似乎不难给出一个表面上有效的证明，说明它们具有尽可能多的项。例如所有项的类、所有类的类、或所有命题的类。于是看起来，康托尔的证明必定含有某种在这些类的情形下并未得到满足的假定。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "The difficulty arises whenever we try to deal with the class of all entities absolutely, or with any equally numerous class; but for the difficulty of such a view, one would be tempted to say that the conception of the totality of things, or of the whole universe of entities and existents, is in some way illegitimate and inherently contrary to logic. But it is undesirable to adopt so desperate a measure as long as hope remains of some less heroic solution."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "困难产生于我们试图处理绝对的“一切存在者的类”，或任何与之同等众多的类；若非这一看法本身的困难，人们会忍不住说：事物的总体，或存在者与实存者的整个宇宙这一概念，在某种意义上是不合法的，并且本质上与逻辑相悖。但只要还有希望找到某种不那么极端的解决办法，就不应当采取如此决绝的措施。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "§344 的脚注说：“正是以这种方式，我发现了这一矛盾。”（It was in this way that I discovered this contradiction.）同一书的 1902 年 12 月序言仍把第十章的矛盾列为尚未解决的困难。§106 的临时补救是：作为“一”的类“即便存在，也肯定有时是缺席的”（the class as one, if it ever exists, is certainly sometimes absent）。换言之，1903 年他已从“全体必构成总体”后退，但尚未安心接受彻底否定总体这一“决绝措施”。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "三、事后的反省"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1917 年，罗素为 1901 年那篇文章加注，明确收回了“康托尔犯了谬误”的旧说："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "Cantor was not guilty of a fallacy on this point. His proof that there is no greatest number is valid. The solution of the puzzle is complicated and depends upon the theory of types, which is explained in Principia Mathematica, Vol. I (Camb. Univ. Press, 1910). [Note added in 1917.]"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "在这一点上，康托尔并没有犯谬误。他关于不存在最大数的证明是成立的。这一谜题的解决相当复杂，并依赖于类型论，该理论在《数学原理》第一卷中有说明。（1917 年补注。）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "1908 年的论文"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "《基于类型论的数理逻辑》"
+          },
+          {
+            "type": "text",
+            "text": "（“Mathematical Logic as Based on the Theory of Types”）把“没有所有类的总体”说得更决断。他写道，若假定存在所有类的类，这一假定会立即产生处于该假定总体之外的新类；并且解释“没有总体”的意思："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "This is only possible if there is no such thing as the class of all classes in the sense required by the paradox. That there is no such class results from the fact that, if we suppose there is, the supposition immediately gives rise (as in the above contradiction) to new classes lying outside the supposed total of all classes."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "这只有在并不存在悖论所要求的那种“所有类的类”时才是可能的。之所以没有这样一个类，是因为：倘若我们假定有，这一假定就会立即产生（如上述矛盾所示）处于该假定的“所有类之总体”之外的新类。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "When I say that a collection has no total, I mean that statements about all its members are nonsense."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "当我说一个汇集没有总体时，我的意思是：关于其所有成员的陈述是无意义的。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "《我的哲学的发展》"
+          },
+          {
+            "type": "text",
+            "text": "（My Philosophical Development, 1959）第七章把发现定在“1901 年春”（the spring of 1901），并称先前的信念为“天真”："
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "I was led to this contradiction by considering Cantor's proof that there is no greatest cardinal number. I thought, in my innocence, that the number of all the things there are in the world must be the greatest possible number, and I applied his proof to this number to see what would happen. ... The application of Cantor's argument led me to consider the classes that are not members of themselves; and these, it seemed, must form a class."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "我是在考察康托尔“不存在最大基数”的证明时被引向这一矛盾的。我天真地以为，世界中一切事物的数目必定是最大可能的数，于是把这一证明应用于这个数，看看会发生什么。……应用康托尔的论证，使我去考虑那些不是自身成员的类；而在当时看来，这些类也必定构成一个类。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "四、小结"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "综合以上文本：约 1900–1901 年初，罗素相信“所有项的类”或“世界上一切事物”具有最大基数，并为此指责康托尔的证明含有“微妙的谬误”。1901 年 5 月（自传作 May；1959 年回忆作 spring of 1901），他把康托尔的论证用于这个假定的全体，发现了悖论，起初仍以为只是琐碎的推理错误。到 1902 年 6 月致弗雷格的信，他已得出“在某些情况下，一个可定义的汇集并不构成总体”。1903 年的"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "《数学原理》"
+          },
+          {
+            "type": "text",
+            "text": "记录了同一发现路径，但对彻底否定“事物的总体”仍感犹豫。此后的 1908 年论文、1917 年补注、1919 年"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "《数理哲学导论》"
+          },
+          {
+            "type": "text",
+            "text": "和 1959 年的回忆，则清楚接受康托尔的证明为有效，并否定“所有类的类”或“一切可想象对象的类”构成总体。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "参考"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell 致 Frege 信，1902 年 6 月 16 日。德文原文与 Woodward 英译见 "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://bracers.mcmaster.ca/53946",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ],
+                    "text": "BRACERS 53946"
+                  },
+                  {
+                    "type": "text",
+                    "text": "（McMaster Russell Archives；英译亦刊于 SLBR 1: #112。该记录注明亦见于 van Heijenoort, "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "From Frege to Gödel"
+                  },
+                  {
+                    "type": "text",
+                    "text": "，p. 126；本次直接核对的是 BRACERS 文本）。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "The Principles of Mathematics"
+                  },
+                  {
+                    "type": "text",
+                    "text": "（1903），§100 见 "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://fair-use.org/bertrand-russell/the-principles-of-mathematics/s100",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ],
+                    "text": "fair-use.org"
+                  },
+                  {
+                    "type": "text",
+                    "text": "；§344、§348 及 1902 年 12 月序言据 Routledge Classics 重刊本（2010）PDF，页码随 1903 年初版（§344 为第 367–368 页）。fair-use.org 上 §344–§349 页面为空，故改用这一完整文本。Appendix B 正文本次未系统摘录。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, “Mathematics and the Metaphysicians”（1901），后收入 "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "Mysticism and Logic and Other Essays"
+                  },
+                  {
+                    "type": "text",
+                    "text": " 第五章；据 "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://en.wikisource.org/wiki/Mysticism_and_Logic_and_Other_Essays/Chapter_05",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ],
+                    "text": "Wikisource 文本"
+                  },
+                  {
+                    "type": "text",
+                    "text": "。1917 年补注见同页脚注 5。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "The Autobiography of Bertrand Russell"
+                  },
+                  {
+                    "type": "text",
+                    "text": "，第一卷，章节 “Principia Mathematica”。本次据在线转载文本核对（"
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://erenow.org/biographies/the-autobiography-of-bertrand-russell/8.php",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ],
+                    "text": "erenow.org 该章"
+                  },
+                  {
+                    "type": "text",
+                    "text": "）。原文作 “in the month of May”，语境为 1901 年四旬学期之后；页码未在该转载中核对。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "Introduction to Mathematical Philosophy"
+                  },
+                  {
+                    "type": "text",
+                    "text": "（1919；此处据 1920 年第二次印刷的 Klement 校正电子版），第十三章，约第 136–137 页，"
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "http://people.umass.edu/klement/imp/imp-ebk.pdf",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ],
+                    "text": "PDF"
+                  },
+                  {
+                    "type": "text",
+                    "text": "。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, “Mathematical Logic as Based on the Theory of Types,” "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "American Journal of Mathematics"
+                  },
+                  {
+                    "type": "text",
+                    "text": " 30 (1908), 约第 224–225 页。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Russell, "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "My Philosophical Development"
+                  },
+                  {
+                    "type": "text",
+                    "text": "（1959），第七章 “Principia Mathematica: Philosophical Aspects”。英文据 "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://russell-j.com/beginner/BR_MPD_07-030.HTM",
+                          "target": "_blank",
+                          "rel": "noopener noreferrer nofollow",
+                          "class": null,
+                          "title": null
+                        }
+                      }
+                    ],
+                    "text": "russell-j.com 所刊该章英文"
+                  },
+                  {
+                    "type": "text",
+                    "text": " 核对；Internet Archive 的 djvu 文本 OCR 质量不佳，未能在该扫描本中复核同一段落。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "未能核对：1906 年论文 “On some difficulties in the theory of transfinite numbers and order types” 的原文；"
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "italic"
+                      }
+                    ],
+                    "text": "The Principles of Mathematics"
+                  },
+                  {
+                    "type": "text",
+                    "text": " Appendix B 的连续正文；van Heijenoort 纸质书的页码（仅见到馆藏记录与转引）。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

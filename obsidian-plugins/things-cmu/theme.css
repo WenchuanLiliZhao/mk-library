@@ -1,0 +1,178 @@
+/* The reading face.
+
+   Things keeps the window, the source, and the controls. These faces belong
+   to the reading in Live Preview and in Reading view. A frontmatter line and
+   the properties stay with Things. The files are Computer Modern Unicode.
+   At one em they meet the MathJax TeX face: x rises to 0.431, an ascender to
+   0.694, and p falls to 0.194. The italic x runs from 0.011 below the
+   baseline to 0.442, as the math italic does. */
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cmunrm.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/cmunrm.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/cmunbx.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cmunti.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/cmunti.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/cmunbi.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cmuntt.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "CMU Typewriter Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cmunit.ttf") format("truetype");
+}
+
+.markdown-reading-view .markdown-preview-view,
+.markdown-source-view.mod-cm6.is-live-preview .cm-content {
+  font-family: "CMU Serif", "Songti SC", "Songti TC", "Source Han Serif SC", "Source Han Serif TC", "Noto Serif CJK SC", serif;
+  font-synthesis-style: none;
+}
+
+.markdown-reading-view .markdown-preview-view :is(code, kbd, samp, pre),
+.markdown-source-view.mod-cm6.is-live-preview .cm-content :is(.cm-inline-code, .HyperMD-codeblock) {
+  font-family: "CMU Typewriter Text", ui-monospace, "Songti SC", "Songti TC", monospace;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-hmd-frontmatter {
+  font-family: var(--font-editor);
+  font-synthesis-style: auto;
+}
+
+.markdown-reading-view .markdown-preview-view pre.frontmatter {
+  font-family: var(--font-monospace);
+  font-synthesis-style: auto;
+}
+
+.metadata-container {
+  font-family: var(--font-interface);
+  font-synthesis-style: auto;
+}
+
+/* A %% comment is one color.
+
+   Things paints .cm-comment with --atom-gray-1 in the dark scheme. In the
+   light scheme that rule does not match, and the comment falls through to
+   Obsidian's --code-comment. In Live Preview a formula and an inline code
+   span are siblings of the comment spans, between them, so they do not
+   inherit the comment color: the formula takes the color of the line, and
+   the code span draws its own color and its chip. A code block sets the
+   colors of its syntax and its own ground. The rules below give those
+   siblings, and a code block whose tokens are comments, the comment color.
+   Inline code keeps the comment color. Its ground is the code-block ground,
+   which sits nearer the page than the inline-code chip. */
+
+.theme-dark {
+  --things-cmu-comment: var(--atom-gray-1);
+  --things-cmu-comment-code: var(--code-block-background-d);
+}
+
+.theme-light {
+  --things-cmu-comment: var(--code-comment);
+  --things-cmu-comment-code: var(--code-block-background-l);
+}
+
+/* Bold and italic take the color of the parent. Things paints both pink,
+   and that rule outranks the comment color. On a comment span the comment
+   color is set on the span itself, so inherit would read the line. Those
+   spans, and a bold or italic span sitting between comment spans, take
+   the comment color. */
+
+body:not(.default-font-color) strong,
+body:not(.default-font-color) span:not(.cm-highlight).cm-strong,
+body:not(.default-font-color) em,
+body:not(.default-font-color) span:not(.cm-highlight).cm-em {
+  color: inherit;
+}
+
+.markdown-source-view.mod-cm6 span.cm-comment:is(.cm-strong, .cm-em),
+.markdown-source-view.mod-cm6 .cm-line > .cm-comment ~ span:is(.cm-strong, .cm-em):has(~ .cm-comment) {
+  color: var(--things-cmu-comment);
+}
+
+.markdown-source-view.mod-cm6 .cm-line > .cm-comment ~ .math:has(~ .cm-comment),
+.markdown-source-view.mod-cm6 .cm-line > .cm-comment ~ .math:has(~ .cm-comment) :is(mjx-container, mjx-container *) {
+  color: var(--things-cmu-comment);
+}
+
+.markdown-source-view.mod-cm6.cm-s-obsidian span.cm-math.cm-comment {
+  color: var(--things-cmu-comment);
+}
+
+.markdown-source-view.mod-cm6.cm-s-obsidian .cm-line > .cm-comment ~ span.cm-inline-code:has(~ .cm-comment),
+.markdown-source-view.mod-cm6.cm-s-obsidian span.cm-inline-code.cm-comment {
+  background-color: var(--things-cmu-comment-code);
+  background-image: none;
+}
+
+.markdown-source-view.mod-cm6.cm-s-obsidian .cm-line > .cm-comment ~ span.cm-inline-code:has(~ .cm-comment):not(.cm-formatting):not(.hmd-hidden-token),
+.markdown-source-view.mod-cm6.cm-s-obsidian span.cm-inline-code.cm-comment:not(.cm-formatting):not(.hmd-hidden-token) {
+  color: var(--things-cmu-comment);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:has(> .cm-comment),
+.markdown-source-view.mod-cm6.cm-s-obsidian div.HyperMD-codeblock-bg:has(> .cm-comment),
+.markdown-source-view.mod-cm6.cm-s-obsidian div.HyperMD-codeblock-begin-bg:has(> .cm-comment),
+.markdown-source-view.mod-cm6.cm-s-obsidian div.HyperMD-codeblock-end-bg:has(> .cm-comment) {
+  color: var(--things-cmu-comment);
+  background-color: transparent;
+  background-image: none;
+  border: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:has(> .cm-comment) span:not(.hmd-hidden-token) {
+  color: var(--things-cmu-comment);
+}
+
+body.fancy-code .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:has(> .cm-comment):not(.HyperMD-codeblock-begin):not(.HyperMD-codeblock-end)::before {
+  color: var(--things-cmu-comment);
+  background-color: transparent;
+}

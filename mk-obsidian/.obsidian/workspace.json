@@ -1,0 +1,257 @@
+{
+  "main": {
+    "id": "bd5db5ad2c38620b",
+    "type": "split",
+    "children": [
+      {
+        "id": "375c167b71d3b745",
+        "type": "tabs",
+        "dimension": 32.11845102505695,
+        "children": [
+          {
+            "id": "39c967b6b2e666a9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "review/set-theory.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "set-theory"
+            }
+          }
+        ]
+      },
+      {
+        "id": "007f22ad30a2f0f2",
+        "type": "tabs",
+        "dimension": 67.88154897494306,
+        "children": [
+          {
+            "id": "3262cfe556a165e3",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki-nodes/set-theory/relation-restriction.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "relation-restriction"
+            }
+          },
+          {
+            "id": "ab2b49544fad40a4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki-nodes/set-theory/relation.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "relation"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d2dcf11401262ea0",
+    "type": "split",
+    "children": [
+      {
+        "id": "ecc8bcb3f057f7fb",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c31db2dc3c70a1e5",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "409b82f2c5be0993",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "e833ace2b4177dcc",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 225.84765625
+  },
+  "right": {
+    "id": "ec27d0344d908449",
+    "type": "split",
+    "children": [
+      {
+        "id": "b8bdc0255508a637",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "78f54aa0cae0e249",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "wiki-nodes/set-theory/schröder–bernstein-theorem.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "0bebaade41aa96a7",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "wiki-nodes/set-theory/schröder–bernstein-theorem.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "c775b135b975e3c4",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "861101c72b9f2fb5",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "ab2b49544fad40a4",
+  "lastOpenFiles": [
+    "wiki-nodes/set-theory/relation-restriction.md",
+    "review/set-theory.md",
+    "wiki-nodes/set-theory/equivalence-classes-of-related-classes.md",
+    "wiki-nodes/set-theory/singleton-image-criterion-theorem.md",
+    "wiki-nodes/set-theory/inverse-relation-characterization.md",
+    "draft/singleton-image-criterion-remark.md",
+    "wiki-nodes/set-theory/symmetric.md",
+    "wiki-nodes/set-theory/reflexive.md",
+    "wiki-nodes/set-theory/transitive.md",
+    "wiki-nodes/set-theory/axiom-of-extensionality.md",
+    "draft/README.md",
+    "lean/MkLib/SetTheory/Theorems/SingletonImageCriterion.lean",
+    "draft/trial.md",
+    "draft/Untitled.md",
+    "reports/2026-12-14-equivalence-classes-of-related-classes.md",
+    "wiki-nodes/set-theory/equivalence-relation.md",
+    "wiki-nodes/set-theory/equivalence-class.md",
+    "wiki-nodes/set-theory/relation.md",
+    "wiki-nodes/set-theory/equivalence-class-contains-its-representative.md",
+    "classes-and-sets.md",
+    "wiki-nodes/set-theory/bijective.md",
+    "wiki-nodes/set-theory/function.md",
+    "reports/2026-12-13-schröder–bernstein-theorem.md",
+    "reports/2026-12-13-inverse-of-an-injective-function.md",
+    "wiki-nodes/set-theory/schröder–bernstein-theorem.md",
+    "lean/MkLib/SetTheory/Theorems/RelationInverseCharacterization.lean",
+    "wiki-nodes/set-theory/injective.md",
+    "wiki-nodes/set-theory/complement.md",
+    "reports",
+    "authors",
+    "authors/Untitled",
+    "discussions/2026/12",
+    "discussions/2026",
+    "draft",
+    "lean/MkLib/SetTheory/Theorems/UnionOfBijectionsIsBijective.lean",
+    "lean/MkLib/SetTheory/Theorems/UnionOfSurjectionsIsSurjective.lean",
+    "figures/set-theory/schroeder-bernstein/schroeder-bernstein-iterates.svg",
+    "figures/set-theory/schroeder-bernstein/schroeder-bernstein-segments.svg",
+    "figures/set-theory/schroeder-bernstein-chains/schroeder-bernstein-chains.svg",
+    "figures/set-theory/schroeder-bernstein-bijection/schroeder-bernstein-bijection.svg",
+    "figures/set-theory/schroeder-bernstein-least-closed-class/schroeder-bernstein-least-closed-class.svg",
+    "figures/set-theory/schroeder-bernstein-closed-class/schroeder-bernstein-closed-class.svg",
+    "figures/set-theory/schroeder-bernstein-injections/schroeder-bernstein-injections.svg"
+  ]
+}

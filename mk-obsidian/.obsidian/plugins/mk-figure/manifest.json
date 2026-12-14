@@ -1,0 +1,10 @@
+{
+	"id": "mk-figure",
+	"name": "MK figure",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Inlines the image of a figure callout so that an SVG takes the theme's inks, and sets the figure's width.",
+	"author": "WenchuanLiliZhao",
+	"authorUrl": "https://github.com/WenchuanLiliZhao",
+	"isDesktopOnly": false
+}

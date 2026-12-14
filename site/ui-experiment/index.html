@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI experiments</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap");
+
+    :root {
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --ink: #1c1917;
+      --paper: #fff;
+    }
+
+    html { -webkit-font-smoothing: antialiased; }
+
+    body {
+      margin: 0;
+      padding: 64px 48px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li + li { margin-top: 0.6em; }
+
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <ul>
+    <li><a href="content-view/index.html">Content view</a></li>
+    <li><a href="font-research/index.html">Font research</a></li>
+  </ul>
+</body>
+</html>

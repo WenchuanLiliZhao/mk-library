@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "说明：",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "本页记录的是 Wenchuan 本人关于 MK 写作方法的观点，AI 仅作整理与记录，不代表文献中的既有结论。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "一、MK 作为理论上的回顾，而非历史上的继承者"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Wenchuan 主张，本书把莫尔斯–凯利集合论（Morse–Kelley set theory, MK）当作一种"
+          },
+          {
+            "type": "text",
+            "text": "理论上的回顾",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "（theoretical retrospective），而不是 ZFC 与 NBG 之后的"
+          },
+          {
+            "type": "text",
+            "text": "历史继承者",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "。这是一个关于"
+          },
+          {
+            "type": "text",
+            "text": "逻辑结构",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "的主张：MK 在逻辑上处于能够俯瞰前两者的位置；它并不声称 MK 的提出者在历史上是出于回应 ZFC 或 NBG 的动机。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "二、在 MK 之前：Preliminaries 简要介绍 ZFC 与 NBG"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "因此，在正式展开 MK 之前，Preliminaries 应当简要交代两种先前的公理化方案："
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "ZFC（Zermelo–Fraenkel set theory with Choice）：对悖论的第一种回应。策梅洛（Zermelo）1908 年的公理化以分离公理（Separation, Aussonderung）限制概括原则（comprehension），使集合只能从已有集合中分离出来；1922 年弗兰克尔（Fraenkel）与斯科伦（Skolem）各自补充了替换公理（Replacement）。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "NBG（von Neumann–Bernays–Gödel set theory）：一种“半开放”的步骤。它承认类（class），但类的概括只允许对集合量化，即谓词性概括（predicative comprehension）；NBG 是 ZFC 的保守扩张（conservative extension），关于集合不会证明出 ZFC 证明不了的新定理。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "三、在 MK 之后：用 MK 回望 ZFC 与 NBG"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "在呈现 MK 之后，再以 MK 为立足点回望 ZFC 与 NBG 所做的事情及其一致性（consistency）："
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "MK 能证明 ZFC 的一致性（Con(ZFC)），因此在强度上严格高于 ZFC，也高于与之等一致的 NBG；"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "MK 重新开放了非谓词性的类概括（impredicative class comprehension）：概括公式中的约束变元可以遍历类；在本书采用的版本中，这一开放与大小限制（Limitation of Size）相配合；"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "由此，ZFC 的收缩与 NBG 的半开放都可以从 MK 的视角得到定位：它们各自在哪里设限、设限的代价是什么。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "四、限定说明"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "需要明确：“回望”这一框架是 "
+          },
+          {
+            "type": "text",
+            "text": "Wenchuan 的诠释",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "。学术文献（如 Stanford Encyclopedia of Philosophy 的相关条目）并没有这样描述 MK；MK 的历史来源是凯利（Kelley）1955 年《一般拓扑学》（General Topology）的附录与莫尔斯（Morse）1965 年的《集合论》（A Theory of Sets）。此外，凯利 1955 年的公理系统实际上使用的是替换公理与选择公理，而不是大小限制公理。因此，本书中“以大小限制重新开放类概括”的说法描述的是本书的选择，而非 MK 的历史原貌。"
+          }
+        ]
+      }
+    ]
+  }
+}

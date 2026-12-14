@@ -1,0 +1,47 @@
+/* Design config of the gluing.
+
+   The tokens of the figure that live in the style sheet: the ink of each mark, and the widest a plate may
+   stand. The tokens that are numbers are in design-config.ts. A value may be changed here by hand; a
+   comment states what the token governs and what a change does, and never the value.
+
+   The inks are custom properties on the holder of the figure, and the drawing is an SVG that takes them by
+   name, so each resolves in the region the figure stands in without being read by a script. */
+
+/* The widest a plate may stand, in body steps.
+
+   Two plates stand side by side on a frame of twelve cells. Below this width a plate takes its share of
+   the frame and the two plates stack on a narrow frame; above it a plate stops and the pair stands in the
+   middle. A larger number draws larger plates on a wide frame. */
+
+$widest: 20;
+
+/* The narrowest a plate may stand before the pair stacks, in body steps. */
+
+$narrowest: 14;
+
+/* The inks.
+
+   The palette is the one the guide gives its drawings. The glued edges, and the lines they become, are the
+   matter, in the one hue. The marks derived from the gluing take a paler strength of that hue. The net,
+   the outline of the torus, and the arrow between the pieces are the reference, in the gray. */
+
+@mixin inks {
+  /* Departs from the spec. The inks of the drawing are steps of the scale and not names, although each step is the value a name of the page holds: the net, the outline and the arrow take the steps of the fourth, third and second data inks, and the glued lines take the step of the accent. The spec takes every color from a name, and gives a step of the scale only where the user names it. Staying inside the spec would have drawn the glued lines in the accent and the reference in the data inks by name, so the drawing would move when a name is given another office, and in a region in reverse the net would have taken the darker step the page Tone gives a faint name there, which a step of the scale does not take. */
+
+  /* A line of the net, on the flat piece and where it lands. It is a reference net, so it is the lightest
+     gray, and no line of it is taken for a glued line. */
+  --glue-net: var(--gray-24);
+
+  /* The outline of the torus, which closes the surface. It stands one step above the net. */
+  --glue-rim: var(--gray-40);
+
+  /* The arrow from a flat piece to what it becomes. It is the darkest gray of the reference. */
+  --glue-transform: var(--gray-56);
+
+  /* A glued edge, the line it becomes, and the heads that mark it. It is the matter and the one hue. */
+  --glue-seam: var(--red);
+
+  /* The part of a glued line hidden behind the torus, and the edge of the strip shrunk to a point with the
+     point it becomes. Each is derived from the gluing, so it takes a paler strength of the same red. */
+  --glue-derived: var(--red-2);
+}

@@ -1,0 +1,200 @@
+/* Font research. One sheet for every page in this directory. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap");
+
+/* The faces.
+
+   Source Serif 4 and Inter are loaded above, so Windows, Mac, and Figma can use the same names.
+   Iowan Old Style and the system interface face stay in the stacks and are not removed. */
+
+:root {
+  --serif: "Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", Times, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --paper: #fff;
+  --rule: #c1272d;
+}
+
+/* The page.
+
+   Smoothing matches the Phereclus reset. The body is the sans unless a page asks for the serif. */
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.serif { font-family: var(--serif); }
+
+/* A page that is not a measured column: the index, the face comparison, and the alpha comparison. */
+
+body.pad {
+  padding: 64px 48px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* The index. */
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li + li { margin-top: 0.6em; }
+
+a { color: inherit; }
+
+/* The proofs.
+
+   A column of 700px at 17px. Adding .serif switches the prose to the serif stack.
+   Display formulas keep a step of space above and below. */
+
+body.reading {
+  margin: 48px auto;
+  width: 700px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+p { margin: 0 0 1.7em; }
+
+mjx-container[display="true"] { margin: 0.7em 0 !important; }
+
+/* The face comparison.
+
+   Gödel in Source Serif 4, TeX Gyre Bonum, and Inter, on the serif's four lines:
+   the ascender, the top of x, the baseline, and the descender. */
+
+body.faces .row {
+  --baseline: 0px;
+  --asc: 0px;
+  --mean: 0px;
+  --desc: 0px;
+  --left: 0px;
+  --right: 0px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+  width: max-content;
+  padding: 24px 0 0;
+}
+
+body.faces .zone,
+body.faces .edge {
+  position: absolute;
+  left: var(--left);
+  right: var(--right);
+  pointer-events: none;
+}
+
+body.faces .zone { background: color-mix(in srgb, var(--rule) 8%, transparent); }
+body.faces .zone-asc { top: var(--asc); height: calc(var(--mean) - var(--asc)); }
+body.faces .zone-mid { top: var(--mean); height: calc(var(--baseline) - var(--mean)); }
+body.faces .zone-desc { top: var(--baseline); height: calc(var(--desc) - var(--baseline)); }
+
+body.faces .edge { height: 1px; }
+body.faces .edge-asc { top: var(--asc); background: color-mix(in srgb, var(--rule) 28%, transparent); }
+body.faces .edge-mean { top: var(--mean); background: var(--rule); }
+body.faces .edge-base { top: var(--baseline); background: var(--rule); }
+body.faces .edge-desc { top: var(--desc); background: color-mix(in srgb, var(--rule) 28%, transparent); }
+
+body.faces figure {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+body.faces .sample {
+  display: block;
+  font-size: 52px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.25;
+  font-synthesis: none;
+  white-space: nowrap;
+}
+
+body.faces .sample mjx-container { font-size: 100% !important; }
+
+body.faces .probe {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+body.faces figcaption {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+body.faces figcaption b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Alpha.
+
+   The published Bonum file, and the file the editor substitutes for italic alpha.
+   Italic a is drawn from both, so the page shows that only the alphas moved. */
+
+@font-face {
+  font-family: "Bonum Published";
+  src: url("https://cdn.jsdelivr.net/npm/@mathjax/mathjax-bonum-font@4.1.3/chtml/woff2/mjx-gb-n.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bonum Fitted";
+  src: url("fonts/mjx-gb-n-alpha.woff2") format("woff2");
+}
+
+body.alpha section + section { margin-top: 56px; }
+
+body.alpha h1 {
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+body.alpha .row {
+  display: flex;
+  gap: 48px;
+  align-items: flex-end;
+}
+
+body.alpha figure { margin: 0; }
+
+body.alpha .glyph {
+  display: block;
+  font-size: 96px;
+  line-height: 1;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+body.alpha .published { font-family: "Bonum Published"; }
+body.alpha .fitted { font-family: "Bonum Fitted"; }
+
+body.alpha figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}

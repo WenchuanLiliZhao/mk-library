@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "本页整理关于不可计算数与无理数之间关系的若干数学事实，并说明它们与上一页“无限制表述”论点的联系。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "一、不可计算数必为无理数"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "由图灵停机问题可知存在"
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "不可计算数"
+          },
+          {
+            "type": "text",
+            "text": "：没有任何程序能逐位输出它的十进制展开。这样的数必然是无理数，因为任何有理数的十进制展开最终是循环的，可以由一个简单的程序生成。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "二、逆命题不成立"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "反过来，无理数未必不可计算："
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "π"
+          },
+          {
+            "type": "text",
+            "text": " 和 "
+          },
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "italic"
+              }
+            ],
+            "text": "e"
+          },
+          {
+            "type": "text",
+            "text": " 都是无理数（而且是超越数），但都可以由程序逐位计算到任意精度。"
+          }
+        ]
+      },
+      {
+        "type": "bulletList",
+        "content": [
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "有理数"
+                  },
+                  {
+                    "type": "text",
+                    "text": "：可由简单的循环程序生成。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "可计算的无理数"
+                  },
+                  {
+                    "type": "text",
+                    "text": "（如 π、e）：不能写成整数之比，但仍可被某个程序覆盖。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "listItem",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "不可计算数"
+                  },
+                  {
+                    "type": "text",
+                    "text": "：不存在任何生成它的程序。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "三、对“无限制表述”论点的延伸"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "这延伸了上一页的论点：“一切皆可被某种规律覆盖”的断言，在比超越性更深的层次上失败了。古希腊人“所有数都是比”的断言在无理数处失败；而即使把“规律”放宽到“任意程序”，这一断言在不可计算数处仍然失败。在这一层次上，甚至“是否存在生成它的程序”这一问题本身都无法判定。"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "编者注（AI 补充，非正文内容）："
+              },
+              {
+                "type": "text",
+                "text": "两点精确化供参考。其一，可计算数的概念出自图灵 1936 年的论文《论可计算数》（On Computable Numbers）；由于程序只有可数多个而实数不可数，不可计算数不但存在，而且占实数的“绝大多数”。具体例子是：第 n 位二进制数字记录第 n 个图灵机是否停机的那个实数，它与停机问题直接对应。其二，由于一切代数数都是可计算的，不可计算数实际上不仅是无理数，而且必为超越数；“无法判定”更准确地说，是指对任意给定的程序，判断它是否生成某个指定的数，一般是不可判定的。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph"
+      }
+    ]
+  }
+}

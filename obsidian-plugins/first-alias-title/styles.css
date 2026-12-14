@@ -1,0 +1,28 @@
+.first-alias-title {
+	color: var(--inline-title-color);
+	white-space: pre-wrap;
+	margin-block-end: var(--inline-title-margin-bottom);
+	font-size: var(--inline-title-size);
+	font-weight: var(--inline-title-weight);
+	line-height: var(--inline-title-line-height);
+	font-style: var(--inline-title-style);
+	font-variant: var(--inline-title-variant);
+	font-family: var(--inline-title-font);
+	letter-spacing: -0.015em;
+}
+
+.first-alias-title:focus {
+	outline: none;
+}
+
+.markdown-source-view.is-live-preview .first-alias-title {
+	cursor: text;
+	min-height: 1em;
+}
+
+.markdown-source-view:not(.is-live-preview) .first-alias-title,
+.hover-popover .first-alias-title,
+.inline-embed .first-alias-title,
+.markdown-embed .first-alias-title {
+	display: none;
+}

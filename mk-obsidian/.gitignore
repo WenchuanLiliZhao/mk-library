@@ -1,0 +1,5 @@
+__pycache__/
+
+# This directory is for personal use. Only README.md is kept in the repository.
+draft/*
+!draft/README.md

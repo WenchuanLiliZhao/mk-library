@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "本节汇集关于罗素悖论、概括原则与“大小限制”（limitation of size）的讨论记录。"
+          }
+        ]
+      }
+    ]
+  }
+}
