@@ -5,10 +5,9 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/UnionOfBijectionsIsBijective.lean
-drafted: true
-ready: true
-reviewed: false
-published: false
+status: reviewed
+category: Set Theory
+sub-category: Functions
 update: 2026-12-13
 ---
 

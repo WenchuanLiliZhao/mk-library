@@ -9,10 +9,9 @@ aliases:
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/PairsAndProducts/CartesianProduct.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Cartesian product
 update: 2026-12-13
 ---
 

@@ -1,5 +1,5 @@
 /-
-  mklib:link node=wiki-nodes/set-theory/antisymmetric-asymmetric-and-antireflexive.md
+  mklib:link node=wiki-nodes/set-theory/asymmetric.md
 -/
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair

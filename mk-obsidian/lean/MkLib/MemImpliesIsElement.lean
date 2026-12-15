@@ -1,5 +1,5 @@
 /-
-  mklib:link node=classes-and-sets.md
+  mklib:link node=wiki-nodes/opening.md
 -/
 
 import MkLib.IsElement

@@ -5,10 +5,9 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/RelationInverseCharacterization.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Relations and Functions
 update: 2026-12-13
 ---
 

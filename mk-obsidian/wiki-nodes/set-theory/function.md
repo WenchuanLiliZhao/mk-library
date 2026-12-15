@@ -25,16 +25,15 @@ lean:
   - lean/MkLib/SetTheory/Definitions/Functions/Function.lean
   - lean/MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean
   - lean/MkLib/SetTheory/Definitions/Functions/FunctionValue.lean
-drafted: true
-ready: true
-reviewed: false
-published: false
+status: reviewed
+category: Set Theory
+sub-category: Functions
 update: 2026-12-13
 ---
 
 ## _Statement_
 
-For any $f$, $f$ is a _function_ if and only if $f$ is a [[relation|relation]] and, for each set $x$, there is at most one set $y$ such that $xfy$.
+A class $f$ is a _function_ if and only if $f$ is a [[relation|relation]] and, for each set $x$, there is at most one set $y$ such that $xfy$.
 
 If $f$ is a function and $x \in \Dom(f)$, the _value_ of $f$ at $x$, denoted by $f(x)$, is the unique $y$ such that $xfy$.
 

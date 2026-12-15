@@ -5,10 +5,9 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/Replacement.lean
-drafted: true
-ready: true
-reviewed: false
-published: false
+status: ready
+category: Set Theory
+sub-category: Limitation of size
 update: 2026-12-13
 ---
 

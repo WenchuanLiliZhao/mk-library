@@ -1,9 +1,5 @@
 ---
 aliases:
-  - Relation Composition
-  - relation composition
-  - Relation Compositions
-  - relation compositions
   - Composition
   - composition
   - Compositions
@@ -11,10 +7,9 @@ aliases:
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/Relations/RelationCompose.lean
-drafted: true
-ready: true
-reviewed: false
-published: false
+status: reviewed
+category: Set Theory
+sub-category: Functions
 update: 2026-12-13
 ---
 

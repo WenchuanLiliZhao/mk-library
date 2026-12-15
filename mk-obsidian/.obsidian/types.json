@@ -5,9 +5,7 @@
     "tags": "tags",
     "update": "date",
     "status": "text",
-    "drafted": "checkbox",
-    "reviewed": "checkbox",
-    "published": "checkbox",
-    "isHuman": "checkbox"
+    "category": "text",
+    "sub-category": "text"
   }
 }

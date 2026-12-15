@@ -1,5 +1,5 @@
 /-
-  mklib:link node=wiki-nodes/set-theory/relation-composition.md
+  mklib:link node=wiki-nodes/set-theory/composition.md
 -/
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair

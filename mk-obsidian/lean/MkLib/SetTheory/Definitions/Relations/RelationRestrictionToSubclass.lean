@@ -1,5 +1,5 @@
 /-
-  mklib:link node=wiki-nodes/set-theory/relation-restriction.md
+  mklib:link node=wiki-nodes/set-theory/relation.md
 -/
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
@@ -24,7 +24,7 @@ theorem relRestrictFormulaFor_iff (f S p : Class) :
         p = orderedPair x y hx hy ∧ orderedPair x y hx hy ∈ f ∧ x ∈ S := by
   simp [relRestrictFormulaFor]
 
-/-- Domain restriction: $R \restriction_S := R \cap (S \times \mathcal{U})$. -/
+/-- Domain restriction: $R \restriction_S := R \cap (S \times \mathbf{U})$. -/
 noncomputable def relRestrict (f : Class) (_hf : ∃ X Y, IsRelationFrom f X Y) (S : Class) : Class :=
   Classical.choose
     (schemaOfClassComprehension (n := 0) (relRestrictFormulaFor f S) Fin.elim0)

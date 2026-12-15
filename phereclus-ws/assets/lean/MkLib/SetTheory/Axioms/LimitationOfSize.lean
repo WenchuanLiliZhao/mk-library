@@ -11,7 +11,7 @@ namespace MkLib
 
 /--
   Axiom of Limitation of Size (von Neumann): a class is a proper class iff the universal
-  class `𝒰` embeds into it.
+  class `𝐔` embeds into it.
 -/
 axiom limitationOfSize_iff (C : Class) :
     (¬IsElement C) ↔ embedsInto universeClass C

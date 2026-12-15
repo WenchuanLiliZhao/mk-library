@@ -1,0 +1,10 @@
+{
+	"id": "bases-manual-order",
+	"name": "Bases manual order",
+	"version": "1.0.0",
+	"minAppVersion": "1.10.0",
+	"description": "Add a Bases layout whose rows can be dragged into order. The order is stored on that view.",
+	"author": "WenchuanLiliZhao",
+	"authorUrl": "https://github.com/WenchuanLiliZhao",
+	"isDesktopOnly": false
+}

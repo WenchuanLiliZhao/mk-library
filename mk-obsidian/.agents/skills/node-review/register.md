@@ -16,7 +16,7 @@ Classify each region as statement (`## _Statement_`), proof (`## _Proof_`), decl
 
 1. Classify each region as statement, proof, declaration, or exposition.
 2. Review it against the bar, or, if asked, draft text that meets it.
-3. Do not edit Lean, and do not change the `lean` field or `drafted`, `ready`, `reviewed`, or `published`.
+3. Do not edit Lean, and do not change the `lean` field, `status`, `category`, or `sub-category`.
 
 ## Report
 

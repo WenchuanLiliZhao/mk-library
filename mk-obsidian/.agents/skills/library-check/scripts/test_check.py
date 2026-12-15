@@ -77,7 +77,7 @@ def write_minimal_macros(root: Path) -> None:
     )
 
 
-OPENING = "classes-and-sets.md"
+OPENING = "wiki-nodes/opening.md"
 
 
 def review_link(node_path: str, text: str) -> str:
@@ -88,14 +88,8 @@ def review_link(node_path: str, text: str) -> str:
 def review_entry(node_path: str, text: str, type_: str, status: str) -> str:
     link = review_link(node_path, text)
     label = type_[:1].upper() + type_[1:]
-    chain = ("drafted", "ready", "reviewed")
-    lit = set(chain[: chain.index(status) + 1]) if status in chain else set()
-    lines = [f"{label}: {link}"]
-    for flag, name in zip((*chain, "published"), ("Drafted", "Ready", "Reviewed", "Published"), strict=True):
-        on = flag in lit or (flag == "published" and status == "published")
-        mark = "x" if on else " "
-        lines.append(f"\t- [{mark}] {name}")
-    return "\n".join(lines)
+    word = status[:1].upper() + status[1:]
+    return f"{label}: {link}\n\t- {word}"
 
 
 def review_list(entries: list[str]) -> str:
@@ -109,7 +103,7 @@ def write_opening(
     lean: list[str] | None = None,
     type_: str | None = None,
     body: str | None = None,
-    alias: str = "Classes and Sets",
+    alias: str = "Opening",
 ) -> None:
     spec = check.load_spec()
     path = spec["opening"]["path"]
@@ -119,7 +113,7 @@ def write_opening(
         lean = list(spec["vaultModules"])
     if body is None:
         body = "## _Statement_\n\nThe opening states the logic.\n"
-    write(root, path, node_text(alias, type_, status, lean, body=body))
+    write(root, path, node_text(alias, type_, status, lean, body=body, category="Opening"))
     module_imports = {
         "lean/MkLib/IsElement.lean": ["MkLib.Primitives"],
         "lean/MkLib/MemImpliesIsElement.lean": ["MkLib.IsElement"],
@@ -128,7 +122,7 @@ def write_opening(
         write(root, rel, lean_module(f"mklib:link node={path}", module_imports.get(rel, ())))
 
 
-def node_text(alias: str, type_: str, status: str, lean: list[str], update: str = "2026-12-07", extra_aliases=(), body: str | None = None) -> str:
+def node_text(alias: str, type_: str, status: str, lean: list[str], update: str = "2026-12-07", extra_aliases=(), body: str | None = None, category: str = "Set Theory", sub_category: str = "Section") -> str:
     lines = ["---", "aliases:", f"  - {alias}"]
     for extra in extra_aliases:
         lines.append(f"  - {extra}")
@@ -139,11 +133,9 @@ def node_text(alias: str, type_: str, status: str, lean: list[str], update: str 
             lines.append(f"  - {item}")
     else:
         lines.append("lean: []")
-    chain = ("drafted", "ready", "reviewed")
-    lit = set(chain[: chain.index(status) + 1]) if status in chain else set()
-    for flag in (*chain, "published"):
-        on = flag in lit or (flag == "published" and status == "published")
-        lines.append(f"{flag}: {'true' if on else 'false'}")
+    lines.append(f"status: {status}")
+    lines.append(f"category: {category}")
+    lines.append(f"sub-category: {sub_category}")
     lines.append(f"update: {update}")
     lines.append("---")
     lines.append("")
@@ -192,9 +184,9 @@ def lean_module(marker: str, imports=()) -> str:
     return "\n".join(lines)
 
 
-def paired(root: Path, rel: str, alias: str, type_: str, status: str, module: str, imports=(), body: str | None = None, extra_aliases=(), update: str = "2026-12-07") -> None:
+def paired(root: Path, rel: str, alias: str, type_: str, status: str, module: str, imports=(), body: str | None = None, extra_aliases=(), update: str = "2026-12-07", sub_category: str = "Section") -> None:
     lean = [module] if module else []
-    write(root, rel, node_text(alias, type_, status, lean, update=update, extra_aliases=extra_aliases, body=body))
+    write(root, rel, node_text(alias, type_, status, lean, update=update, extra_aliases=extra_aliases, body=body, sub_category=sub_category))
     if module:
         write(root, module, lean_module(f"mklib:link node={rel}", imports))
 
@@ -333,7 +325,7 @@ A skipped `[[Not A Note]]` reference.
             write(
                 root,
                 EXT_PATH,
-                node_text("Extensionality", "axiom", "ready", [EXT_MOD], body=ext_body),
+                node_text("Extensionality", "axiom", "ready", [EXT_MOD], body=ext_body, sub_category="Paradoxes"),
             )
             write(
                 root,
@@ -345,6 +337,7 @@ A skipped `[[Not A Note]]` reference.
                     [HELP_MOD, MAIN_MOD],
                     extra_aliases=(f"Russell{APOS}s paradox",),
                     body=RUSSELL_BODY,
+                    sub_category="Paradoxes",
                 ),
             )
             write(
@@ -422,10 +415,7 @@ A skipped `[[Not A Note]]` reference.
                         "  sub: no",
                         "type: axiom",
                         "lean: []",
-                        "drafted: true",
-                        "ready: false",
-                        "reviewed: false",
-                        "published: false",
+                        "status: drafted",
                         "update: 2026-12-07",
                         "---",
                         "",
@@ -447,12 +437,12 @@ A skipped `[[Not A Note]]` reference.
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 1)
-        self.assertEqual(findings[0]["line"], 10)
+        self.assertEqual(findings[0]["line"], 9)
 
     def test_check_2_shared_alias(self) -> None:
         def build(root: Path) -> None:
-            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", []))
-            write(root, "wiki-nodes/b/beta.md", node_text("Beta", "axiom", "drafted", [], extra_aliases=("Alpha",)))
+            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", [], category="A"))
+            write(root, "wiki-nodes/b/beta.md", node_text("Beta", "axiom", "drafted", [], extra_aliases=("Alpha",), category="B"))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 2)
@@ -460,7 +450,7 @@ A skipped `[[Not A Note]]` reference.
 
     def test_check_2_filename_stem(self) -> None:
         def build(root: Path) -> None:
-            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", []))
+            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", [], category="A"))
             write(root, "notes/alpha.md", "A note.\n")
 
         findings, _inventory, _root = self.vault(build)
@@ -486,7 +476,7 @@ A skipped `[[Not A Note]]` reference.
 
     def test_check_2_repeated_alias_warning(self) -> None:
         def build(root: Path) -> None:
-            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", [], extra_aliases=("Alpha",)))
+            write(root, "wiki-nodes/a/alpha.md", node_text("Alpha", "axiom", "drafted", [], extra_aliases=("Alpha",), category="A"))
 
         findings, _inventory, root = self.vault(build)
         self.assertTrue(findings)
@@ -1191,7 +1181,7 @@ A skipped `[[Not A Note]]` reference.
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 9)
-        self.assertIn("ready false", findings[0]["message"])
+        self.assertIn("status drafted", findings[0]["message"])
 
     def test_check_9_bad_item(self) -> None:
         def build(root: Path) -> None:
@@ -1211,7 +1201,24 @@ A skipped `[[Not A Note]]` reference.
         self.assert_only(findings, 9)
         text = "\n".join(item["message"] for item in findings)
         self.assertIn("type label is 'Definition' but the node has type axiom", text)
-        self.assertIn("ready is unchecked but ready is true on the node", text)
+        self.assertIn("status line is Drafted but status is ready on the node", text)
+
+    def test_check_9_subcategory(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/named.md"
+            paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean")
+            write(
+                root,
+                "review/Topics.md",
+                "### Other\n\n" + review_list([review_entry(rel, "Named", "axiom", "ready")]),
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertEqual(
+            findings[0]["message"],
+            "sub-category is 'Section' but the item stands under 'Other'",
+        )
 
     def test_check_9_not_a_node(self) -> None:
         def build(root: Path) -> None:
@@ -1219,7 +1226,7 @@ A skipped `[[Not A Note]]` reference.
             write(
                 root,
                 "review/Topics.md",
-                "1. Axiom: [[../notes/Essay|Essay]]\n\t- [x] Drafted\n\t- [x] Ready\n\t- [ ] Reviewed\n\t- [ ] Published\n",
+                "1. Axiom: [[../notes/Essay|Essay]]\n\t- Ready\n",
             )
 
         findings, _inventory, _root = self.vault(build)
@@ -1282,7 +1289,7 @@ Symbols $\#\%\_\&\:\;\!\ \\q$ stay allowed.
             [(item["path"], item["line"]) for item in findings],
             [
                 ("review/Topics.md", 1),
-                ("wiki-nodes/set-theory/foo.md", 15),
+                ("wiki-nodes/set-theory/foo.md", 14),
             ],
         )
 
@@ -1470,10 +1477,7 @@ $\foo$
         self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
         row = next(item for item in inventory if item["path"] == OPENING)
         self.assertEqual(row["type"], "opening")
-        self.assertEqual(row["drafted"], True)
-        self.assertEqual(row["ready"], False)
-        self.assertEqual(row["reviewed"], False)
-        self.assertEqual(row["published"], False)
+        self.assertEqual(row["status"], "drafted")
         self.assertEqual(row["lean"], check.load_spec()["vaultModules"])
 
     def test_opening_missing(self) -> None:
@@ -1608,7 +1612,7 @@ $\foo$
                     "",
                     "Suffix [[Alpha.md|Alpha]].",
                     "",
-                    "Root [[/classes-and-sets|Classes and Sets]].",
+                    "Root [[/opening|Opening]].",
                     "",
                     "Bare [[Alpha|Alpha]] and vault-root [[wiki-nodes/set-theory/Alpha|Alpha]].",
                     "",
@@ -1756,7 +1760,7 @@ $\foo$
 
     def test_no_link_to_opening_node(self) -> None:
         def build(root: Path) -> None:
-            body = "## _Statement_\n\nSee [[../../classes-and-sets|Classes and Sets]] and ![[../../classes-and-sets]].\n"
+            body = "## _Statement_\n\nSee [[../opening|Opening]] and ![[../opening]].\n"
             write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
 
         findings, _inventory, _root = self.vault(build)
@@ -1766,13 +1770,13 @@ $\foo$
 
     def test_opening_in_review_when_not_ready(self) -> None:
         def build(root: Path) -> None:
-            write(root, "review/Topics.md", review_list([review_entry(OPENING, "Classes and Sets", "opening", "drafted")]))
+            write(root, "review/Topics.md", review_list([review_entry(OPENING, "Opening", "opening", "drafted")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 9)
         self.assertEqual(
             [item["message"] for item in findings],
-            ["wiki-node with ready false appears in a review file"],
+            ["wiki-node with status drafted appears in a review file"],
         )
 
     def test_opening_heads_review(self) -> None:
@@ -1781,7 +1785,7 @@ $\foo$
             write(
                 root,
                 "review/set-theory.md",
-                review_list([review_entry(OPENING, "Classes and Sets", "opening", "ready")]),
+                review_list([review_entry(OPENING, "Opening", "opening", "ready")]),
             )
 
         findings, _inventory, _root = self.vault(build)
@@ -1798,7 +1802,7 @@ $\foo$
                 review_list(
                     [
                         review_entry(early, "Early", "axiom", "ready"),
-                        review_entry(OPENING, "Classes and Sets", "opening", "ready"),
+                        review_entry(OPENING, "Opening", "opening", "ready"),
                     ]
                 ),
             )

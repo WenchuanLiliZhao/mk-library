@@ -7,10 +7,9 @@ aliases:
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/Orderings/OrderIsomorphism.lean
-drafted: true
-ready: true
-reviewed: false
-published: false
+status: ready
+category: Set Theory
+sub-category: Ordering
 update: 2026-12-13
 ---
 

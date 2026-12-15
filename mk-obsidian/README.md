@@ -4,7 +4,7 @@ This vault states Morse–Kelley set theory (MK) as a book of notes and checks e
 
 ## Notes and modules
 
-Each wiki-node in `wiki-nodes/` states one axiom, definition, or theorem in prose, and its front matter names the Lean modules that formalize it. The opening node `classes-and-sets.md` fixes the logic, the primitives, and the abbreviations before any subject is read, and the review files in `review/` fix the order in which the nodes are read, as the table of contents of a monograph does.
+Each wiki-node in `wiki-nodes/` states one axiom, definition, or theorem in prose, and its front matter names the Lean modules that formalize it. The opening node `wiki-nodes/opening.md` fixes the logic, the primitives, and the abbreviations before any subject is read, and the review files in `review/` fix the order in which the nodes are read, as the table of contents of a monograph does.
 
 The two sides are kept in step for one reason. A proof in prose can be read but not mechanically checked, and a proof in Lean can be checked but is hard to read. A node whose proof follows the argument of its module gives the reader both at once, provided that the module proves what the node states. Whether it does is decided by reading; the remaining sections concern what a machine can decide.
 
@@ -56,4 +56,4 @@ A check is only as trustworthy as the file that defines it. If the agent that dr
 
 ## What no check establishes
 
-No machine check decides that a Lean statement means what its wiki-node says. The audit lists the changes that can alter the meaning of a statement without touching a proof, such as new notation, instances, and edits to the primitives and the axioms, and the human reads them. The review files record the human's progress through the book, and a node is published only after that reading.
+No machine check decides that a Lean statement means what its wiki-node says. The audit lists the changes that can alter the meaning of a statement without touching a proof, such as new notation, instances, and edits to the primitives and the axioms, and the human reads them. The review files record the human's progress through the book.

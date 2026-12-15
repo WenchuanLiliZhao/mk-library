@@ -28,6 +28,10 @@ aliases:
   - inverse relation
   - Inverse Relations
   - inverse relations
+  - Restriction
+  - restriction
+  - Restrictions
+  - restrictions
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/Relations/RelationFrom.lean
@@ -35,11 +39,11 @@ lean:
   - lean/MkLib/SetTheory/Definitions/Relations/RelationRange.lean
   - lean/MkLib/SetTheory/Definitions/Relations/RelationInverse.lean
   - lean/MkLib/SetTheory/Definitions/Relations/RelationImage.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
-update: 2026-12-13
+  - lean/MkLib/SetTheory/Definitions/Relations/RelationRestrictionToSubclass.lean
+status: reviewed
+category: Set Theory
+sub-category: Relations and Functions
+update: 2026-12-14
 ---
 
 ## _Statement_
@@ -67,6 +71,11 @@ $$
 The _inverse relation_ $R^{-1}$ is the class of [[ordered-pair|ordered pairs]] $\Tuple{y, x}$ for which $xRy$; i.e., it is [[axiom-schema-of-class-comprehension|defined]] by
 $$
 R^{-1} := \Class{\Tuple{y, x} : xRy}.
+$$
+
+For any $S$, the _restriction_ of $R$ to $S$ is the class of ordered pairs $\Tuple{x, y}$ for which $xRy$ and $x \in S$; i.e., it is [[axiom-schema-of-class-comprehension|defined]] by
+$$
+R \restriction_S := \Class{\Tuple{x, y} : xRy \land x \in S}.
 $$
 
 ## _Convention_

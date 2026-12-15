@@ -52,7 +52,7 @@ A set is a class that is an element of some class; \(\IsElement(x)\) abbreviates
 
 ### universal class
 
-The universal class is the class of all elements, \(\mathscr{U} := \{x : \mathfrak{M}(x)\}\). Defined by `OOmU2-javcTjXeumC1sWZ/l9IKbI1G_qv0xIpsEn4ca`; macro `\Universe`. It is not the domain of discourse, which is not an object of MK.
+The universal class is the class of all elements, \(\mathbf{U} := \{x : \mathfrak{M}(x)\}\). Defined by `OOmU2-javcTjXeumC1sWZ/l9IKbI1G_qv0xIpsEn4ca`; macro `\Universe`. It is not the domain of discourse, which is not an object of MK.
 
 ### value
 

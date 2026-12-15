@@ -1,7 +1,7 @@
 {
-  "fields": ["aliases", "type", "lean", "drafted", "ready", "reviewed", "published", "update"],
+  "fields": ["aliases", "type", "lean", "status", "category", "sub-category", "update"],
   "types": ["axiom", "definition", "theorem", "opening"],
-  "statuses": ["drafted", "ready", "reviewed", "published"],
+  "statuses": ["drafted", "ready", "reviewed"],
   "sections": ["Statement", "Convention", "Declaration", "Proof", "Remark"],
   "requiredSections": ["Statement"],
   "forbiddenSections": {"axiom": ["Proof"], "theorem": ["Declaration"], "opening": ["Proof"]},
@@ -16,7 +16,7 @@
   "definitionLicense": {"macro": "\\Class{", "node": "wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md"},
   "vaultModules": ["lean/MkLib/Primitives.lean", "lean/MkLib/IsElement.lean", "lean/MkLib/MemImpliesIsElement.lean"],
   "barrel": "lean/MkLib.lean",
-  "opening": {"path": "classes-and-sets.md", "type": "opening"},
+  "opening": {"path": "wiki-nodes/opening.md", "type": "opening"},
   "notation": {
     "macrosFile": ".obsidian/plugins/latex-macros-preamble/data.json",
     "environments": ["aligned", "array", "cases"],

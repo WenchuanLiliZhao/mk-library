@@ -25,7 +25,7 @@
   ],
   "units": [
     {
-      "node": "classes-and-sets.md",
+      "node": "wiki-nodes/opening.md",
       "opening": true,
       "source": {
         "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/qXziFfOtBIPkW76NlKMHb",
@@ -1620,7 +1620,7 @@
       "sourceDisagreements": []
     },
     {
-      "node": "wiki-nodes/set-theory/relation-composition.md",
+      "node": "wiki-nodes/set-theory/composition.md",
       "source": {
         "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/0P9a9pPG3WSposkdgJPwS",
         "statement": "0aw4bqwQ9JJ3j2IQ6SAzN"
@@ -1715,20 +1715,20 @@
       "reviews": {
         "coverage": {
           "verdict": "pass",
-          "date": "2026-12-07",
-          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+          "date": "2026-12-14",
+          "note": "Passed after the restriction was bundled into the statement. isRelationFrom_relCapSquare remains a candidate for a theorem of its own and is recorded under licenses."
         },
         "register": {
           "verdict": "pass",
-          "date": "2026-12-07",
-          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+          "date": "2026-12-14",
+          "note": "The restriction paragraph passed. The earlier passages were left as they stood."
         }
       },
       "deviations": [],
       "sourceDisagreements": []
     },
     {
-      "node": "wiki-nodes/set-theory/relation-restriction.md",
+      "node": "wiki-nodes/set-theory/relation.md",
       "source": {
         "page": "phereclus-ws/OOmU2-javcTjXeumC1sWZ/MmQssw5dcB28YejValxKH",
         "statement": "fGyuQHp6jH92K2ESE9nY1"
@@ -1742,16 +1742,18 @@
       "reviews": {
         "coverage": {
           "verdict": "pass",
-          "date": "2026-12-07",
-          "note": "Reviewed in the Fundamentals migration. A license lemma, where one was reported, is recorded under licenses."
+          "date": "2026-12-14",
+          "note": "The restriction now stands in the statement of the relation node. isRelationFrom_relCapSquare remains a candidate for a theorem of its own."
         },
         "register": {
           "verdict": "pass",
-          "date": "2026-12-07",
-          "note": "Reviewed in the Fundamentals migration. Grounds that the review named were written into the note where the finding was a missing citation."
+          "date": "2026-12-14",
+          "note": "The restriction paragraph passed in the relation node."
         }
       },
-      "deviations": [],
+      "deviations": [
+        "On 2026-12-14 the separate wiki-node was removed and the definition was bundled into wiki-nodes/set-theory/relation.md. The module is unchanged apart from the header, which now names that node."
+      ],
       "sourceDisagreements": []
     },
     {
@@ -2106,8 +2108,8 @@
     {
       "module": "lean/MkLib/SetTheory/Definitions/Relations/RelationRestrictionToSubclass.lean",
       "declaration": "isRelationFrom_relCapSquare",
-      "node": "wiki-nodes/set-theory/relation-restriction.md",
-      "note": "The auxiliary class of pairs in a relation with both entries in a class is a relation on that class. More than the comprehension instance for the restriction."
+      "node": "wiki-nodes/set-theory/relation.md",
+      "note": "The auxiliary class of pairs in a relation with both entries in a class is a relation on that class. More than the comprehension instance for the restriction. Reported again on 2026-12-14, when the restriction was bundled into the relation node; the human decides whether it becomes a theorem of its own."
     }
   ]
 }

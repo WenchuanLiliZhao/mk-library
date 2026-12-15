@@ -4,9 +4,9 @@ This rule states what a wiki-node is, its front matter, the structure of its bod
 
 ## What a wiki-node is
 
-A wiki-node is a note under `wiki-nodes/` that states one axiom, one definition, or one theorem of the theory, and that is checked in Lean. One further wiki-node, the opening node, stands at the vault root and states what every other node presupposes, as § The opening node states. Notes elsewhere in the vault are not wiki-nodes.
+A wiki-node is a note under `wiki-nodes/` that states one axiom, one definition, or one theorem of the theory, and that is checked in Lean. The opening node stands at the root of `wiki-nodes/` and states what every other node presupposes, as § The opening node states. Notes elsewhere in the vault are not wiki-nodes.
 
-Wiki-nodes stand in one subdirectory per subject, such as `wiki-nodes/set-theory/`, and no note stands at the root of `wiki-nodes/`. The filename of a wiki-node is a lowercase slug followed by `.md`, and that slug is not the title. A slug is the node's title in lowercase, with each space replaced by a hyphen and with apostrophes omitted; a hyphen already in the title is kept. Thus the title Axiom Schema of Class-Comprehension has the filename `axiom-schema-of-class-comprehension.md`, and Russell’s Paradox has `russells-paradox.md`. A result known by a historical name takes that name in full as its title. The title of a theorem ends with Theorem, and the title of a lemma ends with Lemma. A historical name that already ends with its own designation, such as Paradox or Laws, keeps that designation. A historical variant is an alias, in the forms of § Aliases. A slug that contains a hyphen is not an alias. A filename is unique in the whole vault, so that a name in the switcher of Obsidian or in a report names one note.
+A wiki-node other than the opening node stands in one subdirectory per subject, such as `wiki-nodes/set-theory/`. No other note stands at the root of `wiki-nodes/`. The filename of a wiki-node is a lowercase slug followed by `.md`, and that slug is not the title. A slug is the node's title in lowercase, with each space replaced by a hyphen and with apostrophes omitted; a hyphen already in the title is kept. Thus the title Axiom Schema of Class-Comprehension has the filename `axiom-schema-of-class-comprehension.md`, and Russell’s Paradox has `russells-paradox.md`. A result known by a historical name takes that name in full as its title. The title of a theorem ends with Theorem, and the title of a lemma ends with Lemma. A historical name that already ends with its own designation, such as Paradox or Laws, keeps that designation. A historical variant is an alias, in the forms of § Aliases. A slug that contains a hyphen is not an alias. A filename is unique in the whole vault, so that a name in the switcher of Obsidian or in a report names one note.
 
 The anchor of a wiki-node is its path from the vault root, for instance `wiki-nodes/set-theory/russells-paradox.md`. When a wiki-node is renamed or moved, its anchor changes, and every Lean header that names it is updated in the same change.
 
@@ -19,10 +19,9 @@ Every wiki-node opens with front matter of exactly these fields:
 | `aliases` | A non-empty list of strings. |
 | `type` | `axiom`, `definition`, or `theorem`, and `opening` for the opening node only. A lemma or a corollary is a `theorem`. |
 | `lean` | A list of module paths from the vault root, such as `lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean`, in the order of their imports. |
-| `drafted` | `true` or `false`. |
-| `ready` | `true` or `false`. |
-| `reviewed` | `true` or `false`. |
-| `published` | `true` or `false`. |
+| `status` | `drafted`, `ready`, or `reviewed`. |
+| `category` | A string, the subject of the directory that holds the node. |
+| `sub-category` | A string, the text of one h3 in the node’s review file. |
 | `update` | The date of the last change of content, written `YYYY-MM-DD`. |
 
 ### Aliases
@@ -39,18 +38,23 @@ A link to a node has the form that `prose.md` § Link form states, and its text 
 
 ### Status
 
-`drafted`, `ready`, and `reviewed` light in that order, and a flag that has been lit stays `true`. `drafted` is `true` on every node. `ready` is `true` only when `drafted` is `true`. `reviewed` is `true` only when `ready` is `true`. `published` is not part of this sequence.
+`status` is one of `drafted`, `ready`, and `reviewed`, in that order. `ready` is set from `drafted`, and `reviewed` from `ready`.
 
-| Flag | When it is true | Set by |
+| Value | When it is set | Set by |
 | --- | --- | --- |
-| `drafted` | The node is under construction. A proof outline or a proof may be present, and, while `ready` is still `false`, `lean` is empty. | An agent or the human |
+| `drafted` | The node is under construction. A proof outline or a proof may be present, and `lean` is empty. | An agent or the human |
 | `ready` | Every module in `lean` exists and passes the trust audit, and a `theorem` has a proof. | An agent or the human |
 | `reviewed` | The human is reviewing the node. | The human |
-| `published` | The article is visible. | The human only |
 
-`published` is set by the human alone. It controls visibility after publication: the article is visible only when `published` is `true`. It does not light with the other three, and it does not require them.
+A small change leaves `status` as it is, and leaves the review entry as it is. A small change does not alter what the node asserts or the argument by which it is shown: an alias, the display text of a link, punctuation, the spacing of a formula, or a grammatical correction that preserves the assertion. A large change alters the claim, the argument of a proof, or the mathematical content of a convention or a remark. A large change to a node whose `status` is `reviewed` sets `status` to `ready`. Either kind of change sets `update` to its date. A node whose `status` is `drafted` has no entry in its review file. A node whose `status` is `ready` or `reviewed` has an entry, and that entry’s status line repeats `status`. A change of `type` or of `status` updates the entry in the same change, as `review.md` states.
 
-A small change leaves `drafted`, `ready`, `reviewed`, and `published` as they are, and leaves the review entry as it is. A small change does not alter what the node asserts or the argument by which it is shown: an alias, the display text of a link, punctuation, the spacing of a formula, or a grammatical correction that preserves the assertion. A large change alters the claim, the argument of a proof, or the mathematical content of a convention or a remark. A large change to a node with `reviewed` or `published` true sets those two to `false` and leaves `drafted` and `ready` true. Either kind of change sets `update` to its date. A node whose `ready` is `false` has no entry in its review file. A node whose `ready` is `true` has an entry, and that entry’s four boxes repeat `drafted`, `ready`, `reviewed`, and `published`. A change of `type` or of these flags updates the entry in the same change, as `review.md` states.
+### Category
+
+`category` is the subject of the directory that holds the node. A hyphen in the directory name becomes a space, and each word is capitalized, so the directory `wiki-nodes/set-theory/` has the category `Set Theory`. The opening node stands in no subject directory; its `category` is `Opening`. A node that is moved into another subject directory has `category` set to that directory’s name in the same change.
+
+### Sub-category
+
+`sub-category` is the text of the h3 under which the node’s entry stands in its review file, copied as that heading writes it. A node whose `status` is `drafted` has no entry; the field names the section the entry will stand in. When an entry is inserted or moved under an h3, `sub-category` is set to that heading in the same change.
 
 ### Revisions by the human
 
@@ -65,7 +69,7 @@ The body of every wiki-node, the opening node included, consists of the h2 secti
 | `## _Statement_` | The axiom, the defining clause, or the claim of the theorem, with every condition it uses written in the section, as `prose.md` states. | Required |
 | `## _Convention_` | A settled way of writing or of naming that belongs with the node and is tied to a notion the statement has already laid down. It may be a notation, an eliminable shorthand, or an appellation. An eliminable shorthand may be accompanied by the equivalence that eliminates it, and that equivalence is mathematical content of the section. An appellation reads the notion already stated, under the condition the section gives, and adds no symbol and no assertion. `wiki-nodes/set-theory/function.md` and `wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md` are the instances. | Optional |
 | `## _Declaration_` | The forms by which a passage introduces a variable together with a notion that the statement has already laid down, and what each form puts in force, as `declaration.md` states. | Optional; absent from a `theorem` |
-| `## _Proof_` | The proof. | Required for a `theorem` whose `ready` is `true`; absent from an `axiom` |
+| `## _Proof_` | The proof. | Required for a `theorem` whose `status` is `ready` or `reviewed`; absent from an `axiom` |
 | `## _Remark_` | Further discussion of the node. | Optional |
 
 Under `## _Remark_`, every remark opens with an h3 title, even when there is only one:
@@ -112,7 +116,7 @@ An agent that finds an issue block leaves the block as it is written. The agent 
 
 ## The opening node
 
-The opening node is the note `classes-and-sets.md` at the vault root. It states the background logic of MK, its primitives, and the abbreviations of its metalanguage. A word that it defines is not linked when another note uses it, as `prose.md` § Links states. It stands at the vault root, outside `wiki-nodes/`, because it belongs to no subject; it is nonetheless a wiki-node, paired with Lean modules and reviewed for coverage like every other.
+The opening node is the note `wiki-nodes/opening.md`. It states the background logic of MK, its primitives, and the abbreviations of its metalanguage. A word that it defines is not linked when another note uses it, as `prose.md` § Links states. It stands at the root of `wiki-nodes/`, outside every subject directory, because it belongs to no subject. It is paired with Lean modules and reviewed for coverage like every other wiki-node.
 
 1. Its `type` is `opening`, and no other note has that type. Its front matter, aliases, and status follow the sections above.
 2. Its `lean` lists exactly the vault modules, in the order of their imports, and the header of each vault module names it.
@@ -133,7 +137,7 @@ Each wiki-node pairs with the modules listed in its `lean` field, and each such 
 | A wiki-node | Lists in `lean` every module that it covers. |
 | A paired module | Names exactly one wiki-node in its header, as `lean-link.md` states. |
 | Helper lemmas in a paired module | Allowed, and not linked separately. |
-| Forbidden | A header that names two nodes; a node whose `ready` is `true` and that has no module; a paired module whose node is absent. |
+| Forbidden | A header that names two nodes; a node whose `status` is `ready` or `reviewed` and that has no module; a paired module whose node is absent. |
 
 The barrel `lean/MkLib.lean`, companion API files, and verification modules are not paired; `lean-link.md` states the markers they carry instead.
 
@@ -147,7 +151,7 @@ One wiki-node may cover several modules when their declarations are of the same 
 
 A predicate is a shorthand of a wiki-node when it is obtained from the notion that node states by existential quantification alone, or when it only gives that notion another name. `wiki-nodes/set-theory/injective.md` § Convention is an instance, and so is `wiki-nodes/set-theory/bijective.md`. A shorthand has no wiki-node and no Lean declaration of its own. It stands in the `## _Convention_` of the node it abbreviates, the host node, together with its notation if it has one, and the forms of its name are aliases of the host node by rules 3 and 4 of § Aliases. A link whose text names the shorthand points to the host node. A theorem whose claim is said with the shorthand keeps it in its title and its statement, as Embedding Is Transitive does, and its modules state the expansion, as `lean-workflow.md` § Statement style states.
 
-The subsection does not cover a constant or an operation: it names a class, needs the license of § What licenses a definition, and keeps its own definition. Nor does it cover a predicate that joins the notions of several nodes or adds a condition of its own. Such a predicate is a definition, bundled or not, under § Bundling, unless the convention of a node only gives it a name, as an appellation. `wiki-nodes/set-theory/function.md` is the instance of both. The abbreviations of the opening node stand in `classes-and-sets.md` § Convention, and this subsection does not govern them. When it is doubtful whether a predicate is a shorthand, it is reported to the human, who decides.
+The subsection does not cover a constant or an operation: it names a class, needs the license of § What licenses a definition, and keeps its own definition. Nor does it cover a predicate that joins the notions of several nodes or adds a condition of its own. Such a predicate is a definition, bundled or not, under § Bundling, unless the convention of a node only gives it a name, as an appellation. `wiki-nodes/set-theory/function.md` is the instance of both. The abbreviations of the opening node stand in `wiki-nodes/opening.md` § Convention, and this subsection does not govern them. When it is doubtful whether a predicate is a shorthand, it is reported to the human, who decides.
 
 A shorthand stays in its host node while it is used only as a way of saying its expansion. When it becomes the subject of a group of theorems of its own, or when its expansion makes the statements that use it hard to read, it is reported to the human. The human decides whether it becomes a wiki-node with a definition in Lean, or whether Lean writes it with a notation, and until then it stays in the convention.
 
@@ -162,7 +166,7 @@ The body of a wiki-node fully expresses the main declaration of every module it 
 | | Encoding details of Lean |
 | | A lead-in of a definition that justifies the defining clause by citing an earlier wiki-node |
 
-The node and the main declarations make the same mathematical claim, and the agreement holds in both directions: everything the main declarations state is recoverable from the body, and everything the body claims, apart from such a lead-in, is stated by a main declaration of a covered module. An appellation in `## _Convention_` adds no assertion, and the modules need not declare it. A todo block and an issue block add no assertion, as § Blocks states. A `## _Declaration_` adds no assertion either: the expansion of each entry is recovered through the statement of this node and the statements of the nodes it links, and the modules need not declare it. An equivalence in that section that only unfolds a definition already stated by this node, or by a node the section links, is recovered through that statement or that link, and the modules need not declare the shorthand. A claim that joins notions other nodes already state, or that draws one such notion from others, is expressed as `prose.md` § Register states, and the agreement with Lean is read through those names. The absence of that copy is not a gap, and the copy is not put back in order to close one. The defining declaration of a definition is recovered in `## _Statement_`. A passage of `## _Remark_` that the text marks as an intuition, a picture, or a heuristic, as with “intuitively” or “in the picture”, asserts nothing in this sense, and no module need state it; a sentence of a remark without such a mark is checked as any other claim. A lead-in counts as one only when each claim in it links to an earlier wiki-node. When they diverge, fix the side that is wrong before `ready` is set to `true`, and say which side it was. No tool decides coverage; it is decided by reading, and the human has the last word.
+The node and the main declarations make the same mathematical claim, and the agreement holds in both directions: everything the main declarations state is recoverable from the body, and everything the body claims, apart from such a lead-in, is stated by a main declaration of a covered module. An appellation in `## _Convention_` adds no assertion, and the modules need not declare it. A todo block and an issue block add no assertion, as § Blocks states. A `## _Declaration_` adds no assertion either: the expansion of each entry is recovered through the statement of this node and the statements of the nodes it links, and the modules need not declare it. An equivalence in that section that only unfolds a definition already stated by this node, or by a node the section links, is recovered through that statement or that link, and the modules need not declare the shorthand. A claim that joins notions other nodes already state, or that draws one such notion from others, is expressed as `prose.md` § Register states, and the agreement with Lean is read through those names. The absence of that copy is not a gap, and the copy is not put back in order to close one. The defining declaration of a definition is recovered in `## _Statement_`. A passage of `## _Remark_` that the text marks as an intuition, a picture, or a heuristic, as with “intuitively” or “in the picture”, asserts nothing in this sense, and no module need state it; a sentence of a remark without such a mark is checked as any other claim. A lead-in counts as one only when each claim in it links to an earlier wiki-node. When they diverge, fix the side that is wrong before `status` is set to `ready`, and say which side it was. No tool decides coverage; it is decided by reading, and the human has the last word.
 
 ### What licenses a definition
 
@@ -178,7 +182,7 @@ If module B imports module A, the node of B is read after the node of A. Reading
 
 ## Naming of variables
 
-The letters of variables follow `classes-and-sets.md` § Convention. In Lean the same letters are declared `X Y : Class`, and a hypothesis about one of them is named `hX` or `hY`.
+The letters of variables follow `wiki-nodes/opening.md` § Convention. In Lean the same letters are declared `X Y : Class`, and a hypothesis about one of them is named `hX` or `hY`.
 
 ## Checking
 

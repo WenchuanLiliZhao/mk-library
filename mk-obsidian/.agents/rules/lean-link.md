@@ -6,7 +6,7 @@ This rule states how a wiki-node and a Lean module record their pairing on both 
 
 | Side | Anchor |
 | --- | --- |
-| A wiki-node | Its path from the vault root, `wiki-nodes/<subject>/<slug>.md`, or `classes-and-sets.md` for the opening node |
+| A wiki-node | Its path from the vault root, `wiki-nodes/<subject>/<slug>.md`, or `wiki-nodes/opening.md` for the opening node |
 | A Lean module | Its path from the vault root, `lean/MkLib/…/Foo.lean` |
 
 An anchor holds paths only. Numbers and printed names are not anchors.
@@ -69,7 +69,7 @@ Run it after any change to a wiki-node, to a Lean header, or to the location of 
 Notes are edited by hand, by the human, as well as by agents. The `lean` fields and the headers are the record of a pairing; no other list is authoritative.
 
 1. A wiki-node that disappears leaves its modules orphaned, and the check fails. Ask the human whether each module is to be deleted, kept for a node that will be written, or linked to another node. Do not write the node again on your own.
-2. A wiki-node that the human adds with `drafted` true and an empty `lean` is left so unless the human asks for its formalization.
+2. A wiki-node that the human adds with `status` `drafted` and an empty `lean` is left so unless the human asks for its formalization.
 3. A module that is renamed or moved has its path changed in every `lean` field that lists it, in the same change.
 4. A wiki-node that is renamed or moved has its path changed in every header that names it, in the same change, and links to it in other notes are updated.
 5. A module is listed in `lean` only when it passes the trust audit and the node is complete in the sense of `wiki-node.md`.

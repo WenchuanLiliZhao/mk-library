@@ -68,7 +68,9 @@ import MkLib.SetTheory.Definitions.Orderings.Ordering
 import MkLib.SetTheory.Theorems.OrderingIsAntisymmetricPreorder
 import MkLib.SetTheory.Theorems.EquivalenceRelationIsSymmetricPreorder
 import MkLib.SetTheory.Definitions.Orderings.OrderingInduced
+import MkLib.SetTheory.Definitions.Orderings.RelationInduced
 import MkLib.SetTheory.Theorems.OrderingCharacterization
+import MkLib.SetTheory.Theorems.StrictOrderingCharacterization
 import MkLib.SetTheory.Theorems.UniquenessOfInducementOfOrdering
 import MkLib.SetTheory.Definitions.Orderings.TotalOrdering
 import MkLib.SetTheory.Definitions.Orderings.WellFounded

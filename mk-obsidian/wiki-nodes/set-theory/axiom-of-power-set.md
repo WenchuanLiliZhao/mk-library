@@ -5,10 +5,9 @@ aliases:
 type: axiom
 lean:
   - lean/MkLib/SetTheory/Axioms/PowerSet.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Classes and Membership
 update: 2026-12-07
 ---
 

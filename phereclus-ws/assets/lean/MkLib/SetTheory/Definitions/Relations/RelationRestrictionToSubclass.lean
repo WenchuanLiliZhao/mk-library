@@ -32,7 +32,7 @@ theorem relRestrictFormulaFor_iff (f S p : Class) :
         p = orderedPair x y hx hy ∧ orderedPair x y hx hy ∈ f ∧ x ∈ S := by
   simp [relRestrictFormulaFor]
 
-/-- Domain restriction: $R \restriction_S := R \cap (S \times \mathcal{U})$. -/
+/-- Domain restriction: $R \restriction_S := R \cap (S \times \mathbf{U})$. -/
 noncomputable def relRestrict (f S : Class) : Class :=
   Classical.choose
     (schemaOfClassComprehension (n := 0) (relRestrictFormulaFor f S) Fin.elim0)

@@ -120,7 +120,7 @@
       {
         "name": "Universe",
         "arguments": 0,
-        "definition": "\\mathscr{U}",
+        "definition": "\\mathbf{U}",
         "description": "Universal class, i.e., the class of all sets."
       },
       {
@@ -132,7 +132,7 @@
       {
         "name": "VonNeumann",
         "arguments": 0,
-        "definition": "\\mathscr{V}",
+        "definition": "\\mathbf{V}",
         "description": "Von Neumann universe (also called the \\emph{von Neumann hierarchy}): levels $\\VonNeumann_\\alpha$ for $\\alpha \\in \\Ordinals$, with $\\VonNeumann := \\bigcup_{\\alpha \\in \\Ordinals} \\VonNeumann_\\alpha$. Note that, in MK, $\\VonNeumann = \\Universe$ is not necessarily true if the axiom of foundation is not assumed."
       },
       {

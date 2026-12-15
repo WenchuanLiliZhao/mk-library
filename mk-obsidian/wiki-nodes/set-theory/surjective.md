@@ -11,10 +11,9 @@ aliases:
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/Functions/Surjective.lean
-drafted: true
-ready: true
-reviewed: false
-published: false
+status: reviewed
+category: Set Theory
+sub-category: Functions
 update: 2026-12-13
 ---
 

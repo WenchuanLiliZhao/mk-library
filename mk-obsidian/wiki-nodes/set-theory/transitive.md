@@ -7,10 +7,9 @@ aliases:
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/RelationProperties/Transitive.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Relations and Functions
 update: 2026-12-13
 ---
 

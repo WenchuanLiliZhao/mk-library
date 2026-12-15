@@ -49,7 +49,7 @@ To these the planner adds, transitively, every node that owns a module imported 
 ## A run
 
 1. Run `plan` on the targets. If it reports `nothing to migrate for this target`, go to the last section. Otherwise migrate the units in the order the plan gives, each as the next section states. The run starts without asking the human to confirm the plan, with one exception. The plan lists under `notation gaps` the commands in the source formulas of its units that `prose.md` § Notation and `library-check` check 10 reject. A listed command with a candidate macro is rewritten with that macro when the macro's `usage` says that it denotes the same thing, and it is not rewritten when the macro means something else. Every other listed command is a gap. If there are gaps, stop before the first unit: list them with where they occur, and propose each as `prose.md` § Notation states. Resume when every listed command is either rewritten or covered by a new macro.
-2. A unit does not bring the vault modules. They are as `wiki-node.md` § Pairing states. What `classes-and-sets.md` states is not carried over again.
+2. A unit does not bring the vault modules. They are as `wiki-node.md` § Pairing states. What `wiki-nodes/opening.md` states is not carried over again.
 3. The run stops at the first failure that the next section does not tell how to fix, and reports it. The units migrated before it stay migrated.
 4. At the end, run the trust audit once more and the library check, and report as § Reporting states.
 
@@ -64,7 +64,7 @@ To these the planner adds, transitively, every node that owns a module imported 
    - A source definition of a predicate that `wiki-node.md` § Shorthands in a convention covers is handled as that section states. A later unit that uses it writes the expansion as `lean-workflow.md` § Statement style item 8 states, and a source import of its module is replaced by imports of the modules that the expansion names. The unit is recorded in the ledger with the host node as its `node`, an empty `modules`, and a deviation that names the host node.
    - A notation that the page introduces right after the statement goes into `## _Convention_`, and a phrase that the page licenses for declaring a variable goes into `## _Declaration_`, as `wiki-node.md` § Body and `declaration.md` state. A TeX `remark` that belongs to the statement, and a `remark` statement of the page that follows it, go into `## _Remark_` in the form that `wiki-node.md` § Body states.
    - A definition is written as `wiki-node.md` § What licenses a definition states, even when the source page or the TeX proves an existence claim beside it; such a proof is recorded in the ledger under `leftBehind`. The link that the source does not write is added as that section states. While the licensing theorem is not yet in the vault, its name is held in plain text and recorded under `pendingLinks`. A helper lemma of that section is written in the module like every other declaration. When item 3 of that section applies, the lemma is recorded in the ledger under `licenses`.
-   - Until step 8, the flags and `lean` are those of a node whose `ready` is `false`, as `wiki-node.md` § Status states.
+   - Until step 8, `status` is `drafted` and `lean` is empty, as `wiki-node.md` § Status states.
 4. Resolve the pending links that this node satisfies: in every note that holds one, replace the plain-text name by the link, and remove the entry from `pendingLinks`.
 5. Write each module of the unit as `lean-workflow.md` § Drafting a module states, at the path the source uses under `lean/MkLib/` unless the design calls for another. Its header is as `lean-link.md` § The Lean side states, and it carries nothing of the source header. Its imports name modules of this vault. A source import that `importRewrites` names, which `show` lists as `import rewrite`, becomes the module it maps to, because the vault no longer keeps the source module, or keeps one of its declarations in that other module: `emptyClass_exists` is gone. The declarations meet `lean-workflow.md` § Statement style and `wiki-node.md` § Coverage. A fragment of the source module that already meets these rules may be reused. Add the module to the barrel in an order compatible with the imports.
 6. Build and audit:
@@ -74,14 +74,14 @@ To these the planner adds, transitively, every node that owns a module imported 
    ```
    The outcome is read as `.agents/skills/trust-audit/SKILL.md` § Reading the result states. The report that the guarded files have changed does not by itself stop the run, and it is passed on to the human. A failure of the trusted base stops the run. A failing proof is fixed as `lean-workflow.md` § Drafting a module states. Then write the proof of the note, as step 3 states.
 7. Run the coverage review of the node-review skill on the node and its modules, and the register review on the node. Where either fails, fix the node and its modules as `wiki-node.md` § Coverage states. A mathematical disagreement between the sources, or a claim the rules of this vault do not settle, is reported and stops the unit. The reviews of units that do not depend on one another may run in parallel.
-8. When both reviews pass, list the modules in `lean` and set the flags as `wiki-node.md` § Status states, and insert the item in `review/<Subject>.md` as `review.md` § Rules states. A heading not yet in the file is added where the source sidebar orders it.
+8. When both reviews pass, list the modules in `lean` and set `status` to `ready`, as `wiki-node.md` § Status states, and insert the item in `review/<Subject>.md` as `review.md` § Rules states. A heading not yet in the file is added where the source sidebar orders it.
 9. Run the library check; it must exit 0.
    ```bash
    python3 .agents/skills/library-check/scripts/check.py
    ```
 10. Record the unit in the ledger.
 
-A unit that the planner marks unpaired has no Lean in the source. Its node is written as in step 3 and reviewed for register only. Its flags and `lean` stay as `wiki-node.md` § Status states for a node whose `ready` is `false`, and it stands in no review file, as `review.md` § Rules states. It is recorded in the ledger as unpaired.
+A unit that the planner marks unpaired has no Lean in the source. Its node is written as in step 3 and reviewed for register only. Its `status` stays `drafted` and `lean` stays empty, as `wiki-node.md` § Status states, and it stands in no review file, as `review.md` § Rules states. It is recorded in the ledger as unpaired.
 
 ## What is left behind
 

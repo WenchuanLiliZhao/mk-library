@@ -37,11 +37,11 @@ WIKILINK_RE = re.compile(r"\[\[([^\]\n]+)\]\]")
 WIKILINK_ONLY_RE = re.compile(r"\[\[[^\]\n]+\]\]\Z")
 LIST_ITEM_RE = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]+\S")
 REVIEW_ITEM_RE = re.compile(r"^(\d+)\. ([A-Za-z]+): (\[\[[^\]\n]+\]\])$")
-REVIEW_BOX_RE = re.compile(r"^\t- \[([ x])\] (Drafted|Ready|Reviewed|Published)$")
+REVIEW_STATUS_RE = re.compile(r"^\t- (Drafted|Ready|Reviewed)$")
 REVIEW_UNUSED_RE = re.compile(r"^\t- Unused$")
-REVIEW_FLAGS = ["drafted", "ready", "reviewed", "published"]
+STATUS_VALUES = ("drafted", "ready", "reviewed")
 AGENT_FILE_STEM = "AGENTS"
-REVIEW_LABELS = ["Drafted", "Ready", "Reviewed", "Published"]
+STATUS_LABEL = {"drafted": "Drafted", "ready": "Ready", "reviewed": "Reviewed"}
 MODULE_REST_RE = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\Z")
 
 TEX_COMMANDS = ("\\emph{", "\\textit{", "\\textbf{")
@@ -899,6 +899,28 @@ def is_opening_node(node: Node, spec: dict) -> bool:
     return type_field is not None and type_field[0] == opening["type"]
 
 
+def subject_category(slug: str) -> str:
+    """Title form of a subject directory: hyphens become spaces, and each word is capitalized."""
+    return " ".join(part[:1].upper() + part[1:] for part in slug.split("-") if part)
+
+
+def expected_category(path: str, spec: dict) -> str | None:
+    """The category a node in a subject directory, or the opening node, must carry.
+
+    A note that is not the opening node and does not stand in one subject directory
+    has no category derived from a folder. Placement of that note is check 2.
+    """
+    if path == spec["opening"]["path"]:
+        return "Opening"
+    prefix = "wiki-nodes/"
+    if not path.startswith(prefix) or not path.endswith(".md"):
+        return None
+    parts = path[len(prefix) :].split("/")
+    if len(parts) != 2:
+        return None
+    return subject_category(parts[0])
+
+
 def directly_in_wiki_nodes(path: str) -> bool:
     prefix = "wiki-nodes/"
     if not path.startswith(prefix) or not path.endswith(".md"):
@@ -921,32 +943,37 @@ def check_front_matter(findings: list[dict], node: Node, spec: dict) -> None:
     for key in ("aliases", "lean"):
         if key in node.fields and node.fields[key].items is None:
             add(findings, "error", 1, node.path, node.fields[key].line, f"{key} must be a list")
-    for key in ("type", "update", *spec["statuses"]):
+    for key in ("type", "status", "category", "sub-category", "update"):
         if key in node.fields and node.fields[key].items is not None:
             add(findings, "error", 1, node.path, node.fields[key].line, f"{key} must be a scalar")
     type_field = field_scalar(node, "type")
     if type_field and type_field[0] not in spec["types"]:
         add(findings, "error", 1, node.path, type_field[1], f"type '{type_field[0]}' is not an allowed type")
-    flags_present = True
-    true_flags: list[str] = []
-    for key in spec["statuses"]:
-        field = field_scalar(node, key)
-        if field is None:
-            flags_present = False
-            continue
-        if field[0] not in ("true", "false"):
-            flags_present = False
-            add(findings, "error", 1, node.path, field[1], f"{key} must be true or false")
-        elif field[0] == "true":
-            true_flags.append(key)
-    if flags_present:
-        lit = set(true_flags)
-        if "drafted" not in lit:
-            add(findings, "error", 1, node.path, None, "drafted is true on every node")
-        if "ready" in lit and "drafted" not in lit:
-            add(findings, "error", 1, node.path, None, "ready requires drafted")
-        if "reviewed" in lit and "ready" not in lit:
-            add(findings, "error", 1, node.path, None, "reviewed requires ready")
+    status_field = field_scalar(node, "status")
+    if status_field and status_field[0] not in spec["statuses"]:
+        allowed = ", ".join(spec["statuses"])
+        add(
+            findings,
+            "error",
+            1,
+            node.path,
+            status_field[1],
+            f"status '{status_field[0]}' is not one of {allowed}",
+        )
+    subject = field_scalar(node, "category")
+    if subject is not None and subject[0] == "":
+        add(findings, "error", 1, node.path, subject[1], "category must be a non-empty string")
+    expected = expected_category(node.path, spec)
+    if subject is not None and expected is not None and subject[0] != expected:
+        if node.path == spec["opening"]["path"]:
+            message = f"category is '{subject[0]}' but the opening node requires '{expected}'"
+        else:
+            directory = node.path.split("/")[1]
+            message = f"category is '{subject[0]}' but the directory '{directory}' requires '{expected}'"
+        add(findings, "error", 1, node.path, subject[1], message)
+    subcategory = field_scalar(node, "sub-category")
+    if subcategory is not None and subcategory[0] == "":
+        add(findings, "error", 1, node.path, subcategory[1], "sub-category must be a non-empty string")
     update_field = field_scalar(node, "update")
     if update_field and not valid_date(update_field[0]):
         add(
@@ -1281,9 +1308,6 @@ def check_sections(findings: list[dict], node: Node, spec: dict) -> set[str]:
     return present
 
 
-CHAIN = ("drafted", "ready", "reviewed")
-
-
 def check_definition_license(findings: list[dict], node: Node, spec: dict, index: FileIndex) -> None:
     """A definition whose statement uses the class-builder links the node that licenses it."""
     license_spec = spec.get("definitionLicense")
@@ -1318,50 +1342,35 @@ def check_definition_license(findings: list[dict], node: Node, spec: dict, index
         return
 
 
-def flag_on(node: Node, name: str) -> bool | None:
-    field = field_scalar(node, name)
-    if field is None or field[0] not in ("true", "false"):
+def node_status(node: Node) -> str | None:
+    """The status string when it is drafted, ready, or reviewed."""
+    field = field_scalar(node, "status")
+    if field is None or field[0] not in STATUS_VALUES:
         return None
-    return field[0] == "true"
-
-
-def chain_stage(node: Node) -> str | None:
-    """The furthest of drafted, ready, and reviewed that is lit, when they form a prefix."""
-    lit: list[bool] = []
-    for name in CHAIN:
-        on = flag_on(node, name)
-        if on is None:
-            return None
-        lit.append(on)
-    if lit == [True, False, False]:
-        return "drafted"
-    if lit == [True, True, False]:
-        return "ready"
-    if lit == [True, True, True]:
-        return "reviewed"
-    return None
+    return field[0]
 
 
 def check_status(findings: list[dict], node: Node, spec: dict, sections: set[str]) -> None:
-    ready = flag_on(node, "ready")
-    if ready is None or chain_stage(node) is None:
+    status = node_status(node)
+    if status is None:
         return
     lean = field_list(node, "lean")
     opening = is_opening_node(node, spec)
+    past_draft = status != "drafted"
     if lean is not None:
-        if not ready and lean and not opening:
-            add(findings, "error", 3, node.path, lean[0][1], "ready false requires an empty lean list")
-        if ready and not lean:
+        if not past_draft and lean and not opening:
+            add(findings, "error", 3, node.path, lean[0][1], "status drafted requires an empty lean list")
+        if past_draft and not lean:
             line = node.fields["lean"].line if node.fields and "lean" in node.fields else None
-            add(findings, "error", 3, node.path, line, "ready requires a non-empty lean list")
+            add(findings, "error", 3, node.path, line, "status ready or reviewed requires a non-empty lean list")
     node_type = field_scalar(node, "type")
     if (
         node_type
         and node_type[0] in spec["proofRequiredFor"]
-        and ready
+        and past_draft
         and "Proof" not in sections
     ):
-        add(findings, "error", 3, node.path, None, f"{node_type[0]} with ready true requires a Proof section")
+        add(findings, "error", 3, node.path, None, f"{node_type[0]} with status {status} requires a Proof section")
 
 
 def check_formula_delimiters(findings: list[dict], path: str, text: str, first_line: int) -> None:
@@ -2042,7 +2051,7 @@ def record_review_item(
     file_line: int,
     label: str,
     link: str,
-    boxes: list[tuple[int, str, str]],
+    status_line: tuple[int, str] | None,
     nodes: dict[str, Node],
     index: FileIndex,
     spec: dict,
@@ -2050,6 +2059,7 @@ def record_review_item(
     sequence: list[tuple[int, str]],
     unused_line: int | None,
     modules: dict[str, ModuleInfo],
+    section: str | None,
 ) -> str | None:
     def report_unused(node: Node | None) -> None:
         if unused_line is None:
@@ -2088,41 +2098,40 @@ def record_review_item(
     if type_field is None or label != type_label(type_field[0]):
         shown = type_field[0] if type_field else "absent"
         add(findings, "error", 9, rel, file_line, f"type label is '{label}' but the node has type {shown}")
-    if len(boxes) != 4:
+    if status_line is None:
         add(
             findings,
             "error",
             9,
             rel,
             file_line,
-            "a review item is followed by the four boxes Drafted, Ready, Reviewed, and Published",
+            "a review item is followed by one line, Drafted, Ready, or Reviewed",
         )
     else:
-        names = [name for _box_line, _mark, name in boxes]
-        if names != REVIEW_LABELS:
+        status_at, word = status_line
+        actual = node_status(node)
+        if actual is None or STATUS_LABEL[actual] != word:
+            shown = actual if actual is not None else "absent"
+            add(
+                findings,
+                "error",
+                9,
+                rel,
+                status_at,
+                f"status line is {word} but status is {shown} on the node",
+            )
+    if section is not None:
+        category = field_scalar(node, "sub-category")
+        shown = category[0] if category is not None else "absent"
+        if category is None or category[0] != section:
             add(
                 findings,
                 "error",
                 9,
                 rel,
                 file_line,
-                "the four boxes are Drafted, Ready, Reviewed, and Published, in that order",
+                f"sub-category is '{shown}' but the item stands under '{section}'",
             )
-        else:
-            for (box_line, mark, _name), flag in zip(boxes, REVIEW_FLAGS, strict=True):
-                on = flag_on(node, flag)
-                checked = mark == "x"
-                if on is None or checked != on:
-                    state = "checked" if checked else "unchecked"
-                    shown = "true" if on else "false" if on is False else "not a boolean"
-                    add(
-                        findings,
-                        "error",
-                        9,
-                        rel,
-                        box_line,
-                        f"{flag} is {state} but {flag} is {shown} on the node",
-                    )
     report_unused(node)
     counts[resolved] = counts.get(resolved, 0) + 1
     sequence.append((file_line, resolved))
@@ -2158,10 +2167,18 @@ def check_review(
         index_row = 0
         expect_number = 1
         saw_item = False
+        current_h3: str | None = None
         while index_row < len(rows):
             offset, line = rows[index_row]
             file_line = line_number(text, offset)
-            if ATX_RE.match(line) or line.strip() == "":
+            heading = ATX_RE.match(line)
+            if heading is not None or line.strip() == "":
+                if heading is not None:
+                    level = len(heading.group(1))
+                    if level == 3:
+                        current_h3 = (heading.group(3) or "").strip()
+                    elif level < 3:
+                        current_h3 = None
                 expect_number = 1
                 index_row += 1
                 continue
@@ -2178,16 +2195,15 @@ def check_review(
                         f"a review list numbers this item {number}, where {expect_number} is next",
                     )
                 cursor = index_row + 1
-                boxes: list[tuple[int, str, str]] = []
-                while len(boxes) < 4 and cursor < len(rows):
-                    box_offset, box_line = rows[cursor]
-                    box = REVIEW_BOX_RE.fullmatch(box_line)
-                    if box is None:
-                        break
-                    boxes.append((line_number(text, box_offset), box.group(1), box.group(2)))
-                    cursor += 1
+                status_line = None
+                if cursor < len(rows):
+                    status_offset, status_text = rows[cursor]
+                    status_match = REVIEW_STATUS_RE.fullmatch(status_text)
+                    if status_match is not None:
+                        status_line = (line_number(text, status_offset), status_match.group(1))
+                        cursor += 1
                 unused_line = None
-                if len(boxes) == 4 and cursor < len(rows):
+                if status_line is not None and cursor < len(rows):
                     unused_offset, unused_text = rows[cursor]
                     if REVIEW_UNUSED_RE.fullmatch(unused_text):
                         unused_line = line_number(text, unused_offset)
@@ -2198,7 +2214,7 @@ def check_review(
                     file_line,
                     item.group(2),
                     item.group(3),
-                    boxes,
+                    status_line,
                     nodes,
                     index,
                     spec,
@@ -2206,6 +2222,7 @@ def check_review(
                     sequence,
                     unused_line,
                     modules,
+                    current_h3,
                 )
                 if rel == "review/set-theory.md" and not saw_item:
                     head = (file_line, resolved_item)
@@ -2213,8 +2230,8 @@ def check_review(
                 expect_number = number + 1
                 index_row = cursor
                 continue
-            if REVIEW_BOX_RE.fullmatch(line):
-                add(findings, "error", 9, rel, file_line, "a task box stands under a numbered review item")
+            if REVIEW_STATUS_RE.fullmatch(line):
+                add(findings, "error", 9, rel, file_line, "a status line stands under a numbered review item")
                 index_row += 1
                 continue
             if line.lstrip().startswith("|"):
@@ -2228,7 +2245,7 @@ def check_review(
                     9,
                     rel,
                     file_line,
-                    "a line - Unused stands directly under the four boxes of a theorem",
+                    "a line - Unused stands directly under the status line of a theorem",
                 )
                 index_row += 1
                 continue
@@ -2252,13 +2269,13 @@ def check_review(
                     )
     opening_path = spec["opening"]["path"]
     for path, node in sorted(nodes.items()):
-        ready = flag_on(node, "ready")
-        if ready is None or chain_stage(node) is None:
+        status = node_status(node)
+        if status is None:
             continue
         count = counts.get(path, 0)
-        if not ready:
+        if status == "drafted":
             if count:
-                add(findings, "error", 9, path, None, "wiki-node with ready false appears in a review file")
+                add(findings, "error", 9, path, None, "wiki-node with status drafted appears in a review file")
         elif count == 0:
             add(findings, "error", 9, path, None, "wiki-node does not appear in any review file")
         elif count != 1:
@@ -2266,8 +2283,7 @@ def check_review(
     opening = nodes.get(opening_path)
     if (
         opening is not None
-        and flag_on(opening, "ready") is True
-        and chain_stage(opening) is not None
+        and node_status(opening) in ("ready", "reviewed")
         and counts.get(opening_path, 0) >= 1
         and (head is None or head[1] != opening_path)
     ):
@@ -2303,9 +2319,8 @@ def inventory_of(nodes: list[Node], spec: dict) -> list[dict]:
             "type": type_field[0] if type_field else None,
             "lean": [path for path, _line in lean] if lean is not None else [],
         }
-        for name in spec["statuses"]:
-            field = field_scalar(node, name)
-            row[name] = field[0] == "true" if field is not None and field[0] in ("true", "false") else None
+        status_field = field_scalar(node, "status")
+        row["status"] = status_field[0] if status_field is not None else None
         rows.append(row)
     rows.sort(key=lambda item: item["path"])
     return rows
@@ -2760,8 +2775,10 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
     index = build_index(root, files)
     wiki_paths = sorted(path for path in index.files if path.startswith("wiki-nodes/") and path.endswith(".md"))
     for rel in wiki_paths:
-        if directly_in_wiki_nodes(rel):
+        if directly_in_wiki_nodes(rel) and rel != opening_path:
             add(findings, "error", 2, rel, None, "wiki-node must stand in a subject directory")
+    if not directly_in_wiki_nodes(opening_path):
+        add(findings, "error", 2, opening_path, None, "opening node must stand at the root of wiki-nodes")
     if opening_path not in index.files:
         add(findings, "error", 1, opening_path, None, "opening node is missing")
     elif opening_path not in wiki_paths:
@@ -2860,7 +2877,7 @@ def format_inventory(rows: list[dict]) -> list[str]:
     for row in rows:
         modules = ", ".join(row["lean"]) if row["lean"] else "-"
         type_name = row["type"] or "-"
-        stage = "reviewed" if row.get("reviewed") is True else "ready" if row.get("ready") is True else "drafted" if row.get("drafted") is True else "-"
+        stage = row.get("status") or "-"
         lines.append(f"{row['path']}  {type_name}  {stage}  {modules}")
     return lines
 

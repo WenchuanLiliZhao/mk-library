@@ -26,11 +26,18 @@
  * On X the piece of index n is (4^{-n}/2, 4^{-n}], except that the piece n = 0 begins at
  * the staggered g(b) rather than at 1/2. On Y the piece of index n is (4^{-(n+1)}, 4^{-n}/2],
  * except that the piece n = 0 ends at the staggered f(a) rather than at 1/2. The pieces
- * n = 0, 1, 2 are drawn. Each piece for n = 3 is shorter than a dot, so it is left out.
- * A names the first piece on X and f[A] the first piece on Y. The map g is the dashed
+ * n = 0, 1, 2 are drawn. Each piece for n = 3 is shorter than a dot, so it is left out,
+ * and no arrow is drawn to a piece that is left out. A names the first piece on X and
+ * f[A] the first piece on Y. The map f is the solid stroke of the segments figure, of
+ * weight 1.2: from each end of a drawn piece of A to the corresponding end of the piece
+ * of f[A] with the same index. Thus a goes to the staggered f(a), the staggered g(b)
+ * goes to the left end of the first piece of f[A], and g(f(a)) goes to the right end of
+ * the next piece. Later images stay on the parameter grid. The map g is the dashed
  * stroke of the segments figure: from b on Y to g(b) on X, and, for the first two
  * pieces of f[A], from each end to the end of the next piece of A. The later image of
- * the staggered f(a) is drawn at the right end of that next piece. f is not drawn again.
+ * the staggered f(a) is drawn at the right end of that next piece. f stands on the
+ * stroke from a to f(a) and g on the stroke from b to g(b), each on a ground of the
+ * paper, past their crossing, f nearer Y and g nearer X.
  */
 
 import { Plate } from "../../../.agents/skills/figures/scripts/plate.mjs";
@@ -103,6 +110,20 @@ for (let n = 0; n <= 3; n += 1) {
     iterates.segment(yY, leftY, rightY);
   }
 }
+
+/* f is solid, as on the segments plate. The head meets the class segment at its end.
+   Later images of the staggered endpoints stay on the parameter grid. */
+const solid = { ink: "reading", weight: 1.2, trimStart: 2, trimEnd: 2 };
+for (let n = 0; n <= 2; n += 1) {
+  const xRight = 4 ** -n;
+  const xLeft = n === 0 ? tGb : xRight / 2;
+  const yRight = n === 0 ? tFa : xRight / 2;
+  const yLeft = 4 ** -(n + 1);
+  iterates.map(iterates.at(xLeft), yX, iterates.at(yLeft), yY, solid);
+  iterates.map(iterates.at(xRight), yX, iterates.at(yRight), yY, solid);
+}
+const fOnIterates = pointOn([iterates.at(1), yX], [iterates.at(tFa), yY], 0.64);
+iterates.label("f", fOnIterates[0], fOnIterates[1], { side: "middle", ground: true });
 
 /* g is dashed, as on the segments plate. The head meets the class segment at its end. */
 const dash = { ink: "muted", weight: 0.85, dash: "4 3", trimStart: 2, trimEnd: 2 };

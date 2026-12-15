@@ -5,20 +5,19 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/CorollaryProperRestrictionOrderIsomorphism.lean
-drafted: true
-ready: true
-reviewed: false
-published: false
-update: 2026-12-13
+status: ready
+category: Set Theory
+sub-category: Ordering
+update: 2026-12-14
 ---
 
 ## _Statement_
 
-For any $f$, $X$, $Y$, $S$, $R_X$, and $R_Y$, if $f$ is an [[order-isomorphism|order isomorphism]] between $X$ and $Y$ with respect to $R_X$ and $R_Y$, and $S$ is a proper subclass of $X$, then the [[relation-restriction|restriction]] $f \restriction_S$ of $f$ to $S$ is an order isomorphism between $S$ and the [[relation|image]] $f[S]$ of $S$ under $f$, with respect to $R_X$ and $R_Y$, and $f[S]$ is a proper subclass of $Y$.
+For any $f$, $X$, $Y$, $S$, $R_X$, and $R_Y$, if $f$ is an [[order-isomorphism|order isomorphism]] between $X$ and $Y$ with respect to $R_X$ and $R_Y$, and $S$ is a proper subclass of $X$, then the [[relation|restriction]] $f \restriction_S$ of $f$ to $S$ is an order isomorphism between $S$ and the [[relation|image]] $f[S]$ of $S$ under $f$, with respect to $R_X$ and $R_Y$, and $f[S]$ is a proper subclass of $Y$.
 
 ## _Proof_
 
-By the definition of the [[relation-restriction|restriction]], for all sets $x$ and $y$,
+By the definition of the [[relation|restriction]], for all sets $x$ and $y$,
 $$
 \Tuple{x, y} \in f \restriction_S \iff (\Tuple{x, y} \in f \land x \in S).
 $$

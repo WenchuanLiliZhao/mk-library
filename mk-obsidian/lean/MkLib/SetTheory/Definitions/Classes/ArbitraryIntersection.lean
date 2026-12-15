@@ -31,7 +31,7 @@ theorem mem_arbitraryInter_iff (φ : Class → Prop) (E : Class → Class) (x : 
 
 /-- Unlike the union, the `IsElement` guard here is not redundant: when no `X` satisfies
     `φ`, the defining formula is vacuously true for every `x`, so the guard is what keeps
-    the intersection of an empty family equal to `𝒰` rather than everything whatsoever. -/
+    the intersection of an empty family equal to `𝐔` rather than everything whatsoever. -/
 theorem mem_arbitraryInter_iff' (φ : Class → Prop) (E : Class → Class) (x : Class) :
     x ∈ arbitraryInter φ E ↔ (∀ X, φ X → x ∈ E X) ∧ IsElement x := by
   rw [mem_arbitraryInter_iff, arbitraryInterFormula_iff]

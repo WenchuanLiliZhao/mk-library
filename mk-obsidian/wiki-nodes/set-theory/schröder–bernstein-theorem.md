@@ -13,11 +13,10 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/SchroederBernstein.lean
-drafted: true
-ready: true
-reviewed: false
-published: false
-update: 2026-12-13
+status: reviewed
+category: Set Theory
+sub-category: Functions
+update: 2026-12-14
 ---
 
 ## _Statement_
@@ -29,7 +28,7 @@ $$
 
 ## _Proof_
 
-Since $X$ [[injective|embeds into]] $Y$ and $Y$ embeds into $X$, there is an [[injective|injection]] between $X$ and $Y$ whose domain is $X$ and an injection between $Y$ and $X$ whose domain is $Y$. Denote them by $f$ and $g$. The proof finds a subclass $A$ of $X$ such that the [[relation|image]] $f[A]$ and the preimage $g^{-1}[X \setminus A]$ are [[intersection|disjoint]] and their [[union|union]] is $Y$. The bijection is then the union of the [[relation-restriction|restriction]] of $f$ to $A$, which is a [[bijective|bijection]] between $A$ and $f[A]$, and the restriction of the inverse relation $g^{-1}$ to $X \setminus A$, which is a bijection between $X \setminus A$ and $g^{-1}[X \setminus A]$.
+Since $X$ [[injective|embeds into]] $Y$ and $Y$ embeds into $X$, there is an [[injective|injection]] between $X$ and $Y$ whose domain is $X$ and an injection between $Y$ and $X$ whose domain is $Y$. Denote them by $f$ and $g$. The proof finds a subclass $A$ of $X$ such that the [[relation|image]] $f[A]$ and the preimage $g^{-1}[X \setminus A]$ are [[intersection|disjoint]] and their [[union|union]] is $Y$. The bijection is then the union of the [[relation|restriction]] of $f$ to $A$, which is a [[bijective|bijection]] between $A$ and $f[A]$, and the restriction of the inverse relation $g^{-1}$ to $X \setminus A$, which is a bijection between $X \setminus A$ and $g^{-1}[X \setminus A]$.
 
 #### The intersection
 
@@ -64,7 +63,7 @@ By the definition of the [[union|union]], a class is an element of $B$ if and on
 
 #### The restriction of $f$ to $A$
 
-The restriction $f \restriction_A$ is a [[bijective|bijection]] between $A$ and $f[A]$. By the definition of the [[relation-restriction|restriction]], for all sets $x$ and $y$,
+The restriction $f \restriction_A$ is a [[bijective|bijection]] between $A$ and $f[A]$. By the definition of the [[relation|restriction]], for all sets $x$ and $y$,
 $$
 \Tuple{x, y} \in f \restriction_A \iff (\Tuple{x, y} \in f \land x \in A).
 $$
@@ -77,7 +76,7 @@ If $x$ and $x'$ lie in $A$ and $f \restriction_A$ takes the same value at both, 
 
 Every member of $X$ outside $A$ lies in the range of $g$. If $x \in X$ and $x \notin A$, and if $x \notin \Ran(g)$, the description of $D$ gives $x \in D$, and $D \subseteq A$ then gives $x \in A$, which contradicts $x \notin A$.
 
-Since $g$ is an injection between $Y$ and $X$ whose domain is $Y$, the theorem on the [[inverse-of-an-injective-function|inverse of an injective function]] gives that $g^{-1}$ is a function $\subseteq \Ran(g) \times Y$ whose domain is $\Ran(g)$. The restriction $g^{-1} \restriction_{X \setminus A}$ is a bijection between $X \setminus A$ and $g^{-1}[X \setminus A]$. By the definition of the restriction and by the [[inverse-relation-characterization|inverse relation characterization]], for all sets $x$ and $y$,
+Since $g$ is an injection between $Y$ and $X$ whose domain is $Y$, the theorem on the [[inverse-of-an-injective-function|inverse of an injective function]] gives that $g^{-1}$ is a function $\subseteq \Ran(g) \times Y$ whose domain is $\Ran(g)$. The restriction $g^{-1} \restriction_{X \setminus A}$ is a bijection between $X \setminus A$ and $g^{-1}[X \setminus A]$. By the definition of the [[relation|restriction]] and by the [[inverse-relation-characterization|inverse relation characterization]], for all sets $x$ and $y$,
 $$
 \Tuple{x, y} \in g^{-1} \restriction_{X \setminus A} \iff (\Tuple{y, x} \in g \land x \in X \setminus A).
 $$

@@ -6,10 +6,9 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/PowerOfSubclass.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Classes and Membership
 update: 2026-12-13
 ---
 

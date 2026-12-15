@@ -106,6 +106,40 @@ npm run build
 
 Then run the copy under Install again. Reload Obsidian so the editor reads the new `main.js`.
 
+## bases-manual-order
+
+`bases-manual-order/` adds a Bases layout named Manual order. It repeats the built-in table: its class names, its column widths, and its cell renderers, with pixel widths inside `.bases-view`, which scrolls in both directions. A handle on each row drags that row, and Arrow Up or Arrow Down moves it while the handle has focus. The file name is a link to the note. A note property is shown in its property editor, and an edit there writes the note's frontmatter. A property heading can be dragged, or moved with Arrow Left and Arrow Right, and that order is the view's property order. A grouped view gives each group a heading. A click folds or unfolds the group, and the fold is kept where the built-in views keep it. The heading places the grip, then a chevron, then the property name and the value, in that order, packed at the left. While the group is open the chevron points down, and while it is closed the chevron points right. The turn is animated. A boolean value is written true or false. The grip drags the group, and that order is stored on the view under `groupOrder`, in the form the built-in views read. The edge of a property heading resizes that column; a double click on the edge clears the width. The context menu of a heading hides the column or resets its width. Widths are stored on the view under `columnSize`. A column without a stored width is as wide as its longest value, with no maximum, so a long value is reached by scrolling rather than clipped. The plugin id is `bases-manual-order`. Obsidian loads it from `../mk-obsidian/.obsidian/plugins/bases-manual-order/`.
+
+The order is a list of vault paths on that view, under `manualOrder`. Reordering does not edit the notes. A drag stays inside one group. Bases applies the toolbar sort and the result limit before the layout rearranges the rows it receives. A file the list has not recorded follows the recorded files until it is moved.
+
+`../mk-obsidian/.obsidian/community-plugins.json` lists `bases-manual-order`. Without that entry the copied files do not load. Bases has to be enabled, or the layout is not registered.
+
+### Install
+
+From this directory, with `main.js` already built:
+
+```bash
+mkdir -p ../mk-obsidian/.obsidian/plugins/bases-manual-order
+cp bases-manual-order/main.js \
+  bases-manual-order/manifest.json \
+  bases-manual-order/styles.css \
+  ../mk-obsidian/.obsidian/plugins/bases-manual-order/
+```
+
+Reload Obsidian after the copy. In a base, choose Manual order from the layout menu of the view.
+
+### Build
+
+In `bases-manual-order/`:
+
+```bash
+npm install
+npm test
+npm run build
+```
+
+Then run the copy under Install again. Reload Obsidian so the base reads the new `main.js`.
+
 ## things-cmu
 
 `things-cmu/` is the theme Things CMU. It is not a plugin, and it is not listed in `community-plugins.json`. Obsidian loads it from `../mk-obsidian/.obsidian/themes/Things-CMU/`. The sheet imports Things, which must already be installed beside it. Read `things-cmu/README.md` before changing it.

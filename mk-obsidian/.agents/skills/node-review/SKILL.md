@@ -27,7 +27,7 @@ Launch one subagent per count, in parallel, following the standing delegation pr
 2. A finding marked protected is not fixed. Write a report for those findings, as `.agents/rules/reports.md` states, and leave the passages as they are. Only coverage marks a finding protected, because register does not judge a passage of the human.
 3. Apply other fixes only when the human asked for edits. Prefer fixing the note, both for register and for most gaps of coverage. Committed Lean is not edited to fit a weak statement; a true fault on the Lean side is its own change, as `lean-workflow.md` § Enrollment states. A unit being migrated under `migrate-to-vault` is a new pair, so either side may be fixed until the unit is recorded in the ledger.
 4. After a fix, run the subagent whose count failed again.
-5. Set `ready` to `true` and leave `drafted` true, with its modules in `lean` and their headers naming it, only when both verdicts are pass, or when the only failures are protected findings that the human has kept.
+5. Set `status` to `ready`, with its modules in `lean` and their headers naming it, only when both verdicts are pass, or when the only failures are protected findings that the human has kept.
 6. While the migration skill `migrate-to-vault` exists, record every coverage verdict of a migrated node in its ledger, as that skill states.
 
 ## Enrolling a node
@@ -35,6 +35,6 @@ Launch one subagent per count, in parallel, following the standing delegation pr
 1. Draft the statement and run the register review.
 2. Write the main Lean declaration to match it, skeleton first.
 3. Run the coverage review and close its gaps.
-4. When both pass and the module is complete, write the links on both sides, set `ready` to `true` and leave `drafted` true, and run the library check.
+4. When both pass and the module is complete, write the links on both sides, set `status` to `ready`, and run the library check.
 
 Motivation and history are handled as `.agents/rules/prose.md` § Register states, and examples wait for the decision that `example-verification.md` records.

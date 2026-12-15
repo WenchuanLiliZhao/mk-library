@@ -1,6 +1,7 @@
 ---
 aliases:
-  - Classes and Sets
+  - Opening
+  - opening
   - class
   - classes
   - Class
@@ -62,11 +63,10 @@ lean:
   - lean/MkLib/Primitives.lean
   - lean/MkLib/IsElement.lean
   - lean/MkLib/MemImpliesIsElement.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
-update: 2026-12-13
+status: reviewed
+category: Opening
+sub-category: Opening
+update: 2026-12-15
 ---
 
 ## _Statement_
@@ -81,7 +81,7 @@ The axioms of MK are formulas of this language, and an axiom schema stands for t
 
 The objects of the domain are called _classes_. Every object of which MK speaks is a class, and there are no objects of another kind, such as individuals or urelements.
 
-The sole non-logical primitive of MK is the binary relation of _membership_, written $x \in Y$. Identity, written $x = Y$, is the equality of the underlying logic and is not a primitive of the theory; its connection with membership is stated by the [[wiki-nodes/set-theory/axiom-of-extensionality|axiom of extensionality]].
+The sole non-logical primitive of MK is the binary relation of _membership_, written $x \in Y$. Identity, written $x = Y$, is the equality of the underlying logic and is not a primitive of the theory; its connection with membership is stated by the [[set-theory/axiom-of-extensionality|axiom of extensionality]].
 
 ## _Convention_
 
@@ -147,7 +147,7 @@ If $E(X)$ is a class-valued expression for some formula, we also say that $E(X)$
 ### A variable bound by a binary formula
 
 - Form: “Let $x * X$ be something”.
-- Expansion: For any $x$ and $X$, where $x * X$ stands for a binary formula $\phi(x, X)$, the form puts in force $\phi(x, X)$ together with what “something” names. For example, for any $f$, $X$, and $Y$, the form “Let $f \subseteq X \times Y$ be a function” puts in force that $f \subseteq X \times Y$ and that $f$ is a [[wiki-nodes/set-theory/function|function]], where $X \times Y$ is the [[wiki-nodes/set-theory/cartesian-product|Cartesian product]] of $X$ and $Y$.
+- Expansion: For any $x$ and $X$, where $x * X$ stands for a binary formula $\phi(x, X)$, the form puts in force $\phi(x, X)$ together with what “something” names. For example, for any $f$, $X$, and $Y$, the form “Let $f \subseteq X \times Y$ be a function” puts in force that $f \subseteq X \times Y$ and that $f$ is a [[set-theory/function|function]], where $X \times Y$ is the [[set-theory/cartesian-product|Cartesian product]] of $X$ and $Y$.
 - Applies when: The classes $X$ and $Y$ need not be sets.
 
 ### A fragment of a binary abbreviation

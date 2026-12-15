@@ -1,0 +1,176 @@
+/*
+ * `.bases-view` is the scrollport, as for the built-in table. The view root
+ * is the wide in-flow box; its width is the sum of the column pixels, set
+ * from script. The built-in table rules (`.bases-thead`, `.bases-tr`,
+ * `.bases-td`, `.bases-rendered-value`, ...) apply to it unchanged.
+ */
+.bases-view[data-view-type="bases-manual-order"] {
+	--bases-view-padding: 0;
+	--bases-embed-border-width: var(--border-width);
+	position: relative;
+}
+
+.bases-manual-order {
+	position: relative;
+	box-sizing: border-box;
+}
+
+.workspace-leaf-content[data-type="bases"] .bases-manual-order {
+	padding-bottom: 200px;
+}
+
+.bases-manual-order .bases-td {
+	box-sizing: border-box;
+}
+
+.bases-manual-order-empty {
+	color: var(--text-muted);
+	padding: var(--size-4-2);
+}
+
+.bases-manual-order .bases-manual-order-handle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.bases-manual-order .bases-thead .bases-manual-order-handle:hover {
+	background-color: transparent;
+}
+
+/*
+ * The heading is one row, packed at the left: the grip, then the chevron,
+ * then the property name and the value. The icon is lucide-chevron-right.
+ * Open, it is turned so the arrow points down. Closed, it points right.
+ * The turn is a transition.
+ */
+.bases-manual-order .bases-group-heading {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: var(--size-4-1);
+	box-sizing: border-box;
+	cursor: pointer;
+	user-select: none;
+}
+
+.bases-manual-order .bases-group-heading-rest {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+	min-width: 0;
+}
+
+.bases-manual-order .bases-manual-order-chevron {
+	display: flex;
+	align-items: center;
+	flex: none;
+	color: var(--text-faint);
+	transform: rotate(90deg);
+	transform-origin: center;
+	transition: transform var(--anim-duration-fast, 100ms) ease-in-out;
+}
+
+.bases-manual-order .bases-group-heading.is-collapsed .bases-manual-order-chevron {
+	transform: rotate(0deg);
+}
+
+.bases-manual-order .bases-manual-order-chevron svg {
+	width: 16px;
+	height: 16px;
+}
+
+.bases-manual-order .bases-group-heading .bases-group-property {
+	color: var(--bases-group-heading-property-color);
+	font-size: var(--bases-group-heading-property-size);
+	font-weight: var(--bases-group-heading-property-weight);
+}
+
+.bases-manual-order .bases-group-heading .bases-group-value {
+	font-size: var(--bases-group-heading-value-size);
+	font-weight: var(--bases-group-heading-value-weight);
+}
+
+.bases-manual-order .bases-table.is-collapsed .bases-tbody {
+	display: none;
+}
+
+.bases-manual-order .bases-group-heading.is-drop-before {
+	box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+
+.bases-manual-order .bases-group-heading.is-drop-after {
+	box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}
+
+.bases-manual-order.is-reordering-groups .bases-group-heading .bases-manual-order-grip {
+	cursor: grabbing;
+}
+
+.bases-manual-order-grip {
+	all: unset;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	color: var(--text-faint);
+	border-radius: var(--radius-s);
+	cursor: grab;
+	touch-action: none;
+}
+
+.bases-manual-order-grip:hover,
+.bases-manual-order-grip:focus-visible {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-hover);
+}
+
+.bases-manual-order-grip:focus-visible,
+.bases-manual-order .bases-thead .bases-td[data-property]:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+	outline-offset: -2px;
+}
+
+.bases-manual-order-grip svg {
+	width: 16px;
+	height: 16px;
+}
+
+.bases-manual-order.is-reordering .bases-manual-order-grip,
+.bases-manual-order.is-reordering-columns .bases-thead .bases-td[data-property] {
+	cursor: grabbing;
+}
+
+.bases-manual-order.is-reordering,
+.bases-manual-order.is-reordering-columns,
+.bases-manual-order.is-resizing,
+.bases-manual-order.is-reordering-groups {
+	user-select: none;
+}
+
+.bases-manual-order.is-resizing,
+.bases-manual-order.is-resizing .bases-td {
+	cursor: col-resize;
+}
+
+.bases-manual-order .is-dragging {
+	opacity: 0.45;
+}
+
+.bases-manual-order .bases-tr.is-drop-before {
+	box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+
+.bases-manual-order .bases-tr.is-drop-after {
+	box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}
+
+.bases-manual-order .bases-thead .bases-td.is-drop-before {
+	box-shadow: inset 2px 0 0 var(--interactive-accent);
+}
+
+.bases-manual-order .bases-thead .bases-td.is-drop-after {
+	box-shadow: inset -2px 0 0 var(--interactive-accent);
+}

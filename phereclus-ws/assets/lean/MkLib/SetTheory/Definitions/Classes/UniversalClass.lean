@@ -29,4 +29,4 @@ theorem mem_universeClass_iff_isElement (x : Class) : x ∈ universeClass ↔ Is
 
 end MkLib
 
-notation "𝒰" => MkLib.universeClass
+notation "𝐔" => MkLib.universeClass

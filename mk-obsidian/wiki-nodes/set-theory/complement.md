@@ -7,10 +7,9 @@ aliases:
 type: definition
 lean:
   - lean/MkLib/SetTheory/Definitions/Classes/Complement.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Classes and Membership
 update: 2026-12-13
 ---
 

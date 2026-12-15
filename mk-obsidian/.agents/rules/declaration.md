@@ -38,4 +38,4 @@ This section belongs to the default style of `prose.md`: it binds the drafts of 
 
 A form is quoted as a passage writes it. Every other item is one sentence, or a few, after its label. An expansion is written as a statement is: it binds every variable, links each notion of another node as `prose.md` § Links states, and states exactly the conditions that the form puts in force. Motivation, history, and the reason why a form is not used stand in `## _Remark_`.
 
-`classes-and-sets.md` § Declaration and `wiki-nodes/set-theory/function.md` § Declaration are the instances.
+`wiki-nodes/opening.md` § Declaration and `wiki-nodes/set-theory/function.md` § Declaration are the instances.

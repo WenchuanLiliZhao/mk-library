@@ -16,7 +16,7 @@ The check runs in both directions, and both must pass.
 6. Judge encoding details and lead-ins as `.agents/rules/wiki-node.md` § Coverage states.
 7. When the node has a proof, judge whether that proof follows the Lean proof, as `.agents/rules/prose.md` § Agreement with Lean states. Name each departure that it lists.
 
-When the two sides diverge, say which side is wrong and why. Do not recommend `ready` while coverage fails. Do not edit committed Lean to fit weak prose.
+When the two sides diverge, say which side is wrong and why. Do not recommend the status `ready` while coverage fails. Do not edit committed Lean to fit weak prose.
 
 ## Report
 

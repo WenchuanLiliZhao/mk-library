@@ -7,10 +7,9 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/EquivalenceClassCharacterization.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Relations and Functions
 update: 2026-12-14
 ---
 

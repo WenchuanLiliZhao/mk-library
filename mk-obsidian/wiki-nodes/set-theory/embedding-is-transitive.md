@@ -5,10 +5,9 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/EmbedsIntoTransitive.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Functions
 update: 2026-12-13
 ---
 

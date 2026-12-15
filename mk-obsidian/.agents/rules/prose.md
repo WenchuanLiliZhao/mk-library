@@ -8,7 +8,7 @@ The rule has two parts. § Requirements binds every passage, whoever wrote it, a
 
 ### Agreement with Lean
 
-1. The statement of a wiki-node makes the claim of the main declarations of its modules, as `wiki-node.md` § Coverage states. How a class is declared is read in `classes-and-sets.md` § Declaration, and how a variable is declared together with a notion is read in the `## _Declaration_` of the node of that notion; this rule states neither. Every other condition the statement uses is written in the section: what each variable ranges over, what each formula may contain, and what each abbreviation written there means. No other such condition is left to another node. A definition writes its defining clause.
+1. The statement of a wiki-node makes the claim of the main declarations of its modules, as `wiki-node.md` § Coverage states. How a class is declared is read in `wiki-nodes/opening.md` § Declaration, and how a variable is declared together with a notion is read in the `## _Declaration_` of the node of that notion; this rule states neither. Every other condition the statement uses is written in the section: what each variable ranges over, what each formula may contain, and what each abbreviation written there means. No other such condition is left to another node. A definition writes its defining clause.
 2. The proof of a wiki-node follows the argument of its Lean proof: the same constructions, the intermediate claims of the helper lemmas, and an order compatible with their dependence. It follows the argument, not the tactics.
 3. A paragraph may read a step in words, join several steps of the Lean proof in one sentence, or leave out a step. It does not depart from the path of the Lean proof. A departure is a different construction, a different intermediate claim, a claim stronger or weaker than the one the Lean proof establishes at that point, or a ground of a step on which the Lean proof does not rest. A departure fails the passage whoever wrote it.
 4. When a paragraph leaves out or joins a part of the Lean proof, the note records the correspondence as § Correspondence comments states. An omission, a joining of steps, or a shorter wording that the comment restores is not a departure.
@@ -45,7 +45,7 @@ The library check verifies the form and the place of a correspondence comment. I
 
 ### Notation
 
-This section fixes the macros of formulas. The basic notation stands in `classes-and-sets.md` § Convention and is not among the macros. The section `## _Convention_` of a wiki-node is defined in `wiki-node.md` § Body.
+This section fixes the macros of formulas. The basic notation stands in `wiki-nodes/opening.md` § Convention and is not among the macros. The section `## _Convention_` of a wiki-node is defined in `wiki-node.md` § Body.
 
 The macros are the list `macros` in `.obsidian/plugins/latex-macros-preamble/data.json`. Each entry holds `name`, `definition`, `previewTex`, and `usage`; the plugin makes every entry available to the formulas of every note. That file is the only source of the macros, and an update of the plugin leaves it in place.
 
@@ -79,7 +79,7 @@ An agent drafts in this style, and the register review of the skill `node-review
 
 ### Before writing
 
-Before a passage is written or reviewed, read the `## _Statement_`, the `## _Convention_`, and the `## _Declaration_` of the node being written and of each node whose notion the passage uses, the opening node `classes-and-sets.md` among them whenever the passage uses its words or declares a class. Write each notion as those sections state, declare each variable by a form that a `## _Declaration_` states, omit a form that a convention declines, and meet `declaration.md` § Closure. The purpose is that a passage writes a notion as its own node does.
+Before a passage is written or reviewed, read the `## _Statement_`, the `## _Convention_`, and the `## _Declaration_` of the node being written and of each node whose notion the passage uses, the opening node `wiki-nodes/opening.md` among them whenever the passage uses its words or declares a class. Write each notion as those sections state, declare each variable by a form that a `## _Declaration_` states, omit a form that a convention declines, and meet `declaration.md` § Closure. The purpose is that a passage writes a notion as its own node does.
 
 ### Register
 

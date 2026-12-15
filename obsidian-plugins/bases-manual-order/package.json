@@ -1,0 +1,19 @@
+{
+	"name": "obsidian-bases-manual-order",
+	"version": "1.0.0",
+	"description": "Add a Bases layout whose rows can be dragged into order. The order is stored on that view.",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node --experimental-strip-types --test src/order.test.ts src/column-size.test.ts src/frontmatter.test.ts src/groups.test.ts"
+	},
+	"license": "0-BSD",
+	"devDependencies": {
+		"@types/node": "^20.11.30",
+		"esbuild": "0.25.5",
+		"obsidian": "latest",
+		"typescript": "^5.8.3"
+	}
+}

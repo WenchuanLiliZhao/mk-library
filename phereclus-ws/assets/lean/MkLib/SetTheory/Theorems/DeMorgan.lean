@@ -13,7 +13,7 @@ namespace MkLib
 
 /-- De Morgan (i): complementing a union of an inhabited arbitrary family gives the
     intersection of the complements. The existence hypothesis is genuinely needed:
-    if no `X` satisfies `φ`, the left side is `Y` while the right side is `𝒰`. -/
+    if no `X` satisfies `φ`, the left side is `Y` while the right side is `𝐔`. -/
 theorem sdiff_arbitraryUnion (φ : Class → Prop) (E : Class → Class) (Y : Class)
     (h : ∃ X, φ X) :
     Y \ arbitraryUnion φ E = arbitraryInter φ (fun X => Y \ E X) := by

@@ -7,10 +7,9 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/OrderedPairIsElement.lean
-drafted: true
-ready: true
-reviewed: true
-published: true
+status: reviewed
+category: Set Theory
+sub-category: Cartesian product
 update: 2026-12-08
 ---
 

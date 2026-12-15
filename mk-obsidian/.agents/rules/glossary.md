@@ -14,6 +14,10 @@ This glossary records the terms of the vault’s construction: the objects an ag
 
 An anchor is the path by which one side of a Lean link names the other. It is fixed in `.agents/rules/lean-link.md` § Anchors.
 
+### category
+
+A category is the subject of the directory that holds a wiki-node. It is fixed in `.agents/rules/wiki-node.md` § Category.
+
 ### companion API file
 
 A companion API file is a Lean module that states public lemmas derived from an old module. It is fixed in `.agents/rules/lean-workflow.md` § Companion API files.
@@ -40,7 +44,7 @@ An issue block is a callout in a wiki-node that records unfinished work an agent
 
 ### opening node
 
-The opening node is the wiki-node `classes-and-sets.md` at the vault root. It is fixed in `.agents/rules/wiki-node.md` § The opening node.
+The opening node is the wiki-node `wiki-nodes/opening.md`. It is fixed in `.agents/rules/wiki-node.md` § The opening node.
 
 ### report
 
@@ -53,6 +57,10 @@ A review file is a note in `review/` that orders the wiki-nodes of one subject. 
 ### shorthand
 
 A shorthand is a predicate that abbreviates the notion of one wiki-node and has no node of its own. It is fixed in `.agents/rules/wiki-node.md` § Shorthands in a convention and in `.agents/rules/lean-workflow.md` § Statement style.
+
+### sub-category
+
+A sub-category is the h3 under which a wiki-node stands in its review file. It is fixed in `.agents/rules/wiki-node.md` § Sub-category.
 
 ### todo block
 
@@ -72,4 +80,4 @@ A wiki-node is a note under `wiki-nodes/` that states one axiom, one definition,
 
 ## Mathematics
 
-A mathematical term is read from the notes, and this glossary does not define one. It is read in the opening node `classes-and-sets.md` or in the wiki-node that states it. The macros of a formula are fixed in `.agents/rules/prose.md` § Notation, and the basic notation stands in `classes-and-sets.md` § Convention.
+A mathematical term is read from the notes, and this glossary does not define one. It is read in the opening node `wiki-nodes/opening.md` or in the wiki-node that states it. The macros of a formula are fixed in `.agents/rules/prose.md` § Notation, and the basic notation stands in `wiki-nodes/opening.md` § Convention.
