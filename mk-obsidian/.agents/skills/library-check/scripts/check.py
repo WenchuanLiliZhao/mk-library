@@ -34,14 +34,8 @@ ANNOTATION_CALLOUT_RE = re.compile(r"^[ \t]*>[ \t]*\[![A-Za-z]")
 BLOCKQUOTE_LINE_RE = re.compile(r"^[ \t]*>")
 IMPORT_RE = re.compile(r"^[ \t]*import[ \t]+(\S+)")
 WIKILINK_RE = re.compile(r"\[\[([^\]\n]+)\]\]")
-WIKILINK_ONLY_RE = re.compile(r"\[\[[^\]\n]+\]\]\Z")
-LIST_ITEM_RE = re.compile(r"^[ \t]*(?:[-*+]|\d+\.)[ \t]+\S")
-REVIEW_ITEM_RE = re.compile(r"^(\d+)\. ([A-Za-z]+): (\[\[[^\]\n]+\]\])$")
-REVIEW_STATUS_RE = re.compile(r"^\t- (Drafted|Ready|Reviewed)$")
-REVIEW_UNUSED_RE = re.compile(r"^\t- Unused$")
 STATUS_VALUES = ("drafted", "ready", "reviewed")
 AGENT_FILE_STEM = "AGENTS"
-STATUS_LABEL = {"drafted": "Drafted", "ready": "Ready", "reviewed": "Reviewed"}
 MODULE_REST_RE = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\Z")
 
 TEX_COMMANDS = ("\\emph{", "\\textit{", "\\textbf{")
@@ -134,11 +128,13 @@ def load_spec() -> dict:
         "barrel",
         "opening",
         "notation",
+        "review",
     )
     missing = [key for key in required if key not in data]
     if missing:
         raise SetupError("spec.json is missing " + ", ".join(missing))
     declaration_spec(data)
+    review_spec(data)
     return data
 
 
@@ -155,6 +151,22 @@ def opening_spec(spec: dict) -> dict:
     if type_name not in spec["types"]:
         raise SetupError("spec.json opening.type is not an allowed type")
     return opening
+
+
+def review_spec(spec: dict) -> dict:
+    review = spec.get("review")
+    if not isinstance(review, dict):
+        raise SetupError("spec.json review must be an object")
+    path = review.get("path")
+    layout = review.get("layout")
+    overview = review.get("overview")
+    if not isinstance(path, str) or path == "":
+        raise SetupError("spec.json review.path must be a relative path")
+    if not isinstance(layout, str) or layout == "":
+        raise SetupError("spec.json review.layout must be a layout name")
+    if not isinstance(overview, str) or overview == "":
+        raise SetupError("spec.json review.overview must be a view name")
+    return review
 
 
 def _non_negative_int(value: object) -> bool:
@@ -974,6 +986,26 @@ def check_front_matter(findings: list[dict], node: Node, spec: dict) -> None:
     subcategory = field_scalar(node, "sub-category")
     if subcategory is not None and subcategory[0] == "":
         add(findings, "error", 1, node.path, subcategory[1], "sub-category must be a non-empty string")
+    opening_path = spec["opening"]["path"]
+    if subcategory is not None and subcategory[0] != "":
+        if node.path == opening_path and subcategory[0] != "Opening":
+            add(
+                findings,
+                "error",
+                1,
+                node.path,
+                subcategory[1],
+                f"sub-category is '{subcategory[0]}' but the opening node requires 'Opening'",
+            )
+        if node.path != opening_path and subcategory[0] == "Opening":
+            add(
+                findings,
+                "error",
+                1,
+                node.path,
+                subcategory[1],
+                f"sub-category Opening is allowed only on {opening_path}",
+            )
     update_field = field_scalar(node, "update")
     if update_field and not valid_date(update_field[0]):
         add(
@@ -1634,7 +1666,6 @@ def check_wikilinks(
     text: str,
     index: FileIndex,
     nodes: dict[str, Node],
-    kind: str,
     opening_path: str,
     body_only_offset: int | None = None,
 ) -> None:
@@ -1675,7 +1706,7 @@ def check_wikilinks(
                 line,
                 f"wikilink path is not the shortest relative path; write [[{expected}|...]]",
             )
-        if resolved == opening_path and kind != "review":
+        if resolved == opening_path:
             add(findings, "error", 6, path, line, "no wiki-node links to the opening node; its words are not linked")
             continue
         if embed or not display or resolved not in nodes:
@@ -1683,17 +1714,7 @@ def check_wikilinks(
         aliases = field_list(nodes[resolved], "aliases")
         if not aliases:
             continue
-        if kind == "review":
-            if not display_matches_alias(display, aliases[0][0]):
-                add(
-                    findings,
-                    "error",
-                    6,
-                    path,
-                    line,
-                    f"wikilink text '{display}' is not the first alias of {resolved}",
-                )
-        elif not any(display_matches_alias(display, alias) for alias, _line in aliases):
+        if not any(display_matches_alias(display, alias) for alias, _line in aliases):
             add(findings, "error", 6, path, line, f"wikilink text '{display}' is not an alias of {resolved}")
 
 
@@ -1970,339 +1991,819 @@ def check_lean_order(findings: list[dict], nodes: list[Node], reach: dict[str, s
                 )
 
 
-def type_label(type_name: str) -> str:
-    return type_name[:1].upper() + type_name[1:]
+class ReviewBaseError(Exception):
+    """The review base cannot be parsed. ``line`` is 1-based when a line is known."""
+
+    def __init__(self, line: int | None, message: str) -> None:
+        self.line = line
+        super().__init__(message)
 
 
-def listed_modules(node: Node) -> set[str]:
-    entries = field_list(node, "lean")
-    if not entries:
-        return set()
-    return {path for path, _line in entries}
+@dataclass
+class OrderEntry:
+    value: str
+    line: int
 
 
-def direct_import_user(
-    node_path: str,
-    nodes: dict[str, Node],
-    modules: dict[str, ModuleInfo],
-    barrel: str,
-) -> tuple[str, str] | None:
-    """The first module of another wiki-node that imports one of this node's modules."""
-    node = nodes.get(node_path)
-    if node is None:
+@dataclass
+class ReviewView:
+    line: int
+    type_name: str | None = None
+    type_line: int | None = None
+    name: str | None = None
+    name_line: int | None = None
+    group_by: str | None = None
+    group_by_line: int | None = None
+    group_order: list[OrderEntry] = field(default_factory=list)
+    manual_order: list[OrderEntry] = field(default_factory=list)
+
+
+_BASE_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*\Z")
+_HEX_RE = re.compile(r"^[0-9A-Fa-f]+\Z")
+_EMPTY_LIST_RE = re.compile(r"\[\s*\]\Z")
+_VIEW_KEYS = frozenset({"type", "name", "groupBy", "groupOrder", "manualOrder"})
+_DOUBLE_ESCAPES = {
+    "0": "\0",
+    "a": "\a",
+    "b": "\b",
+    "t": "\t",
+    "n": "\n",
+    "v": "\v",
+    "f": "\f",
+    "r": "\r",
+    "e": "\x1b",
+    " ": " ",
+    '"': '"',
+    "/": "/",
+    "\\": "\\",
+    "N": "\u0085",
+    "_": "\u00a0",
+    "L": "\u2028",
+    "P": "\u2029",
+}
+
+
+def scalar_value(node: Node, key: str | None) -> str | None:
+    if not key:
         return None
-    own = listed_modules(node)
-    if not own:
+    found = field_scalar(node, key)
+    if found is None or not isinstance(found[0], str) or found[0] == "":
         return None
-    for mod_path in sorted(modules):
-        if mod_path == barrel:
+    return found[0]
+
+
+def _base_lines(text: str) -> list[tuple[int, int, str]]:
+    parsed: list[tuple[int, int, str]] = []
+    for number, raw in enumerate(text.splitlines(), 1):
+        if raw.strip() == "":
             continue
-        info = modules[mod_path]
-        if info.kind != "node" or not info.target or info.target == node_path or info.target not in nodes:
+        indent = 0
+        while indent < len(raw) and raw[indent] == " ":
+            indent += 1
+        if indent < len(raw) and raw[indent] == "\t":
+            raise ReviewBaseError(number, "a line is indented with a tab")
+        content = raw[indent:]
+        if content.startswith("#"):
             continue
-        if info.imports & own:
-            return mod_path, info.target
+        if indent == 0 and content in ("---", "..."):
+            continue
+        parsed.append((number, indent, content))
+    return parsed
+
+
+def _split_key(content: str) -> tuple[str, str] | None:
+    colon = content.find(":")
+    if colon <= 0:
+        return None
+    key = content[:colon]
+    if not _BASE_KEY_RE.fullmatch(key):
+        return None
+    rest = content[colon + 1 :]
+    if rest == "":
+        return key, ""
+    if not rest.startswith(" "):
+        return None
+    return key, rest[1:].strip()
+
+
+def _sequence_value(content: str) -> str | None:
+    if content == "-":
+        return ""
+    if content.startswith("- "):
+        return content[2:].strip()
     return None
 
 
-def body_links_to(node: Node, target: str, index: FileIndex) -> bool:
-    """Whether the node's body contains a wikilink that resolves to ``target``."""
-    scan = node.text[node.body_offset :]
-    ignore = mask_regions(scan, inline_code=True, display_math=False, inline_math=False, comments=False)
-    for _offset, inner in iter_wikilinks(scan, ignore):
-        path_part, _display = link_path_part(inner)
-        if path_part == "" or path_part.startswith("/") or path_part.startswith("./") or path_part.endswith(".md"):
+def _is_empty_list(text: str) -> bool:
+    return _EMPTY_LIST_RE.fullmatch(text) is not None
+
+
+def _parse_single(text: str, line: int) -> str:
+    out: list[str] = []
+    index = 1
+    while index < len(text):
+        if text[index] == "'":
+            if index + 1 < len(text) and text[index + 1] == "'":
+                out.append("'")
+                index += 2
+                continue
+            rest = text[index + 1 :].strip()
+            if rest and not rest.startswith("#"):
+                raise ReviewBaseError(line, "trailing text after a quoted scalar")
+            return "".join(out)
+        out.append(text[index])
+        index += 1
+    raise ReviewBaseError(line, "a single-quoted scalar is not closed")
+
+
+def _hex_char(text: str, index: int, length: int, line: int) -> tuple[str, int]:
+    digits = text[index : index + length]
+    if len(digits) != length or not _HEX_RE.fullmatch(digits):
+        raise ReviewBaseError(line, "a hex escape is incomplete")
+    code = int(digits, 16)
+    if code > 0x10FFFF:
+        raise ReviewBaseError(line, "a hex escape is out of range")
+    try:
+        char = chr(code)
+    except ValueError as exc:
+        raise ReviewBaseError(line, "a hex escape is out of range") from exc
+    return char, index + length
+
+
+def _parse_double(text: str, line: int) -> str:
+    out: list[str] = []
+    index = 1
+    while index < len(text):
+        char = text[index]
+        if char == "\\":
+            if index + 1 >= len(text):
+                raise ReviewBaseError(line, "a double-quoted scalar is not closed")
+            esc = text[index + 1]
+            if esc in _DOUBLE_ESCAPES:
+                out.append(_DOUBLE_ESCAPES[esc])
+                index += 2
+                continue
+            if esc in "xuU":
+                length = {"x": 2, "u": 4, "U": 8}[esc]
+                char, index = _hex_char(text, index + 2, length, line)
+                out.append(char)
+                continue
+            raise ReviewBaseError(line, f"unknown escape '\\{esc}'")
+        if char == '"':
+            rest = text[index + 1 :].strip()
+            if rest and not rest.startswith("#"):
+                raise ReviewBaseError(line, "trailing text after a quoted scalar")
+            return "".join(out)
+        out.append(char)
+        index += 1
+    raise ReviewBaseError(line, "a double-quoted scalar is not closed")
+
+
+def _parse_scalar(text: str, line: int) -> str:
+    if text == "":
+        raise ReviewBaseError(line, "a scalar is missing")
+    if text[0] == "'":
+        return _parse_single(text, line)
+    if text[0] == '"':
+        return _parse_double(text, line)
+    if text[0] in "[{":
+        raise ReviewBaseError(line, "a flow collection is not a scalar")
+    mark = re.search(r"\s#", text)
+    if mark:
+        text = text[: mark.start()].rstrip()
+    if text == "":
+        raise ReviewBaseError(line, "a scalar is missing")
+    return text
+
+
+def _flow_delta(text: str, line: int) -> int:
+    """Net ``[]``/``{}`` depth, ignoring brackets that stand inside quotes."""
+    depth = 0
+    index = 0
+    limit = len(text)
+    while index < limit:
+        char = text[index]
+        if char == "'":
+            index += 1
+            while index < limit:
+                if text[index] == "'":
+                    if index + 1 < limit and text[index + 1] == "'":
+                        index += 2
+                        continue
+                    index += 1
+                    break
+                index += 1
+            else:
+                raise ReviewBaseError(line, "a single-quoted scalar is not closed")
             continue
-        if resolve_relative_md(node.path, path_part, index) == target:
-            return True
-    return False
-
-
-def wikilink_user(node_path: str, nodes: dict[str, Node], index: FileIndex) -> str | None:
-    """The first other wiki-node whose body links to ``node_path``."""
-    for path in sorted(nodes):
-        if path == node_path:
+        if char == '"':
+            index += 1
+            while index < limit:
+                if text[index] == "\\":
+                    if index + 1 >= limit:
+                        raise ReviewBaseError(line, "a double-quoted scalar is not closed")
+                    index += 2
+                    continue
+                if text[index] == '"':
+                    index += 1
+                    break
+                index += 1
+            else:
+                raise ReviewBaseError(line, "a double-quoted scalar is not closed")
             continue
-        if body_links_to(nodes[path], node_path, index):
-            return path
-    return None
+        if char in "[{":
+            depth += 1
+        elif char in "]}":
+            depth -= 1
+        index += 1
+    return depth
 
 
-def unused_use_message(
-    node_path: str,
-    nodes: dict[str, Node],
-    index: FileIndex,
-    modules: dict[str, ModuleInfo],
-    barrel: str,
-) -> str | None:
-    imported = direct_import_user(node_path, nodes, modules, barrel)
-    if imported is not None:
-        module, owner = imported
-        return f"marked Unused but imported by {module} of {owner}"
-    linker = wikilink_user(node_path, nodes, index)
-    if linker is not None:
-        return f"marked Unused but linked from {linker}"
-    return None
+def _skip_block(lines: list[tuple[int, int, str]], index: int, parent_indent: int) -> int:
+    while index < len(lines) and lines[index][1] > parent_indent:
+        index += 1
+    return index
 
 
-def record_review_item(
+def _skip_key(lines: list[tuple[int, int, str]], index: int, indent: int, rest: str) -> int:
+    if rest == "":
+        return _skip_block(lines, index + 1, indent)
+    if rest[0] not in "[{'\"":
+        return index + 1
+    number = lines[index][0]
+    depth = _flow_delta(rest, number)
+    index += 1
+    while depth > 0 and index < len(lines):
+        number, _indent, content = lines[index]
+        depth += _flow_delta(content, number)
+        if depth < 0:
+            raise ReviewBaseError(number, "a flow value closes too often")
+        index += 1
+    if depth != 0:
+        raise ReviewBaseError(number, "a flow value is not closed")
+    return index
+
+
+def _parse_scalar_sequence(
+    lines: list[tuple[int, int, str]], index: int, parent_indent: int
+) -> tuple[list[OrderEntry], int]:
+    items: list[OrderEntry] = []
+    item_indent: int | None = None
+    while index < len(lines):
+        number, indent, content = lines[index]
+        if indent <= parent_indent:
+            break
+        value = _sequence_value(content)
+        if value is None:
+            raise ReviewBaseError(number, "a list item is required")
+        if item_indent is None:
+            item_indent = indent
+        elif indent != item_indent:
+            raise ReviewBaseError(number, "a list item is indented inconsistently")
+        if value == "" or _is_empty_list(value):
+            raise ReviewBaseError(number, "a list item has no scalar")
+        items.append(OrderEntry(_parse_scalar(value, number), number))
+        index += 1
+    return items, index
+
+
+def _parse_group_by(
+    lines: list[tuple[int, int, str]], index: int, parent_indent: int
+) -> tuple[str | None, int | None, int]:
+    prop: str | None = None
+    prop_line: int | None = None
+    while index < len(lines):
+        number, indent, content = lines[index]
+        if indent <= parent_indent:
+            break
+        pair = _split_key(content)
+        if pair is None:
+            raise ReviewBaseError(number, "a mapping entry is required under groupBy")
+        key, rest = pair
+        if key == "property":
+            if prop is not None:
+                raise ReviewBaseError(number, "groupBy.property is repeated")
+            if rest == "" or _is_empty_list(rest):
+                raise ReviewBaseError(number, "groupBy.property must be a scalar")
+            prop = _parse_scalar(rest, number)
+            prop_line = number
+            index += 1
+            continue
+        index = _skip_key(lines, index, indent, rest)
+    return prop, prop_line, index
+
+
+def _apply_view_key(
+    view: ReviewView,
+    seen: set[str],
+    key: str,
+    rest: str,
+    number: int,
+    key_indent: int,
+    lines: list[tuple[int, int, str]],
+    index: int,
+) -> int:
+    if key in _VIEW_KEYS:
+        if key in seen:
+            raise ReviewBaseError(number, f"a view repeats {key}")
+        seen.add(key)
+    if key == "type":
+        if rest == "" or _is_empty_list(rest):
+            raise ReviewBaseError(number, "a view type must be a scalar")
+        view.type_name = _parse_scalar(rest, number)
+        view.type_line = number
+        return index + 1
+    if key == "name":
+        if rest == "" or _is_empty_list(rest):
+            raise ReviewBaseError(number, "a view name must be a scalar")
+        view.name = _parse_scalar(rest, number)
+        view.name_line = number
+        return index + 1
+    if key == "groupBy":
+        if rest != "":
+            raise ReviewBaseError(number, "groupBy must be a mapping")
+        prop, prop_line, nxt = _parse_group_by(lines, index + 1, key_indent)
+        view.group_by = prop
+        view.group_by_line = prop_line
+        return nxt
+    if key in ("groupOrder", "manualOrder"):
+        if _is_empty_list(rest):
+            items: list[OrderEntry] = []
+            nxt = index + 1
+        elif rest == "":
+            items, nxt = _parse_scalar_sequence(lines, index + 1, key_indent)
+        else:
+            raise ReviewBaseError(number, f"{key} must be a block list")
+        if key == "groupOrder":
+            view.group_order = items
+        else:
+            view.manual_order = items
+        return nxt
+    return _skip_key(lines, index, key_indent, rest)
+
+
+def _parse_view(lines: list[tuple[int, int, str]], index: int) -> tuple[ReviewView, int]:
+    number, indent, content = lines[index]
+    value = _sequence_value(content)
+    if value is None:
+        raise ReviewBaseError(number, "a view must be a list item")
+    view = ReviewView(line=number)
+    seen: set[str] = set()
+    if value == "":
+        index += 1
+        if index >= len(lines) or lines[index][1] <= indent:
+            raise ReviewBaseError(number, "a view has no keys")
+        key_indent = lines[index][1]
+    else:
+        pair = _split_key(value)
+        if pair is None:
+            raise ReviewBaseError(number, "a view must be a mapping")
+        spaces = len(content[1:]) - len(content[1:].lstrip(" "))
+        key_indent = indent + 1 + spaces
+        key, rest = pair
+        index = _apply_view_key(view, seen, key, rest, number, key_indent, lines, index)
+    while index < len(lines) and lines[index][1] == key_indent:
+        number, _indent, content = lines[index]
+        pair = _split_key(content)
+        if pair is None:
+            raise ReviewBaseError(number, "a view key is required")
+        key, rest = pair
+        index = _apply_view_key(view, seen, key, rest, number, key_indent, lines, index)
+    return view, index
+
+
+def parse_review_base(text: str) -> list[ReviewView]:
+    """Read ``type``, ``name``, ``groupBy.property``, ``groupOrder``, and ``manualOrder``.
+
+    Every other key is ignored, including the block nested under it. A malformed
+    base raises ``ReviewBaseError`` rather than returning a partial list.
+    """
+    lines = _base_lines(text)
+    views: list[ReviewView] | None = None
+    index = 0
+    while index < len(lines):
+        number, indent, content = lines[index]
+        if indent != 0:
+            raise ReviewBaseError(number, "a top-level key is indented")
+        pair = _split_key(content)
+        if pair is None:
+            raise ReviewBaseError(number, "a top-level key is required")
+        key, rest = pair
+        if key != "views":
+            index = _skip_key(lines, index, indent, rest)
+            continue
+        if views is not None:
+            raise ReviewBaseError(number, "the base repeats views")
+        if _is_empty_list(rest):
+            views = []
+            index += 1
+            continue
+        if rest != "":
+            raise ReviewBaseError(number, "views must be a list")
+        views = []
+        index += 1
+        item_indent: int | None = None
+        while index < len(lines):
+            number, indent, content = lines[index]
+            if indent <= 0:
+                break
+            if _sequence_value(content) is None:
+                raise ReviewBaseError(number, "a view must be a list item")
+            if item_indent is None:
+                item_indent = indent
+            elif indent != item_indent:
+                raise ReviewBaseError(number, "a view is indented inconsistently")
+            view, index = _parse_view(lines, index)
+            views.append(view)
+    if views is None:
+        raise ReviewBaseError(1 if text.strip() == "" else lines[0][0] if lines else 1, "the base has no views key")
+    return views
+
+
+def view_label(view: ReviewView) -> str:
+    if view.name is None:
+        return "a view"
+    return f"view '{view.name}'"
+
+
+def subject_names(nodes: dict[str, Node], opening_path: str) -> list[str]:
+    found: set[str] = set()
+    for path, node in nodes.items():
+        if path == opening_path:
+            continue
+        value = scalar_value(node, "category")
+        if value is not None:
+            found.add(value)
+    return sorted(found)
+
+
+def reading_order(view: ReviewView, nodes: dict[str, Node]) -> list[str]:
+    """Groups in ``groupOrder``, and within a group the ``manualOrder``.
+
+    A group value that ``groupOrder`` does not list follows the listed groups,
+    in the order the groups first appear in ``manualOrder``.
+    """
+    buckets: dict[str, list[str]] = {}
+    first: list[str] = []
+    seen: set[str] = set()
+    for entry in view.manual_order:
+        if entry.value in seen or entry.value not in nodes:
+            continue
+        seen.add(entry.value)
+        label = scalar_value(nodes[entry.value], view.group_by) or ""
+        if label not in buckets:
+            buckets[label] = []
+            first.append(label)
+        buckets[label].append(entry.value)
+    result: list[str] = []
+    used: set[str] = set()
+    for entry in view.group_order:
+        if entry.value in used:
+            continue
+        used.add(entry.value)
+        result.extend(buckets.get(entry.value, []))
+    for label in first:
+        if label not in used:
+            result.extend(buckets[label])
+    return result
+
+
+def check_view_type(findings: list[dict], rel: str, view: ReviewView, layout: str) -> None:
+    if view.type_name == layout:
+        return
+    shown = view.type_name if view.type_name is not None else "absent"
+    add(
+        findings,
+        "error",
+        9,
+        rel,
+        view.type_line or view.line,
+        f"{view_label(view)} has type '{shown}' but the layout is '{layout}'",
+    )
+
+
+def check_group_property(findings: list[dict], rel: str, view: ReviewView, expected: str) -> None:
+    if view.group_by == expected:
+        return
+    if view.group_by is None:
+        message = f"{view_label(view)} does not group by a property"
+        line = view.line
+    else:
+        message = f"{view_label(view)} groups by '{view.group_by}' but must group by '{expected}'"
+        line = view.group_by_line or view.line
+    add(findings, "error", 9, rel, line, message)
+
+
+def check_manual_entries(
     findings: list[dict],
     rel: str,
-    file_line: int,
-    label: str,
-    link: str,
-    status_line: tuple[int, str] | None,
+    view: ReviewView,
     nodes: dict[str, Node],
-    index: FileIndex,
-    spec: dict,
-    counts: dict[str, int],
-    sequence: list[tuple[int, str]],
-    unused_line: int | None,
-    modules: dict[str, ModuleInfo],
-    section: str | None,
-) -> str | None:
-    def report_unused(node: Node | None) -> None:
-        if unused_line is None:
-            return
-        if label != "Theorem":
+    opening_path: str,
+    subject: str | None,
+) -> None:
+    seen: set[str] = set()
+    label = view_label(view)
+    for entry in view.manual_order:
+        if entry.value in seen:
+            add(findings, "error", 9, rel, entry.line, f"{label} manualOrder repeats '{entry.value}'")
+            continue
+        seen.add(entry.value)
+        # The opening path stays a legal entry when the note itself failed to load.
+        if entry.value == opening_path:
+            continue
+        node = nodes.get(entry.value)
+        if node is None:
+            add(findings, "error", 9, rel, entry.line, f"{label} manualOrder entry '{entry.value}' is not a wiki-node")
+            continue
+        if subject is None:
+            continue
+        category = scalar_value(node, "category")
+        if category != subject:
+            shown = category if category is not None else "absent"
             add(
                 findings,
                 "error",
                 9,
                 rel,
-                unused_line,
-                "marked Unused but the type label is not Theorem",
+                entry.line,
+                f"{label} manualOrder lists '{entry.value}', whose category is '{shown}', not '{subject}'",
             )
-            return
-        if node is None:
-            return
-        message = unused_use_message(node.path, nodes, index, modules, spec["barrel"])
-        if message is not None:
-            add(findings, "error", 9, rel, unused_line, message)
 
-    if not WIKILINK_ONLY_RE.fullmatch(link):
-        add(findings, "error", 9, rel, file_line, "a review item contains exactly one wikilink")
-        report_unused(None)
-        return None
-    inner = link[2:-2]
-    path_part, _display = link_path_part(inner)
-    resolved = None
-    if path_part and not path_part.startswith(("/", "./")) and not path_part.endswith(".md"):
-        resolved = resolve_relative_md(rel, path_part, index)
-    if resolved is None or resolved not in nodes:
-        add(findings, "error", 9, rel, file_line, "wikilink does not resolve to a wiki-node")
-        report_unused(None)
-        return None
-    node = nodes[resolved]
-    type_field = field_scalar(node, "type")
-    if type_field is None or label != type_label(type_field[0]):
-        shown = type_field[0] if type_field else "absent"
-        add(findings, "error", 9, rel, file_line, f"type label is '{label}' but the node has type {shown}")
-    if status_line is None:
+
+def check_missing_nodes(
+    findings: list[dict],
+    view: ReviewView,
+    nodes: dict[str, Node],
+    opening_path: str,
+    subject: str,
+) -> None:
+    present = {entry.value for entry in view.manual_order}
+    expected = {opening_path}
+    for path, node in nodes.items():
+        if path != opening_path and scalar_value(node, "category") == subject:
+            expected.add(path)
+    for path in sorted(expected):
+        if path not in present:
+            add(findings, "error", 9, path, None, f"{path} is missing from the view '{subject}'")
+
+
+def listed_subcategories(nodes: dict[str, Node], opening_path: str, subject: str) -> set[str]:
+    """Sub-categories of the opening node and of every node of ``subject``."""
+    values: set[str] = set()
+    if opening_path in nodes:
+        value = scalar_value(nodes[opening_path], "sub-category")
+        if value is not None:
+            values.add(value)
+    for path, node in nodes.items():
+        if path == opening_path or scalar_value(node, "category") != subject:
+            continue
+        value = scalar_value(node, "sub-category")
+        if value is not None:
+            values.add(value)
+    return values
+
+
+def check_subject_group_order(
+    findings: list[dict], rel: str, view: ReviewView, required: set[str]
+) -> None:
+    label = view_label(view)
+    if not view.group_order or view.group_order[0].value != "Opening":
+        line = view.group_order[0].line if view.group_order else view.line
+        add(findings, "error", 9, rel, line, f"{label} groupOrder must list Opening first")
+    seen: set[str] = set()
+    for entry in view.group_order:
+        if entry.value in seen:
+            add(findings, "error", 9, rel, entry.line, f"{label} groupOrder repeats '{entry.value}'")
+        seen.add(entry.value)
+        if entry.value not in required:
+            add(
+                findings,
+                "error",
+                9,
+                rel,
+                entry.line,
+                f"{label} groupOrder lists '{entry.value}', which no listed node has",
+            )
+    for value in sorted(required):
+        if value not in seen:
+            add(findings, "error", 9, rel, view.line, f"{label} groupOrder omits '{value}'")
+
+
+def check_reading_imports(
+    findings: list[dict],
+    rel: str,
+    view: ReviewView,
+    nodes: dict[str, Node],
+    reach: dict[str, set[str]],
+) -> None:
+    order = reading_order(view, nodes)
+    line_of: dict[str, int] = {}
+    for entry in view.manual_order:
+        if entry.value not in line_of:
+            line_of[entry.value] = entry.line
+    for index, left in enumerate(order):
+        for right in order[index + 1 :]:
+            if not node_imports(left, right, nodes, reach):
+                continue
+            add(
+                findings,
+                "error",
+                9,
+                rel,
+                line_of.get(left),
+                f"{left} stands before {right}, but a module of {left} imports a module of {right}",
+            )
+
+
+def check_subject_view(
+    findings: list[dict],
+    rel: str,
+    view: ReviewView,
+    nodes: dict[str, Node],
+    opening_path: str,
+    subject: str,
+    reach: dict[str, set[str]],
+) -> None:
+    check_group_property(findings, rel, view, "sub-category")
+    check_manual_entries(findings, rel, view, nodes, opening_path, subject)
+    check_missing_nodes(findings, view, nodes, opening_path, subject)
+    check_subject_group_order(findings, rel, view, listed_subcategories(nodes, opening_path, subject))
+    check_reading_imports(findings, rel, view, nodes, reach)
+
+
+def subject_reading_without_opening(view: ReviewView, nodes: dict[str, Node], opening_path: str) -> list[str]:
+    return [path for path in reading_order(view, nodes) if path != opening_path]
+
+
+def expected_overview_manual(
+    overview: ReviewView,
+    subject_views: dict[str, ReviewView],
+    nodes: dict[str, Node],
+    opening_path: str,
+) -> list[str]:
+    expected = [opening_path]
+    seen: set[str] = set()
+    for entry in overview.group_order:
+        name = entry.value
+        if name == "Opening" or name in seen or name not in subject_views:
+            continue
+        seen.add(name)
+        expected.extend(subject_reading_without_opening(subject_views[name], nodes, opening_path))
+    return expected
+
+
+def check_overview_manual(
+    findings: list[dict], rel: str, view: ReviewView, expected: list[str]
+) -> None:
+    actual = [entry.value for entry in view.manual_order]
+    label = view_label(view)
+    limit = min(len(actual), len(expected))
+    for index in range(limit):
+        if actual[index] == expected[index]:
+            continue
         add(
             findings,
             "error",
             9,
             rel,
-            file_line,
-            "a review item is followed by one line, Drafted, Ready, or Reviewed",
+            view.manual_order[index].line,
+            f"{label} manualOrder position {index + 1} is '{actual[index]}' where '{expected[index]}' is required",
         )
-    else:
-        status_at, word = status_line
-        actual = node_status(node)
-        if actual is None or STATUS_LABEL[actual] != word:
-            shown = actual if actual is not None else "absent"
+        return
+    if len(actual) < len(expected):
+        line = view.manual_order[-1].line if view.manual_order else view.line
+        add(
+            findings,
+            "error",
+            9,
+            rel,
+            line,
+            f"{label} manualOrder ends before '{expected[len(actual)]}', which the subject views require",
+        )
+        return
+    if len(actual) > len(expected):
+        add(
+            findings,
+            "error",
+            9,
+            rel,
+            view.manual_order[len(expected)].line,
+            f"{label} manualOrder position {len(expected) + 1} is '{actual[len(expected)]}' "
+            "where the subject views require the order to end",
+        )
+
+
+def check_overview_group_order(findings: list[dict], rel: str, view: ReviewView, subjects: list[str]) -> None:
+    label = view_label(view)
+    subject_set = set(subjects)
+    if not view.group_order or view.group_order[0].value != "Opening":
+        line = view.group_order[0].line if view.group_order else view.line
+        add(findings, "error", 9, rel, line, f"{label} groupOrder must list Opening first")
+    seen: set[str] = set()
+    for entry in view.group_order:
+        if entry.value in seen:
+            add(findings, "error", 9, rel, entry.line, f"{label} groupOrder repeats '{entry.value}'")
+        seen.add(entry.value)
+        if entry.value != "Opening" and entry.value not in subject_set:
             add(
                 findings,
                 "error",
                 9,
                 rel,
-                status_at,
-                f"status line is {word} but status is {shown} on the node",
+                entry.line,
+                f"{label} groupOrder lists '{entry.value}', which is not a subject",
             )
-    if section is not None:
-        category = field_scalar(node, "sub-category")
-        shown = category[0] if category is not None else "absent"
-        if category is None or category[0] != section:
-            add(
-                findings,
-                "error",
-                9,
-                rel,
-                file_line,
-                f"sub-category is '{shown}' but the item stands under '{section}'",
-            )
-    report_unused(node)
-    counts[resolved] = counts.get(resolved, 0) + 1
-    sequence.append((file_line, resolved))
-    return resolved
+    for subject in subjects:
+        if subject not in seen:
+            add(findings, "error", 9, rel, view.line, f"{label} groupOrder omits '{subject}'")
+
+
+def check_overview(
+    findings: list[dict],
+    rel: str,
+    view: ReviewView,
+    nodes: dict[str, Node],
+    opening_path: str,
+    subjects: list[str],
+    subject_views: dict[str, ReviewView],
+    reach: dict[str, set[str]],
+) -> None:
+    check_group_property(findings, rel, view, "category")
+    check_manual_entries(findings, rel, view, nodes, opening_path, None)
+    check_overview_group_order(findings, rel, view, subjects)
+    expected = expected_overview_manual(view, subject_views, nodes, opening_path)
+    check_overview_manual(findings, rel, view, expected)
+    check_reading_imports(findings, rel, view, nodes, reach)
 
 
 def check_review(
     findings: list[dict],
     root: Path,
-    review_paths: list[str],
     nodes: dict[str, Node],
-    index: FileIndex,
     reach: dict[str, set[str]],
     spec: dict,
-    modules: dict[str, ModuleInfo],
 ) -> None:
-    counts: dict[str, int] = {path: 0 for path in nodes}
-    head: tuple[int, str | None] | None = None
-    for rel in review_paths:
-        full = root / rel
-        try:
-            text = read_text(full)
-        except (OSError, UnicodeDecodeError) as exc:
-            add(findings, "error", 9, rel, None, f"could not be read ({exc})")
-            continue
-        ignore = mask_regions(text, inline_code=True, display_math=True, inline_math=False)
-        sequence: list[tuple[int, str]] = []
-        rows = [
-            (offset, line)
-            for offset, line in split_lines(text)
-            if not line_ignored(ignore, offset, line)
-        ]
-        index_row = 0
-        expect_number = 1
-        saw_item = False
-        current_h3: str | None = None
-        while index_row < len(rows):
-            offset, line = rows[index_row]
-            file_line = line_number(text, offset)
-            heading = ATX_RE.match(line)
-            if heading is not None or line.strip() == "":
-                if heading is not None:
-                    level = len(heading.group(1))
-                    if level == 3:
-                        current_h3 = (heading.group(3) or "").strip()
-                    elif level < 3:
-                        current_h3 = None
-                expect_number = 1
-                index_row += 1
-                continue
-            item = REVIEW_ITEM_RE.fullmatch(line)
-            if item is not None:
-                number = int(item.group(1))
-                if number != expect_number:
-                    add(
-                        findings,
-                        "error",
-                        9,
-                        rel,
-                        file_line,
-                        f"a review list numbers this item {number}, where {expect_number} is next",
-                    )
-                cursor = index_row + 1
-                status_line = None
-                if cursor < len(rows):
-                    status_offset, status_text = rows[cursor]
-                    status_match = REVIEW_STATUS_RE.fullmatch(status_text)
-                    if status_match is not None:
-                        status_line = (line_number(text, status_offset), status_match.group(1))
-                        cursor += 1
-                unused_line = None
-                if status_line is not None and cursor < len(rows):
-                    unused_offset, unused_text = rows[cursor]
-                    if REVIEW_UNUSED_RE.fullmatch(unused_text):
-                        unused_line = line_number(text, unused_offset)
-                        cursor += 1
-                resolved_item = record_review_item(
-                    findings,
-                    rel,
-                    file_line,
-                    item.group(2),
-                    item.group(3),
-                    status_line,
-                    nodes,
-                    index,
-                    spec,
-                    counts,
-                    sequence,
-                    unused_line,
-                    modules,
-                    current_h3,
-                )
-                if rel == "review/set-theory.md" and not saw_item:
-                    head = (file_line, resolved_item)
-                saw_item = True
-                expect_number = number + 1
-                index_row = cursor
-                continue
-            if REVIEW_STATUS_RE.fullmatch(line):
-                add(findings, "error", 9, rel, file_line, "a status line stands under a numbered review item")
-                index_row += 1
-                continue
-            if line.lstrip().startswith("|"):
-                add(findings, "error", 9, rel, file_line, "a review entry is a numbered item, not a table row")
-                index_row += 1
-                continue
-            if REVIEW_UNUSED_RE.fullmatch(line):
-                add(
-                    findings,
-                    "error",
-                    9,
-                    rel,
-                    file_line,
-                    "a line - Unused stands directly under the status line of a theorem",
-                )
-                index_row += 1
-                continue
-            if LIST_ITEM_RE.match(line):
-                add(findings, "error", 9, rel, file_line, "a review item has the form N. Type: [[path|text]]")
-                index_row += 1
-                continue
-            index_row += 1
-        for earlier, (line, left) in enumerate(sequence):
-            for _later, right in sequence[earlier + 1 :]:
-                if left == right:
-                    continue
-                if node_imports(left, right, nodes, reach):
-                    add(
-                        findings,
-                        "error",
-                        9,
-                        rel,
-                        line,
-                        f"{left} appears before {right}, but a module of {left} imports a module of {right}",
-                    )
+    review = review_spec(spec)
+    rel = review["path"]
+    full = root / rel
+    if not full.is_file():
+        add(findings, "error", 9, rel, None, "the review base is missing")
+        return
+    try:
+        text = read_text(full)
+    except (OSError, UnicodeDecodeError) as exc:
+        add(findings, "error", 9, rel, None, f"could not be read ({exc})")
+        return
+    try:
+        views = parse_review_base(text)
+    except ReviewBaseError as exc:
+        add(findings, "error", 9, rel, exc.line, f"the review base is malformed: {exc}")
+        return
+
+    for view in views:
+        check_view_type(findings, rel, view, review["layout"])
+
     opening_path = spec["opening"]["path"]
-    for path, node in sorted(nodes.items()):
-        status = node_status(node)
-        if status is None:
+    overview_name = review["overview"]
+    subjects = subject_names(nodes, opening_path)
+    by_name: dict[str, list[ReviewView]] = {}
+    for view in views:
+        if view.name is None:
+            add(findings, "error", 9, rel, view.line, "a view has no name")
             continue
-        count = counts.get(path, 0)
-        if status == "drafted":
-            if count:
-                add(findings, "error", 9, path, None, "wiki-node with status drafted appears in a review file")
-        elif count == 0:
-            add(findings, "error", 9, path, None, "wiki-node does not appear in any review file")
-        elif count != 1:
-            add(findings, "error", 9, path, None, f"wiki-node appears {count} times in review files")
-    opening = nodes.get(opening_path)
-    if (
-        opening is not None
-        and node_status(opening) in ("ready", "reviewed")
-        and counts.get(opening_path, 0) >= 1
-        and (head is None or head[1] != opening_path)
-    ):
-        add(
-            findings,
-            "error",
-            9,
-            "review/set-theory.md",
-            head[0] if head is not None else None,
-            "the opening node is not the first item of review/set-theory.md",
-        )
+        by_name.setdefault(view.name, []).append(view)
+
+    subject_views: dict[str, ReviewView] = {}
+    for subject in subjects:
+        named = by_name.get(subject, [])
+        if not named:
+            add(findings, "error", 9, rel, None, f"subject '{subject}' has no view")
+            continue
+        for extra in named[1:]:
+            add(findings, "error", 9, rel, extra.line, f"subject '{subject}' has more than one view")
+        subject_views[subject] = named[0]
+        check_subject_view(findings, rel, named[0], nodes, opening_path, subject, reach)
+
+    named = by_name.get(overview_name, [])
+    if not named:
+        add(findings, "error", 9, rel, None, f"the view '{overview_name}' is missing")
+        return
+    for extra in named[1:]:
+        add(findings, "error", 9, rel, extra.line, f"the view '{overview_name}' is repeated")
+    check_overview(findings, rel, named[0], nodes, opening_path, subjects, subject_views, reach)
 
 
 def node_imports(left: str, right: str, nodes: dict[str, Node], reach: dict[str, set[str]]) -> bool:
+    """Whether a module of ``left`` imports a module listed on ``right`` and not on ``left``.
+
+    A module named by both nodes is not an import of one by the other.
+    """
     left_entries = field_list(nodes[left], "lean") if left in nodes else None
     right_entries = field_list(nodes[right], "lean") if right in nodes else None
     if not left_entries or not right_entries:
         return False
-    right_mods = {path for path, _line in right_entries}
+    right_mods = {path for path, _line in right_entries} - {path for path, _line in left_entries}
     for path, _line in left_entries:
         if reach.get(path, set()) & right_mods:
             return True
@@ -2763,10 +3264,13 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
     root = root.resolve()
     notation = notation_spec(spec)
     opening = opening_spec(spec)
+    review = review_spec(spec)
     declaration_spec(spec)
     opening_path = opening["path"]
     if under_root(root, opening_path) is None:
         raise SetupError(f"opening path is invalid: {opening_path}")
+    if under_root(root, review["path"]) is None:
+        raise SetupError(f"review path is invalid: {review['path']}")
     findings: list[dict] = []
     arity, defined_in = load_macros(findings, root, notation)
     standard = set(notation["standardCommands"])
@@ -2784,9 +3288,6 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
     elif opening_path not in wiki_paths:
         wiki_paths.append(opening_path)
         wiki_paths.sort()
-    review_paths = sorted(
-        path for path in index.files if path.startswith("review/") and "/" not in path[len("review/") :] and path.endswith(".md")
-    )
     nodes: list[Node] = []
     for rel in wiki_paths:
         full = root / rel
@@ -2797,18 +3298,6 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
             continue
         nodes.append(load_node(rel, text))
     nodes_by_path = {node.path: node for node in nodes}
-
-    link_files: list[tuple[str, str, int | None]] = []
-    for node in nodes:
-        link_files.append((node.path, node.text, node.body_offset))
-    for rel in review_paths:
-        full = root / rel
-        try:
-            text = read_text(full)
-        except (OSError, UnicodeDecodeError) as exc:
-            add(findings, "error", 9, rel, None, f"could not be read ({exc})")
-            continue
-        link_files.append((rel, text, None))
 
     barrel = spec["barrel"]
     module_root = barrel[: -len(".lean")] if barrel.endswith(".lean") else barrel
@@ -2845,19 +3334,23 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
         check_status(findings, node, spec, sections_by_node[node.path])
         check_typography(findings, node)
         check_correspondence(findings, node, spec)
-    for path, text, body_offset in link_files:
-        if path in nodes_by_path:
-            kind = "node"
-        else:
-            kind = "review"
-        check_wikilinks(findings, path, text, index, nodes_by_path, kind, opening_path, body_offset)
+    for node in nodes:
+        check_wikilinks(findings, node.path, node.text, index, nodes_by_path, opening_path, node.body_offset)
     check_modules(findings, root, modules, nodes_by_path, spec, barrel_info)
     reach = transitive(direct)
     check_lean_order(findings, nodes, reach)
-    check_review(findings, root, review_paths, nodes_by_path, index, reach, spec, modules)
-    for path, text, body_offset in link_files:
-        origin = 0 if body_offset is None else body_offset
-        check_notation_text(findings, path, text, origin, arity, standard, environments, defined_in)
+    check_review(findings, root, nodes_by_path, reach, spec)
+    for node in nodes:
+        check_notation_text(
+            findings,
+            node.path,
+            node.text,
+            node.body_offset,
+            arity,
+            standard,
+            environments,
+            defined_in,
+        )
     warn_notation_drift(findings, root, notation)
 
     findings.sort(key=lambda item: (item["check"], item["path"], item["line"] or 0, item["severity"], item["message"]))
@@ -2897,7 +3390,7 @@ def render_text(findings: list[dict], inventory: list[dict], show_inventory: boo
 
 
 def run(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Check wiki-nodes, review files, and Lean links. Read-only.")
+    parser = argparse.ArgumentParser(description="Check wiki-nodes, the review base, and Lean links. Read-only.")
     parser.add_argument("--root", help="Vault root. Defaults to the vault that contains this skill.")
     parser.add_argument("--inventory", action="store_true", help="List every wiki-node with its type, status, and modules.")
     parser.add_argument("--json", action="store_true", help="Print findings and inventory as JSON.")

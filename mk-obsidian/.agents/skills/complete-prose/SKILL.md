@@ -13,7 +13,7 @@ The human states only the goal for a stretch of a note. Fill that stretch so tha
 2. The list `macros` in `.obsidian/plugins/latex-macros-preamble/data.json`, for the names already in use.
 3. The rules `prose.md` and, when the stretch is in a wiki-node, `wiki-node.md`.
 4. Read as `prose.md` § Before writing states.
-5. The wiki-nodes that precede the note in the reading order of the review files, for conventions those nodes have already fixed.
+5. The wiki-nodes that precede the note in the reading order of the review base, for conventions those nodes have already fixed.
 6. Any source the note names. Paraphrase it; do not paste it.
 
 ## How

@@ -30,7 +30,7 @@ A common shape is a Lean proof that builds an auxiliary class by comprehension a
 
 ## The remark
 
-A remark is not required whenever a proof uses the intuition. Look through the nodes that precede this one in the reading order of the review files, and this node itself. If a similar intuitive method of argument is already there, write no remark and no further sentence about the method. The proof keeps its intuitive step, and nothing is added.
+A remark is not required whenever a proof uses the intuition. Look through the nodes that precede this one in the reading order of the review base, and this node itself. If a similar intuitive method of argument is already there, write no remark and no further sentence about the method. The proof keeps its intuitive step, and nothing is added.
 
 Write the remark when that method has not yet appeared. It is an h3 subsection of the node’s `## _Remark_` section, and it is exposition: it adds nothing to the `lean` field, and no Lean is written for it.
 

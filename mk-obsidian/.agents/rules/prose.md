@@ -62,16 +62,16 @@ Every formula is wrapped in `$` or `$$`, and in no other delimiter. `\(...\)` an
 Every link in the vault is a wikilink of the form `[[path|text]]`, with both parts present.
 
 1. The path is the path of the target note relative to the directory of the note that holds the link, without the extension `.md`. A note in the same directory is reached by its filename alone; a note elsewhere is reached through `../` and directory names. A path from the vault root, a leading `./` or `/`, and the extension `.md` are not written. This is the form that Obsidian writes under its setting `newLinkFormat: relative`.
-2. The text is always written, even when it equals the filename. When the target is a wiki-node, the text is exactly one of its aliases, in the part of speech and the case that the sentence uses. An article the sentence needs stands outside the link, so the lowercase noun is written `the [[axiom-of-extensionality|axiom of extensionality]]`. A verb inside a sentence takes the lowercase form of that verb, as `We [[axiom-schema-of-class-comprehension|define]]`. In a review file the text is the first alias, and no article is added.
+2. The text is always written, even when it equals the filename. When the target is a wiki-node, the text is exactly one of its aliases, in the part of speech and the case that the sentence uses. An article the sentence needs stands outside the link, so the lowercase noun is written `the [[axiom-of-extensionality|axiom of extensionality]]`. A verb inside a sentence takes the lowercase form of that verb, as `We [[axiom-schema-of-class-comprehension|define]]`.
 3. A heading of a note is linked, when necessary, as `[[path#heading|text]]`.
 
-From `wiki-nodes/set-theory/russells-paradox.md`, for instance, the node `wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md` is linked as `[[axiom-schema-of-class-comprehension|define]]`. From `review/set-theory.md`, the node of Russell’s paradox is linked as `[[../wiki-nodes/set-theory/russells-paradox|Russell’s Paradox]]`. In a review item the bar is written `|`.
+From `wiki-nodes/set-theory/russells-paradox.md`, for instance, the node `wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md` is linked as `[[axiom-schema-of-class-comprehension|define]]`.
 
-A wiki-node does not link to the opening node. A review file may, as `review.md` § Rules states. A definition is licensed, and links its license, as `wiki-node.md` § What licenses a definition states.
+A wiki-node does not link to the opening node. A definition is licensed, and links its license, as `wiki-node.md` § What licenses a definition states.
 
 ### Headings
 
-The headings of a wiki-node, the opening node included, are those that `wiki-node.md` § Body fixes. The headings of a review file are those that `review.md` fixes.
+The headings of a wiki-node, the opening node included, are those that `wiki-node.md` § Body fixes.
 
 ## Default style
 

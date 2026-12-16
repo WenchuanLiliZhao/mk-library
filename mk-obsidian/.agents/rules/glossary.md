@@ -50,9 +50,9 @@ The opening node is the wiki-node `wiki-nodes/opening.md`. It is fixed in `.agen
 
 A report is a file in `reports/` that puts before the human a failure on a passage the human has revised. It is fixed in `.agents/rules/reports.md`.
 
-### review file
+### review base
 
-A review file is a note in `review/` that orders the wiki-nodes of one subject. It is fixed in `.agents/rules/review.md` § What a review file is.
+The review base is the base `review/node-review.base`, which fixes the order in which the wiki-nodes are read. It is fixed in `.agents/rules/review.md` § What the review base is.
 
 ### shorthand
 
@@ -60,7 +60,7 @@ A shorthand is a predicate that abbreviates the notion of one wiki-node and has 
 
 ### sub-category
 
-A sub-category is the h3 under which a wiki-node stands in its review file. It is fixed in `.agents/rules/wiki-node.md` § Sub-category.
+A sub-category is the group under which a wiki-node stands in the view of its subject in the review base. It is fixed in `.agents/rules/wiki-node.md` § Sub-category.
 
 ### todo block
 

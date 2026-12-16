@@ -4,7 +4,7 @@ This vault states Morse–Kelley set theory (MK) as a book of notes and checks e
 
 ## Notes and modules
 
-Each wiki-node in `wiki-nodes/` states one axiom, definition, or theorem in prose, and its front matter names the Lean modules that formalize it. The opening node `wiki-nodes/opening.md` fixes the logic, the primitives, and the abbreviations before any subject is read, and the review files in `review/` fix the order in which the nodes are read, as the table of contents of a monograph does.
+Each wiki-node in `wiki-nodes/` states one axiom, definition, or theorem in prose, and its front matter names the Lean modules that formalize it. The opening node `wiki-nodes/opening.md` fixes the logic, the primitives, and the abbreviations before any subject is read, and the review base `review/node-review.base` fixes the reading order, as the table of contents of a monograph does.
 
 The two sides are kept in step for one reason. A proof in prose can be read but not mechanically checked, and a proof in Lean can be checked but is hard to read. A node whose proof follows the argument of its module gives the reader both at once, provided that the module proves what the node states. Whether it does is decided by reading; the remaining sections concern what a machine can decide.
 
@@ -32,7 +32,7 @@ bash .agents/skills/trust-audit/scripts/trust-audit.sh
 python3 .agents/skills/library-check/scripts/check.py
 ```
 
-The first command builds the library together with the three targets above. The second runs the trust audit; on a clean checkout every section passes, while a working tree in which a guarded file has changed fails section 7 until the human has read the change. The third checks the notes, the review files, and the links between notes and modules in both directions.
+The first command builds the library together with the three targets above. The second runs the trust audit; on a clean checkout every section passes, while a working tree in which a guarded file has changed fails section 7 until the human has read the change. The third checks the notes, the review base, and the links between notes and modules in both directions.
 
 ## Why the metalanguage is excluded
 
@@ -56,4 +56,4 @@ A check is only as trustworthy as the file that defines it. If the agent that dr
 
 ## What no check establishes
 
-No machine check decides that a Lean statement means what its wiki-node says. The audit lists the changes that can alter the meaning of a statement without touching a proof, such as new notation, instances, and edits to the primitives and the axioms, and the human reads them. The review files record the human's progress through the book.
+No machine check decides that a Lean statement means what its wiki-node says. The audit lists the changes that can alter the meaning of a statement without touching a proof, such as new notation, instances, and edits to the primitives and the axioms, and the human reads them. The human's progress is recorded in `status` on each node and shown in the review base.

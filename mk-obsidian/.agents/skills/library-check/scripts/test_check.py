@@ -80,21 +80,176 @@ def write_minimal_macros(root: Path) -> None:
 OPENING = "wiki-nodes/opening.md"
 
 
-def review_link(node_path: str, text: str) -> str:
-    stem = node_path[:-3] if node_path.endswith(".md") else node_path
-    return f"[[../{stem}|{text}]]"
+def quote_yaml(value: str) -> str:
+    if value and all(ch.isalnum() or ch in "._/-" for ch in value):
+        return value
+    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+    return '"' + escaped + '"'
 
 
-def review_entry(node_path: str, text: str, type_: str, status: str) -> str:
-    link = review_link(node_path, text)
-    label = type_[:1].upper() + type_[1:]
-    word = status[:1].upper() + status[1:]
-    return f"{label}: {link}\n\t- {word}"
+def write_base(
+    root: Path,
+    overview_groups: list[str],
+    overview_manual: list[str],
+    subjects: list[tuple[str, list[str], list[str]]],
+    unread: list[tuple[str, list[str]]] | None = None,
+) -> None:
+    """Write a review base. ``subjects`` items are ``(name, group_order, manual_order)``."""
+    spec = check.load_spec()
+    layout = spec["review"]["layout"]
+    chunks = ["views:"]
+
+    def add_view(name: str, prop: str, groups: list[str], manual: list[str]) -> None:
+        chunks.append(f"  - type: {layout}")
+        chunks.append(f"    name: {quote_yaml(name)}")
+        chunks.append("    groupBy:")
+        chunks.append(f"      property: {quote_yaml(prop)}")
+        if groups:
+            chunks.append("    groupOrder:")
+            for item in groups:
+                chunks.append(f"      - {quote_yaml(item)}")
+        else:
+            chunks.append("    groupOrder: []")
+        if manual:
+            chunks.append("    manualOrder:")
+            for item in manual:
+                chunks.append(f"      - {quote_yaml(item)}")
+        else:
+            chunks.append("    manualOrder: []")
+
+    add_view(spec["review"]["overview"], "category", overview_groups, overview_manual)
+    for name, groups, manual in subjects:
+        add_view(name, "sub-category", groups, manual)
+    for name, manual in unread or []:
+        add_view(name, "category", [], manual)
+    write(root, spec["review"]["path"], "\n".join(chunks) + "\n")
 
 
-def review_list(entries: list[str]) -> str:
-    blocks = [f"{number}. {entry}" for number, entry in enumerate(entries, 1)]
-    return "\n".join(blocks) + "\n"
+def _topo(items: list[str], before) -> list[str]:
+    """Order ``items`` so that ``before(earlier, later)`` holds. Stable on the input order."""
+    rank = {item: index for index, item in enumerate(items)}
+    incoming = {item: 0 for item in items}
+    followers: dict[str, list[str]] = {item: [] for item in items}
+    for earlier in items:
+        for later in items:
+            if earlier != later and before(earlier, later):
+                followers[earlier].append(later)
+                incoming[later] += 1
+    ready = sorted((item for item in items if incoming[item] == 0), key=lambda item: rank[item])
+    ordered: list[str] = []
+    placed: set[str] = set()
+    while ready:
+        item = ready.pop(0)
+        ordered.append(item)
+        placed.add(item)
+        for nxt in followers[item]:
+            incoming[nxt] -= 1
+            if incoming[nxt] == 0:
+                ready.append(nxt)
+        ready.sort(key=lambda item: rank[item])
+    for item in items:
+        if item not in placed:
+            ordered.append(item)
+    return ordered
+
+
+def _fixture_nodes(root: Path) -> list[check.Node]:
+    wiki = root / "wiki-nodes"
+    found: list[check.Node] = []
+    if not wiki.is_dir():
+        return found
+    for path in sorted(wiki.rglob("*.md")):
+        rel = path.relative_to(root)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        found.append(check.load_node(rel.as_posix(), path.read_text(encoding="utf-8")))
+    return found
+
+
+def _module_reach(root: Path) -> dict[str, set[str]]:
+    spec = check.load_spec()
+    barrel = spec["barrel"]
+    module_root = barrel[: -len(".lean")] if barrel.endswith(".lean") else barrel
+    prefix = module_root + "/"
+    direct: dict[str, set[str]] = {}
+    lean = root / "lean"
+    if not lean.is_dir():
+        return check.transitive(direct)
+    for path in lean.rglob("*.lean"):
+        rel = path.relative_to(root)
+        if any(part.startswith(".") for part in rel.parts):
+            continue
+        name = rel.as_posix()
+        if name != barrel and not name.startswith(prefix):
+            continue
+        direct[name] = check.module_imports(path.read_text(encoding="utf-8"), barrel)
+    return check.transitive(direct)
+
+
+def _scalar(node: check.Node, key: str) -> str:
+    field = check.field_scalar(node, key)
+    if field is None or not isinstance(field[0], str):
+        return ""
+    return field[0]
+
+
+def write_consistent_base(root: Path) -> None:
+    """Write a review base that lists the wiki-nodes and respects their imports."""
+    spec = check.load_spec()
+    opening = spec["opening"]["path"]
+    loaded = _fixture_nodes(root)
+    nodes = {node.path: node for node in loaded}
+    reach = _module_reach(root)
+
+    def imports(later: str, earlier: str) -> bool:
+        return check.node_imports(later, earlier, nodes, reach)
+
+    members: dict[str, list[check.Node]] = {}
+    for node in loaded:
+        if node.path == opening or _scalar(node, "category") == "":
+            continue
+        members.setdefault(_scalar(node, "category"), []).append(node)
+
+    def before_subject(earlier: str, later: str) -> bool:
+        for left in members[later]:
+            for right in members[earlier]:
+                if imports(left.path, right.path):
+                    return True
+        return False
+
+    subject_order = _topo(sorted(members), before_subject)
+    subjects: list[tuple[str, list[str], list[str]]] = []
+    overview_manual = [opening]
+    for subject in subject_order:
+        grouped: dict[str, list[str]] = {}
+        unlabeled: list[str] = []
+        for node in sorted(members[subject], key=lambda item: item.path):
+            label = _scalar(node, "sub-category")
+            if label == "":
+                unlabeled.append(node.path)
+            else:
+                grouped.setdefault(label, []).append(node.path)
+        opening_extra = grouped.pop("Opening", [])
+
+        def before_group(earlier: str, later: str, groups: dict[str, list[str]] = grouped) -> bool:
+            for left in groups[later]:
+                for right in groups[earlier]:
+                    if imports(left, right):
+                        return True
+            return False
+
+        def before_path(earlier: str, later: str) -> bool:
+            return imports(later, earlier)
+
+        group_names = _topo(sorted(grouped), before_group)
+        manual = [opening]
+        manual.extend(_topo(sorted(opening_extra), before_path))
+        for name in group_names:
+            manual.extend(_topo(sorted(grouped[name]), before_path))
+        manual.extend(_topo(sorted(unlabeled), before_path))
+        subjects.append((subject, ["Opening", *group_names], manual))
+        overview_manual.extend(path for path in manual if path != opening)
+    write_base(root, ["Opening", *subject_order], overview_manual, subjects)
 
 
 def write_opening(
@@ -113,7 +268,7 @@ def write_opening(
         lean = list(spec["vaultModules"])
     if body is None:
         body = "## _Statement_\n\nThe opening states the logic.\n"
-    write(root, path, node_text(alias, type_, status, lean, body=body, category="Opening"))
+    write(root, path, node_text(alias, type_, status, lean, body=body, category="Opening", sub_category="Opening"))
     module_imports = {
         "lean/MkLib/IsElement.lean": ["MkLib.Primitives"],
         "lean/MkLib/MemImpliesIsElement.lean": ["MkLib.IsElement"],
@@ -205,13 +360,17 @@ class LibraryCheckTests(unittest.TestCase):
         self.assertEqual(others, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
         self.assertTrue(any(item["severity"] == "error" and item["check"] == number for item in findings))
 
-    def vault(self, build) -> tuple[list[dict], list[dict], Path]:
+    def vault(self, build, *, base: bool = True) -> tuple[list[dict], list[dict], Path]:
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         write_minimal_macros(root)
         write_opening(root)
         build(root)
+        if base:
+            rel = check.load_spec()["review"]["path"]
+            if not (root / rel).is_file():
+                write_consistent_base(root)
         findings, inventory = check.check_vault(root)
         return findings, inventory, root
 
@@ -338,25 +497,6 @@ A skipped `[[Not A Note]]` reference.
                     extra_aliases=(f"Russell{APOS}s paradox",),
                     body=RUSSELL_BODY,
                     sub_category="Paradoxes",
-                ),
-            )
-            write(
-                root,
-                "review/set-theory.md",
-                "\n".join(
-                    [
-                        "## Classes",
-                        "",
-                        "### Paradoxes",
-                        "",
-                        review_list(
-                            [
-                                review_entry(EXT_PATH, "Extensionality", "axiom", "ready"),
-                                review_entry(PARADOX_PATH, PARADOX, "theorem", "ready"),
-                            ]
-                        ).rstrip("\n"),
-                        "",
-                    ]
                 ),
             )
             write(root, "drafts/skip.md", "[[Not A Note]]\n")
@@ -489,7 +629,6 @@ A skipped `[[Not A Note]]` reference.
             rel = "wiki-nodes/set-theory/claim.md"
             module = "lean/MkLib/SetTheory/Claim.lean"
             paired(root, rel, "Claim", "theorem", "ready", module, body="## _Statement_\n\nA claim.\n")
-            write(root, "review/Topics.md", review_list([review_entry(rel, "Claim", "theorem", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 3)
@@ -847,7 +986,6 @@ A skipped `[[Not A Note]]` reference.
             gap = "wiki-nodes/set-theory/gap.md"
             write(root, gap, node_text("Gap", "axiom", "ready", ["lean/MkLib/Missing.lean"]))
             write(root, "lean/MkLib/Extra.lean", lean_module(f"mklib:link node={gap}"))
-            write(root, "review/Topics.md", review_list([review_entry(gap, "Gap", "axiom", "ready")]))
 
         findings, _inventory, root = self.vault(build)
         self.assert_only(findings, 5)
@@ -867,13 +1005,11 @@ A skipped `[[Not A Note]]` reference.
         def build(root: Path) -> None:
             body = "## _Statement_\n\nSee [[Missing Note]].\n"
             write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
-            write(root, "review/Topics.md", "## Part\n\nSee [[Missing Note]].\n")
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 6)
         paths = {item["path"] for item in findings}
         self.assertIn("wiki-nodes/set-theory/alpha.md", paths)
-        self.assertIn("review/Topics.md", paths)
 
     def test_check_7_order(self) -> None:
         def build(root: Path) -> None:
@@ -885,7 +1021,6 @@ A skipped `[[Not A Note]]` reference.
             write(root, first, lean_module(f"mklib:link node={rel}"))
             write(root, mid, lean_module(f"mklib:companion of={first}", ["MkLib.Order.First"]))
             write(root, second, lean_module(f"mklib:link node={rel}", ["MkLib.Order.Mid"]))
-            write(root, "review/Topics.md", review_list([review_entry(rel, "Order", "axiom", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 7)
@@ -1137,101 +1272,219 @@ A skipped `[[Not A Note]]` reference.
         self.assertEqual(code, 0)
         self.assertEqual(out.strip().splitlines()[-1], "0 errors, 1 warnings")
 
-    def test_check_9_order(self) -> None:
+    def test_check_9_happy(self) -> None:
         def build(root: Path) -> None:
             early = "wiki-nodes/set-theory/early.md"
             late = "wiki-nodes/set-theory/late.md"
-            early_mod = "lean/MkLib/Order/Early.lean"
-            mid = "lean/MkLib/Order/Mid.lean"
-            late_mod = "lean/MkLib/Order/Late.lean"
-            paired(root, early, "Early", "axiom", "ready", early_mod)
-            paired(root, late, "Late", "axiom", "ready", late_mod, imports=["MkLib.Order.Mid"])
-            write(root, mid, lean_module(f"mklib:companion of={early_mod}", ["MkLib.Order.Early"]))
-            write(
+            paired(root, early, "Early", "axiom", "ready", "lean/MkLib/SetTheory/Early.lean", sub_category="Classes")
+            paired(
                 root,
-                "review/Topics.md",
-                review_list(
-                    [
-                        review_entry(late, "Late", "axiom", "ready"),
-                        review_entry(early, "Early", "axiom", "ready"),
-                    ]
-                ),
+                late,
+                "Late",
+                "axiom",
+                "ready",
+                "lean/MkLib/SetTheory/Late.lean",
+                imports=["MkLib.SetTheory.Early"],
+                sub_category="Classes",
+            )
+            write_base(
+                root,
+                ["Opening", "Set Theory"],
+                [OPENING, early, late],
+                [("Set Theory", ["Opening", "Classes"], [OPENING, early, late])],
+                unread=[("Notes", ["not-a-node"])],
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+
+    def test_check_9_missing_node(self) -> None:
+        rel = "wiki-nodes/set-theory/lone.md"
+
+        def build(root: Path) -> None:
+            paired(root, rel, "Lone", "axiom", "ready", "lean/MkLib/Lone.lean", sub_category="Classes")
+            write_base(
+                root,
+                ["Opening", "Set Theory"],
+                [OPENING],
+                [("Set Theory", ["Opening", "Classes"], [OPENING])],
             )
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 9)
-        self.assertIn("appears before", findings[0]["message"])
+        self.assertEqual(
+            [(item["path"], item["line"], item["message"]) for item in findings],
+            [(rel, None, f"{rel} is missing from the view 'Set Theory'")],
+        )
 
-    def test_check_9_missing(self) -> None:
+    def test_check_9_non_node(self) -> None:
         def build(root: Path) -> None:
-            paired(root, "wiki-nodes/set-theory/lone.md", "Lone", "axiom", "ready", "lean/MkLib/Lone.lean")
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 9)
-        self.assertIn("does not appear", findings[0]["message"])
-
-    def test_check_9_draft(self) -> None:
-        def build(root: Path) -> None:
-            write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", []))
-            write(
+            rel = "wiki-nodes/set-theory/lone.md"
+            write(root, rel, node_text("Lone", "axiom", "drafted", [], sub_category="Classes"))
+            write_base(
                 root,
-                "review/Topics.md",
-                review_list([review_entry("wiki-nodes/set-theory/alpha.md", "Alpha", "axiom", "drafted")]),
-            )
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 9)
-        self.assertIn("status drafted", findings[0]["message"])
-
-    def test_check_9_bad_item(self) -> None:
-        def build(root: Path) -> None:
-            write(root, "review/Topics.md", "1. Hello\n")
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 9)
-        self.assertIn("has the form", findings[0]["message"])
-
-    def test_check_9_type_and_status(self) -> None:
-        def build(root: Path) -> None:
-            rel = "wiki-nodes/set-theory/named.md"
-            paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean")
-            write(root, "review/Topics.md", review_list([review_entry(rel, "Named", "definition", "drafted")]))
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 9)
-        text = "\n".join(item["message"] for item in findings)
-        self.assertIn("type label is 'Definition' but the node has type axiom", text)
-        self.assertIn("status line is Drafted but status is ready on the node", text)
-
-    def test_check_9_subcategory(self) -> None:
-        def build(root: Path) -> None:
-            rel = "wiki-nodes/set-theory/named.md"
-            paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean")
-            write(
-                root,
-                "review/Topics.md",
-                "### Other\n\n" + review_list([review_entry(rel, "Named", "axiom", "ready")]),
+                ["Opening", "Set Theory"],
+                [OPENING, rel],
+                [("Set Theory", ["Opening", "Classes"], [OPENING, rel, "notes/Essay.md"])],
             )
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 9)
         self.assertEqual(
             findings[0]["message"],
-            "sub-category is 'Section' but the item stands under 'Other'",
+            "view 'Set Theory' manualOrder entry 'notes/Essay.md' is not a wiki-node",
         )
 
-    def test_check_9_not_a_node(self) -> None:
+    def test_check_9_duplicate(self) -> None:
+        rel = "wiki-nodes/set-theory/lone.md"
+
         def build(root: Path) -> None:
-            write(root, "notes/Essay.md", "Hello.\n")
-            write(
+            write(root, rel, node_text("Lone", "axiom", "drafted", [], sub_category="Classes"))
+            write_base(
                 root,
-                "review/Topics.md",
-                "1. Axiom: [[../notes/Essay|Essay]]\n\t- Ready\n",
+                ["Opening", "Set Theory"],
+                [OPENING, rel],
+                [("Set Theory", ["Opening", "Classes"], [OPENING, rel, rel])],
             )
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 9)
-        self.assertIn("does not resolve to a wiki-node", findings[0]["message"])
+        self.assertEqual(findings[0]["message"], f"view 'Set Theory' manualOrder repeats '{rel}'")
+
+    def test_check_9_stale_group(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/lone.md"
+            write(root, rel, node_text("Lone", "axiom", "drafted", [], sub_category="Classes"))
+            write_base(
+                root,
+                ["Opening", "Set Theory"],
+                [OPENING, rel],
+                [("Set Theory", ["Opening", "Classes", "Obsolete"], [OPENING, rel])],
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertEqual(
+            findings[0]["message"],
+            "view 'Set Theory' groupOrder lists 'Obsolete', which no listed node has",
+        )
+
+    def test_check_9_opening_not_first(self) -> None:
+        def build(root: Path) -> None:
+            rel = "wiki-nodes/set-theory/lone.md"
+            write(root, rel, node_text("Lone", "axiom", "drafted", [], sub_category="Classes"))
+            write_base(
+                root,
+                ["Opening", "Set Theory"],
+                [OPENING, rel],
+                [("Set Theory", ["Classes", "Opening"], [OPENING, rel])],
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertEqual(findings[0]["message"], "view 'Set Theory' groupOrder must list Opening first")
+
+    def test_check_9_overview(self) -> None:
+        early = "wiki-nodes/set-theory/early.md"
+        late = "wiki-nodes/set-theory/late.md"
+
+        def build(root: Path) -> None:
+            write(root, early, node_text("Early", "axiom", "drafted", [], sub_category="Classes"))
+            write(root, late, node_text("Late", "axiom", "drafted", [], sub_category="Classes"))
+            write_base(
+                root,
+                ["Opening", "Set Theory"],
+                [OPENING, late, early],
+                [("Set Theory", ["Opening", "Classes"], [OPENING, early, late])],
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertEqual(len(findings), 1)
+        self.assertIn(early, findings[0]["message"])
+        self.assertIn(late, findings[0]["message"])
+        self.assertIn("position 2", findings[0]["message"])
+
+    def test_check_9_import_order(self) -> None:
+        def build(root: Path) -> None:
+            early = "wiki-nodes/set-theory/early.md"
+            late = "wiki-nodes/set-theory/late.md"
+            paired(root, early, "Early", "axiom", "ready", "lean/MkLib/SetTheory/Early.lean", sub_category="Classes")
+            paired(
+                root,
+                late,
+                "Late",
+                "axiom",
+                "ready",
+                "lean/MkLib/SetTheory/Late.lean",
+                imports=["MkLib.SetTheory.Early"],
+                sub_category="Classes",
+            )
+            order = [OPENING, late, early]
+            write_base(
+                root,
+                ["Opening", "Set Theory"],
+                order,
+                [("Set Theory", ["Opening", "Classes"], order)],
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertEqual(len(findings), 2)
+        self.assertTrue(all("stands before" in item["message"] for item in findings))
+        self.assertTrue(all("early.md" in item["message"] and "late.md" in item["message"] for item in findings))
+
+    def test_check_9_missing_base(self) -> None:
+        findings, _inventory, _root = self.vault(lambda root: None, base=False)
+        self.assert_only(findings, 9)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["path"], check.load_spec()["review"]["path"])
+        self.assertIsNone(findings[0]["line"])
+        self.assertEqual(findings[0]["message"], "the review base is missing")
+
+    def test_check_9_malformed(self) -> None:
+        def build(root: Path) -> None:
+            write(root, check.load_spec()["review"]["path"], "views: [\n")
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 9)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("malformed", findings[0]["message"])
+        self.assertEqual(findings[0]["line"], 1)
+
+    def test_parse_review_base(self) -> None:
+        text = "\n".join(
+            [
+                "filters:",
+                "  and:",
+                "    - kept.aside",
+                "views:",
+                "  - type: \"bases-manual-order\"",
+                "    name: 'It''s fine'",
+                "    groupBy:",
+                "      property: \"sub-category\"",
+                "      direction: ASC",
+                "    groupOrder:",
+                "      - Opening",
+                '      - "A \\"quoted\\" group"',
+                "    order:",
+                "      - file.name",
+                "    columnSize:",
+                "      file.name: 217",
+                "    manualOrder: []",
+            ]
+        )
+        views = check.parse_review_base(text)
+        self.assertEqual(views[0].name, "It's fine")
+        self.assertEqual(views[0].type_name, "bases-manual-order")
+        self.assertEqual(views[0].group_by, "sub-category")
+        self.assertEqual(views[0].group_order[0].value, "Opening")
+        self.assertEqual(views[0].group_order[0].line, 11)
+        self.assertEqual(views[0].group_order[1].value, 'A "quoted" group')
+        self.assertEqual(views[0].manual_order, [])
+        with self.assertRaises(check.ReviewBaseError) as caught:
+            check.parse_review_base("\tviews:\n")
+        self.assertEqual(caught.exception.line, 1)
 
     def test_check_10_clean(self) -> None:
         def build(root: Path) -> None:
@@ -1276,7 +1529,6 @@ Symbols $\#\%\_\&\:\;\!\ \\q$ stay allowed.
         def build(root: Path) -> None:
             body = "## _Statement_\n\nSee $\\foo$.\n"
             write(root, "wiki-nodes/set-theory/foo.md", node_text("Foo", "axiom", "drafted", [], body=body))
-            write(root, "review/Topics.md", "See $\\foo$.\n")
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 10)
@@ -1284,13 +1536,10 @@ Symbols $\#\%\_\&\:\;\!\ \\q$ stay allowed.
             "`\\foo` is neither a macro of data.json nor a standard command of the check; "
             "only the human adds notation"
         )
-        self.assertEqual([item["message"] for item in findings], [message, message])
+        self.assertEqual([item["message"] for item in findings], [message])
         self.assertEqual(
             [(item["path"], item["line"]) for item in findings],
-            [
-                ("review/Topics.md", 1),
-                ("wiki-nodes/set-theory/foo.md", 14),
-            ],
+            [("wiki-nodes/set-theory/foo.md", 14)],
         )
 
     def test_check_10_command_from_definition(self) -> None:
@@ -1574,7 +1823,6 @@ $\foo$
             module = check.load_spec()["vaultModules"][0]
             write(root, rel, node_text("Other", "axiom", "ready", [module]))
             write(root, module, lean_module(f"mklib:link node={rel}"))
-            write(root, "review/Topics.md", review_list([review_entry(rel, "Other", "axiom", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 5)
@@ -1594,7 +1842,6 @@ $\foo$
             rel = "wiki-nodes/set-theory/borrow.md"
             module = check.load_spec()["vaultModules"][0]
             write(root, rel, node_text("Borrow", "axiom", "ready", [module]))
-            write(root, "review/Topics.md", review_list([review_entry(rel, "Borrow", "axiom", "ready")]))
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 5)
@@ -1682,16 +1929,6 @@ $\foo$
         self.assert_only(findings, 6)
         self.assertIn("not an alias", findings[0]["message"])
 
-    def test_review_text_not_first_alias(self) -> None:
-        def build(root: Path) -> None:
-            rel = "wiki-nodes/set-theory/named.md"
-            paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean", extra_aliases=("other name",))
-            write(root, "review/Topics.md", review_list([review_entry(rel, "other name", "axiom", "ready")]))
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 6)
-        self.assertIn("not the first alias", findings[0]["message"])
-
     def test_check_6_article_rejected_in_node(self) -> None:
         def build(root: Path) -> None:
             body = "## _Statement_\n\nSee [[extensionality|the Extensionality]] and [[extensionality|An Extensionality]].\n"
@@ -1702,16 +1939,6 @@ $\foo$
         self.assert_only(findings, 6)
         self.assertEqual(len(findings), 2)
         self.assertTrue(all("not an alias" in item["message"] for item in findings))
-
-    def test_check_6_article_rejected_in_review(self) -> None:
-        def build(root: Path) -> None:
-            rel = "wiki-nodes/set-theory/named.md"
-            paired(root, rel, "Named", "axiom", "ready", "lean/MkLib/Named.lean")
-            write(root, "review/Topics.md", review_list([review_entry(rel, "the Named", "axiom", "ready")]))
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 6)
-        self.assertIn("not the first alias", findings[0]["message"])
 
     def test_check_6_other_prefix_rejected(self) -> None:
         def build(root: Path) -> None:
@@ -1751,7 +1978,6 @@ $\foo$
                 ]
             )
             write(root, "wiki-nodes/set-theory/alpha.md", node_text("Alpha", "axiom", "drafted", [], body=body))
-            write(root, "review/Topics.md", f"See [[../wiki-nodes/set-theory/russells-paradox|{PARADOX}]].\n")
 
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 6)
@@ -1768,61 +1994,32 @@ $\foo$
         self.assertEqual(len(findings), 2)
         self.assertTrue(all(item["message"] == "no wiki-node links to the opening node; its words are not linked" for item in findings))
 
-    def test_opening_in_review_when_not_ready(self) -> None:
+    def test_check_1_opening_subcategory(self) -> None:
         def build(root: Path) -> None:
-            write(root, "review/Topics.md", review_list([review_entry(OPENING, "Opening", "opening", "drafted")]))
+            path = check.load_spec()["opening"]["path"]
+            text = (root / path).read_text(encoding="utf-8")
+            write(root, path, text.replace("sub-category: Opening", "sub-category: Logic", 1))
 
         findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 9)
+        self.assert_only(findings, 1)
         self.assertEqual(
-            [item["message"] for item in findings],
-            ["wiki-node with status drafted appears in a review file"],
+            findings[0]["message"],
+            "sub-category is 'Logic' but the opening node requires 'Opening'",
         )
 
-    def test_opening_heads_review(self) -> None:
+    def test_check_1_subcategory_opening_is_reserved(self) -> None:
         def build(root: Path) -> None:
-            write_opening(root, status="ready")
             write(
                 root,
-                "review/set-theory.md",
-                review_list([review_entry(OPENING, "Opening", "opening", "ready")]),
+                "wiki-nodes/set-theory/alpha.md",
+                node_text("Alpha", "axiom", "drafted", [], sub_category="Opening"),
             )
 
         findings, _inventory, _root = self.vault(build)
-        self.assertEqual(findings, [])
-
-    def test_opening_not_first(self) -> None:
-        def build(root: Path) -> None:
-            write_opening(root, status="ready")
-            early = "wiki-nodes/set-theory/early.md"
-            paired(root, early, "Early", "axiom", "ready", "lean/MkLib/Early.lean")
-            write(
-                root,
-                "review/set-theory.md",
-                review_list(
-                    [
-                        review_entry(early, "Early", "axiom", "ready"),
-                        review_entry(OPENING, "Opening", "opening", "ready"),
-                    ]
-                ),
-            )
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 9)
+        self.assert_only(findings, 1)
         self.assertEqual(
-            [item["message"] for item in findings],
-            ["the opening node is not the first item of review/set-theory.md"],
-        )
-
-    def test_opening_ready_missing_from_review(self) -> None:
-        def build(root: Path) -> None:
-            write_opening(root, status="ready")
-
-        findings, _inventory, _root = self.vault(build)
-        self.assert_only(findings, 9)
-        self.assertEqual(
-            [item["message"] for item in findings],
-            ["wiki-node does not appear in any review file"],
+            findings[0]["message"],
+            f"sub-category Opening is allowed only on {OPENING}",
         )
 
     def test_check_13_valid_correspondence(self) -> None:

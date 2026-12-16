@@ -4,34 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "375c167b71d3b745",
+        "id": "f03b90e8c1ed316e",
         "type": "tabs",
         "children": [
           {
-            "id": "39c967b6b2e666a9",
+            "id": "f1bc4b463debef65",
             "type": "leaf",
             "state": {
               "type": "bases",
               "state": {
-                "file": "base.base",
+                "file": "review/node-review.base",
                 "viewName": "Set Theory"
               },
               "icon": "lucide-grip-vertical",
-              "title": "base"
-            }
-          },
-          {
-            "id": "782152d1111dc2d6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki-nodes/opening.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "opening"
+              "title": "node-review"
             }
           }
         ]
@@ -184,18 +170,19 @@
       "bases:Create new base": false
     }
   },
-  "active": "39c967b6b2e666a9",
+  "active": "f1bc4b463debef65",
   "lastOpenFiles": [
-    "wiki-nodes/opening.md",
-    "base.base",
+    "wiki-nodes/set-theory/preorder.md",
+    "review/node-review.base",
     "review/set-theory.md",
+    "node-review.base",
+    "wiki-nodes/opening.md",
     "README.md",
     "wiki-nodes/set-theory/axiom-of-extensionality.md",
     "wiki-nodes/classes-and-sets.md",
     "zz-compare-tmp.base",
     "Untitled.md",
     "draft/Untitled.md",
-    "wiki-nodes/set-theory/preorder.md",
     "wiki-nodes/set-theory/antireflexive.md",
     "wiki-nodes/set-theory/asymmetric.md",
     "wiki-nodes/set-theory/antisymmetric.md",
@@ -220,7 +207,6 @@
     "lean/MkLib/SetTheory/Theorems/RelationInverseCharacterization.lean",
     "reports",
     "authors",
-    "authors/Untitled",
     "figures/set-theory/schroeder-bernstein/schroeder-bernstein-iterates.svg",
     "figures/set-theory/schroeder-bernstein/schroeder-bernstein-segments.svg",
     "figures/set-theory/schroeder-bernstein-chains/schroeder-bernstein-chains.svg",

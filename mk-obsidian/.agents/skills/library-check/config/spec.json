@@ -17,6 +17,7 @@
   "vaultModules": ["lean/MkLib/Primitives.lean", "lean/MkLib/IsElement.lean", "lean/MkLib/MemImpliesIsElement.lean"],
   "barrel": "lean/MkLib.lean",
   "opening": {"path": "wiki-nodes/opening.md", "type": "opening"},
+  "review": {"path": "review/node-review.base", "layout": "bases-manual-order", "overview": "Overview"},
   "notation": {
     "macrosFile": ".obsidian/plugins/latex-macros-preamble/data.json",
     "environments": ["aligned", "array", "cases"],

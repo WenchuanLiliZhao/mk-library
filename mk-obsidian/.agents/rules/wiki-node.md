@@ -21,7 +21,7 @@ Every wiki-node opens with front matter of exactly these fields:
 | `lean` | A list of module paths from the vault root, such as `lean/MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean`, in the order of their imports. |
 | `status` | `drafted`, `ready`, or `reviewed`. |
 | `category` | A string, the subject of the directory that holds the node. |
-| `sub-category` | A string, the text of one h3 in the node’s review file. |
+| `sub-category` | A string, the group under which the node stands in the view of its subject in the review base. |
 | `update` | The date of the last change of content, written `YYYY-MM-DD`. |
 
 ### Aliases
@@ -46,7 +46,7 @@ A link to a node has the form that `prose.md` § Link form states, and its text 
 | `ready` | Every module in `lean` exists and passes the trust audit, and a `theorem` has a proof. | An agent or the human |
 | `reviewed` | The human is reviewing the node. | The human |
 
-A small change leaves `status` as it is, and leaves the review entry as it is. A small change does not alter what the node asserts or the argument by which it is shown: an alias, the display text of a link, punctuation, the spacing of a formula, or a grammatical correction that preserves the assertion. A large change alters the claim, the argument of a proof, or the mathematical content of a convention or a remark. A large change to a node whose `status` is `reviewed` sets `status` to `ready`. Either kind of change sets `update` to its date. A node whose `status` is `drafted` has no entry in its review file. A node whose `status` is `ready` or `reviewed` has an entry, and that entry’s status line repeats `status`. A change of `type` or of `status` updates the entry in the same change, as `review.md` states.
+A small change leaves `status` as it is. A small change does not alter what the node asserts or the argument by which it is shown: an alias, the display text of a link, punctuation, the spacing of a formula, or a grammatical correction that preserves the assertion. A large change alters the claim, the argument of a proof, or the mathematical content of a convention or a remark. A large change to a node whose `status` is `reviewed` sets `status` to `ready`. Either kind of change sets `update` to its date.
 
 ### Category
 
@@ -54,7 +54,7 @@ A small change leaves `status` as it is, and leaves the review entry as it is. A
 
 ### Sub-category
 
-`sub-category` is the text of the h3 under which the node’s entry stands in its review file, copied as that heading writes it. A node whose `status` is `drafted` has no entry; the field names the section the entry will stand in. When an entry is inserted or moved under an h3, `sub-category` is set to that heading in the same change.
+`sub-category` is the group under which the node stands in the view of its subject in `review/node-review.base`, written as that view’s `groupOrder` writes it. The opening node’s `sub-category` is `Opening`, and no other node has that value. A change of `sub-category` moves the node in the base in the same change, as `review.md` § Keeping the order states.
 
 ### Revisions by the human
 
@@ -122,7 +122,7 @@ The opening node is the note `wiki-nodes/opening.md`. It states the background l
 2. Its `lean` lists exactly the vault modules, in the order of their imports, and the header of each vault module names it.
 3. Its body has the sections of § Body, and it has no `## _Proof_`.
 4. Coverage is as for every node: every declaration of the vault modules is recoverable from the body, and everything the body claims is stated by one of them. The remark “On the Lean modules” describes the framework in which the declarations are made and is not part of that agreement.
-5. It stands in a review file as `review.md` § Rules states.
+5. It is the first node of the reading order of every subject, as `review.md` § Views states.
 
 ## Several proofs of one theorem
 
@@ -178,7 +178,7 @@ A definition introduces a name for a class: a constant or an operation on classe
 
 ## Order follows Lean dependencies
 
-If module B imports module A, the node of B is read after the node of A. Reading order is fixed by the review files, as `review.md` states. Within one node's `lean`, a module stands after every module it imports.
+If module B imports module A, the node of B is read after the node of A. Reading order is fixed by the review base, as `review.md` states. Within one node's `lean`, a module stands after every module it imports.
 
 ## Naming of variables
 

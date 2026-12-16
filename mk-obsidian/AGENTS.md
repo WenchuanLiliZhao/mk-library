@@ -10,7 +10,7 @@ This folder is an Obsidian vault that states the theory of Morse–Kelley set th
 | `.obsidian/` | The configuration of Obsidian and its plugins. |
 | `lean/` | The Lean project. |
 | `wiki-nodes/` | The wiki-nodes. Each subject has one subdirectory, and the opening node stands at the root of this directory. Read `.agents/rules/wiki-node.md` before writing there. |
-| `review/` | The review files, one per subject. Read `.agents/rules/review.md` before writing there. |
+| `review/` | The review base, which orders the wiki-nodes. Read `.agents/rules/review.md` before writing there. |
 | `figures/` | The figures of the notes. Read the skill `figures` before writing there. |
 | `reports/` | The reports that put a failure on a passage revised by the human before the human. Read `.agents/rules/reports.md` before writing there. |
 

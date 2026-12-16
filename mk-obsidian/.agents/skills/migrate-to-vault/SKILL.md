@@ -19,7 +19,7 @@ The sources are read from their working trees and are never edited. Their paths 
 | Notation and remarks | The TeX skeleton of foundations-of-mathematics, and the expository paragraphs and `remark` statements of the page next to the statement | The text of `## _Convention_` and `## _Remark_`. The earlier migration into `phereclus-ws` left out most environments `notation` and `remark`, so the TeX is often their only source. |
 | The map from TeX labels to statement ids | `phereclus-ws/.agents/skills/user/migrate-from-tex/ledger.json`, field `labels` | Finding the page statement that corresponds to a TeX environment. |
 
-A source module names its node in its header as `mklib:link node=<notebook-id>/<statement-id>`, and a vault module carries `mklib:link workspace`. In a listed notebook, a top-level page of the sidebar is a chapter and its children are sections. Each listed notebook has a subject. Its directory and its review file are as `wiki-node.md` § What a wiki-node is and `review.md` § Rules state. When the page and the TeX disagree on the content of a statement or a proof, the page is used, and the disagreement is recorded in the ledger and reported to the human.
+A source module names its node in its header as `mklib:link node=<notebook-id>/<statement-id>`, and a vault module carries `mklib:link workspace`. In a listed notebook, a top-level page of the sidebar is a chapter and its children are sections. Each listed notebook has a subject. Its directory and its view in the review base are as `wiki-node.md` § What a wiki-node is and `review.md` § Views state. When the page and the TeX disagree on the content of a statement or a proof, the page is used, and the disagreement is recorded in the ledger and reported to the human.
 
 ## The planner
 
@@ -56,7 +56,7 @@ To these the planner adds, transitively, every node that owns a module imported 
 ## Migrating one unit
 
 1. Read the unit with `show`.
-2. Settle the design of the proof before anything is written, as `lean-workflow.md` § Drafting a module states. The source's argument is followed when it meets the rules of this vault and uses only nodes that stand before the unit in the reading order of the review files. A unit that the planner marks `redesign` receives a new argument, rewritten as `lean-workflow.md` § Statement style item 7 states. A unit whose source argument rests on a later node receives a new argument. Record the design under the unit in the ledger. If no argument within the rules is found, stop the run and report the unit.
+2. Settle the design of the proof before anything is written, as `lean-workflow.md` § Drafting a module states. The source's argument is followed when it meets the rules of this vault and uses only nodes that stand before the unit in the reading order of the review base. A unit that the planner marks `redesign` receives a new argument, rewritten as `lean-workflow.md` § Statement style item 7 states. A unit whose source argument rests on a later node receives a new argument. Record the design under the unit in the ledger. If no argument within the rules is found, stop the run and report the unit.
 3. Write the wiki-node under `wiki-nodes/<subject>/`, as `wiki-node.md` states:
    - The filename and the aliases are as `wiki-node.md` § What a wiki-node is and § Aliases state.
    - A source kind `lemma` or `corollary` takes the `type` that `wiki-node.md` § Front matter states.
@@ -74,14 +74,14 @@ To these the planner adds, transitively, every node that owns a module imported 
    ```
    The outcome is read as `.agents/skills/trust-audit/SKILL.md` § Reading the result states. The report that the guarded files have changed does not by itself stop the run, and it is passed on to the human. A failure of the trusted base stops the run. A failing proof is fixed as `lean-workflow.md` § Drafting a module states. Then write the proof of the note, as step 3 states.
 7. Run the coverage review of the node-review skill on the node and its modules, and the register review on the node. Where either fails, fix the node and its modules as `wiki-node.md` § Coverage states. A mathematical disagreement between the sources, or a claim the rules of this vault do not settle, is reported and stops the unit. The reviews of units that do not depend on one another may run in parallel.
-8. When both reviews pass, list the modules in `lean` and set `status` to `ready`, as `wiki-node.md` § Status states, and insert the item in `review/<Subject>.md` as `review.md` § Rules states. A heading not yet in the file is added where the source sidebar orders it.
+8. When both reviews pass, list the modules in `lean` and set `status` to `ready`, as `wiki-node.md` § Status states, and place the node in `review/node-review.base` as `review.md` § Keeping the order states. A sub-category not yet in the view's `groupOrder` is added where the source sidebar orders it.
 9. Run the library check; it must exit 0.
    ```bash
    python3 .agents/skills/library-check/scripts/check.py
    ```
 10. Record the unit in the ledger.
 
-A unit that the planner marks unpaired has no Lean in the source. Its node is written as in step 3 and reviewed for register only. Its `status` stays `drafted` and `lean` stays empty, as `wiki-node.md` § Status states, and it stands in no review file, as `review.md` § Rules states. It is recorded in the ledger as unpaired.
+A unit that the planner marks unpaired has no Lean in the source. Its node is written as in step 3 and reviewed for register only. Its `status` stays `drafted` and `lean` stays empty, as `wiki-node.md` § Status states, and it stands in the review base like every other node, as `review.md` § Views states. It is recorded in the ledger as unpaired.
 
 ## What is left behind
 

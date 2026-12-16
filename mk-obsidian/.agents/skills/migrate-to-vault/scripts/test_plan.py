@@ -98,7 +98,7 @@ class PlanTests(unittest.TestCase):
                     "notebooks": {
                         "NB": {
                             "subject": "set-theory",
-                            "review": "review/set-theory.md",
+                            "review": "review/node-review.base",
                         }
                     },
                     "theoryKinds": [
