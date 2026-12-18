@@ -43,7 +43,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Relations and Functions
-update: 2026-12-14
+update: 2026-12-18
 ---
 
 ## _Statement_
@@ -82,7 +82,9 @@ $$
 
 #### The notation $xRy$
 
-For each set $x$, each set $y$, and a relation $R$, write $xRy$ for $\Tuple{x, y} \in R$, where $\Tuple{x, y}$ is the [[ordered-pair|ordered pair]] of $x$ and $y$. In the same way, the ordering of the real numbers is written $x \le y$, and parallelism of lines in the plane is written $\ell \parallel m$.
+For each $x$ and $y$, and a relation $R$, write $xRy$ for $\Tuple{x, y} \in R$, where $\Tuple{x, y}$ is the [[ordered-pair|ordered pair]] of $x$ and $y$. In the same way, the ordering of the real numbers is written $x \le y$, and parallelism of lines in the plane is written $\ell \parallel m$.
+
+To avoid introducing too many terms, we do not use the readings “related”, “is related by”, and “are related”. We state the condition directly, as in “for each $x$ and $y$, $xRy$”.
 
 #### Relations on a class
 

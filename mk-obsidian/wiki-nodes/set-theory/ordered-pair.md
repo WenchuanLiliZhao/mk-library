@@ -12,12 +12,12 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Cartesian product
-update: 2026-12-13
+update: 2026-12-18
 ---
 
 ## _Statement_
 
-For any sets $x$ and $y$, the _ordered pair_ $\Tuple{x, y}$ is [[axiom-schema-of-class-comprehension|defined]] by
+For any $x$ and $y$, the _ordered pair_ $\Tuple{x, y}$ is [[axiom-schema-of-class-comprehension|defined]] by
 $$
 \Tuple{x, y} := \Class{\Class{x}, \Class{x, y}}.
 $$

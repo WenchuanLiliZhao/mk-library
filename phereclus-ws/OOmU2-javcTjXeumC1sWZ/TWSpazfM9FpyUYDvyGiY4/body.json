@@ -73,7 +73,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_X"
+                  "latex": "{\\in_X}"
                 }
               },
               {
@@ -186,7 +186,7 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "\\in_X"
+                          "latex": "{\\in_X}"
                         }
                       },
                       {
@@ -227,7 +227,7 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "\\in_X"
+                          "latex": "{\\in_X}"
                         }
                       },
                       {
@@ -278,7 +278,7 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "\\in_X"
+                          "latex": "{\\in_X}"
                         }
                       },
                       {
@@ -498,7 +498,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_\\alpha"
+                  "latex": "{\\in_\\alpha}"
                 }
               },
               {
@@ -569,7 +569,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_\\alpha"
+                  "latex": "{\\in_\\alpha}"
                 }
               },
               {
@@ -882,7 +882,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_{\\Successor(m)}"
+                  "latex": "{\\in_{\\Successor(m)}}"
                 }
               },
               {
@@ -1085,7 +1085,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_\\alpha"
+                  "latex": "{\\in_\\alpha}"
                 }
               },
               {
@@ -1115,7 +1115,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_\\beta"
+                  "latex": "{\\in_\\beta}"
                 }
               },
               {
@@ -1135,7 +1135,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_\\beta"
+                  "latex": "{\\in_\\beta}"
                 }
               },
               {
@@ -1145,7 +1145,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_\\alpha"
+                  "latex": "{\\in_\\alpha}"
                 }
               },
               {
@@ -1650,7 +1650,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_\\alpha"
+                  "latex": "{\\in_\\alpha}"
                 }
               },
               {

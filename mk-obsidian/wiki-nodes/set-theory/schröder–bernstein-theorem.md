@@ -16,7 +16,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Functions
-update: 2026-12-14
+update: 2026-12-18
 ---
 
 ## _Statement_
@@ -63,27 +63,27 @@ By the definition of the [[union|union]], a class is an element of $B$ if and on
 
 #### The restriction of $f$ to $A$
 
-The restriction $f \restriction_A$ is a [[bijective|bijection]] between $A$ and $f[A]$. By the definition of the [[relation|restriction]], for all sets $x$ and $y$,
+The restriction $f \restriction_A$ is a [[bijective|bijection]] between $A$ and $f[A]$. By the definition of the [[relation|restriction]], for each $x$ and $y$,
 $$
 \Tuple{x, y} \in f \restriction_A \iff (\Tuple{x, y} \in f \land x \in A).
 $$
 
 Every element of $f \restriction_A$ is an element of $f$, and $f$ is a [[function|function]]; hence $f \restriction_A$ is a function. If $\Tuple{x, y} \in f \restriction_A$, then $x \in A$, and $y \in f[A]$ by the definition of the [[relation|image]]; thus $f \restriction_A$ is a relation $\subseteq A \times f[A]$. If $x \in A$, then $x \in X$ because $A \subseteq X$, so the [[function|value]] $f(x)$ is defined, and the pair of $x$ with $f(x)$ lies in $f \restriction_A$. By the definition of the [[relation|domain]], $x$ lies in the domain of $f \restriction_A$. If $x$ lies in that domain, the membership law of the restriction gives $x \in A$. The domain and $A$ have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal. Thus $f \restriction_A$ takes the value $f(x)$ at each $x \in A$.
 
-If $x$ and $x'$ lie in $A$ and $f \restriction_A$ takes the same value at both, then $f(x) = f(x')$, and since $f$ is [[injective|injective]], $x = x'$. A set $y$ lies in $f[A]$ if and only if $\Tuple{x, y} \in f$ for some $x \in A$, that is, if and only if $\Tuple{x, y} \in f \restriction_A$ for some $x$. The range of $f \restriction_A$ and $f[A]$ therefore have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
+If $x$ and $x'$ lie in $A$ and $f \restriction_A$ takes the same value at both, then $f(x) = f(x')$, and since $f$ is [[injective|injective]], $x = x'$. For each $y$, $y$ lies in $f[A]$ if and only if $\Tuple{x, y} \in f$ for some $x \in A$, that is, if and only if $\Tuple{x, y} \in f \restriction_A$ for some $x$. The range of $f \restriction_A$ and $f[A]$ therefore have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
 
 #### The restriction of $g^{-1}$ to $X \setminus A$
 
 Every member of $X$ outside $A$ lies in the range of $g$. If $x \in X$ and $x \notin A$, and if $x \notin \Ran(g)$, the description of $D$ gives $x \in D$, and $D \subseteq A$ then gives $x \in A$, which contradicts $x \notin A$.
 
-Since $g$ is an injection between $Y$ and $X$ whose domain is $Y$, the theorem on the [[inverse-of-an-injective-function|inverse of an injective function]] gives that $g^{-1}$ is a function $\subseteq \Ran(g) \times Y$ whose domain is $\Ran(g)$. The restriction $g^{-1} \restriction_{X \setminus A}$ is a bijection between $X \setminus A$ and $g^{-1}[X \setminus A]$. By the definition of the [[relation|restriction]] and by the [[inverse-relation-characterization|inverse relation characterization]], for all sets $x$ and $y$,
+Since $g$ is an injection between $Y$ and $X$ whose domain is $Y$, the theorem on the [[inverse-of-an-injective-function|inverse of an injective function]] gives that $g^{-1}$ is a function $\subseteq \Ran(g) \times Y$ whose domain is $\Ran(g)$. The restriction $g^{-1} \restriction_{X \setminus A}$ is a bijection between $X \setminus A$ and $g^{-1}[X \setminus A]$. By the definition of the [[relation|restriction]] and by the [[inverse-relation-characterization|inverse relation characterization]], for each $x$ and $y$,
 $$
 \Tuple{x, y} \in g^{-1} \restriction_{X \setminus A} \iff (\Tuple{y, x} \in g \land x \in X \setminus A).
 $$
 
 Every element of $g^{-1} \restriction_{X \setminus A}$ is an element of the function $g^{-1}$; hence $g^{-1} \restriction_{X \setminus A}$ is a function. If $\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}$, then $x \in X \setminus A$, and $y \in g^{-1}[X \setminus A]$ by the definition of the image; thus $g^{-1} \restriction_{X \setminus A}$ is a relation $\subseteq (X \setminus A) \times g^{-1}[X \setminus A]$. If $x \in X \setminus A$, then $x \in \Ran(g)$, so $g(y) = x$ for some $y \in Y$, and the pair of $x$ with $y$ lies in $g^{-1} \restriction_{X \setminus A}$. By the definition of the [[relation|domain]], $x$ lies in the domain of $g^{-1} \restriction_{X \setminus A}$. If $x$ lies in that domain, the membership law of the restriction gives $x \in X \setminus A$. The domain and $X \setminus A$ have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal. Thus $g^{-1} \restriction_{X \setminus A}$ takes at each $x \in X \setminus A$ the unique value $y \in Y$ with $g(y) = x$.
 
-If $x$ and $x'$ lie in $X \setminus A$ and $g^{-1} \restriction_{X \setminus A}$ takes the same value $y$ at both, then $g(y) = x$ and $g(y) = x'$, and since $g$ is a function, $x = x'$. A set $y$ lies in $g^{-1}[X \setminus A]$ if and only if $\Tuple{x, y} \in g^{-1}$ for some $x \in X \setminus A$, that is, if and only if $\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}$ for some $x$. The range of $g^{-1} \restriction_{X \setminus A}$ and $g^{-1}[X \setminus A]$ therefore have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
+If $x$ and $x'$ lie in $X \setminus A$ and $g^{-1} \restriction_{X \setminus A}$ takes the same value $y$ at both, then $g(y) = x$ and $g(y) = x'$, and since $g$ is a function, $x = x'$. For each $y$, $y$ lies in $g^{-1}[X \setminus A]$ if and only if $\Tuple{x, y} \in g^{-1}$ for some $x \in X \setminus A$, that is, if and only if $\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}$ for some $x$. The range of $g^{-1} \restriction_{X \setminus A}$ and $g^{-1}[X \setminus A]$ therefore have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
 
 #### $f[A]$ and $g^{-1}[X \setminus A]$ divide $Y$
 

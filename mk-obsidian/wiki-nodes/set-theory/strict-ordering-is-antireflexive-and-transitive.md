@@ -5,7 +5,7 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/StrictOrderingAntireflexive.lean
-status: ready
+status: reviewed
 category: Set Theory
 sub-category: Ordering
 update: 2026-12-15

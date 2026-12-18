@@ -28,12 +28,12 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Functions
-update: 2026-12-13
+update: 2026-12-18
 ---
 
 ## _Statement_
 
-A class $f$ is a _function_ if and only if $f$ is a [[relation|relation]] and, for each set $x$, there is at most one set $y$ such that $xfy$.
+A class $f$ is a _function_ if and only if $f$ is a [[relation|relation]] and, for each $x$, there is at most one $y$ such that $xfy$.
 
 If $f$ is a function and $x \in \Dom(f)$, the _value_ of $f$ at $x$, denoted by $f(x)$, is the unique $y$ such that $xfy$.
 
@@ -52,7 +52,7 @@ In this library, we call $f(x)$ the _value of $f$ at $x$_, rather than the image
 
 A function is also called a _mapping_, as is customary in topology.
 
-For any $X$ and $Y$, a function whose domain is the [[cartesian-product|Cartesian product]] $X \times Y$ is called an _operation_. In general, we denote an operation by a sign such as $*$, $+$, or $\cdot$. If $f$ is an operation and $*$ denotes it, then for every element $x$ of $X$ and every element $y$ of $Y$, the value of $f$ at $\Tuple{x, y}$ is written $x * y$; i.e.,
+For any $X$ and $Y$, a function whose domain is the [[cartesian-product|Cartesian product]] $X \times Y$ is called an _operation_. In general, we denote an operation by a sign such as $*$, $+$, or $\cdot$. If $f$ is an operation and $*$ denotes it, then for each $x \in X$ and each $y \in Y$, the value of $f$ at $\Tuple{x, y}$ is written $x * y$; i.e.,
 $$
 x * y = f(x,y).
 $$

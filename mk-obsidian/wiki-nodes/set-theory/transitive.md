@@ -10,12 +10,12 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Relations and Functions
-update: 2026-12-13
+update: 2026-12-18
 ---
 
 ## _Statement_
 
-For any $X$, let $R$ be a [[relation|relation]] on $X$. Then $R$ is _transitive_ if and only if, for each set $x$, each set $y$, and each set $z$, $xRz$ whenever $x$ is related by $R$ to $y$ and $y$ is related by $R$ to $z$; i.e.,
+For any $X$, let $R$ be a [[relation|relation]] on $X$. Then $R$ is _transitive_ if and only if, for each $x$, $y$, and $z$, $xRz$ whenever $xRy$ and $yRz$; i.e.,
 $$
 (xRy \land yRz) \implies xRz.
 $$

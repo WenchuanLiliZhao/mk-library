@@ -163,7 +163,7 @@
         "name": "Seg",
         "arguments": 0,
         "definition": "\\mathrm{seg}",
-        "description": "Initial segment: $\\Seg_\\prec(a)$ is $\\Class{x \\in X : x \\prec a}$ when $\\prec$ is a strict well-ordering on $X$."
+        "description": "Initial segment: $\\Seg_{{\\prec}}(a)$ is $\\Class{x \\in X : x \\prec a}$ when ${\\prec}$ is a strict well-ordering on $X$."
       },
       {
         "name": "Eqclass",

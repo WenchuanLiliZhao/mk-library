@@ -1,21 +1,19 @@
 ---
 aliases:
-  - Equivalence Classes of Related Classes
-  - equivalence classes of related classes
-  - Equivalence Class of Related Classes
-  - equivalence class of related classes
+  - Equivalence Classes Are Equal
+  - equivalence classes are equal
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/EquivalenceClassCharacterization.lean
 status: reviewed
 category: Set Theory
 sub-category: Relations and Functions
-update: 2026-12-14
+update: 2026-12-18
 ---
 
 ## _Statement_
 
-If $R$ is an [[equivalence-relation|equivalence relation]] on $X$, then two elements of $X$ have the same [[equivalence-class|equivalence class]] if and only if they are related by $R$; i.e., for each $x,y \in X$,
+If $R$ is an [[equivalence-relation|equivalence relation]] on $X$, then, for each $x, y \in X$, $x$ and $y$ have the same [[equivalence-class|equivalence class]] if and only if $xRy$; i.e.,
 $$
 \Eqclass{x}{R} = \Eqclass{y}{R} \iff xRy.
 $$

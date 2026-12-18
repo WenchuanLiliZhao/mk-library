@@ -10,7 +10,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Relations and Functions
-update: 2026-12-14
+update: 2026-12-18
 ---
 
 ## _Statement_
@@ -24,4 +24,4 @@ $$
 
 A _representative_ of an equivalence class is an element of that class. When one element is chosen from each equivalence class, the chosen element is also called the representative of its class.
 
-For an element $x$ of $X$, the class $x$ is the one used to form $\Eqclass{x}{R}$, and it is called the representative of $\Eqclass{x}{R}$. It is a representative in the first sense as well, since $x \in \Eqclass{x}{R}$: this is the theorem that an [[equivalence-class-contains-its-representative|equivalence class contains its representative]], whose ground is that $R$ is [[reflexive|reflexive]] on $X$, so that $xRx$. The statement of that theorem does not use the word, which stands only in its name. The class defined here is the one named in the theorem on [[equivalence-classes-of-related-classes|equivalence classes of related classes]].
+For an element $x$ of $X$, the class $x$ is the one used to form $\Eqclass{x}{R}$, and it is called the representative of $\Eqclass{x}{R}$. It is a representative in the first sense as well, since $x \in \Eqclass{x}{R}$: this is the theorem that an [[equivalence-class-contains-its-representative|equivalence class contains its representative]], whose ground is that $R$ is [[reflexive|reflexive]] on $X$, so that $xRx$. The statement of that theorem does not use the word, which stands only in its name. The class defined here is the one named in the theorem on [[equivalence-classes-are-equal|equivalence classes are equal]].

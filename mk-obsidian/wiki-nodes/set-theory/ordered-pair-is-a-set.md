@@ -10,12 +10,12 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Cartesian product
-update: 2026-12-08
+update: 2026-12-18
 ---
 
 ## _Statement_
 
-Let $x$ and $y$ be sets. The [[ordered-pair|ordered pair]] $\Tuple{x, y}$ is a set; i.e.,
+For any $x$ and $y$, the [[ordered-pair|ordered pair]] $\Tuple{x, y}$ is a set; i.e.,
 $$
 (\IsElement(x) \land \IsElement(y)) \implies \IsElement(\Tuple{x, y}).
 $$

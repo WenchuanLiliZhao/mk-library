@@ -1044,7 +1044,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1064,7 +1064,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1103,7 +1103,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1236,7 +1236,7 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "\\prec"
+                          "latex": "{\\prec}"
                         }
                       },
                       {
@@ -1266,7 +1266,7 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "\\prec"
+                          "latex": "{\\prec}"
                         }
                       },
                       {
@@ -1331,7 +1331,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1402,7 +1402,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1427,7 +1427,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1447,7 +1447,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec \\subseteq X \\times X"
+                  "latex": "{\\prec} \\subseteq X \\times X"
                 }
               },
               {
@@ -1457,7 +1457,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1489,7 +1489,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1608,7 +1608,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1797,7 +1797,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -1976,7 +1976,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -2006,7 +2006,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -2224,7 +2224,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -2503,7 +2503,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -3051,7 +3051,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3061,7 +3061,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3081,7 +3081,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -3101,7 +3101,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3158,7 +3158,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3177,7 +3177,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_1"
+                  "latex": "{\\prec_1}"
                 }
               },
               {
@@ -3187,7 +3187,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_2"
+                  "latex": "{\\prec_2}"
                 }
               },
               {
@@ -3207,7 +3207,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3336,7 +3336,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_1 = \\prec_2"
+                  "latex": "{\\prec_1} = {\\prec_2}"
                 }
               },
               {
@@ -3383,7 +3383,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3393,7 +3393,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3413,7 +3413,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3481,7 +3481,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{X,\\preceq}"
+                  "latex": "\\Tuple{X,{\\preceq}}"
                 }
               },
               {
@@ -3513,7 +3513,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -3533,7 +3533,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -3751,7 +3751,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3761,7 +3761,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3781,7 +3781,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3814,7 +3814,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3844,7 +3844,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3864,7 +3864,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3893,7 +3893,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{X,\\preceq}"
+                  "latex": "\\Tuple{X,{\\preceq}}"
                 }
               },
               {
@@ -3953,7 +3953,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -3963,7 +3963,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -4006,7 +4006,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -4018,7 +4018,7 @@
           {
             "type": "blockMath",
             "attrs": {
-              "latex": "\\mathrm{Min}_\\preceq(X) := \\Class{x \\in X : \\forall y\\,(y \\in X \\implies (y \\preceq x \\implies y = x))}."
+              "latex": "\\mathrm{Min}_{{\\preceq}}(X) := \\Class{x \\in X : \\forall y\\,(y \\in X \\implies (y \\preceq x \\implies y = x))}."
             }
           }
         ]
@@ -4059,7 +4059,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -4069,7 +4069,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -4109,7 +4109,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\mathrm{Min}_\\preceq(Y)"
+                  "latex": "\\mathrm{Min}_{{\\preceq}}(Y)"
                 }
               },
               {
@@ -4119,7 +4119,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "x,y \\in \\mathrm{Min}_\\preceq(Y)"
+                  "latex": "x,y \\in \\mathrm{Min}_{{\\preceq}}(Y)"
                 }
               },
               {
@@ -4159,7 +4159,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "x,y \\in \\mathrm{Min}_\\preceq(Y)"
+                  "latex": "x,y \\in \\mathrm{Min}_{{\\preceq}}(Y)"
                 }
               },
               {
@@ -4169,7 +4169,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -4229,7 +4229,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\mathrm{Min}_\\preceq(Y)"
+                  "latex": "\\mathrm{Min}_{{\\preceq}}(Y)"
                 }
               },
               {
@@ -4296,7 +4296,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -4316,7 +4316,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -4336,7 +4336,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -4385,7 +4385,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Seg_\\prec(a)"
+                  "latex": "\\Seg_{{\\prec}}(a)"
                 }
               },
               {
@@ -4395,7 +4395,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Seg_\\prec(a)_X"
+                  "latex": "\\Seg_{{\\prec}}(a)_X"
                 }
               },
               {
@@ -4407,7 +4407,7 @@
           {
             "type": "blockMath",
             "attrs": {
-              "latex": "\\Seg_\\prec(a) := \\Class{x \\in X : x \\prec a}."
+              "latex": "\\Seg_{{\\prec}}(a) := \\Class{x \\in X : x \\prec a}."
             }
           },
           {
@@ -4463,7 +4463,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "Y = \\Seg_\\prec(a)"
+                  "latex": "Y = \\Seg_{{\\prec}}(a)"
                 }
               },
               {
@@ -4658,7 +4658,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_A"
+                  "latex": "{\\prec_A}"
                 }
               },
               {
@@ -4668,7 +4668,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_B"
+                  "latex": "{\\prec_B}"
                 }
               },
               {
@@ -4813,7 +4813,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -4823,7 +4823,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_Y"
+                  "latex": "{\\prec_Y}"
                 }
               },
               {
@@ -4833,7 +4833,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_Z"
+                  "latex": "{\\prec_Z}"
                 }
               },
               {
@@ -4913,7 +4913,7 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "\\prec_X"
+                          "latex": "{\\prec_X}"
                         }
                       },
                       {
@@ -5327,7 +5327,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\mathrm{id}_X(x) \\prec_X \\mathrm{id}_X(y)"
+                  "latex": "\\mathrm{id}_X(x) {\\prec_X} \\mathrm{id}_X(y)"
                 }
               },
               {
@@ -5367,7 +5367,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -5396,7 +5396,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -5406,7 +5406,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_Y"
+                  "latex": "{\\prec_Y}"
                 }
               },
               {
@@ -5826,7 +5826,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -5836,7 +5836,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_Y"
+                  "latex": "{\\prec_Y}"
                 }
               },
               {
@@ -5846,7 +5846,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_Z"
+                  "latex": "{\\prec_Z}"
                 }
               },
               {
@@ -6292,7 +6292,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -6322,7 +6322,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -6412,7 +6412,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -6587,7 +6587,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -6950,7 +6950,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -6997,7 +6997,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec_X"
+                  "latex": "{\\prec_X}"
                 }
               },
               {
@@ -7190,7 +7190,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_X"
+                  "latex": "{\\preceq_X}"
                 }
               },
               {
@@ -7200,7 +7200,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_Y"
+                  "latex": "{\\preceq_Y}"
                 }
               },
               {
@@ -7210,7 +7210,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_X"
+                  "latex": "{\\preceq_X}"
                 }
               },
               {
@@ -7230,7 +7230,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_Y"
+                  "latex": "{\\preceq_Y}"
                 }
               },
               {
@@ -7330,7 +7330,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_X \\cap (S \\times S)"
+                  "latex": "{\\preceq_X} \\cap (S \\times S)"
                 }
               },
               {
@@ -7340,7 +7340,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_Y \\cap (f[S] \\times f[S])"
+                  "latex": "{\\preceq_Y} \\cap (f[S] \\times f[S])"
                 }
               },
               {
@@ -8066,7 +8066,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_X"
+                  "latex": "{\\preceq_X}"
                 }
               },
               {
@@ -8076,7 +8076,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_X \\cap (S \\times S)"
+                  "latex": "{\\preceq_X} \\cap (S \\times S)"
                 }
               },
               {
@@ -8106,7 +8106,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_Y"
+                  "latex": "{\\preceq_Y}"
                 }
               },
               {
@@ -8116,7 +8116,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_Y \\cap (f[S] \\times f[S])"
+                  "latex": "{\\preceq_Y} \\cap (f[S] \\times f[S])"
                 }
               },
               {

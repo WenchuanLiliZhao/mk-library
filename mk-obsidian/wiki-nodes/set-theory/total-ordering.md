@@ -10,9 +10,9 @@ lean:
 status: ready
 category: Set Theory
 sub-category: Ordering
-update: 2026-12-13
+update: 2026-12-18
 ---
 
 ## _Statement_
 
-For any $X$, let $R$ be a [[relation|relation]] on $X$. Then $R$ is a _total ordering_ on $X$ if and only if $R$ is an [[ordering|ordering]] on $X$ and any two distinct elements of $X$ are related by $R$ in at least one direction.
+For any $X$, let $R$ be a [[relation|relation]] on $X$. Then $R$ is a _total ordering_ on $X$ if and only if $R$ is an [[ordering|ordering]] on $X$ and, for each $x, y \in X$, $x \ne y$ implies $xRy$ or $yRx$.

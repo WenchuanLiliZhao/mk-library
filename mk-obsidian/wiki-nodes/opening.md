@@ -63,10 +63,10 @@ lean:
   - lean/MkLib/Primitives.lean
   - lean/MkLib/IsElement.lean
   - lean/MkLib/MemImpliesIsElement.lean
-status: reviewed
+status: ready
 category: Opening
 sub-category: Opening
-update: 2026-12-15
+update: 2026-12-18
 ---
 
 ## _Statement_
@@ -137,12 +137,41 @@ If $E(X)$ is a class-valued expression for some formula, we also say that $E(X)$
 - Applies when: The variable $X$ need not be a set.
 - Not used: “For any $x$”, for a variable that must be a set; a form of the entry “A set” is written instead.
 
+### Elements of a class
+
+- Form: “For each $x \in X$”.
+- Form: “For any $x \in X$”.
+- Form: “For each $x, y \in X$”.
+- Form: “For any $x, y \in X$”.
+- Form: “For each $x, y, z \in X$”.
+- Form: “For any $x, y, z \in X$”.
+- Form: “For each $x \in X$ and each $y \in Y$”.
+- Expansion: For any $X$ and any $x$, each form that places $x$ in $X$ puts in force that $x \in X$, and hence that $x$ is a set. For any $y$, each form that places $y$ in $X$, or in $Y$, puts in force that membership, and hence that $y$ is a set. For any $z$, the forms that name $z$ put in force that $z \in X$, and hence that $z$ is a set. For any $Y$, the form “For each $x \in X$ and each $y \in Y$” puts in force that $y \in Y$.
+- Applies when: A class is already in force, and the variables range over the elements of that class.
+- Not used: “for each element $x$ of $X$”; a form of this entry is written instead.
+- Not used: “for each element $x$ of $X$ and each element $y$ of $X$”; a form of this entry is written instead.
+- Not used: “for all elements $x$ and $y$ of $X$”; a form of this entry is written instead.
+- Not used: “for every element $x$ of $X$ and every element $y$ of $Y$”; a form of this entry is written instead.
+
 ### A set
 
-- Form: “For each set $x$”.
-- Form: “For each set $x$ and each set $y$”.
-- Expansion: For any $x$, each form puts in force that $x$ is a set, that is, $\IsElement(x)$. For any $y$, the form “For each set $x$ and each set $y$” puts in force that $y$ is a set, that is, $\IsElement(y)$.
-- Applies when: The variables must be sets.
+- Form: “For each $x$”.
+- Form: “For each $x$ and $y$”.
+- Form: “For any $x$ and $y$”.
+- Form: “For each $x$, $y$, and $z$”.
+- Form: “For any $x$, $y$, and $z$”.
+- Expansion: For any $x$, each form that names $x$ puts in force that $x$ is a set, that is, $\IsElement(x)$. For any $y$, each form that names $y$ puts in force that $y$ is a set, that is, $\IsElement(y)$. For any $z$, each form that names $z$ puts in force that $z$ is a set, that is, $\IsElement(z)$.
+- Applies when: The variables must be sets, and no class already in force is the class of which they are elements.
+- Not used: “For each set $x$”; a form of this entry is written instead.
+- Not used: “For each set $x$ and each set $y$”; a form of this entry is written instead.
+- Not used: “For each set $x$, each set $y$, and each set $z$”; a form of this entry is written instead.
+- Not used: “For any sets $x$ and $y$”; a form of this entry is written instead.
+- Not used: “Let $x$ and $y$ be sets”; a form of this entry is written instead.
+- Not used: “Let $x$, $y$, and $z$ be sets”; a form of this entry is written instead.
+- Not used: “for all sets $x$ and $y$”; a form of this entry is written instead.
+- Not used: “for every set $x$ and every set $y$”; a form of this entry is written instead.
+- Not used: “For a set $x$”; a form of this entry is written instead.
+- Not used: “for every set $x$”; a form of this entry is written instead.
 
 ### A variable bound by a binary formula
 
@@ -162,7 +191,7 @@ If $E(X)$ is a class-valued expression for some formula, we also say that $E(X)$
 
 ### On declarations
 
-Since class is a primitive notion, a variable that need not be a set may be declared without saying what it is. When the variable must be a set, the declaration says that it is a set.
+Since class is a primitive notion, a variable that need not be a set may be declared without saying what it is, as in “For any $X$”. When the variables are elements of a class already in force, the declaration places them in that class, as in “for each $x, y \in X$”. When they must be sets and no such class is in force, the declaration is “for each $x$ and $y$” or “for any $x$ and $y$”, and it does not repeat the word “set”.
 
 ### On the word class
 

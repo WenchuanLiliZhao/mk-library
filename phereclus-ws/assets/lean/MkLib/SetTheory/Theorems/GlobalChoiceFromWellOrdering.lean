@@ -12,7 +12,7 @@ namespace MkLib
 
 /--
   Global choice (least-element form): every nonempty subclass of $\universe$ has a
-  $\prec$-least element under `universeWellOrder`.
+  ${\prec}$-least element under `universeWellOrder`.
 -/
 theorem global_choice_from_well_ordering {Y : Class}
     (hY : Y ⊆ universeClass) (hne : ∃ y, y ∈ Y) :

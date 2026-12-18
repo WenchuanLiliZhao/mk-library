@@ -53,7 +53,7 @@ views:
       - wiki-nodes/set-theory/singleton-image-criterion-theorem.md
       - wiki-nodes/set-theory/equivalence-class.md
       - wiki-nodes/set-theory/equivalence-class-contains-its-representative.md
-      - wiki-nodes/set-theory/equivalence-classes-of-related-classes.md
+      - wiki-nodes/set-theory/equivalence-classes-are-equal.md
       - wiki-nodes/set-theory/function.md
       - wiki-nodes/set-theory/injective.md
       - wiki-nodes/set-theory/surjective.md
@@ -148,7 +148,7 @@ views:
       - wiki-nodes/set-theory/singleton-image-criterion-theorem.md
       - wiki-nodes/set-theory/equivalence-class.md
       - wiki-nodes/set-theory/equivalence-class-contains-its-representative.md
-      - wiki-nodes/set-theory/equivalence-classes-of-related-classes.md
+      - wiki-nodes/set-theory/equivalence-classes-are-equal.md
       - wiki-nodes/set-theory/function.md
       - wiki-nodes/set-theory/injective.md
       - wiki-nodes/set-theory/surjective.md

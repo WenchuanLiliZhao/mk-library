@@ -29,7 +29,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -82,7 +82,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -188,7 +188,7 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "\\Seg_\\prec(b) \\subseteq \\Dom(h)"
+                          "latex": "\\Seg_{{\\prec}}(b) \\subseteq \\Dom(h)"
                         }
                       },
                       {
@@ -222,7 +222,7 @@
                       {
                         "type": "inlineMath",
                         "attrs": {
-                          "latex": "h \\restriction_{\\Seg_\\prec(a)}"
+                          "latex": "h \\restriction_{\\Seg_{{\\prec}}(a)}"
                         }
                       },
                       {
@@ -234,7 +234,7 @@
                   {
                     "type": "blockMath",
                     "attrs": {
-                      "latex": "h(a) = G\\bigl(h \\restriction_{\\Seg_\\prec(a)}\\bigr)."
+                      "latex": "h(a) = G\\bigl(h \\restriction_{\\Seg_{{\\prec}}(a)}\\bigr)."
                     }
                   }
                 ]
@@ -251,7 +251,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -284,7 +284,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\IsElement(\\Seg_\\prec(a))"
+                  "latex": "\\IsElement(\\Seg_{{\\prec}}(a))"
                 }
               },
               {
@@ -331,7 +331,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -371,7 +371,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -433,7 +433,7 @@
           {
             "type": "blockMath",
             "attrs": {
-              "latex": "F(a) = G\\bigl(F \\restriction_{\\Seg_\\prec(a)}\\bigr)."
+              "latex": "F(a) = G\\bigl(F \\restriction_{\\Seg_{{\\prec}}(a)}\\bigr)."
             }
           },
           {
@@ -486,7 +486,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -506,7 +506,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Seg_\\prec(a)"
+                  "latex": "\\Seg_{{\\prec}}(a)"
                 }
               },
               {
@@ -685,7 +685,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec := \\in_{\\Ordinals}"
+                  "latex": "{\\prec} := {\\in_{\\Ordinals}}"
                 }
               },
               {

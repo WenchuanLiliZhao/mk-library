@@ -6,6 +6,7 @@
       {
         "id": "f03b90e8c1ed316e",
         "type": "tabs",
+        "dimension": 48.29157175398634,
         "children": [
           {
             "id": "f1bc4b463debef65",
@@ -19,8 +20,100 @@
               "icon": "lucide-grip-vertical",
               "title": "node-review"
             }
+          },
+          {
+            "id": "4a5c7edabda85d06",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "review/node-review.base",
+                "viewName": "Set Theory"
+              },
+              "icon": "lucide-grip-vertical",
+              "title": "node-review"
+            }
+          },
+          {
+            "id": "ed4f343764e73090",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki-nodes/set-theory/relation.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "relation"
+            }
+          },
+          {
+            "id": "e355233e1cf0b44b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki-nodes/set-theory/total-ordering.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "total-ordering"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
+      },
+      {
+        "id": "927750818dd8ef5f",
+        "type": "tabs",
+        "dimension": 51.70842824601366,
+        "children": [
+          {
+            "id": "860a28ea1465c691",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki-nodes/set-theory/ordering.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "ordering"
+            }
+          },
+          {
+            "id": "0cc878ccdc0252e9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki-nodes/set-theory/total-ordering.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "total-ordering"
+            }
+          },
+          {
+            "id": "3f196d176d2ecc1d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki-nodes/set-theory/relation.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "relation"
+            }
+          }
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -82,7 +175,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 225.84765625
+    "width": 225.84765625,
+    "collapsed": true
   },
   "right": {
     "id": "ec27d0344d908449",
@@ -170,43 +264,44 @@
       "bases:Create new base": false
     }
   },
-  "active": "f1bc4b463debef65",
+  "active": "3f196d176d2ecc1d",
   "lastOpenFiles": [
-    "wiki-nodes/set-theory/preorder.md",
+    "wiki-nodes/set-theory/equivalence-classes-are-equal.md",
+    "wiki-nodes/set-theory/total-ordering.md",
+    "wiki-nodes/set-theory/relation.md",
+    "wiki-nodes/set-theory/related.md",
     "review/node-review.base",
+    "wiki-nodes/set-theory/ordering.md",
+    "lean/MkLib/SetTheory/Definitions/Relations/Related.lean",
+    "wiki-nodes/set-theory/strict-ordering-is-antireflexive-and-transitive.md",
+    "wiki-nodes/set-theory/strict-ordering.md",
+    "wiki-nodes/set-theory/preorder.md",
+    "draft/Untitled.md",
+    "wiki-nodes/set-theory/antisymmetric.md",
+    "wiki-nodes/set-theory/axiom-of-extensionality.md",
     "review/set-theory.md",
     "node-review.base",
     "wiki-nodes/opening.md",
     "README.md",
-    "wiki-nodes/set-theory/axiom-of-extensionality.md",
     "wiki-nodes/classes-and-sets.md",
     "zz-compare-tmp.base",
     "Untitled.md",
-    "draft/Untitled.md",
     "wiki-nodes/set-theory/antireflexive.md",
     "wiki-nodes/set-theory/asymmetric.md",
-    "wiki-nodes/set-theory/antisymmetric.md",
     "wiki-nodes/set-theory/schröder–bernstein-theorem.md",
     "wiki-nodes/set-theory/composition.md",
     "wiki-nodes/set-theory/universal-class.md",
     "draft/schon.md",
     "wiki-nodes/set-theory/induced-ordering.md",
-    "wiki-nodes/set-theory/strict-ordering.md",
     "wiki-nodes/set-theory/Untitled.md",
     "wiki-nodes/set-theory/strict-ordering-characterization.md",
     "lean/MkLib/SetTheory/Theorems/StrictOrderingCharacterization.lean",
     "lean/MkLib/SetTheory/Definitions/Orderings/RelationInduced.lean",
     "wiki-nodes/set-theory/transitive.md",
-    "wiki-nodes/set-theory/ordering-characterization.md",
-    "wiki-nodes/set-theory/ordering.md",
-    "wiki-nodes/set-theory/equivalence-classes-of-related-classes.md",
-    "wiki-nodes/set-theory/antisymmetric-asymmetric-and-antireflexive.md",
-    "wiki-nodes/set-theory/union-of-bijections-is-bijective.md",
     "planned",
     "lean/MkLib/SetTheory/Theorems/SingletonImageCriterion.lean",
     "lean/MkLib/SetTheory/Theorems/RelationInverseCharacterization.lean",
     "reports",
-    "authors",
     "figures/set-theory/schroeder-bernstein/schroeder-bernstein-iterates.svg",
     "figures/set-theory/schroeder-bernstein/schroeder-bernstein-segments.svg",
     "figures/set-theory/schroeder-bernstein-chains/schroeder-bernstein-chains.svg",

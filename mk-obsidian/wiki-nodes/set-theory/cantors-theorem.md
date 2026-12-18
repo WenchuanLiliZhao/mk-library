@@ -8,7 +8,7 @@ lean:
 status: ready
 category: Set Theory
 sub-category: Limitation of size
-update: 2026-12-13
+update: 2026-12-18
 ---
 
 ## _Statement_
@@ -24,7 +24,7 @@ We [[axiom-schema-of-class-comprehension|define]] $e$ by
 $$
 e := \Class{\Tuple{x, \Class{x}} : x \in X}.
 $$
-For all sets $x$ and $y$,
+For each $x$ and $y$,
 $$
 \Tuple{x, y} \in e \iff (x \in X \land y = \Class{x}).
 $$

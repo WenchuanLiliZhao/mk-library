@@ -24,7 +24,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Functions
-update: 2026-12-13
+update: 2026-12-18
 ---
 
 ## _Statement_
@@ -33,7 +33,7 @@ A [[function|function]] $f$ is _injective_ (or an *injection*) if and only if
 $$
 f(x) = f(x') \implies x = x'.
 $$
-for all elements $x$ and $x'$ of the [[relation|domain]] of $f$.
+for each $x, x' \in \Dom(f)$, where $\Dom(f)$ is the [[relation|domain]] of $f$.
 
 ## _Convention_
 

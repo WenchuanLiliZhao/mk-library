@@ -29,7 +29,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -49,7 +49,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -248,7 +248,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -285,7 +285,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -326,7 +326,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -356,7 +356,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -403,7 +403,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {
@@ -444,7 +444,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec \\cap (X \\times X)"
+                  "latex": "{\\prec} \\cap (X \\times X)"
                 }
               },
               {
@@ -494,7 +494,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\prec"
+                  "latex": "{\\prec}"
                 }
               },
               {

@@ -12,7 +12,7 @@ lean:
 status: ready
 category: Set Theory
 sub-category: Limitation of size
-update: 2026-12-08
+update: 2026-12-18
 ---
 
 ## _Statement_
@@ -32,7 +32,7 @@ $$
 $$
 is a set.
 
-The Cartesian product $X \times Y$ is a subclass of that power class. Let $p \in X \times Y$. By the definition of the [[cartesian-product|Cartesian product]], $p = \Tuple{x, y}$ for sets $x \in X$ and $y \in Y$. By the definition of the [[ordered-pair|ordered pair]], the members of $p$ are $\Class{x}$ and $\Class{x, y}$.
+The Cartesian product $X \times Y$ is a subclass of that power class. Let $p \in X \times Y$. By the definition of the [[cartesian-product|Cartesian product]], $p = \Tuple{x, y}$ for $x \in X$ and $y \in Y$. By the definition of the [[ordered-pair|ordered pair]], the members of $p$ are $\Class{x}$ and $\Class{x, y}$.
 
 If $z \in \Class{x}$, then $z = x$, and $x \in X$, so $z$ belongs to the union. If $z \in \Class{x, y}$, then $z = x$ or $z = y$, so again $z$ belongs to the union. Thus $\Class{x}$ and $\Class{x, y}$ are subclasses of $\bigcup \Class{X, Y}$. The [[axiom-of-pairing|axiom of pairing]] gives that $\Class{x, x}$ and $\Class{x, y}$ are sets. By the [[axiom-of-extensionality|axiom of extensionality]], $\Class{x} = \Class{x, x}$, so $\Class{x}$ is a set. Both therefore belong to the power class of the union, by the definition of the [[power-class|power class]]. Every member of $p$ therefore lies in that power class, and $p$ is a subclass of it. Since an [[ordered-pair-is-a-set|ordered pair is a set]], $p$ is a set, and hence
 $$

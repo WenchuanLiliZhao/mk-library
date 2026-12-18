@@ -49,7 +49,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -69,7 +69,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -89,7 +89,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq \\cap (Y \\times Y)"
+                  "latex": "{\\preceq} \\cap (Y \\times Y)"
                 }
               },
               {
@@ -158,7 +158,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -208,7 +208,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq \\cap (Y \\times Y)"
+                  "latex": "{\\preceq} \\cap (Y \\times Y)"
                 }
               },
               {
@@ -256,7 +256,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -356,7 +356,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq \\cap (Y \\times Y)"
+                  "latex": "{\\preceq} \\cap (Y \\times Y)"
                 }
               },
               {
@@ -376,7 +376,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq \\cap (Y \\times Y)"
+                  "latex": "{\\preceq} \\cap (Y \\times Y)"
                 }
               },
               {
@@ -459,7 +459,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -511,7 +511,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq \\cap (Y \\times Y)"
+                  "latex": "{\\preceq} \\cap (Y \\times Y)"
                 }
               },
               {
@@ -664,7 +664,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -715,7 +715,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\mathrm{Min}_\\preceq(x)"
+                  "latex": "\\mathrm{Min}_{{\\preceq}}(x)"
                 }
               },
               {
@@ -776,7 +776,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "m \\in \\mathrm{Min}_\\preceq(x) \\subseteq x"
+                  "latex": "m \\in \\mathrm{Min}_{{\\preceq}}(x) \\subseteq x"
                 }
               },
               {
@@ -976,7 +976,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\Tuple{X,\\preceq_X}"
+                  "latex": "\\Tuple{X,{\\preceq_X}}"
                 }
               },
               {
@@ -1223,7 +1223,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_\\alpha"
+                  "latex": "{\\preceq_\\alpha}"
                 }
               },
               {
@@ -1253,7 +1253,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_\\beta = \\preceq_\\alpha \\cap (\\VonNeumann_\\beta \\times \\VonNeumann_\\beta)"
+                  "latex": "{\\preceq_\\beta} = {\\preceq_\\alpha} \\cap (\\VonNeumann_\\beta \\times \\VonNeumann_\\beta)"
                 }
               },
               {
@@ -1314,7 +1314,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_\\alpha"
+                  "latex": "{\\preceq_\\alpha}"
                 }
               },
               {
@@ -1439,7 +1439,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_\\alpha"
+                  "latex": "{\\preceq_\\alpha}"
                 }
               },
               {
@@ -1530,7 +1530,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -1585,7 +1585,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq_\\alpha"
+                  "latex": "{\\preceq_\\alpha}"
                 }
               },
               {

@@ -8,7 +8,7 @@ lean:
 status: ready
 category: Set Theory
 sub-category: Ordering
-update: 2026-12-14
+update: 2026-12-18
 ---
 
 ## _Statement_
@@ -17,7 +17,7 @@ For any $f$, $X$, $Y$, $S$, $R_X$, and $R_Y$, if $f$ is an [[order-isomorphism|o
 
 ## _Proof_
 
-By the definition of the [[relation|restriction]], for all sets $x$ and $y$,
+By the definition of the [[relation|restriction]], for each $x$ and $y$,
 $$
 \Tuple{x, y} \in f \restriction_S \iff (\Tuple{x, y} \in f \land x \in S).
 $$
@@ -28,9 +28,9 @@ The restriction is a [[function|function]], because a pair in it is a pair in $f
 
 The restriction is [[injective|injective]]. If $x$ and $x'$ lie in $S$ and the [[function|value]] of the restriction at $x$ equals its value at $x'$, then $f(x) = f(x')$, so $x = x'$ because $f$ is [[injective|injective]].
 
-The range of the restriction is $f[S]$. A set $z$ lies in that range if and only if the restriction sends some $s \in S$ to $z$, if and only if $f(s) = z$, if and only if $z \in f[S]$, by the definition of the [[relation|image]]. Thus the restriction is [[surjective|surjective]] [[surjective|onto]] $f[S]$, and it is a [[bijective|bijection]] between $S$ and $f[S]$. For $s \in S$, the [[function|value]] of the restriction at $s$ equals $f(s)$.
+The range of the restriction is $f[S]$. For each $z$, $z$ lies in that range if and only if the restriction sends some $s \in S$ to $z$, if and only if $f(s) = z$, if and only if $z \in f[S]$, by the definition of the [[relation|image]]. Thus the restriction is [[surjective|surjective]] [[surjective|onto]] $f[S]$, and it is a [[bijective|bijection]] between $S$ and $f[S]$. For $s \in S$, the [[function|value]] of the restriction at $s$ equals $f(s)$.
 
-Let $x, y \in S$. The value of the restriction at $x$ equals $f(x)$, and the value at $y$ equals $f(y)$. Since $f$ is an [[order-isomorphism|order isomorphism]], $x R_X y$ if and only if $f(x) R_Y f(y)$. Therefore $x R_X y$ if and only if the value of the restriction at $x$ is related by $R_Y$ to its value at $y$. The restriction is an order isomorphism between $S$ and $f[S]$ with respect to $R_X$ and $R_Y$.
+Let $x, y \in S$. The value of the restriction at $x$ equals $f(x)$, and the value at $y$ equals $f(y)$. Since $f$ is an [[order-isomorphism|order isomorphism]], $x R_X y$ if and only if $f(x) R_Y f(y)$. Therefore $x R_X y$ if and only if the value of the restriction at $x$ and its value at $y$ give $f(x) R_Y f(y)$. The restriction is an order isomorphism between $S$ and $f[S]$ with respect to $R_X$ and $R_Y$.
 
 It remains to show $f[S] \subsetneq Y$. Since $S \subsetneq X$, one has $S \subseteq X$ and $S \ne X$. Suppose there is no class $x$ such that $x \in X$ and $x \notin S$. For any $x$, if $x \in S$, then $x \in X$, because $S \subseteq X$. If $x \in X$, then $x \in S$, since otherwise $x \in X$ and $x \notin S$. By the [[axiom-of-extensionality|axiom of extensionality]], $S = X$, which contradicts $S \ne X$. Hence some $x_0 \in X$ satisfies $x_0 \notin S$.
 

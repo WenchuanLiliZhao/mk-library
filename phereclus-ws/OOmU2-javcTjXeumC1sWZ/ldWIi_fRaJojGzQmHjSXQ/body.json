@@ -231,7 +231,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\preceq"
+                  "latex": "{\\preceq}"
                 }
               },
               {
@@ -271,7 +271,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\mathrm{Min}_\\preceq(A)"
+                  "latex": "\\mathrm{Min}_{{\\preceq}}(A)"
                 }
               },
               {

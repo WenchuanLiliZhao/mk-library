@@ -1,5 +1,5 @@
 /-
-  mklib:link node=wiki-nodes/set-theory/equivalence-classes-of-related-classes.md
+  mklib:link node=wiki-nodes/set-theory/equivalence-classes-are-equal.md
 -/
 
 import MkLib.SetTheory.Definitions.RelationProperties.EquivalenceClass

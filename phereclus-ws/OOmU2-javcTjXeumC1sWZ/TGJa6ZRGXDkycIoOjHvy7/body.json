@@ -554,7 +554,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_{\\mathbb{N}}"
+                  "latex": "{\\in_{\\mathbb{N}}}"
                 }
               },
               {
@@ -667,7 +667,7 @@
               {
                 "type": "inlineMath",
                 "attrs": {
-                  "latex": "\\in_{\\mathbb{N}}"
+                  "latex": "{\\in_{\\mathbb{N}}}"
                 }
               },
               {
