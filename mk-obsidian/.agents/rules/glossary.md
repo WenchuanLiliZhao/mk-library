@@ -74,6 +74,10 @@ A trusted axiom is a constant listed in `lean/trusted-axioms.txt` on which a dec
 
 A vault module is one of the Lean modules that hold the primitives and the logical setup, and it is paired with the opening node. It is fixed in `.agents/rules/wiki-node.md` § Pairing; “convention” in that Lean sense means the logical setup, not `## _Convention_`.
 
+### verification
+
+The verification of a definition is its section `## _Verification_`, which records the existence claim from which a defining module chooses a class and what the module then proves of that class; it is neither a verification module of `.agents/rules/example-verification.md` nor the checks of `.agents/rules/lean-workflow.md` § Verification. It is fixed in `.agents/rules/wiki-node.md` § Verification.
+
 ### wiki-node
 
 A wiki-node is a note under `wiki-nodes/` that states one axiom, one definition, or one theorem, or is the opening node, and that is paired with Lean. It is fixed in `.agents/rules/wiki-node.md`.

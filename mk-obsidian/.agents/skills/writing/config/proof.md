@@ -16,7 +16,7 @@ When the resources in force cannot yield the step, leave the gap visible and ask
 
 ## The proof
 
-The proof is the `## _Proof_` section of the wiki-node whose statement it proves. Divide it as `.agents/rules/prose.md` § Proofs states.
+The proof of a theorem is the `## _Proof_` section of the wiki-node whose statement it proves, and the verification of a definition is its `## _Verification_` section. Divide either as `.agents/rules/prose.md` § Proofs states.
 
 In the part that depends on the intuition, say the reading in ordinary words, as the specimen note does. Introduce no predicate, macro, or definition to house that reading, and cite no statement for a comparison that no statement has made. The demand in `prose.md` that a substantial step cite an earlier statement is postponed for that sentence. It is met in a remark only when the following section says to write one.
 

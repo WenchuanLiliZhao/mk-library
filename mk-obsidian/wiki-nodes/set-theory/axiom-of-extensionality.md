@@ -10,7 +10,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Classes and Membership
-update: 2026-12-13
+update: 2026-12-22
 ---
 
 ## _Statement_
@@ -34,7 +34,7 @@ where $\phi$ is any formula.
 
 The axiom says that a class is determined by its elements: if the same elements belong to $X$ and to $Y$, then $X = Y$. It does not produce a class, and it does not say by what means a class is obtained.
 
-The following equalities are that axiom applied to the two classes named, not further rules. For any $x$ and $y$,
+The following equalities are that axiom applied to the two classes named, not further rules. For any classes $x$ and $y$,
 $$
 \begin{aligned}
 \Class{x, y} &= \Class{y, x}, \\

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composition Preserves Injectivity · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Composition Preserves Injectivity</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>Let \(f\) and \(g\) be <a class="wl" href="../nodes/injective.html" data-node="injective">injections</a>. Then their <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a> \(f \circ g\) is injective.</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>We first show that \(f \circ g\) is a function. By the definition of <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a>, \(f\) and \(g\) are <a class="wl" href="../nodes/function.html" data-node="function">functions</a>, and hence they are <a class="wl" href="../nodes/relation.html" data-node="relation">relations</a>. There are therefore classes \(X\) and \(Y\) such that \(f \subseteq X \times Y\), and classes \(Y'\) and \(Z\) such that \(g \subseteq Y' \times Z\). Let \(p \in f \circ g\). By the definition of <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a>, there are sets \(x\), \(y\), and \(z\) such that \(p\) is the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a> \(\Tuple{x, z}\), \(xfy\), and \(ygz\). Since \(\Tuple{x, y} \in f\) and \(f \subseteq X \times Y\), \(\Tuple{x, y} \in X \times Y\), and since \(\Tuple{y, z} \in g\) and \(g \subseteq Y' \times Z\), \(\Tuple{y, z} \in Y' \times Z\). By the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, \(x \in X\) and \(z \in Z\), so \(p \in X \times Z\). Thus \(f \circ g \subseteq X \times Z\), and \(f \circ g\) is a relation. For any sets \(x\), \(z\), and \(z'\), suppose \(x(f \circ g)z\) and \(x(f \circ g)z'\). By the definition of <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a>, there are sets \(y\) and \(y'\) such that \(xfy\), \(ygz\), \(xfy'\), and \(y'gz'\). By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a>, \(y = y'\), and since \(g\) is a function, \(z = z'\). Thus \(f \circ g\) is a function.</p><p>We now show that \(f \circ g\) is injective. Let \(x, x' \in \Dom(f \circ g)\), where \(\Dom(f \circ g)\) is the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> of \(f \circ g\), and suppose \((f \circ g)(x) = (f \circ g)(x')\). Let \(z\) be this common <a class="wl" href="../nodes/function.html" data-node="function">value</a>. By the definition of the <a class="wl" href="../nodes/function.html" data-node="function">value</a>, \(x(f \circ g)z\) and \(x'(f \circ g)z\). By the definition of <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a>, there are sets \(y\) and \(y'\) such that \(xfy\), \(ygz\), \(x'fy'\), and \(y'gz\). Hence \(x, x' \in \Dom(f)\), with \(f(x) = y\) and \(f(x') = y'\), and \(y, y' \in \Dom(g)\), with \(g(y) = z = g(y')\). Since \(g\) is injective, \(y = y'\), that is, \(f(x) = f(x')\). Since \(f\) is injective, \(x = x'\). Thus \(f \circ g\) is injective.<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/RelationComposeInjective.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/composition-preserves-injectivity.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.FunctionValue
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Definitions.Relations.RelationCompose
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Theorems.RelationComposeIsFunction
+
+namespace MkLib
+
+theorem isInjective_relationCompose {f g : Class} (hf : IsInjective f) (hg : IsInjective g) :
+    IsInjective (relationCompose f g hf.1.1 hg.1.1) := by
+  have hcomp : IsFunction (relationCompose f g hf.1.1 hg.1.1) :=
+    isFunction_relationCompose hf.1 hg.1
+  refine ⟨hcomp, ?_⟩
+  intro _ x x' hx hx' hxdom hx'dom hval
+  obtain ⟨hz, hxz⟩ :=
+    mem_functionValue_iff (relationCompose f g hf.1.1 hg.1.1) hcomp.1 x hx hcomp hxdom
+  obtain ⟨hz', hxz'⟩ :=
+    mem_functionValue_iff (relationCompose f g hf.1.1 hg.1.1) hcomp.1 x' hx' hcomp hx'dom
+  let z := functionValue (relationCompose f g hf.1.1 hg.1.1) hcomp.1 x hx hcomp hxdom
+  let z' := functionValue (relationCompose f g hf.1.1 hg.1.1) hcomp.1 x' hx' hcomp hx'dom
+  have hzz : z = z' := hval
+  rcases (mem_relationCompose_iff'' f g hf.1.1 hg.1.1 hx hz).mp hxz with ⟨y, hy, hxy, hyz⟩
+  rcases (mem_relationCompose_iff'' f g hf.1.1 hg.1.1 hx' hz').mp hxz' with ⟨y', hy', hxy', hyz'⟩
+  have hxdomf : x ∈ relationDomain f hf.1.1 :=
+    (mem_relationDomain_iff' f hf.1.1 x).mpr ⟨y, hx, hy, hxy⟩
+  have hx'domf : x' ∈ relationDomain f hf.1.1 :=
+    (mem_relationDomain_iff' f hf.1.1 x').mpr ⟨y', hx', hy', hxy'⟩
+  have hyfx : functionValue f hf.1.1 x hx hf.1 hxdomf = y :=
+    functionValue_eq_of_mem f x y hx hy hf.1.1 hf.1 hxdomf hxy
+  have hyfx' : functionValue f hf.1.1 x' hx' hf.1 hx'domf = y' :=
+    functionValue_eq_of_mem f x' y' hx' hy' hf.1.1 hf.1 hx'domf hxy'
+  have hydomg : y ∈ relationDomain g hg.1.1 :=
+    (mem_relationDomain_iff' g hg.1.1 y).mpr ⟨z, hy, hz, hyz⟩
+  have hydomg' : y' ∈ relationDomain g hg.1.1 :=
+    (mem_relationDomain_iff' g hg.1.1 y').mpr ⟨z', hy', hz', hyz'⟩
+  have hzgy : functionValue g hg.1.1 y hy hg.1 hydomg = z :=
+    functionValue_eq_of_mem g y z hy hz hg.1.1 hg.1 hydomg hyz
+  have hzgy' : functionValue g hg.1.1 y' hy' hg.1 hydomg' = z' :=
+    functionValue_eq_of_mem g y' z' hy' hz' hg.1.1 hg.1 hydomg' hyz'
+  have hgy :
+      functionValue g hg.1.1 y hy hg.1 hydomg =
+        functionValue g hg.1.1 y' hy' hg.1 hydomg' := by
+    rw [hzgy, hzgy', hzz]
+  have hyy : y = y' := hg.2 hg.1 hy hy' hydomg hydomg' hgy
+  exact hf.2 hf.1 hx hx' hxdomf hx'domf (hyfx.trans (hyy.trans hyfx'.symm))
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li aria-current="page">Composition Preserves Injectivity</li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="composition-of-functions.html" title="Previous (←)"><small>Previous</small>Composition of Functions</a><a class="next" rel="next" href="embedding-is-transitive.html" title="Next (→)"><small>Next</small>Embedding Is Transitive</a></nav>
+</main>
+</body>
+</html>

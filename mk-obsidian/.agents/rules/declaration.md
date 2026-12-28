@@ -6,6 +6,10 @@ This rule states what a declaration form is, how the entries of a section `## _D
 
 A declaration form is a phrase by which a statement or a proof introduces a variable and puts a condition on it in force at once. The section `## _Declaration_` of a node holds the declaration forms of the notions that its statement lays down. The section of the opening node holds the forms by which a class is declared, and every node may use them. The section introduces no name and no symbol: a name or a notation that it uses is introduced in a `## _Statement_` or a `## _Convention_`.
 
+Every passage that introduces a variable of the theory says what the variable is, by a noun or by a membership. A variable introduced by its letter alone is an error, also when the variable need meet no condition, because a condition left out by mistake could not then be seen. Variables of one kind are declared together after one plural noun, and the noun is not repeated for each of them. An index, or another variable of the metalanguage, is not a variable of the theory in this sense. The forms are read in `wiki-nodes/opening.md` § Declaration.
+
+A form puts in force only what its words say. No condition is inferred from the letter of a variable, from the number of variables that a form names, or from a word that a passage leaves out, and no entry gives a form such a reading. A passage whose variable must meet a condition writes a form that says it, or writes the condition in words or in the formula; this holds for a variable that a passage introduces by “there is” or “for some” as for one that it introduces by “for any”. Which forms put no condition on a class, and which say that a class is a set, is read in `wiki-nodes/opening.md` § Declaration.
+
 ## Entries
 
 The section consists of entries. Each entry opens with an h3 title that names what it declares, and one entry holds the forms that put the same conditions in force. Under its title, an entry is a list whose items begin with these labels, in this order:

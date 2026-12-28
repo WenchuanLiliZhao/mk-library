@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom of Extensionality · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#classes-and-membership">Classes and Membership</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Axiom of Extensionality</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Axiom</h2><div class="body"><p>If two classes consist of exactly the same elements, then they are identical. In symbols,
+\[\forall X\, \forall Y\, \bigl(\forall z\,(z \in X \iff z \in Y) \implies X = Y\bigr).\]</p></div></section>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>On the converse from the background logic</h3><p>The converse, from \(X = Y\) to agreement of membership, is the logic of equality, i.e.,
+\[X = Y \implies (\phi(X) \Rightarrow \phi(Y)),\]
+where \(\phi\) is any formula.</p><h3>On identity, not on obtaining a class</h3><p>The axiom says that a class is determined by its elements: if the same elements belong to \(X\) and to \(Y\), then \(X = Y\). It does not produce a class, and it does not say by what means a class is obtained.</p><p>The following equalities are that axiom applied to the two classes named, not further rules. For any classes \(x\) and \(y\),
+\[\begin{aligned}
+\Class{x, y} &amp;= \Class{y, x}, \\
+\Class{x, x} &amp;= \Class{x}, \\
+\Class{x, y, y} &amp;= \Class{x, y}.
+\end{aligned}\]</p><p>In each, the two sides have the same members, since reordering a list or writing an entry twice does not change them, and the axiom gives the identity. Any two writings that admit the same elements are one class for the same reason.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Axioms/Extensionality.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/axiom-of-extensionality.md
+-/
+
+import MkLib.MemImpliesIsElement
+
+namespace MkLib
+
+/-- Extensionality: classes with the same members are equal. -/
+axiom extensionality {X Y : Class} : (∀ z, z ∈ X ↔ z ∈ Y) → X = Y
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/opening.html" data-node="opening">Opening</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li><li><a class="wl" href="../nodes/ordering-characterization.html" data-node="ordering-characterization">Ordering Characterization</a></li><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li><li><a class="wl" href="../nodes/proper-restriction-of-an-order-isomorphism.html" data-node="proper-restriction-of-an-order-isomorphism">Proper Restriction of an Order Isomorphism</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Classes and Membership</dt><dd><ul class="inline"><li aria-current="page">Axiom of Extensionality</li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/empty-class-subclass.html" data-node="empty-class-subclass">Empty Class Subclass</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/power-of-a-subclass.html" data-node="power-of-a-subclass">Power of a Subclass</a></li><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="opening.html" title="Previous (←)"><small>Previous</small>Opening</a><a class="next" rel="next" href="axiom-schema-of-class-comprehension.html" title="Next (→)"><small>Next</small>Axiom Schema of Class-Comprehension</a></nav>
+</main>
+</body>
+</html>

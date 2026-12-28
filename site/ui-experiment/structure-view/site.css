@@ -1,0 +1,891 @@
+/* Structure view. One sheet for every page in this directory.
+
+   The serif, the sans, and the formula face are the decision of font-research,
+   and the column is the column of content-view. The serif sets the note. The
+   sans sets what the frontend adds: the running head, the rows under a note,
+   the search, and the filter.
+
+   A part of a note is a section with a label. In a window that has room beside
+   the column, the label hangs in the left margin, on the first line of its
+   part. In a narrower window it stands above the part. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap");
+
+:root {
+  --serif: "Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", Times, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ink: #1c1917;
+  --muted: #78716c;
+  --faint: #a8a29e;
+  --rule: #e7e5e4;
+  --tint: #f5f5f4;
+  --paper: #fff;
+  --shade: rgb(28 25 23 / 0.12);
+  --veil: rgb(28 25 23 / 0.16);
+
+  --size: 17px;
+  --line: calc(var(--size) * 1.7);
+  --column: 700px;
+  --gutter: 36px;
+  --margin: 172px;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e7e5e4;
+    --muted: #a8a29e;
+    --faint: #78716c;
+    --rule: #33302d;
+    --tint: #292524;
+    --paper: #1a1918;
+    --shade: rgb(0 0 0 / 0.5);
+    --veil: rgb(0 0 0 / 0.5);
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--size);
+  line-height: 1.7;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The running head. */
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 32px;
+  padding: 22px 32px 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.head nav {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.head a,
+.head button {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.head a:hover,
+.head button:hover,
+.head [aria-current] { color: var(--ink); }
+
+.head .mark { color: var(--ink); }
+
+.head ol {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.head ol li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.head ol li::before {
+  content: "/";
+  margin: 0 0.65em;
+  color: var(--faint);
+}
+
+.head .tools { gap: 22px; }
+
+.head button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  margin-left: 0.35em;
+  padding: 0 0.3em;
+  box-sizing: border-box;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* The column. It is hidden until the formulas are set, so that no source of a
+   formula shows. */
+
+main {
+  box-sizing: content-box;
+  width: min(var(--column), calc(100% - 48px));
+  margin: 0 auto;
+  padding: 56px 0 112px;
+  transition: opacity 0.12s;
+}
+
+.typesetting main { opacity: 0; }
+
+h1 {
+  margin: 0 0 1.35em;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+p { margin: 0 0 1.1em; }
+
+em { font-style: italic; }
+
+/* The library keeps one weight. A claim that a note sets in bold is set in italic. */
+strong {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* A link of a note. It keeps the ink of the sentence and is marked by a thin rule. */
+
+a.wl {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a.wl:hover { text-decoration-color: var(--ink); }
+
+/* The parts of a note. */
+
+.part {
+  position: relative;
+  margin-top: 1.9em;
+}
+
+h1 + .part { margin-top: 0; }
+
+.label {
+  margin: 0 0 0.3em;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--line);
+  color: var(--muted);
+}
+
+.body > :first-child { margin-top: 0; }
+.body > :last-child { margin-bottom: 0; }
+
+/* A part that folds. The label is the control, and a closed part shows a hint
+   of what it holds in place of its body. */
+
+details.part > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0 1em;
+  list-style: none;
+  cursor: pointer;
+  outline: none;
+}
+
+details.part > summary::-webkit-details-marker { display: none; }
+
+details.part > summary .label { flex: none; }
+
+details.part > summary .label::before {
+  content: "";
+  display: inline-block;
+  width: 0.38em;
+  height: 0.38em;
+  margin-right: 0.6em;
+  border-right: 1px solid var(--faint);
+  border-bottom: 1px solid var(--faint);
+  transform: translateY(-0.22em) rotate(-45deg);
+}
+
+details.part[open] > summary .label::before { transform: translateY(-0.32em) rotate(45deg); }
+
+details.part > summary:hover .label,
+details.part > summary:hover .hint { color: var(--ink); }
+
+details.part > summary:hover .label::before { border-color: var(--ink); }
+
+details.part > summary:focus-visible .label {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: var(--line);
+  color: var(--faint);
+}
+
+details.part[open] > summary .hint { display: none; }
+
+details.part:not([open]) + details.part { margin-top: 0.7em; }
+
+@media (min-width: 1160px) {
+  .label {
+    position: absolute;
+    top: 0;
+    right: calc(100% + var(--gutter));
+    width: var(--margin);
+    margin: 0;
+    text-align: right;
+  }
+
+  details.part > summary { display: block; }
+  details.part > summary .hint { display: block; }
+  details.part[open] > summary .hint { display: none; }
+}
+
+/* Inside a part. */
+
+h3 {
+  margin: 1.7em 0 0.35em;
+  font-size: var(--size);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h4 {
+  margin: 1.5em 0 0.35em;
+  font-size: var(--size);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.runin { font-style: italic; }
+
+p.step { margin-top: 1.5em; }
+
+.body ul {
+  margin: 0 0 1.1em;
+  padding-left: 1.3em;
+}
+
+.body li + li { margin-top: 0.35em; }
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  margin: 0.7em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* The mark that ends a proof and a verification. */
+
+.qed {
+  float: right;
+  width: 0.46em;
+  height: 0.46em;
+  margin: 0.72em 0 0 1em;
+  border: 1px solid var(--muted);
+}
+
+p.qed-line {
+  height: var(--line);
+  margin: -0.4em 0 0;
+}
+
+/* The entries of a declaration: a label, and the items that stand under it. */
+
+dl.decl {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr);
+  gap: 0.25em 1em;
+  margin: 0 0 1.1em;
+}
+
+dl.decl dt {
+  grid-column: 1;
+  font-size: 15px;
+  font-style: italic;
+  line-height: var(--line);
+  color: var(--muted);
+}
+
+dl.decl dd {
+  grid-column: 2;
+  margin: 0;
+}
+
+dl.decl dd.not-used,
+dl.decl dd.does-not-include { color: var(--muted); }
+
+@media (max-width: 560px) {
+  dl.decl { display: block; }
+  dl.decl dt { margin-top: 0.6em; }
+  dl.decl dd + dd { margin-top: 0.25em; }
+}
+
+/* A paragraph in full. The comment that states a paragraph with every step
+   written out opens under that paragraph. */
+
+details.full { margin: -0.75em 0 1.1em; }
+
+details.full > summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+details.full > summary::-webkit-details-marker { display: none; }
+
+details.full > summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1em;
+}
+
+details.full[open] > summary::before { content: "\2212"; }
+
+details.full > summary:hover { color: var(--ink); }
+
+.full-body {
+  margin: 0.55em 0 0;
+  padding-left: 1.1em;
+  border-left: 1px solid var(--rule);
+  font-size: 15.5px;
+}
+
+.full-body > :last-child { margin-bottom: 0; }
+
+/* A figure takes the inks of the page. */
+
+figure {
+  --mk-figure-ink: var(--ink);
+  --mk-figure-ink-muted: var(--muted);
+  --mk-figure-ink-faint: var(--faint);
+  --mk-figure-paper: var(--paper);
+  margin: 1.7em 0;
+}
+
+figure svg,
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.55em;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* The rows under a note: its Lean modules, its links in both directions, its
+   section, and its record. */
+
+.apparatus {
+  margin: 3.4em 0 0;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.apparatus .row {
+  position: relative;
+  margin-top: 0.85em;
+}
+
+.apparatus .row:first-child { margin-top: 0; }
+
+.apparatus dt {
+  font-size: 12px;
+  line-height: calc(13px * 1.65);
+  color: var(--faint);
+}
+
+.apparatus dd { margin: 0; }
+
+@media (min-width: 1160px) {
+  .apparatus dt {
+    position: absolute;
+    top: 0;
+    right: calc(100% + var(--gutter));
+    width: var(--margin);
+    text-align: right;
+  }
+}
+
+ul.inline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.inline li { display: inline; }
+
+ul.inline li + li::before {
+  content: "\00b7";
+  margin: 0 0.5em;
+  color: var(--faint);
+}
+
+.apparatus a.wl {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.apparatus a.wl:hover { text-decoration: underline; }
+
+.apparatus [aria-current] { color: var(--faint); }
+
+details.module > summary {
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: calc(13px * 1.65);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+details.module > summary::-webkit-details-marker { display: none; }
+
+details.module > summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.1em;
+  color: var(--muted);
+}
+
+details.module[open] > summary::before { content: "\2212"; }
+
+pre.lean {
+  max-height: 70vh;
+  margin: 0.6em 0 1.2em;
+  padding: 0 0 0 1.1em;
+  border-left: 1px solid var(--rule);
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+  tab-size: 2;
+}
+
+/* The turn of the page: the node before this one and the node after it. */
+
+.turn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 2.2em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--rule);
+}
+
+.turn a {
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.turn a:hover { text-decoration: underline; text-decoration-color: var(--faint); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+
+.turn small {
+  display: block;
+  margin-bottom: 0.3em;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.turn .next {
+  grid-column: 2;
+  text-align: right;
+}
+
+/* The contents and the statements. */
+
+.lede {
+  margin: -0.6em 0 0;
+  color: var(--muted);
+}
+
+.chapter {
+  margin: 2.6em 0 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.group {
+  position: relative;
+  margin-top: 1.9em;
+}
+
+.chapter + .group { margin-top: 1.1em; }
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.toc li a.wl { text-decoration: none; }
+
+.toc li a.wl:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-decoration-thickness: 1px;
+}
+
+.kind {
+  flex: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.filter {
+  display: flex;
+  gap: 22px;
+  margin: 2.2em 0 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.filter a { text-decoration: none; }
+
+.filter a:hover { color: var(--ink); }
+
+.filter a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+
+.section-title {
+  margin: 2.3em 0 0;
+  font-size: var(--size);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.chapter + .group .section-title { margin-top: 0; }
+
+.entry { margin-top: 1.5em; }
+
+.entry .name { margin-bottom: 0.15em; }
+
+.entry .name a {
+  font-style: italic;
+  text-decoration: none;
+}
+
+.entry .name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+body[data-show="axiom"] .entry:not([data-kind="axiom"]),
+body[data-show="definition"] .entry:not([data-kind="definition"]),
+body[data-show="theorem"] .entry:not([data-kind="theorem"]),
+body[data-show="axiom"] .group:not([data-has~="axiom"]),
+body[data-show="definition"] .group:not([data-has~="definition"]),
+body[data-show="theorem"] .group:not([data-has~="theorem"]) { display: none; }
+
+/* The card of a link: the statement of the node that the link names. */
+
+.card {
+  position: absolute;
+  z-index: 10;
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(400px, 62vh);
+  padding: 14px 18px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px var(--shade);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.card[hidden] { display: none; }
+
+.card.setting { visibility: hidden; }
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 0.45em;
+}
+
+.card-head a {
+  font-style: italic;
+  text-decoration: none;
+}
+
+.card-head a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+
+.card-sub {
+  margin: 0.9em 0 0.2em;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.card p,
+.search-show p { margin-bottom: 0.7em; }
+
+.card p.step,
+.search-show p.step { margin-top: 0; }
+
+.card .passage > :last-child,
+.search-show > :last-child { margin-bottom: 0; }
+
+.card mjx-container[display="true"],
+.search-show mjx-container[display="true"] { margin: 0.45em 0 !important; }
+
+em.hit {
+  border-radius: 2px;
+  background: var(--tint);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+
+/* The search. */
+
+dialog.search {
+  width: min(620px, calc(100vw - 32px));
+  max-height: 76vh;
+  margin: 12vh auto 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 18px 50px var(--shade);
+}
+
+dialog.search[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.search::backdrop { background: var(--veil); }
+
+dialog.search input {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--serif);
+  font-size: var(--size);
+  line-height: 1.5;
+  appearance: none;
+}
+
+dialog.search input::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+
+dialog.search input::-webkit-search-cancel-button { display: none; }
+
+.search-list {
+  flex: none;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+
+.search-list:empty { display: none; }
+
+.search-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 5px 20px;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.search-list [aria-selected="true"] a { background: var(--tint); }
+
+.search-list .as { color: var(--muted); }
+
+.search-note,
+.search-show {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 20px 18px;
+  overflow: auto;
+  border-top: 1px solid var(--rule);
+}
+
+.search-note {
+  margin: 0;
+  border-top: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.search-show {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.search-show.setting > * { visibility: hidden; }
+
+.search-note[hidden],
+.search-show[hidden] { display: none; }
+
+/* The index of the trial: a list of its pages, at the top of the window. */
+
+body.index { padding: 64px 48px; }
+
+body.index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+}
+
+body.index li + li { margin-top: 0.6em; }
+
+/* A narrow window. */
+
+@media (max-width: 640px) {
+  .head {
+    flex-wrap: wrap;
+    padding: 16px 24px 0;
+  }
+
+  .head .tools { gap: 18px; }
+
+  .head kbd { display: none; }
+
+  main { padding: 40px 0 88px; }
+
+  h1 { font-size: 24px; }
+}
+
+/* On paper. The page holds the note with every part open, and the rows that
+   name its modules and its record. */
+
+@media print {
+  :root {
+    --ink: #000;
+    --muted: #444;
+    --faint: #777;
+    --rule: #bbb;
+    --paper: #fff;
+  }
+
+  .head,
+  .turn,
+  .card,
+  .filter,
+  dialog,
+  .hint,
+  details.full > summary,
+  details.part > summary .label::before,
+  details.module > summary::before,
+  pre.lean { display: none !important; }
+
+  main {
+    width: auto;
+    max-width: var(--column);
+    padding: 0;
+    opacity: 1 !important;
+  }
+
+  a.wl { text-decoration: none; }
+
+  details.full { margin-top: 0; }
+
+  .part,
+  .entry,
+  figure,
+  .apparatus .row { break-inside: avoid-page; }
+
+  details.part { break-inside: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main { transition: none; }
+}

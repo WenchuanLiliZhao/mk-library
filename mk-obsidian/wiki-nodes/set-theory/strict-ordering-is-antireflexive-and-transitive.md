@@ -8,12 +8,12 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Ordering
-update: 2026-12-15
+update: 2026-12-22
 ---
 
 ## _Statement_
 
-For any $R$ and $X$, $R$ is a [[strict-ordering|strict ordering]] on $X$ if and only if $R$ is a [[relation|relation]] on $X$ that is [[antireflexive|antireflexive]] on $X$ and [[transitive|transitive]].
+For any classes $R$ and $X$, $R$ is a [[strict-ordering|strict ordering]] on $X$ if and only if $R$ is a [[relation|relation]] on $X$ that is [[antireflexive|antireflexive]] on $X$ and [[transitive|transitive]].
 
 ## _Proof_
 

@@ -8,7 +8,7 @@ lean:
 status: ready
 category: Set Theory
 sub-category: Limitation of size
-update: 2026-12-18
+update: 2026-12-22
 ---
 
 ## _Statement_
@@ -24,16 +24,16 @@ We [[axiom-schema-of-class-comprehension|define]] $e$ by
 $$
 e := \Class{\Tuple{x, \Class{x}} : x \in X}.
 $$
-For each $x$ and $y$,
+For any sets $x$ and $y$,
 $$
 \Tuple{x, y} \in e \iff (x \in X \land y = \Class{x}).
 $$
 
 Let $x \in X$. A set belongs to $\Class{x}$ if and only if it equals $x$, so $\Class{x} \subseteq X$. Since $x$ is a set, the [[axiom-of-pairing|axiom of pairing]] gives that $\Class{x, x}$ is a set. By the [[axiom-of-extensionality|axiom of extensionality]], $\Class{x} = \Class{x, x}$, so $\Class{x}$ is a set. By the definition of the [[power-class|power class]], $\Class{x} \in \Power{X}$. By the definition of the [[cartesian-product|Cartesian product]], every member of $e$ lies in $X \times \Power{X}$, so $e$ is a [[relation|relation]] $\subseteq X \times \Power{X}$.
 
-The class $e$ is a [[function|function]]. If $\Tuple{x, y} \in e$ and $\Tuple{x, y'} \in e$, then $y = \Class{x} = y'$.
+The class $e$ is a [[function|function]]. For any sets $x$, $y$, and $y'$, if $\Tuple{x, y} \in e$ and $\Tuple{x, y'} \in e$, then $y = \Class{x} = y'$.
 
-The [[relation|domain]] of $e$ is $X$. By the definition of the [[relation|domain]], if $x \in \Dom(e)$, then $\Tuple{x, y} \in e$ for some $y$, and the membership law of $e$ gives $x \in X$. If $x \in X$, then $x$ is a set and $\Tuple{x, \Class{x}} \in e$, so $x \in \Dom(e)$. By the [[axiom-of-extensionality|axiom of extensionality]], $\Dom(e) = X$.
+The [[relation|domain]] of $e$ is $X$. By the definition of the [[relation|domain]], if $x \in \Dom(e)$, then $\Tuple{x, y} \in e$ for some set $y$, and the membership law of $e$ gives $x \in X$. If $x \in X$, then $x$ is a set and $\Tuple{x, \Class{x}} \in e$, so $x \in \Dom(e)$. By the [[axiom-of-extensionality|axiom of extensionality]], $\Dom(e) = X$.
 
 The class $e$ is [[injective|injective]]. If $x$ and $x'$ lie in the domain of $e$ and the [[function|value]] of $e$ at $x$ equals its value at $x'$, then $\Class{x} = \Class{x'}$. Since $x \in X$, the set $x$ equals itself, and a set belongs to $\Class{x}$ if and only if it equals $x$, so $x \in \Class{x}$, hence $x \in \Class{x'}$, and therefore $x = x'$. Thus $e$ is an injective [[function|function]] $\subseteq X \times \Power{X}$ whose domain is $X$, and $X$ [[injective|embeds into]] $\Power{X}$.
 
@@ -43,7 +43,7 @@ We [[axiom-schema-of-class-comprehension|define]] $D$ by
 $$
 D := \Class{z : z \in X \land z \notin f(z)}.
 $$
-For any $z$,
+For any class $z$,
 $$
 z \in D \iff \bigl( z \in X \land z \notin f(z) \bigr).
 $$

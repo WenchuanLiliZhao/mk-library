@@ -3,7 +3,7 @@
 -/
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
-import MkLib.SetTheory.Definitions.Orderings.OrderingInduced
+import MkLib.SetTheory.Definitions.Orderings.RelationInduced
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
 import MkLib.SetTheory.Definitions.Relations.RelationFrom
 import MkLib.SetTheory.Definitions.Orderings.StrictOrdering
@@ -27,34 +27,42 @@ theorem mem_strict_pair_ne {prec X x y : Class} (hanti : IsAntireflexiveOn prec 
   subst heq
   exact (hanti.2 hxX) hxy
 
-theorem pair_mem_strict_iff_of_orderingInduced {R X prec x y : Class} (hanti : IsAntireflexiveOn prec X)
-    (hxX : x ∈ X) (hyX : y ∈ X) (hind : IsOrderingInducedBy R X prec) :
+theorem pair_mem_strict_iff_relationInduced {prec X x y : Class}
+    (hanti : IsAntireflexiveOn prec X) (hxX : x ∈ X) (hyX : y ∈ X) :
     orderedPair x y (mem_implies_isElement x X hxX) (mem_implies_isElement y X hyX) ∈ prec ↔
-      orderedPair x y (mem_implies_isElement x X hxX) (mem_implies_isElement y X hyX) ∈ R ∧ x ≠ y := by
+      orderedPair x y (mem_implies_isElement x X hxX) (mem_implies_isElement y X hyX) ∈
+        relationInducedBy prec X ∧ x ≠ y := by
   constructor
   · intro hxy
-    refine ⟨hind.2.2 hxX hyX |>.mpr (Or.inl hxy), mem_strict_pair_ne hanti hxX hyX hxy⟩
+    refine ⟨(mem_relationInducedBy_iff' prec X hxX hyX).mpr (Or.inl hxy),
+      mem_strict_pair_ne hanti hxX hyX hxy⟩
   · rintro ⟨hR, hne⟩
-    rcases hind.2.2 hxX hyX |>.mp hR with hxy | heq
+    rcases (mem_relationInducedBy_iff' prec X hxX hyX).mp hR with hxy | heq
     · exact hxy
     · exact (hne heq).elim
 
-theorem strictOrdering_unique_inducing {R X prec₁ prec₂ : Class}
+theorem strictOrdering_unique_inducing {X prec₁ prec₂ : Class}
     (hstrict₁ : IsStrictOrderingOn prec₁ X) (hstrict₂ : IsStrictOrderingOn prec₂ X)
-    (hind₁ : IsOrderingInducedBy R X prec₁) (hind₂ : IsOrderingInducedBy R X prec₂) :
+    (heq : relationInducedBy prec₁ X = relationInducedBy prec₂ X) :
     prec₁ = prec₂ := by
-  have hanti₁ := (strictOrdering_iff_antireflexive_transitive (R := prec₁) (X := X)).mp hstrict₁ |>.2.1
-  have hanti₂ := (strictOrdering_iff_antireflexive_transitive (R := prec₂) (X := X)).mp hstrict₂ |>.2.1
+  have hanti₁ :=
+    (strictOrdering_iff_antireflexive_transitive (R := prec₁) (X := X)).mp hstrict₁ |>.2.1
+  have hanti₂ :=
+    (strictOrdering_iff_antireflexive_transitive (R := prec₂) (X := X)).mp hstrict₂ |>.2.1
   apply extensionality
   intro p
   constructor
   · intro hp
     obtain ⟨x, y, hxX, hyX, rfl⟩ := mem_relationOn_pair hstrict₁.1 hp
-    have h := (pair_mem_strict_iff_of_orderingInduced hanti₁ hxX hyX hind₁).mp hp
-    exact (pair_mem_strict_iff_of_orderingInduced hanti₂ hxX hyX hind₂).mpr h
+    have h := (pair_mem_strict_iff_relationInduced hanti₁ hxX hyX).mp hp
+    have hmem := h.1
+    rw [heq] at hmem
+    exact (pair_mem_strict_iff_relationInduced hanti₂ hxX hyX).mpr ⟨hmem, h.2⟩
   · intro hp
     obtain ⟨x, y, hxX, hyX, rfl⟩ := mem_relationOn_pair hstrict₂.1 hp
-    have h := (pair_mem_strict_iff_of_orderingInduced hanti₂ hxX hyX hind₂).mp hp
-    exact (pair_mem_strict_iff_of_orderingInduced hanti₁ hxX hyX hind₁).mpr h
+    have h := (pair_mem_strict_iff_relationInduced hanti₂ hxX hyX).mp hp
+    have hmem := h.1
+    rw [← heq] at hmem
+    exact (pair_mem_strict_iff_relationInduced hanti₁ hxX hyX).mpr ⟨hmem, h.2⟩
 
 end MkLib

@@ -26,18 +26,6 @@ theorem mem_unionOfPairMembers_iff (X Y x : Class) (hX : IsElement X) (hY : IsEl
     · exact ⟨X, (mem_pairClass_iff' X Y X).mpr ⟨Or.inl rfl, hX⟩, hxX⟩
     · exact ⟨Y, (mem_pairClass_iff' X Y Y).mpr ⟨Or.inr rfl, hY⟩, hxY⟩
 
-theorem mem_orderedPair_iff {x y w : Class} (hx : IsElement x) (hy : IsElement y) :
-    w ∈ orderedPair x y hx hy ↔ w = pairClass x x ∨ w = pairClass x y := by
-  rw [orderedPair, mem_pairClass_iff']
-  constructor
-  · intro h
-    exact h.1
-  · intro h
-    refine ⟨h, ?_⟩
-    rcases h with rfl | rfl
-    · exact isElement_pairClass x x hx hx
-    · exact isElement_pairClass x y hx hy
-
 theorem singleton_subset_unionOfPairMembers {x X Y : Class} (_hx : IsElement x)
     (hX : IsElement X) (hY : IsElement Y) (hxX : x ∈ X) :
     pairClass x x ⊆ arbitraryUnion (fun Z => Z ∈ pairClass X Y) id := by

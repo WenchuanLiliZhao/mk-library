@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Union · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#classes-and-membership">Classes and Membership</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Union</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>Let \(\phi(X)\) be a formula in which the variable \(X\) may occur free, and let \(E(X)\) be a class-valued expression. The <em>union</em> of the classes \(E(X)\) for which \(\phi(X)\) holds is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[\bigcup_{\phi(X)} E(X) := \Class{x : \exists X\,(\phi(X) \land x \in E(X))}.\]</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p>When \(\phi(X)\) is the formula \(X \in \mathcal{A}\), for any class \(\mathcal{A}\), we write
+\[\bigcup_{X \in \mathcal{A}} E(X) := \bigcup_{\phi(X)} E(X).\]
+When \(E(X)\) is a class-valued expression for the formula \(x \in X\), then for any classes \(X\) and \(u\), \(u \in X\) yields that \(u\) is a set, and therefore
+\[u \in E(X) \iff u \in X.\]
+Hence, for any class \(X\), \(E(X) = X\) by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>. The union of the members of \(\mathcal{A}\) is then written
+\[\bigcup \mathcal{A} := \bigcup_{X \in \mathcal{A}} X.\]</p><p>For any classes \(X\) and \(Y\), the union of the two classes \(Z\) such that \(Z = X\) or \(Z = Y\) is written
+\[X \cup Y := \bigcup_{Z = X \lor Z = Y} Z.\]
+A class is an element of \(X \cup Y\) if and only if it is an element of \(X\) or an element of \(Y\); i.e.,
+\[\forall X\, \forall Y\, \forall x\, \bigl(x \in X \cup Y \iff (x \in X \lor x \in Y)\bigr).\]</p></div></section>
+<details class="part" id="verification" data-part="verification"><summary><h2 class="label">Verification</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>Let \(\phi(X)\) be a formula in which the variable \(X\) may occur free, and let \(E(X)\) be a class-valued expression. The definition names a class that depends on \(\phi(X)\) and \(E(X)\); we verify that such a class exists, and we then determine its members.</p><p>By the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Y\) such that, for any class \(x\), \(x \in Y\) if and only if \(\exists X\,(\phi(X) \land x \in E(X))\) and \(x\) is a set. The union \(\bigcup_{\phi(X)} E(X)\) is such a \(Y\). Since every member of a class is a set, the condition that \(x\) is a set already follows from \(x \in E(X)\) for some class \(X\) such that \(\phi(X)\); thus, for any class \(x\),
+\[x \in \bigcup_{\phi(X)} E(X) \iff \exists X\,(\phi(X) \land x \in E(X)).\]<span class="qed" aria-hidden="true"></span></p></div></details>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>On the two classes</h3><p>The formula \(Z = X \lor Z = Y\) holds of \(X\) and of \(Y\) whether or not they are sets. The class \(X \cup Y\) is therefore not written \(\bigcup \mathcal{A}\) for any class \(\mathcal{A}\) whose members are \(X\) and \(Y\): a proper class is a member of no class, so such a class \(\mathcal{A}\) exists only when \(X\) and \(Y\) are both sets.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/Classes/ArbitraryUnion.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/union.md
+-/
+
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+
+namespace MkLib
+
+def arbitraryUnionFormula (φ : Class → Prop) (E : Class → Class) (v : Fin 1 → Class) : Prop :=
+  ∃ X, φ X ∧ v 0 ∈ E X
+
+theorem arbitraryUnionFormula_iff (φ : Class → Prop) (E : Class → Class) (x : Class) :
+    arbitraryUnionFormula φ E (Fin.cases x Fin.elim0) ↔ ∃ X, φ X ∧ x ∈ E X := by
+  simp [arbitraryUnionFormula]
+
+/--
+  Union of the classes $E(X)$ for which $\phi(X)$ holds: comprehension for $\psi(x) := \exists X\,(\phi(X) \land x \in E(X))$
+  with $n = 0$.
+
+  Matches $\bigcup_{\phi(X)} E(X) := \class{x : \exists X\,(\phi(X) \land x \in E(X))}$
+  in its theory-node.
+-/
+noncomputable def arbitraryUnion (φ : Class → Prop) (E : Class → Class) : Class :=
+  Classical.choose (schemaOfClassComprehension (n := 0) (arbitraryUnionFormula φ E) Fin.elim0)
+
+theorem mem_arbitraryUnion_iff (φ : Class → Prop) (E : Class → Class) (x : Class) :
+    x ∈ arbitraryUnion φ E ↔ arbitraryUnionFormula φ E (Fin.cases x Fin.elim0) ∧ IsElement x :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 0) (arbitraryUnionFormula φ E) Fin.elim0) x
+
+/-- Membership in a union, with the redundant `IsElement` guard discharged:
+    any witness `x ∈ E X` already forces `IsElement x` (`mem_implies_isElement`). -/
+theorem mem_arbitraryUnion_iff' (φ : Class → Prop) (E : Class → Class) (x : Class) :
+    x ∈ arbitraryUnion φ E ↔ ∃ X, φ X ∧ x ∈ E X := by
+  rw [mem_arbitraryUnion_iff, arbitraryUnionFormula_iff]
+  refine Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, ?_⟩)
+  obtain ⟨X, _, hxE⟩ := h
+  exact mem_implies_isElement x (E X) hxE
+
+end MkLib</pre></details><details class="module"><summary>MkLib/SetTheory/Definitions/Classes/Union.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/union.md
+-/
+
+import MkLib.SetTheory.Definitions.Classes.ArbitraryUnion
+
+namespace MkLib
+
+/--
+  Notation for the union of two classes: the union of the classes
+  $Z$ such that $Z = X$ or $Z = Y$.
+
+  Matches $X \cup Y := \bigcup_{Z = X \lor Z = Y} Z$ in its theory-node.
+-/
+noncomputable def binaryUnion (X Y : Class) : Class :=
+  arbitraryUnion (fun Z =&gt; Z = X ∨ Z = Y) (fun Z =&gt; Z)
+
+noncomputable instance : Union Class where
+  union := binaryUnion
+
+/-- Membership in the union of two classes. A member of `X` or of `Y` is a set,
+    so the guard on the general union is redundant here. -/
+theorem mem_binaryUnion_iff' (X Y x : Class) : x ∈ X ∪ Y ↔ x ∈ X ∨ x ∈ Y := by
+  have : X ∪ Y = binaryUnion X Y := rfl
+  rw [this, binaryUnion, mem_arbitraryUnion_iff']
+  constructor
+  · intro ⟨Z, hZ, hx⟩
+    rcases hZ with rfl | rfl
+    · exact Or.inl hx
+    · exact Or.inr hx
+  · intro h
+    exact h.elim (fun hx =&gt; ⟨X, Or.inl rfl, hx⟩) (fun hy =&gt; ⟨Y, Or.inr rfl, hy⟩)
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/axiom-of-union.html" data-node="axiom-of-union">Axiom of Union</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li></ul></dd></div><div class="row"><dt>Classes and Membership</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/empty-class-subclass.html" data-node="empty-class-subclass">Empty Class Subclass</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li aria-current="page">Union</li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/power-of-a-subclass.html" data-node="power-of-a-subclass">Power of a Subclass</a></li><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="complement.html" title="Previous (←)"><small>Previous</small>Complement</a><a class="next" rel="next" href="intersection.html" title="Next (→)"><small>Next</small>Intersection</a></nav>
+</main>
+</body>
+</html>

@@ -13,7 +13,7 @@ const GAP = 5;
 const GROUND = 1.6;
 const HEAD_LONG = 7.5;
 const HEAD_HALF = 2.6;
-/* The shaft stops seven tenths of the head length before the tip, as the Phereclus plate does,
+/* The shaft stops seven tenths of the head length before the tip,
    so the butt cap lies inside the triangle. */
 const HEAD_STOP = 0.7;
 const DOT_R = 3.2;

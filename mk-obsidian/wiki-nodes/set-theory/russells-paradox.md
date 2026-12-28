@@ -10,7 +10,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Classes and Membership
-update: 2026-12-13
+update: 2026-12-22
 ---
 
 ## _Statement_
@@ -19,7 +19,7 @@ We [[axiom-schema-of-class-comprehension|define]] $R := \Class{x : x \notin x}$.
 
 ## _Proof_
 
-By the construction of $R$, for any $x$,
+By the construction of $R$, for any class $x$,
 $$
 x \in R \iff (x \notin x \land \IsElement(x)).
 $$
@@ -40,7 +40,7 @@ No statement is equivalent to its negation, so the supposition is false. Hence $
 
 ### On the restriction to sets
 
-The proof shows why the schema admits only sets as members of the class it produces. If the conjunct $\IsElement(x)$ were absent, the membership law of $R$ would read, for any $x$,
+The proof shows why the schema admits only sets as members of the class it produces. If the conjunct $\IsElement(x)$ were absent, the membership law of $R$ would read, for any class $x$,
 $$
 x \in R \iff x \notin x,
 $$

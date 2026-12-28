@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartesian Product Is a Set · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#limitation-of-size">Limitation of size</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Cartesian Product Is a Set</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>If \(X\) and \(Y\) are sets, then their <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a> is a set; i.e.,
+\[\forall X \forall Y\, \bigl( (\IsElement(X) \land \IsElement(Y)) \implies \IsElement(X \times Y) \bigr).\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">5 paragraphs</span></summary><div class="body"><p>The <a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">axiom of pairing</a> gives that \(\Class{X, Y}\) is a set. By the <a class="wl" href="../nodes/axiom-of-union.html" data-node="axiom-of-union">axiom of union</a>, the <a class="wl" href="../nodes/union.html" data-node="union">union</a> of the members of \(\Class{X, Y}\) is a set. A set belongs to \(\bigcup \Class{X, Y}\) if and only if it belongs to \(X\) or to \(Y\): the definition of <a class="wl" href="../nodes/union.html" data-node="union">union</a> places in that class the members of the members of \(\Class{X, Y}\), and a set belongs to \(\Class{X, Y}\) if and only if it equals \(X\) or \(Y\).</p><p>The <a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">axiom of power set</a>, applied to this union and then to its <a class="wl" href="../nodes/power-class.html" data-node="power-class">power class</a>, gives that
+\[\Power{\Power{\bigcup \Class{X, Y}}}\]
+is a set.</p><p>The Cartesian product \(X \times Y\) is a subclass of that power class. Let \(p \in X \times Y\). By the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, \(p = \Tuple{x, y}\) for \(x \in X\) and \(y \in Y\). By the definition of the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a>, the members of \(p\) are \(\Class{x}\) and \(\Class{x, y}\).</p><p>If \(z \in \Class{x}\), then \(z = x\), and \(x \in X\), so \(z\) belongs to the union. If \(z \in \Class{x, y}\), then \(z = x\) or \(z = y\), so again \(z\) belongs to the union. Thus \(\Class{x}\) and \(\Class{x, y}\) are subclasses of \(\bigcup \Class{X, Y}\). The <a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">axiom of pairing</a> gives that \(\Class{x, x}\) and \(\Class{x, y}\) are sets. By the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, \(\Class{x} = \Class{x, x}\), so \(\Class{x}\) is a set. Both therefore belong to the power class of the union, by the definition of the <a class="wl" href="../nodes/power-class.html" data-node="power-class">power class</a>. Every member of \(p\) therefore lies in that power class, and \(p\) is a subclass of it. Since an <a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">ordered pair is a set</a>, \(p\) is a set, and hence
+\[p \in \Power{\Power{\bigcup \Class{X, Y}}}.\]</p><p>Thus \(X \times Y\) is a subclass of that power class. The <a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">subset theorem</a> gives that \(X \times Y\) is a set.<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/CartesianProductIsElement.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/cartesian-product-is-a-set.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Axioms.Pairing
+import MkLib.SetTheory.Axioms.PowerSet
+import MkLib.SetTheory.Axioms.Union
+import MkLib.SetTheory.Theorems.OrderedPairIsElement
+import MkLib.SetTheory.Theorems.SubsetOfElement
+
+namespace MkLib
+
+/-- A set lies in the union of the members of `{X, Y}` exactly when it lies in `X` or in `Y`. -/
+theorem mem_unionOfPairMembers_iff (X Y x : Class) (hX : IsElement X) (hY : IsElement Y) :
+    x ∈ arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id ↔ x ∈ X ∨ x ∈ Y := by
+  rw [mem_arbitraryUnion_iff']
+  constructor
+  · rintro ⟨Z, hZ, hxZ⟩
+    rcases (mem_pairClass_iff' X Y Z).mp hZ with ⟨hOr, _⟩
+    rcases hOr with hZX | hZY
+    · exact Or.inl (hZX ▸ hxZ)
+    · exact Or.inr (hZY ▸ hxZ)
+  · rintro (hxX | hxY)
+    · exact ⟨X, (mem_pairClass_iff' X Y X).mpr ⟨Or.inl rfl, hX⟩, hxX⟩
+    · exact ⟨Y, (mem_pairClass_iff' X Y Y).mpr ⟨Or.inr rfl, hY⟩, hxY⟩
+
+theorem singleton_subset_unionOfPairMembers {x X Y : Class} (_hx : IsElement x)
+    (hX : IsElement X) (hY : IsElement Y) (hxX : x ∈ X) :
+    pairClass x x ⊆ arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id := by
+  intro z hz
+  rw [mem_pairClass_iff'] at hz
+  have hzx : z = x := hz.1.elim id id
+  rw [hzx, mem_unionOfPairMembers_iff X Y x hX hY]
+  exact Or.inl hxX
+
+theorem doubleton_subset_unionOfPairMembers {x y X Y : Class} (_hx : IsElement x) (_hy : IsElement y)
+    (hX : IsElement X) (hY : IsElement Y) (hxX : x ∈ X) (hyY : y ∈ Y) :
+    pairClass x y ⊆ arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id := by
+  intro z hz
+  rw [mem_pairClass_iff'] at hz
+  rw [mem_unionOfPairMembers_iff X Y z hX hY]
+  rcases hz.1 with hzx | hzy
+  · exact Or.inl (by rw [hzx]; exact hxX)
+  · exact Or.inr (by rw [hzy]; exact hyY)
+
+theorem orderedPair_subset_power_unionOfPairMembers {x y X Y : Class} (hx : IsElement x) (hy : IsElement y)
+    (hX : IsElement X) (hY : IsElement Y) (hxX : x ∈ X) (hyY : y ∈ Y) :
+    orderedPair x y hx hy ⊆ powerClass (arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id) := by
+  intro w hw
+  rw [mem_powerClass_iff']
+  rw [mem_orderedPair_iff hx hy] at hw
+  rcases hw with rfl | rfl
+  · exact ⟨isElement_pairClass x x hx hx, singleton_subset_unionOfPairMembers hx hX hY hxX⟩
+  · exact ⟨isElement_pairClass x y hx hy, doubleton_subset_unionOfPairMembers hx hy hX hY hxX hyY⟩
+
+/-- If `X` and `Y` are sets, then `X × Y` is a set. -/
+theorem isElement_cartesianProduct (X Y : Class) (hX : IsElement X) (hY : IsElement Y) :
+    IsElement (cartesianProduct X Y) := by
+  have hUnion : IsElement (arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id) :=
+    isElement_arbitraryUnionOfMembers (pairClass X Y) (isElement_pairClass X Y hX hY)
+  have hPower1 : IsElement (powerClass (arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id)) :=
+    isElement_powerClass (arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id) hUnion
+  have hPower2 :
+      IsElement (powerClass (powerClass (arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id))) :=
+    isElement_powerClass (powerClass (arbitraryUnion (fun Z =&gt; Z ∈ pairClass X Y) id)) hPower1
+  apply subset_of_element hPower2
+  intro p hp
+  rw [mem_powerClass_iff']
+  rw [mem_cartesianProduct_iff'] at hp
+  obtain ⟨x, y, hx, hy, rfl, hxX, hyY⟩ := hp
+  constructor
+  · exact isElement_orderedPair x y hx hy
+  · exact orderedPair_subset_power_unionOfPairMembers hx hy hX hY hxX hyY
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">Axiom of Pairing</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/axiom-of-union.html" data-node="axiom-of-union">Axiom of Union</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li></ul></dd></div><div class="row"><dt>Limitation of size</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">Axiom of Limitation of Size</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li aria-current="page">Cartesian Product Is a Set</li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Ready. Last changed on <time datetime="2026-12-18">18 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="replacement-theorem.html" title="Previous (←)"><small>Previous</small>Replacement Theorem</a><a class="next" rel="next" href="function-whose-domain-is-a-set-is-a-set.html" title="Next (→)"><small>Next</small>Function Whose Domain Is a Set Is a Set</a></nav>
+</main>
+</body>
+</html>

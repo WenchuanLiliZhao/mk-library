@@ -1,11 +1,11 @@
 ---
 name: node-review
-description: Reviews a wiki-node, or drafts one, on two separate counts, its coverage of the linked Lean declarations and, for the passages an agent drafted, the register of its prose, by two subagents with fixed briefs. Use it when enrolling a wiki-node, before a node becomes ready, when a statement or a proof is rewritten, or when the human asks whether a node and its Lean agree.
+description: Reviews a wiki-node, or drafts one, on two separate counts, its coverage of the linked Lean declarations and, for the passages an agent drafted, the register of its prose, by two subagents with fixed briefs. Use it when enrolling a wiki-node, before a node becomes ready, when a statement, a proof, or a verification is rewritten, or when the human asks whether a node and its Lean agree.
 ---
 
 # Node review
 
-A wiki-node is judged on two counts that are kept apart, and the two counts are done by separate subagents. Coverage is judged as `.agents/rules/wiki-node.md` § Coverage states, and whether the statement and the proof agree with the Lean proof is judged as `.agents/rules/prose.md` § Agreement with Lean states. Register is judged as `.agents/rules/prose.md` § Default style states, and only on the passages an agent drafted. One reviewer does not do both, because each count hides the faults of the other.
+A wiki-node is judged on two counts that are kept apart, and the two counts are done by separate subagents. Coverage is judged as `.agents/rules/wiki-node.md` § Coverage states, and whether the statement, the proof, and the verification agree with the Lean proof is judged as `.agents/rules/prose.md` § Agreement with Lean states. Register is judged as `.agents/rules/prose.md` § Default style states, and only on the passages an agent drafted. One reviewer does not do both, because each count hides the faults of the other.
 
 ## Briefs
 
@@ -25,10 +25,9 @@ Launch one subagent per count, in parallel, following the standing delegation pr
 
 1. Launch both subagents and merge their reports.
 2. A finding marked protected is not fixed. Write a report for those findings, as `.agents/rules/reports.md` states, and leave the passages as they are. Only coverage marks a finding protected, because register does not judge a passage of the human.
-3. Apply other fixes only when the human asked for edits. Prefer fixing the note, both for register and for most gaps of coverage. Committed Lean is not edited to fit a weak statement; a true fault on the Lean side is its own change, as `lean-workflow.md` § Enrollment states. A unit being migrated under `migrate-to-vault` is a new pair, so either side may be fixed until the unit is recorded in the ledger.
+3. Apply other fixes only when the human asked for edits. Prefer fixing the note, both for register and for most gaps of coverage. Committed Lean is not edited to fit a weak statement; a true fault on the Lean side is its own change, as `lean-workflow.md` § Enrollment states.
 4. After a fix, run the subagent whose count failed again.
 5. Set `status` to `ready`, with its modules in `lean` and their headers naming it, only when both verdicts are pass, or when the only failures are protected findings that the human has kept.
-6. While the migration skill `migrate-to-vault` exists, record every coverage verdict of a migrated node in its ledger, as that skill states.
 
 ## Enrolling a node
 

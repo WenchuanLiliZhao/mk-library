@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composition · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Composition</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>Let \(R\) and \(S\) be <a class="wl" href="../nodes/relation.html" data-node="relation">relations</a>. Their <em>composition</em>, written \(R \circ S\), is the class of <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pairs</a> <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[R \circ S := \Class{\Tuple{x, z} : \exists y\, (\IsElement(y) \land xRy \land ySz)}.\]</p></div></section>
+<details class="part" id="verification" data-part="verification"><summary><h2 class="label">Verification</h2><span class="hint">3 paragraphs</span></summary><div class="body"><p>Let \(R\) and \(S\) be relations. The definition has the parameters \(R\) and \(S\). We verify that the class it names exists, and we then determine its members.</p><p>By the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(p\), \(p \in Z\) if and only if \(p\) is a set and there are sets \(x\) and \(z\) such that \(p\) is the ordered pair \(\Tuple{x, z}\) and
+\[\exists y\, \bigl(\IsElement(y) \land \Tuple{x, y} \in R \land \Tuple{y, z} \in S\bigr).\]
+The composition \(R \circ S\) is such a \(Z\). Since an <a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">ordered pair is a set</a>, the condition that \(p\) is a set already follows from the existence of such sets \(x\) and \(z\); thus, for any class \(p\), \(p \in R \circ S\) if and only if there are sets \(x\) and \(z\) such that \(p = \Tuple{x, z}\) and the displayed condition holds of \(x\) and \(z\).</p><p>For any sets \(x\) and \(z\), if \(\Tuple{x, z} \in R \circ S\), then there are sets \(x'\) and \(z'\) such that \(\Tuple{x, z} = \Tuple{x', z'}\) and the displayed condition holds of \(x'\) and \(z'\). By the <a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">ordered pair characterization</a>, \(x = x'\) and \(z = z'\), so the condition holds of \(x\) and \(z\). Conversely, if the condition holds of \(x\) and \(z\), then \(x\) and \(z\) are such sets for \(p = \Tuple{x, z}\), and hence \(\Tuple{x, z} \in R \circ S\). Thus, for any sets \(x\) and \(z\),
+\[\Tuple{x, z} \in R \circ S \iff \exists y\, \bigl(\IsElement(y) \land \Tuple{x, y} \in R \land \Tuple{y, z} \in S\bigr).\]<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/Relations/RelationCompose.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/composition.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Theorems.OrderedPairIsElement
+import MkLib.SetTheory.Theorems.OrderedPairCharacterization
+
+namespace MkLib
+
+def relationComposeFormulaFor (f g : Class) (v : Fin 1 → Class) : Prop :=
+  ∃ x z, ∃ (hx : IsElement x) (hz : IsElement z),
+    v 0 = orderedPair x z hx hz ∧
+      ∃ y, ∃ (hy : IsElement y),
+        orderedPair x y hx hy ∈ f ∧ orderedPair y z hy hz ∈ g
+
+theorem relationComposeFormulaFor_iff (f g p : Class) :
+    relationComposeFormulaFor f g (Fin.cases p Fin.elim0) ↔
+      ∃ x z, ∃ (hx : IsElement x) (hz : IsElement z),
+        p = orderedPair x z hx hz ∧
+          ∃ y, ∃ (hy : IsElement y),
+            orderedPair x y hx hy ∈ f ∧ orderedPair y z hy hz ∈ g := by
+  simp [relationComposeFormulaFor]
+
+/--
+  Composition: comprehension for
+  $\psi(p) := \exists x\,\exists z\,(p = \tuple{x,z} \land \exists y\,(\tuple{x,y}\in f \land \tuple{y,z}\in g))$.
+
+  Matches $g \circ f := \class{\tuple{x,z} : \exists y\,(\tuple{x,y}\in f \land \tuple{y,z}\in g)}$
+  in `the theory-node`.
+-/
+noncomputable def relationCompose (f g : Class)
+    (_hf : ∃ X Y, IsRelationFrom f X Y) (_hg : ∃ X Y, IsRelationFrom g X Y) : Class :=
+  Classical.choose
+    (schemaOfClassComprehension (n := 0) (relationComposeFormulaFor f g) Fin.elim0)
+
+theorem mem_relationCompose_iff (f g : Class)
+    (hf : ∃ X Y, IsRelationFrom f X Y) (hg : ∃ X Y, IsRelationFrom g X Y) (p : Class) :
+    p ∈ relationCompose f g hf hg ↔
+      relationComposeFormulaFor f g (Fin.cases p Fin.elim0) ∧ IsElement p :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 0) (relationComposeFormulaFor f g) Fin.elim0) p
+
+theorem mem_relationCompose_iff' (f g : Class)
+    (hf : ∃ X Y, IsRelationFrom f X Y) (hg : ∃ X Y, IsRelationFrom g X Y) (p : Class) :
+    p ∈ relationCompose f g hf hg ↔
+      ∃ x z, ∃ (hx : IsElement x) (hz : IsElement z),
+        p = orderedPair x z hx hz ∧
+          ∃ y, ∃ (hy : IsElement y),
+            orderedPair x y hx hy ∈ f ∧ orderedPair y z hy hz ∈ g := by
+  rw [mem_relationCompose_iff, relationComposeFormulaFor_iff]
+  refine Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, ?_⟩)
+  obtain ⟨x, z, hx, hz, rfl, _, _, _⟩ := h
+  exact isElement_orderedPair x z hx hz
+
+theorem mem_relationCompose_iff'' (f g : Class)
+    (hf : ∃ X Y, IsRelationFrom f X Y) (hg : ∃ X Y, IsRelationFrom g X Y)
+    {x z : Class} (hx : IsElement x) (hz : IsElement z) :
+    orderedPair x z hx hz ∈ relationCompose f g hf hg ↔
+      ∃ y, ∃ (hy : IsElement y), orderedPair x y hx hy ∈ f ∧ orderedPair y z hy hz ∈ g := by
+  rw [mem_relationCompose_iff']
+  constructor
+  · rintro ⟨x', z', hx', hz', heq, hy⟩
+    obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hx hz hx' hz').mp heq
+    exact hy
+  · intro hy
+    exact ⟨x, z, hx, hz, rfl, hy⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li></ul></dd></div><div class="row"><dt>Verification cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li aria-current="page">Composition</li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="inverse-of-an-injective-function.html" title="Previous (←)"><small>Previous</small>Inverse of an Injective Function</a><a class="next" rel="next" href="composition-of-functions.html" title="Next (→)"><small>Next</small>Composition of Functions</a></nav>
+</main>
+</body>
+</html>

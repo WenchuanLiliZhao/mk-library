@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inverse Relation Characterization · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#relations-and-functions">Relations and Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Inverse Relation Characterization</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>Let \(R\) be a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a>. For any sets \(a\) and \(b\), the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a> \(\Tuple{a, b}\) belongs to the inverse relation \(R^{-1}\) if and only if the ordered pair \(\Tuple{b, a}\) belongs to \(R\); i.e.,
+\[\Tuple{a, b} \in R^{-1} \iff \Tuple{b, a} \in R.\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">3 paragraphs</span></summary><div class="body"><p>By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">inverse relation</a>, for any sets \(a\) and \(b\), \(\Tuple{a, b} \in R^{-1}\) if and only if there are sets \(x\) and \(y\) such that \(\Tuple{a, b} = \Tuple{y, x}\) and \(\Tuple{x, y} \in R\). This is the membership law of the inverse relation.</p><p>(\(\Rightarrow\)) Suppose \(\Tuple{a, b} \in R^{-1}\). The membership law of the inverse relation gives sets \(x\) and \(y\) such that \(\Tuple{a, b} = \Tuple{y, x}\) and \(\Tuple{x, y} \in R\). The <a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">ordered pair characterization</a> gives \(a = y\) and \(b = x\), so \(\Tuple{b, a} \in R\).</p><p>(\(\Leftarrow\)) Suppose \(\Tuple{b, a} \in R\). Take \(x = b\) and \(y = a\). Then \(\Tuple{a, b} = \Tuple{y, x}\) and \(\Tuple{x, y} \in R\), and the membership law of the inverse relation gives \(\Tuple{a, b} \in R^{-1}\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/RelationInverseCharacterization.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/inverse-relation-characterization.md
+-/
+
+import MkLib.SetTheory.Definitions.Relations.RelationInverse
+import MkLib.SetTheory.Theorems.OrderedPairCharacterization
+
+namespace MkLib
+
+/-- Membership in an inverse relation, stated directly on ordered pairs: `⟨a,b⟩ ∈ R⁻¹` iff
+    `⟨b,a⟩ ∈ R`. This is the form used when reasoning about `IsFunction (relationInverse R X Y hR)`. -/
+theorem mem_relationInverse_iff'' (R X Y : Class) (hR : IsRelationFrom R X Y)
+    {a b : Class} (ha : IsElement a) (hb : IsElement b) :
+    orderedPair a b ha hb ∈ relationInverse R X Y hR ↔ orderedPair b a hb ha ∈ R := by
+  rw [mem_relationInverse_iff']
+  constructor
+  · rintro ⟨x, y, hx, hy, heq, hxy⟩
+    obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff ha hb hy hx).mp heq
+    exact hxy
+  · intro hba
+    exact ⟨b, a, hb, ha, rfl, hba⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Relations and Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li aria-current="page">Inverse Relation Characterization</li><li><a class="wl" href="../nodes/reflexive.html" data-node="reflexive">Reflexive</a></li><li><a class="wl" href="../nodes/symmetric.html" data-node="symmetric">Symmetric</a></li><li><a class="wl" href="../nodes/transitive.html" data-node="transitive">Transitive</a></li><li><a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">Equivalence Relation</a></li><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">Equivalence Class Contains Its Representative</a></li><li><a class="wl" href="../nodes/equivalence-classes-are-equal.html" data-node="equivalence-classes-are-equal">Equivalence Classes Are Equal</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="relation.html" title="Previous (←)"><small>Previous</small>Relation</a><a class="next" rel="next" href="reflexive.html" title="Next (→)"><small>Next</small>Reflexive</a></nav>
+</main>
+</body>
+</html>

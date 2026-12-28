@@ -10,7 +10,7 @@ Only the human starts this skill, by naming one wiki-node. It does not enroll a 
 
 ## Read first
 
-Read the node and every module named in its `lean` field. Read `.agents/rules/prose.md` § Agreement with Lean, § Correspondence comments, and § Links, `.agents/rules/wiki-node.md` § Coverage, § Blocks, and § Revisions by the human, and `.agents/rules/reports.md`. A todo block and an issue block are not passages, as `.agents/rules/wiki-node.md` § Blocks states. None of the three counts judges their text. A wikilink in a block is still a link, as `prose.md` § Link form states.
+Read the node and every module named in its `lean` field. Read `.agents/rules/prose.md` § Agreement with Lean, § Correspondence comments, and § Links, `.agents/rules/wiki-node.md` § Coverage, § Verification, § Blocks, and § Revisions by the human, and `.agents/rules/reports.md`. A todo block and an issue block are not passages, as `.agents/rules/wiki-node.md` § Blocks states. None of the three counts judges their text. A wikilink in a block is still a link, as `prose.md` § Link form states.
 
 ## Counts
 
@@ -26,11 +26,11 @@ A subagent edits nothing.
 
 ### Brief: correspondence
 
-Read the Lean proof as `.agents/rules/prose.md` § Agreement with Lean states, and read each correspondence comment with the paragraph above it. Judge whether the proof follows the Lean proof, and no other question.
+Read the Lean proof as `.agents/rules/prose.md` § Agreement with Lean states, and read each correspondence comment with the paragraph above it. Judge whether the proof, and the verification when the node has one, follows the Lean proof, and no other question.
 
 1. Where it follows, and a paragraph simplifies a part of the Lean proof, name the paragraph and give the full statement its correspondence comment would carry, as `.agents/rules/prose.md` § Correspondence comments states. Where a comment already states that paragraph in full, say so and give no new text. Where a comment misstates it, give the corrected text.
 2. Where it does not follow, name the paragraph and say which side is wrong. Give no comment text. A comment does not put the paragraph on another path, as `.agents/rules/prose.md` § Correspondence comments states.
-3. Where the node has no `## _Proof_`, or its modules have no proof to follow, say so.
+3. Where the node has neither `## _Proof_` nor `## _Verification_`, or its modules have no proof to follow, say so.
 
 ### Brief: grammar
 

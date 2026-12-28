@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bijective · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Bijective</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>A <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(f\) is <em>bijective</em> (or a <em>bijection</em>) if and only if \(f\) is <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a> and \(f\) is <a class="wl" href="../nodes/surjective.html" data-node="surjective">surjective</a>.</p><details class="full"><summary title="This paragraph, with every step written out">In full</summary><div class="full-body"><p>A <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(f\) is <em>bijective</em> (or a <em>bijection</em>) between \(X\) and \(Y\) if and only if \(f\) is a function \(\subseteq X \times Y\) whose <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> is \(X\), \(f\) is <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a>, and \(f\) is <a class="wl" href="../nodes/surjective.html" data-node="surjective">surjective</a> onto \(Y\).</p></div></details></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p>For any classes \(X\) and \(Y\), a bijection between \(X\) and \(Y\) is also called a <em>one-to-one correspondence</em> between \(X\) and \(Y\), and a <em>one-one correspondence</em> between \(X\) and \(Y\).</p><p>For any classes \(X\) and \(Y\), \(X\) and \(Y\) are <em>equipotent</em>, written \(X \Equipotent Y\), when there is a bijection between \(X\) and \(Y\). The symbol reads that existence, and it adds no further assertion.</p></div></section>
+<details class="part" id="declaration" data-part="declaration"><summary><h2 class="label">Declaration</h2><span class="hint">A bijection · A bijection between two classes</span></summary><div class="body"><h3>A bijection</h3><dl class="decl"><dt>Form</dt><dd class="form">“Let \(f\) be a bijection”.</dd><dd class="form">“\(f\) is a bijection”.</dd><dt>Expansion</dt><dd class="expansion">For any class \(f\), each form puts in force that \(f\) is a bijection, and hence that \(f\) is a function.</dd></dl><h3>A bijection between two classes</h3><dl class="decl"><dt>Form</dt><dd class="form">“Let \(f\) be a bijection between \(X\) and \(Y\)”.</dd><dd class="form">“\(f\) is a bijection between \(X\) and \(Y\)”.</dd><dt>Expansion</dt><dd class="expansion">For any classes \(f\), \(X\), and \(Y\), each form puts in force that \(f\) is a bijection between \(X\) and \(Y\), and hence that \(f\) is a function.</dd></dl></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/Functions/Bijective.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/bijective.md
+
+  In the note, classes `X` and `Y` are equipotent, written `X ∼ₑ Y`,
+  when there is a bijection between `X` and `Y`.
+  The word is not defined here. It is read as
+  `∃ f, IsBijectiveFrom f X Y`.
+-/
+
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Definitions.Functions.Surjective
+
+namespace MkLib
+
+/--
+  A function `f` is a bijection between `X` and `Y` iff `f` is a function between `X` and `Y`
+  whose domain is `X`, `f` is injective, and `f` is surjective onto `Y`.
+-/
+def IsBijectiveFrom (f X Y : Class) : Prop :=
+  IsFunctionFrom f X Y ∧ IsInjective f ∧ IsSurjectiveOnto f Y
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li><li><a class="wl" href="../nodes/order-isomorphism.html" data-node="order-isomorphism">Order Isomorphism</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/proper-restriction-of-an-order-isomorphism.html" data-node="proper-restriction-of-an-order-isomorphism">Proper Restriction of an Order Isomorphism</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li aria-current="page">Bijective</li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="surjective.html" title="Previous (←)"><small>Previous</small>Surjective</a><a class="next" rel="next" href="inverse-of-an-injective-function.html" title="Next (→)"><small>Next</small>Inverse of an Injective Function</a></nav>
+</main>
+</body>
+</html>

@@ -40,7 +40,6 @@ import MkLib.SetTheory.Definitions.RelationProperties.Symmetric
 import MkLib.SetTheory.Definitions.RelationProperties.Transitive
 import MkLib.SetTheory.Definitions.RelationProperties.EquivalenceRelation
 import MkLib.SetTheory.Theorems.SingletonImageCriterion
-import MkLib.SetTheory.Definitions.RelationProperties.EquivalenceClass
 import MkLib.SetTheory.Theorems.EquivalenceClassSelf
 import MkLib.SetTheory.Theorems.EquivalenceClassCharacterization
 import MkLib.SetTheory.Definitions.Functions.Function
@@ -65,10 +64,10 @@ import MkLib.SetTheory.Definitions.Orderings.Preorder
 import MkLib.SetTheory.Definitions.Orderings.StrictOrdering
 import MkLib.SetTheory.Theorems.StrictOrderingAntireflexive
 import MkLib.SetTheory.Definitions.Orderings.Ordering
-import MkLib.SetTheory.Theorems.OrderingIsAntisymmetricPreorder
-import MkLib.SetTheory.Theorems.EquivalenceRelationIsSymmetricPreorder
-import MkLib.SetTheory.Definitions.Orderings.OrderingInduced
 import MkLib.SetTheory.Definitions.Orderings.RelationInduced
+import MkLib.SetTheory.Definitions.Orderings.OrderingStrictPart
+import MkLib.SetTheory.Theorems.StrictPartOfOrderingIsStrictOrdering
+import MkLib.SetTheory.Theorems.RelationInducedByStrictOrderingIsOrdering
 import MkLib.SetTheory.Theorems.OrderingCharacterization
 import MkLib.SetTheory.Theorems.StrictOrderingCharacterization
 import MkLib.SetTheory.Theorems.UniquenessOfInducementOfOrdering

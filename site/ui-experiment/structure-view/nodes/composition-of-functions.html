@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composition of Functions · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Composition of Functions</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>Let \(f \subseteq X \times Y\) be a <a class="wl" href="../nodes/function.html" data-node="function">function</a> whose <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> is \(X\), and let \(g \subseteq Y \times Z\) be a function whose domain is \(Y\), where \(X \times Y\) is the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a> of \(X\) and \(Y\). Then the <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a> \(f \circ g\) is a function \(\subseteq X \times Z\) whose domain is \(X\).</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">4 paragraphs</span></summary><div class="body"><p><strong>Claim: The composition \(f \circ g\) is a relation \(\subseteq X \times Z\).</strong> Let \(p\) be a member of \(f \circ g\). By the definition of <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a>, there are sets \(x\), \(y\), and \(z\) such that \(p\) is the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a> \(\Tuple{x, z}\), \(xfy\), and \(ygz\). By the notation \(xRy\) of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a>, \(\Tuple{x, y} \in f\) and \(\Tuple{y, z} \in g\). Since \(f \subseteq X \times Y\) and \(\Tuple{x, y} \in f\), \(\Tuple{x, y} \in X \times Y\). By the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, \(x \in X\). Since \(g \subseteq Y \times Z\) and \(\Tuple{y, z} \in g\), \(\Tuple{y, z} \in Y \times Z\), and \(z \in Z\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>. Thus \(\Tuple{x, z} \in X \times Z\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>. Hence \(f \circ g \subseteq X \times Z\), and by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X \times Z\), \(f \circ g\) is a relation \(\subseteq X \times Z\).</p><p><strong>Claim: The composition \(f \circ g\) is a function.</strong> By the preceding claim, \(f \circ g\) is a relation \(\subseteq X \times Z\), so it is a relation by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a>. For any sets \(x\), \(z\), and \(z'\), suppose \(x(f \circ g)z\) and \(x(f \circ g)z'\). By the definition of <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a>, there are sets \(y\) and \(y'\) such that \(xfy\), \(ygz\), \(xfy'\), and \(y'gz'\). By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a>, \(y = y'\), and since \(g\) is a function, \(z = z'\). Thus, for each set \(x\), there is at most one set \(z\) such that \(x(f \circ g)z\).</p><p><strong>Claim: \(\Dom(f \circ g) = X\).</strong> For any class \(x\), suppose \(x \in \Dom(f \circ g)\). Then \(x\) is a set, since \(x\) belongs to a class. By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, \(\Tuple{x, z} \in f \circ g\) for some set \(z\). By the definition of <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a>, there is a set \(y\) such that \(xfy\) and \(ygz\). By the notation \(xRy\), \(\Tuple{x, y} \in f\). Since \(f \subseteq X \times Y\) and \(\Tuple{x, y} \in f\), \(\Tuple{x, y} \in X \times Y\), so \(x \in X\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>. Conversely, for any class \(x\), suppose \(x \in X\). Then \(x\) is a set, since \(x\) belongs to a class. Since the domain of \(f\) is \(X\), \(x \in \Dom(f)\). Let \(y = f(x)\). By the definition of the <a class="wl" href="../nodes/function.html" data-node="function">value</a>, \(y\) is a set and \(xfy\). By the notation \(xRy\), \(\Tuple{x, y} \in f\). Since \(f \subseteq X \times Y\), \(\Tuple{x, y} \in X \times Y\), so \(y \in Y\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>. Since the domain of \(g\) is \(Y\), \(y \in \Dom(g)\). Let \(z = g(y)\). By the definition of the <a class="wl" href="../nodes/function.html" data-node="function">value</a>, \(z\) is a set and \(ygz\). By the definition of <a class="wl" href="../nodes/composition.html" data-node="composition">composition</a>, \(\Tuple{x, z} \in f \circ g\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, \(x \in \Dom(f \circ g)\). The classes \(\Dom(f \circ g)\) and \(X\) have the same members, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal.</p><p>Thus \(f \circ g\) is a function \(\subseteq X \times Z\) whose domain is \(X\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/RelationComposeIsFunction.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/composition-of-functions.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.Functions.FunctionValue
+import MkLib.SetTheory.Definitions.Relations.RelationCompose
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Theorems.OrderedPairCharacterization
+
+namespace MkLib
+
+theorem mem_isRelationFrom_left {R X Y x y : Class} (hx : IsElement x) (hy : IsElement y)
+    (h : IsRelationFrom R X Y) (hmem : orderedPair x y hx hy ∈ R) : x ∈ X := by
+  rcases (mem_cartesianProduct_iff' X Y (orderedPair x y hx hy)).mp (h hmem) with
+    ⟨x', y', hx', hy', heq, hxX, _⟩
+  obtain ⟨rfl, _⟩ := (orderedPair_eq_iff hx' hy' hx hy).mp heq.symm
+  exact hxX
+
+theorem mem_isRelationFrom_right {R X Y x y : Class} (hx : IsElement x) (hy : IsElement y)
+    (h : IsRelationFrom R X Y) (hmem : orderedPair x y hx hy ∈ R) : y ∈ Y := by
+  rcases (mem_cartesianProduct_iff' X Y (orderedPair x y hx hy)).mp (h hmem) with
+    ⟨x', y', hx', hy', heq, _, hyY⟩
+  obtain ⟨_, rfl⟩ := (orderedPair_eq_iff hx' hy' hx hy).mp heq.symm
+  exact hyY
+
+theorem isRelationFrom_relationCompose {f g X Y Z : Class}
+    (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y Z) :
+    IsRelationFrom (relationCompose f g (isRelation f X Y hf) (isRelation g Y Z hg)) X Z := by
+  intro p hp
+  rcases (mem_relationCompose_iff' f g (isRelation f X Y hf) (isRelation g Y Z hg) p).mp hp with
+    ⟨x, z, hx, hz, rfl, y, hy, hxy, hyz⟩
+  exact (mem_cartesianProduct_iff' X Z _).mpr
+    ⟨x, z, hx, hz, rfl, mem_isRelationFrom_left hx hy hf hxy,
+      mem_isRelationFrom_right hy hz hg hyz⟩
+
+theorem isFunction_relationCompose {f g : Class} (hf : IsFunction f) (hg : IsFunction g) :
+    IsFunction (relationCompose f g hf.1 hg.1) := by
+  obtain ⟨X, _, hrelf⟩ := hf.1
+  obtain ⟨_, Z, hrelg⟩ := hg.1
+  refine ⟨⟨X, Z, ?_⟩, ?_⟩
+  · intro p hp
+    rcases (mem_relationCompose_iff f g hf.1 hg.1 p).mp hp with ⟨hform, _⟩
+    rcases hform with ⟨x, z, hx, hz, rfl, y, hy, hxy, hyz⟩
+    exact (mem_cartesianProduct_iff' _ _ _).mpr ⟨x, z, hx, hz, rfl,
+      mem_isRelationFrom_left hx hy hrelf hxy, mem_isRelationFrom_right hy hz hrelg hyz⟩
+  · intro x z z' hx hz hz' hxz hxz'
+    rcases (mem_relationCompose_iff'' f g hf.1 hg.1 hx hz).mp hxz with ⟨y, hy, hxy, hyz⟩
+    rcases (mem_relationCompose_iff'' f g hf.1 hg.1 hx hz').mp hxz' with ⟨y', hy', hxy', hyz'⟩
+    have hyeq : y = y' := hf.2 hx hy hy' hxy hxy'
+    subst hyeq
+    exact hg.2 hy hz hz' hyz hyz'
+
+theorem relationDomain_relationCompose {f g X Y Z : Class}
+    (hf : IsFunctionFrom f X Y) (hg : IsFunctionFrom g Y Z) :
+    relationDomain (relationCompose f g (isRelation f X Y hf.1) (isRelation g Y Z hg.1))
+      (isRelation _ X Z (isRelationFrom_relationCompose hf.1 hg.1)) = X := by
+  apply extensionality
+  intro x
+  rw [mem_relationDomain_iff']
+  constructor
+  · rintro ⟨z, hx, hz, hxz⟩
+    rcases (mem_relationCompose_iff'' f g (isRelation f X Y hf.1) (isRelation g Y Z hg.1) hx hz).mp hxz with ⟨y, hy, hxy, _⟩
+    exact mem_isRelationFrom_left hx hy hf.1 hxy
+  · intro hxX
+    have hx : IsElement x := mem_implies_isElement x X hxX
+    have hxdom : x ∈ relationDomain f (isRelation f X Y hf.1) := hf.domain_eq.symm ▸ hxX
+    rcases mem_functionValue_iff f (isRelation f X Y hf.1) x hx hf.2 hxdom with ⟨hy, hxy⟩
+    let y := functionValue f (isRelation f X Y hf.1) x hx hf.2 hxdom
+    have hyY : y ∈ Y := mem_isRelationFrom_right hx hy hf.1 hxy
+    have hydom : y ∈ relationDomain g (isRelation g Y Z hg.1) := hg.domain_eq.symm ▸ hyY
+    rcases mem_functionValue_iff g (isRelation g Y Z hg.1) y hy hg.2 hydom with ⟨hz, hyz⟩
+    let z := functionValue g (isRelation g Y Z hg.1) y hy hg.2 hydom
+    refine ⟨z, hx, hz, (mem_relationCompose_iff'' f g (isRelation f X Y hf.1) (isRelation g Y Z hg.1) hx hz).mpr ⟨y, hy, hxy, hyz⟩⟩
+
+theorem isFunctionFrom_relationCompose {f g X Y Z : Class}
+    (hf : IsFunctionFrom f X Y) (hg : IsFunctionFrom g Y Z) :
+    IsFunctionFrom (relationCompose f g (isRelation f X Y hf.1) (isRelation g Y Z hg.1)) X Z :=
+  ⟨isRelationFrom_relationCompose hf.1 hg.1, isFunction_relationCompose hf.2 hg.2,
+    relationDomain_relationCompose hf hg⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li aria-current="page">Composition of Functions</li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="composition.html" title="Previous (←)"><small>Previous</small>Composition</a><a class="next" rel="next" href="composition-preserves-injectivity.html" title="Next (→)"><small>Next</small>Composition Preserves Injectivity</a></nav>
+</main>
+</body>
+</html>

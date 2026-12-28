@@ -124,10 +124,13 @@ def load_spec() -> dict:
         "forbiddenSections",
         "declaration",
         "proofRequiredFor",
+        "verificationRequiredFor",
+        "verificationChoose",
         "vaultModules",
         "barrel",
         "opening",
         "notation",
+        "formulaWidth",
         "review",
     )
     missing = [key for key in required if key not in data]
@@ -135,6 +138,7 @@ def load_spec() -> dict:
         raise SetupError("spec.json is missing " + ", ".join(missing))
     declaration_spec(data)
     review_spec(data)
+    width_spec(data)
     return data
 
 
@@ -1300,7 +1304,169 @@ def check_declaration_section(
         add(findings, "error", 4, node.path, heading_line, "declaration section has no entry")
 
 
-def check_sections(findings: list[dict], node: Node, spec: dict) -> set[str]:
+_DECL_MODIFIER = r"private|protected|noncomputable|unsafe|partial|local|scoped"
+_DECL_KEYWORD = (
+    r"theorem|lemma|def|abbrev|instance|axiom|opaque|inductive|structure|class|notation|"
+    r"infix|infixl|infixr|prefix|end|namespace|section|variable|universe|open|export|"
+    r"include|omit|mutual|example|initialize|attribute|set_option|elab|macro|syntax|"
+    r"deriving|import|add_decl_doc"
+)
+_TOP_LEVEL_DECL_RE = re.compile(rf"^(?:(?:{_DECL_MODIFIER})\s+)*(?:{_DECL_KEYWORD})\b")
+_CHOOSING_DECL_RE = re.compile(rf"^(?:(?:{_DECL_MODIFIER})\s+)*(?:def|abbrev)\b")
+_MODIFIER_ONLY_RE = re.compile(rf"^(?:(?:{_DECL_MODIFIER})\b\s*)+$")
+
+
+def _column0_command(line: str) -> str | None:
+    """``choosing`` for a ``def`` or ``abbrev``, ``boundary`` for another top-level command."""
+    line = line.rstrip("\r\n")
+    body = line
+    if line[:1] == "@":
+        close = line.find("]")
+        if close < 0:
+            return "boundary"
+        body = line[close + 1 :].lstrip(" \t")
+        if body == "":
+            return "boundary"
+    if _CHOOSING_DECL_RE.match(body):
+        return "choosing"
+    if _TOP_LEVEL_DECL_RE.match(body) or _MODIFIER_ONLY_RE.match(body):
+        return "boundary"
+    return None
+
+
+def _skip_block_comment(text: str, start: int) -> int:
+    depth = 0
+    index = start
+    limit = len(text)
+    while index < limit:
+        if text.startswith("/-", index):
+            depth += 1
+            index += 2
+            continue
+        if depth and text.startswith("-/", index):
+            depth -= 1
+            index += 2
+            if depth == 0:
+                return index
+            continue
+        index += 1
+    return limit
+
+
+def _skip_string(text: str, start: int) -> int:
+    index = start + 1
+    limit = len(text)
+    while index < limit:
+        if text[index] == "\\" and index + 1 < limit:
+            index += 2
+            continue
+        if text[index] == '"':
+            return index + 1
+        if text[index] == "\n":
+            return index
+        index += 1
+    return limit
+
+
+def _mask_lean_noncode(text: str) -> str:
+    """Replace comments and strings with spaces, keeping newlines."""
+    chars = list(text)
+    index = 0
+    limit = len(text)
+    while index < limit:
+        if text.startswith("--", index):
+            end = text.find("\n", index)
+            if end < 0:
+                end = limit
+            for cursor in range(index, end):
+                chars[cursor] = " "
+            index = end
+            continue
+        if text.startswith("/-", index):
+            end = _skip_block_comment(text, index)
+            for cursor in range(index, end):
+                if chars[cursor] != "\n":
+                    chars[cursor] = " "
+            index = end
+            continue
+        if text[index] == '"':
+            end = _skip_string(text, index)
+            for cursor in range(index, end):
+                if chars[cursor] != "\n":
+                    chars[cursor] = " "
+            index = end
+            continue
+        index += 1
+    return "".join(chars)
+
+
+def _lean_ident_char(char: str) -> bool:
+    return bool(char) and (char.isalnum() or char in "_'")
+
+
+def _has_identifier(text: str, token: str) -> bool:
+    if token == "":
+        return False
+    length = len(token)
+    limit = len(text)
+    start = 0
+    while start <= limit - length:
+        found = text.find(token, start)
+        if found < 0:
+            return False
+        before_ok = found == 0 or not _lean_ident_char(text[found - 1])
+        after_at = found + length
+        after_ok = after_at == limit or not _lean_ident_char(text[after_at])
+        if before_ok and after_ok:
+            return True
+        start = found + 1
+    return False
+
+
+def declaration_uses_token(text: str, token: str) -> bool:
+    """Whether a top-level ``def`` or ``abbrev`` uses ``token`` as an identifier.
+
+    A ``noncomputable`` modifier is included. An ``instance`` is not. The body
+    runs from that declaration line through the line before the next top-level
+    command. Comments and strings are ignored.
+    """
+    if token == "":
+        return False
+    masked = _mask_lean_noncode(text)
+    lines = masked.splitlines(keepends=True)
+    openings: list[tuple[int, str]] = []
+    offset = 0
+    for line in lines:
+        kind = _column0_command(line)
+        if kind is not None:
+            openings.append((offset, kind))
+        offset += len(line)
+    total = len(masked)
+    for index, (begin, kind) in enumerate(openings):
+        if kind != "choosing":
+            continue
+        end = openings[index + 1][0] if index + 1 < len(openings) else total
+        if _has_identifier(masked[begin:end], token):
+            return True
+    return False
+
+
+def listed_module_chooses(node: Node, spec: dict, module_texts: dict[str, str]) -> bool:
+    """Whether a listed module chooses a class in a ``def`` or an ``abbrev``."""
+    token = spec["verificationChoose"]
+    if not isinstance(token, str) or token == "":
+        return False
+    listed = field_list(node, "lean")
+    if not listed:
+        return False
+    for rel, _line in listed:
+        text = module_texts.get(rel)
+        if text is not None and declaration_uses_token(text, token):
+            return True
+    return False
+
+
+def check_sections(findings: list[dict], node: Node, spec: dict, module_texts: dict[str, str]) -> set[str]:
     labels = declaration_spec(spec)
     sections, heading_findings = collect_sections(node, spec)
     findings.extend(heading_findings)
@@ -1322,6 +1488,21 @@ def check_sections(findings: list[dict], node: Node, spec: dict) -> set[str]:
                     None,
                     f"section {name} is not allowed on {node_type[0]}",
                 )
+    if (
+        node_type
+        and node_type[0] in spec["verificationRequiredFor"]
+        and "Verification" in present
+        and field_list(node, "lean")
+        and not listed_module_chooses(node, spec, module_texts)
+    ):
+        add(
+            findings,
+            "error",
+            4,
+            node.path,
+            None,
+            "section Verification is not allowed: no module chooses a class",
+        )
     for name, line, content in sections:
         if name == "Remark":
             found_h3 = False
@@ -1382,7 +1563,9 @@ def node_status(node: Node) -> str | None:
     return field[0]
 
 
-def check_status(findings: list[dict], node: Node, spec: dict, sections: set[str]) -> None:
+def check_status(
+    findings: list[dict], node: Node, spec: dict, sections: set[str], module_texts: dict[str, str]
+) -> None:
     status = node_status(node)
     if status is None:
         return
@@ -1403,6 +1586,21 @@ def check_status(findings: list[dict], node: Node, spec: dict, sections: set[str
         and "Proof" not in sections
     ):
         add(findings, "error", 3, node.path, None, f"{node_type[0]} with status {status} requires a Proof section")
+    if (
+        node_type
+        and node_type[0] in spec["verificationRequiredFor"]
+        and past_draft
+        and "Verification" not in sections
+        and listed_module_chooses(node, spec, module_texts)
+    ):
+        add(
+            findings,
+            "error",
+            3,
+            node.path,
+            None,
+            f"{node_type[0]} with status {status} requires a Verification section",
+        )
 
 
 def check_formula_delimiters(findings: list[dict], path: str, text: str, first_line: int) -> None:
@@ -1494,13 +1692,14 @@ def check_display_attachment(findings: list[dict], path: str, text: str, first_l
 CLAIM_OPEN = "**Claim: "
 
 
-def proof_span(text: str) -> tuple[int, int]:
-    match = re.search(r"^## _Proof_[ \t]*$", text, flags=re.M)
-    if match is None:
-        return (-1, -1)
-    following = re.search(r"^#{1,2} ", text[match.end():], flags=re.M)
-    end = match.end() + following.start() if following else len(text)
-    return (match.end(), end)
+def argument_spans(text: str) -> list[tuple[int, int]]:
+    """Spans of ``## _Proof_`` and ``## _Verification_``, each excluding its heading."""
+    spans: list[tuple[int, int]] = []
+    for match in re.finditer(r"^## _(?:Proof|Verification)_[ \t]*$", text, flags=re.M):
+        following = re.search(r"^#{1,2} ", text[match.end() :], flags=re.M)
+        end = match.end() + following.start() if following else len(text)
+        spans.append((match.end(), end))
+    return spans
 
 
 def claim_end(text: str, ignore: list[bool], index: int) -> int:
@@ -1573,7 +1772,7 @@ def check_typography(findings: list[dict], node: Node) -> None:
     check_comment_punctuation(findings, node)
     ignore = mask_regions(node.body, inline_code=True, display_math=True, inline_math=True, blocks=True)
     text = node.body
-    proof_start, proof_end = proof_span(text)
+    spans = argument_spans(text)
     index = 0
     limit = len(text)
     while index < limit:
@@ -1582,8 +1781,8 @@ def check_typography(findings: list[dict], node: Node) -> None:
             continue
         if starts(text, ignore, index, "**"):
             at_line_start = index == 0 or text[index - 1] == "\n"
-            in_proof = proof_start <= index < proof_end
-            end = claim_end(text, ignore, index) if at_line_start and in_proof and text.startswith(CLAIM_OPEN, index) else -1
+            in_argument = any(start <= index < stop for start, stop in spans)
+            end = claim_end(text, ignore, index) if at_line_start and in_argument and text.startswith(CLAIM_OPEN, index) else -1
             if end > 0:
                 index = end
             else:
@@ -1734,6 +1933,7 @@ HUMAN_NOTE = re.compile(r"^\s*-- mklib:note human \d{4}-\d{2}-\d{2}: \S.*$")
 
 
 CORRESPONDENCE_MARKER = "This comment belongs to the nearest paragraph above, and what follows states that paragraph in full."
+CORRESPONDENCE_SECTIONS = ("Statement", "Verification", "Proof")
 HTML_COMMENT_MESSAGE = "a correspondence comment is delimited by %%, not by an HTML comment"
 
 
@@ -1821,14 +2021,14 @@ def check_correspondence(findings: list[dict], node: Node, spec: dict) -> None:
                         file_line,
                         "a correspondence comment states the paragraph above in full",
                     )
-            if section_of.get(file_line) not in ("Statement", "Proof"):
+            if section_of.get(file_line) not in CORRESPONDENCE_SECTIONS:
                 add(
                     findings,
                     "error",
                     13,
                     node.path,
                     file_line,
-                    "a correspondence comment stands in ## _Statement_ or ## _Proof_",
+                    "a correspondence comment stands in ## _Statement_, ## _Verification_, or ## _Proof_",
                 )
             if not comment_follows_paragraph(lines, open_i):
                 add(
@@ -3303,6 +3503,7 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
     module_root = barrel[: -len(".lean")] if barrel.endswith(".lean") else barrel
     prefix = module_root + "/"
     modules: dict[str, ModuleInfo] = {}
+    module_texts: dict[str, str] = {}
     direct: dict[str, set[str]] = {}
     barrel_info: ModuleInfo | None = None
     for rel in sorted(index.files):
@@ -3322,6 +3523,7 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
             barrel_info = info
         else:
             modules[rel] = info
+            module_texts[rel] = text
             check_human_notes(findings, rel, text, info)
 
     for node in nodes:
@@ -3329,9 +3531,9 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
     check_names(findings, nodes, index)
     sections_by_node: dict[str, set[str]] = {}
     for node in nodes:
-        sections_by_node[node.path] = check_sections(findings, node, spec)
+        sections_by_node[node.path] = check_sections(findings, node, spec, module_texts)
         check_definition_license(findings, node, spec, index)
-        check_status(findings, node, spec, sections_by_node[node.path])
+        check_status(findings, node, spec, sections_by_node[node.path], module_texts)
         check_typography(findings, node)
         check_correspondence(findings, node, spec)
     for node in nodes:
@@ -3355,6 +3557,102 @@ def check_vault(root: Path, spec: dict | None = None) -> tuple[list[dict], list[
 
     findings.sort(key=lambda item: (item["check"], item["path"], item["line"] or 0, item["severity"], item["message"]))
     return findings, inventory_of(nodes, spec)
+
+
+def width_spec(spec: dict) -> dict:
+    width = spec.get("formulaWidth")
+    if not isinstance(width, dict):
+        raise SetupError("spec.json formulaWidth must be an object")
+    for key in ("display", "inline"):
+        limit = width.get(key)
+        if isinstance(limit, bool) or not isinstance(limit, (int, float)) or limit <= 0:
+            raise SetupError(f"spec.json formulaWidth.{key} must be a positive number")
+    kept = width.get("kept")
+    if not isinstance(kept, list):
+        raise SetupError("spec.json formulaWidth.kept must be a list")
+    for item in kept:
+        if not isinstance(item, dict) or any(
+            not isinstance(item.get(key), str) or item[key].strip() == "" for key in ("node", "formula", "reason")
+        ):
+            raise SetupError("an entry of spec.json formulaWidth.kept holds a node, a formula, and a reason")
+    return width
+
+
+def width_formulas(path: str, text: str, origin: int) -> list[dict]:
+    """The formulas of a body that check 14 measures: those outside code, comments, and blocks."""
+    segment = text[origin:]
+    outside = mask_regions(
+        segment, inline_code=True, display_math=False, inline_math=False, comments=True, blocks=True
+    )
+    found: list[dict] = []
+    for start, end in formula_spans(segment):
+        if outside[start]:
+            continue
+        raw = segment[start:end]
+        display = raw.startswith("$$")
+        tex = " ".join(raw.strip("$").split())
+        if tex:
+            line = line_number(text, origin + start)
+            found.append({"path": path, "line": line, "tex": tex, "display": display})
+    return found
+
+
+def measure_widths(root: Path, macros_file: str, formulas: list[dict]) -> list[float | None]:
+    """Widths in em, as ``width.mjs`` measures them. Raise ``OSError`` or ``ValueError`` when it cannot."""
+    macros = json.loads(read_text(root / macros_file))["macros"]
+    payload = {
+        "macros": [{"name": item["name"], "definition": item["definition"]} for item in macros],
+        "formulas": [{"tex": item["tex"], "display": item["display"]} for item in formulas],
+    }
+    script = Path(__file__).resolve().parent / "width.mjs"
+    done = subprocess.run(
+        ["node", str(script)],
+        input=json.dumps(payload),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=120,
+    )
+    if done.returncode != 0:
+        raise ValueError("width.mjs failed")
+    widths = json.loads(done.stdout)
+    if not isinstance(widths, list) or len(widths) != len(formulas):
+        raise ValueError("width.mjs returned another number of widths")
+    return widths
+
+
+def check_formula_width(findings: list[dict], root: Path, spec: dict) -> None:
+    """Warn of each formula set wider than its limit. Check 14.
+
+    It is called by ``run`` and not by ``check_vault``, since it starts a process.
+    """
+    width = width_spec(spec)
+    formulas: list[dict] = []
+    for path in sorted((root / "wiki-nodes").rglob("*.md")):
+        try:
+            node = load_node(relative(root, path), read_text(path))
+        except (OSError, UnicodeDecodeError):
+            continue
+        formulas.extend(width_formulas(node.path, node.text, node.body_offset))
+    if not formulas:
+        return
+    try:
+        widths = measure_widths(root, notation_spec(spec)["macrosFile"], formulas)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        message = "the width of formulas was not measured; run `npm install` in .agents/skills/figures/scripts"
+        add(findings, "warning", 14, "wiki-nodes", None, message)
+        return
+    kept = {(item["node"], " ".join(item["formula"].split())) for item in width["kept"]}
+    for item, value in zip(formulas, widths):
+        kind = "display" if item["display"] else "inline"
+        if value is None or value <= width[kind] or (item["path"], item["tex"]) in kept:
+            continue
+        name = "displayed" if item["display"] else "inline"
+        message = (
+            f"{name} formula is {value:.1f} em wide, over {width[kind]:g} em; "
+            "treat it as .agents/rules/prose.md § Long formulas states"
+        )
+        add(findings, "warning", 14, item["path"], item["line"], message)
 
 
 def format_finding(item: dict) -> str:
@@ -3400,6 +3698,7 @@ def run(argv: list[str] | None = None) -> int:
         raise SetupError(f"vault root does not exist: {root}")
     spec = load_spec()
     findings, inventory = check_vault(root, spec)
+    check_formula_width(findings, root, spec)
     if args.json:
         json.dump({"findings": findings, "inventory": inventory}, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")

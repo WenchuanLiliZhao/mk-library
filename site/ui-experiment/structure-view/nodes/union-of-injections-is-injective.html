@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Union of Injections Is Injective · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Union of Injections Is Injective</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>Let \(f\) be an <a class="wl" href="../nodes/injective.html" data-node="injective">injection</a> between \(X\) and \(Y\) whose <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> is \(X\), and let \(g\) be an injection between \(X'\) and \(Y'\) whose domain is \(X'\). If \(X\) and \(X'\) are <a class="wl" href="../nodes/intersection.html" data-node="intersection">disjoint</a>, and \(Y\) and \(Y'\) are disjoint, then the <a class="wl" href="../nodes/union.html" data-node="union">union</a> \(f \cup g\) is an injection between \(X \cup X'\) and \(Y \cup Y'\) whose domain is \(X \cup X'\).</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">4 paragraphs</span></summary><div class="body"><p><strong>Claim: The union \(f \cup g\) is a relation \(\subseteq (X \cup X') \times (Y \cup Y')\).</strong> By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, every element of \(f \cup g\) lies in \(f\) or in \(g\). Since \(f\) is an injection between \(X\) and \(Y\), \(f\) is a relation \(\subseteq X \times Y\), so an element of \(f\) lies in \(X \times Y\) by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X \times Y\), and since \(g\) is an injection between \(X'\) and \(Y'\), \(g\) is a relation \(\subseteq X' \times Y'\), so an element of \(g\) lies in \(X' \times Y'\) by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X' \times Y'\). By the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a> and of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, an element of \(X \times Y\) or of \(X' \times Y'\) lies in \((X \cup X') \times (Y \cup Y')\).</p><p><strong>Claim: The union \(f \cup g\) is a <a class="wl" href="../nodes/function.html" data-node="function">function</a>.</strong> It is a relation \(\subseteq (X \cup X') \times (Y \cup Y')\), so it is a relation by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a>. For any sets \(x\), \(y\), and \(y'\), suppose that \(\Tuple{x, y}\) and \(\Tuple{x, y'}\) lie in \(f \cup g\). By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, each of these pairs lies in \(f\) or in \(g\). If one lies in \(f\) and the other in \(g\), then the pair in \(f\) lies in \(X \times Y\) by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X \times Y\), and the pair in \(g\) lies in \(X' \times Y'\) by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X' \times Y'\), so \(x \in X\) and \(x \in X'\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>. This contradicts the hypothesis that \(X\) and \(X'\) are disjoint. Thus both pairs lie in \(f\), or both lie in \(g\). In either case, \(y = y'\) by the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a>.</p><p><strong>Claim: The domain of \(f \cup g\) is \(X \cup X'\).</strong> For any class \(x\), \(x\) lies in the domain of \(f \cup g\) if and only if \(x\) lies in the domain of \(f\) or in the domain of \(g\), by the definitions of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> and of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>. Since the domain of \(f\) is \(X\) and the domain of \(g\) is \(X'\), \(x\) lies in the domain of \(f \cup g\) if and only if \(x \in X \cup X'\). By the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, the domain of \(f \cup g\) equals \(X \cup X'\).</p><p><strong>Claim: The union \(f \cup g\) is injective.</strong> Let \(x\) and \(x'\) be elements of the domain of \(f \cup g\), and suppose that \((f \cup g)(x) = (f \cup g)(x')\). Let \(y = (f \cup g)(x)\). By the definition of the <a class="wl" href="../nodes/function.html" data-node="function">value</a>, \(\Tuple{x, y}\) and \(\Tuple{x', y}\) lie in \(f \cup g\), and by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a> each of them lies in \(f\) or in \(g\). If both lie in \(f\), then \(f(x) = f(x')\), so \(x = x'\) by the definition of <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a>. If both lie in \(g\), then \(g(x) = g(x')\), so \(x = x'\) by the definition of <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a>. Otherwise one pair lies in \(f\) and the other in \(g\). The pair in \(f\) lies in \(X \times Y\) by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X \times Y\), and the pair in \(g\) lies in \(X' \times Y'\) by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X' \times Y'\), so \(y \in Y\) and \(y \in Y'\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>. This contradicts the hypothesis that \(Y\) and \(Y'\) are disjoint. Thus \(f \cup g\) is an injection between \(X \cup X'\) and \(Y \cup Y'\) whose domain is \(X \cup X'\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/UnionOfInjectionsIsInjective.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/union-of-injections-is-injective.md
+-/
+
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Definitions.Classes.Union
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.FunctionValue
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Theorems.RelationComposeIsFunction
+
+namespace MkLib
+
+theorem isFunctionFrom_union_of_injective {f g X X' Y Y' : Class}
+    (hf : IsFunctionFrom f X Y) (hfInj : IsInjective f)
+    (hg : IsFunctionFrom g X' Y') (hgInj : IsInjective g)
+    (hX : ∀ x, x ∈ X → x ∉ X')
+    (hY : ∀ y, y ∈ Y → y ∉ Y') :
+    IsFunctionFrom (f ∪ g) (X ∪ X') (Y ∪ Y') ∧ IsInjective (f ∪ g) := by
+  -- mklib:note human 2026-12-12: the note leaves out the elementwise passage into the product of the unions; the human called that chase unnecessary for a reader
+  have hrel : IsRelationFrom (f ∪ g) (X ∪ X') (Y ∪ Y') := by
+    intro p hp
+    rcases (mem_binaryUnion_iff' f g p).mp hp with hpf | hpg
+    · rcases (mem_cartesianProduct_iff' X Y p).mp (hf.1 hpf) with
+        ⟨x, y, hx, hy, rfl, hxX, hyY⟩
+      exact (mem_cartesianProduct_iff' (X ∪ X') (Y ∪ Y') (orderedPair x y hx hy)).mpr
+        ⟨x, y, hx, hy, rfl,
+          (mem_binaryUnion_iff' X X' x).mpr (Or.inl hxX),
+          (mem_binaryUnion_iff' Y Y' y).mpr (Or.inl hyY)⟩
+    · rcases (mem_cartesianProduct_iff' X' Y' p).mp (hg.1 hpg) with
+        ⟨x, y, hx, hy, rfl, hxX, hyY⟩
+      exact (mem_cartesianProduct_iff' (X ∪ X') (Y ∪ Y') (orderedPair x y hx hy)).mpr
+        ⟨x, y, hx, hy, rfl,
+          (mem_binaryUnion_iff' X X' x).mpr (Or.inr hxX),
+          (mem_binaryUnion_iff' Y Y' y).mpr (Or.inr hyY)⟩
+  -- mklib:note human 2026-12-12: the note does not unfold why a pair in one summand has its first component in that summand's class
+  have hfun : IsFunction (f ∪ g) := by
+    refine ⟨isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel, ?_⟩
+    intro x y y' hx hy hy' hxy hxy'
+    rcases (mem_binaryUnion_iff' f g (orderedPair x y hx hy)).mp hxy with hpf | hpg
+    · rcases (mem_binaryUnion_iff' f g (orderedPair x y' hx hy')).mp hxy' with hpf' | hpg'
+      · exact hf.2.2 hx hy hy' hpf hpf'
+      · exact False.elim ((hX x (mem_isRelationFrom_left hx hy hf.1 hpf))
+          (mem_isRelationFrom_left hx hy' hg.1 hpg'))
+    · rcases (mem_binaryUnion_iff' f g (orderedPair x y' hx hy')).mp hxy' with hpf' | hpg'
+      · exact False.elim ((hX x (mem_isRelationFrom_left hx hy' hf.1 hpf'))
+          (mem_isRelationFrom_left hx hy hg.1 hpg))
+      · exact hg.2.2 hx hy hy' hpg hpg'
+  -- mklib:note human 2026-12-12: the note does not spell the return from a member of either class into the domain of the union
+  have hdom : relationDomain (f ∪ g) (isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel) =
+      X ∪ X' := by
+    apply extensionality
+    intro x
+    constructor
+    · intro hxdom
+      rcases (mem_relationDomain_iff' (f ∪ g)
+          (isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel) x).mp hxdom with ⟨y, hx, hy, hxy⟩
+      rcases (mem_binaryUnion_iff' f g (orderedPair x y hx hy)).mp hxy with hpf | hpg
+      · have hxdomf : x ∈ relationDomain f (isRelation f X Y hf.1) :=
+          (mem_relationDomain_iff' f (isRelation f X Y hf.1) x).mpr ⟨y, hx, hy, hpf⟩
+        exact (mem_binaryUnion_iff' X X' x).mpr (Or.inl (hf.domain_eq ▸ hxdomf))
+      · have hxdomg : x ∈ relationDomain g (isRelation g X' Y' hg.1) :=
+          (mem_relationDomain_iff' g (isRelation g X' Y' hg.1) x).mpr ⟨y, hx, hy, hpg⟩
+        exact (mem_binaryUnion_iff' X X' x).mpr (Or.inr (hg.domain_eq ▸ hxdomg))
+    · intro hx
+      rcases (mem_binaryUnion_iff' X X' x).mp hx with hxX | hxX'
+      · have hxE : IsElement x := mem_implies_isElement x X hxX
+        have hxdomf : x ∈ relationDomain f (isRelation f X Y hf.1) :=
+          hf.domain_eq.symm ▸ hxX
+        obtain ⟨hy, hxy⟩ :=
+          mem_functionValue_iff f (isRelation f X Y hf.1) x hxE hf.2 hxdomf
+        exact (mem_relationDomain_iff' (f ∪ g)
+            (isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel) x).mpr
+          ⟨functionValue f (isRelation f X Y hf.1) x hxE hf.2 hxdomf, hxE, hy,
+            (mem_binaryUnion_iff' f g
+              (orderedPair x (functionValue f (isRelation f X Y hf.1) x hxE hf.2 hxdomf)
+                hxE hy)).mpr (Or.inl hxy)⟩
+      · have hxE : IsElement x := mem_implies_isElement x X' hxX'
+        have hxdomg : x ∈ relationDomain g (isRelation g X' Y' hg.1) :=
+          hg.domain_eq.symm ▸ hxX'
+        obtain ⟨hy, hxy⟩ :=
+          mem_functionValue_iff g (isRelation g X' Y' hg.1) x hxE hg.2 hxdomg
+        exact (mem_relationDomain_iff' (f ∪ g)
+            (isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel) x).mpr
+          ⟨functionValue g (isRelation g X' Y' hg.1) x hxE hg.2 hxdomg, hxE, hy,
+            (mem_binaryUnion_iff' f g
+              (orderedPair x (functionValue g (isRelation g X' Y' hg.1) x hxE hg.2 hxdomg)
+                hxE hy)).mpr (Or.inr hxy)⟩
+  -- mklib:note human 2026-12-12: the note does not unfold why a pair in one summand has its second component in that summand's class
+  have hinj : IsInjective (f ∪ g) := by
+    refine ⟨hfun, ?_⟩
+    intro hfun' x x' hx hx' hxdom hx'dom hval
+    obtain ⟨hy, hmem⟩ := mem_functionValue_iff (f ∪ g) hfun'.1 x hx hfun' hxdom
+    obtain ⟨hy', hmem'⟩ := mem_functionValue_iff (f ∪ g) hfun'.1 x' hx' hfun' hx'dom
+    have hmem' :=
+      orderedPair_mem_right (x := x')
+        (y := functionValue (f ∪ g) hfun'.1 x' hx' hfun' hx'dom)
+        (y' := functionValue (f ∪ g) hfun'.1 x hx hfun' hxdom)
+        hx' hy' hy hval.symm hmem'
+    let y := functionValue (f ∪ g) hfun'.1 x hx hfun' hxdom
+    rcases (mem_binaryUnion_iff' f g (orderedPair x y hx hy)).mp hmem with hpf | hpg
+    · rcases (mem_binaryUnion_iff' f g (orderedPair x' y hx' hy)).mp hmem' with hpf' | hpg'
+      · exact IsInjective.eq_of_mem hfInj hx hx' hy hpf hpf'
+      · exact False.elim ((hY y (mem_isRelationFrom_right hx hy hf.1 hpf))
+          (mem_isRelationFrom_right hx' hy hg.1 hpg'))
+    · rcases (mem_binaryUnion_iff' f g (orderedPair x' y hx' hy)).mp hmem' with hpf' | hpg'
+      · exact False.elim ((hY y (mem_isRelationFrom_right hx' hy hf.1 hpf'))
+          (mem_isRelationFrom_right hx hy hg.1 hpg))
+      · exact IsInjective.eq_of_mem hgInj hx hx' hy hpg hpg'
+  exact ⟨⟨hrel, hfun, hdom⟩, hinj⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li aria-current="page">Union of Injections Is Injective</li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="embedding-is-transitive.html" title="Previous (←)"><small>Previous</small>Embedding Is Transitive</a><a class="next" rel="next" href="union-of-surjections-is-surjective.html" title="Next (→)"><small>Next</small>Union of Surjections Is Surjective</a></nav>
+</main>
+</body>
+</html>

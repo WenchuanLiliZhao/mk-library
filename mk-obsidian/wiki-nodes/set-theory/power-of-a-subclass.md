@@ -9,12 +9,12 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Classes and Membership
-update: 2026-12-13
+update: 2026-12-22
 ---
 
 ## _Statement_
 
-For any $X$ and $Y$, if $X$ is a subclass of $Y$, then the [[power-class|power class]] of $X$ is a subclass of the power class of $Y$; i.e.,
+For any classes $X$ and $Y$, if $X$ is a subclass of $Y$, then the [[power-class|power class]] of $X$ is a subclass of the power class of $Y$; i.e.,
 $$
 \forall X\, \forall Y\, \bigl( X \subseteq Y \implies \Power{X} \subseteq \Power{Y} \bigr).
 $$

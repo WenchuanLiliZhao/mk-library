@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Function</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>A class \(f\) is a <em>function</em> if and only if \(f\) is a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> and, for each set \(x\), there is at most one set \(y\) such that \(xfy\).</p><p>If \(f\) is a function and \(x \in \Dom(f)\), the <em>value</em> of \(f\) at \(x\), denoted by \(f(x)\), is the unique set \(y\) such that \(xfy\).</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p class="step"><span class="runin" role="heading" aria-level="4">The value notation.</span> If \(x\), \(y\), \(x_0\), \(\ldots\), \(x_n\) are sets:</p><ul><li>We write \(y = f(x)\) for the value of \(f\) at \(x\), rather than \(\Tuple{x, y} \in f\), unless the latter notation brings out some particular contrast or comparison.</li><li>We write \(y = f(x_1, \ldots, x_n)\) for the value of \(f\) at \(x_1, \ldots, x_n\), rather than \(y = f(\Tuple{x_1, \ldots, x_n})\) or \(\Tuple{x_1, \ldots, x_n, y} \in f\), unless the latter notations bring out some particular contrast or comparison.</li></ul><p>In this library, we call \(f(x)\) the <em>value of \(f\) at \(x\)</em>, rather than the image of \(x\) under \(f\). The word “image” is left for the <a class="wl" href="../nodes/relation.html" data-node="relation">image</a> of a class under a relation: for a relation \(R\) and any class \(A\), that image is the class \(R[A]\).</p><p class="step"><span class="runin" role="heading" aria-level="4">Other names.</span> A function is also called a <em>mapping</em>, as is customary in topology.</p><p>For any classes \(X\) and \(Y\), a function whose domain is the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a> \(X \times Y\) is called an <em>operation</em>. In general, we denote an operation by a sign such as \(*\), \(+\), or \(\cdot\). If \(f\) is an operation and \(*\) denotes it, then for each \(x \in X\) and each \(y \in Y\), the value of \(f\) at \(\Tuple{x, y}\) is written \(x * y\); i.e.,
+\[x * y = f(x,y).\]
+The signs \(+\) and \(\cdot\) are read in the same way.</p><p>For any class \(X\), a function \(\subseteq X \times X\) whose domain is \(X\) is called a <em>transformation</em> of \(X\).</p></div></section>
+<details class="part" id="declaration" data-part="declaration"><summary><h2 class="label">Declaration</h2><span class="hint">A function contained in a Cartesian product · A function contained in a Cartesian product whose domain is the first factor</span></summary><div class="body"><h3>A function contained in a Cartesian product</h3><dl class="decl"><dt>Form</dt><dd class="form">“Let \(f \subseteq X \times Y\) be a function”.</dd><dd class="form">“\(f\) is a function \(\subseteq X \times Y\)”.</dd><dd class="form">“Let \(f \subseteq X \times Y\) and \(g \subseteq Y \times Z\) be functions”.</dd><dt>Expansion</dt><dd class="expansion">For any classes \(f\), \(X\), and \(Y\), each form puts in force that \(f\) is a function and \(f \subseteq X \times Y\), where \(X \times Y\) is the Cartesian product of \(X\) and \(Y\). For any classes \(g\), \(Y\), and \(Z\), the form “Let \(f \subseteq X \times Y\) and \(g \subseteq Y \times Z\) be functions” puts in force that \(g\) is a function and \(g \subseteq Y \times Z\). Where a note links the definition of a function, a passage that uses one of these forms need not also read the product as the Cartesian product, and need not link that note.</dd><dt>Does not include</dt><dd class="does-not-include">For any classes \(f\), \(X\), and \(Y\), these forms do not put in force that the domain of \(f\) is \(X\). A passage that requires it writes a form of the entry “A function contained in a Cartesian product whose domain is the first factor”.</dd><dt>Not used</dt><dd class="not-used">“\(f\) is a function between \(X\) and \(Y\)”; the form “\(f\) is a function \(\subseteq X \times Y\)” is written instead.</dd><dd class="not-used">“\(f\) is a relation from \(X\) to \(Y\)”; a form of the entry “A relation contained in a Cartesian product” is written instead. The reason is given in the remark “On the arrow notation”.</dd></dl><h3>A function contained in a Cartesian product whose domain is the first factor</h3><dl class="decl"><dt>Form</dt><dd class="form">“Let \(f \subseteq X \times Y\) be a function whose domain is \(X\)”.</dd><dd class="form">“\(f\) is a function \(\subseteq X \times Y\) with \(\Dom(f) = X\)”.</dd><dd class="form">“a function \(\subseteq X \times Y\) whose domain is \(X\)”.</dd><dt>Expansion</dt><dd class="expansion">For any classes \(f\), \(X\), and \(Y\), the forms “Let \(f \subseteq X \times Y\) be a function whose domain is \(X\)” and “\(f\) is a function \(\subseteq X \times Y\) with \(\Dom(f) = X\)” put in force that \(f\) is a function and \(f \subseteq X \times Y\), where \(X \times Y\) is the Cartesian product of \(X\) and \(Y\), and that the domain of \(f\) is \(X\). For any classes \(X\) and \(Y\), the form “a function \(\subseteq X \times Y\) whose domain is \(X\)” puts in force that the class is a function and a subclass of the Cartesian product \(X \times Y\), and that the domain of the class is \(X\). Where a note links the definition of a function, a passage that uses one of these forms need not also read the product as the Cartesian product, and need not link that note.</dd><dt>Not used</dt><dd class="not-used">“\(f : X \to Y\)”; a form of this entry is written instead. The reason is given in the remark “On the arrow notation”.</dd><dd class="not-used">“\(f\) is a function from \(X\) to \(Y\)”; a form of this entry is written instead.</dd><dd class="not-used">“a function between \(X\) and \(Y\) whose domain is \(X\)”; a form of this entry is written instead.</dd><dd class="not-used">“from … to”; a form of this entry is written instead.</dd></dl></div></details>
+<details class="part" id="verification" data-part="verification"><summary><h2 class="label">Verification</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>The definition of the value has the parameters \(f\) and \(x\). We verify that, if \(f\) is a function and \(x \in \Dom(f)\), the class it names exists, and we then show that it is the only such class.</p><p>If \(f\) is a function and \(x \in \Dom(f)\), then by the membership law of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, \(x \in \Dom(f)\) if and only if \(x\) is a set and there is a set \(y\) such that \(\Tuple{x, y} \in f\). Hence there is a set \(y\) such that \(\Tuple{x, y} \in f\). The value of \(f\) at \(x\), denoted by \(f(x)\), is such a \(y\); i.e., \(f(x)\) is a set and \(\Tuple{x, f(x)} \in f\). There is at most one such \(y\). If \(y\) is a set and \(\Tuple{x, y} \in f\), then both \(\Tuple{x, y}\) and \(\Tuple{x, f(x)}\) belong to \(f\). By the defining property of a function, for each set \(x\) there is at most one set \(y\) such that \(\Tuple{x, y} \in f\), and therefore \(f(x) = y\).<span class="qed" aria-hidden="true"></span></p></div></details>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>On the arrow notation</h3><p>For any classes \(f\), \(X\), and \(Y\), many books write \(f : X \to Y\), read “\(f\) is a function from \(X\) to \(Y\)”, and mean that \(f\) is a subclass of the Cartesian product \(X \times Y\) and that the domain of \(f\) is \(X\). This library does not use that notation, and it does not write “\(f\) is a function between \(X\) and \(Y\)” or “\(f\) is a relation from \(X\) to \(Y\)”. Where the prose leans on natural language, it writes “\(f\) is a function \(\subseteq X \times Y\)”. For any classes \(f\), \(X\), and \(Y\), the condition that \(f\) is a subclass of the Cartesian product \(X \times Y\) does not put in force that the domain of \(f\) is \(X\). A passage that has shown only that condition, and that then calls \(f\) a function from \(X\) to \(Y\), or a relation from \(X\) to \(Y\), treats the domain of \(f\) as equal to \(X\) when that equality has not been put in force. This library therefore writes neither the arrow notation nor “from … to”. It has no shorter name for that conjunction, and it states the domain only by a form that says so.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/Functions/Function.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/function.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+
+namespace MkLib
+
+/--
+  A relation `f` is a function iff no two ordered pairs in `f` share the same first
+  component with distinct second components.
+-/
+def IsFunction (f : Class) : Prop :=
+  (∃ X Y, IsRelationFrom f X Y) ∧
+    ∀ {x y y' : Class} (hx : IsElement x) (hy : IsElement y) (hy' : IsElement y'),
+      orderedPair x y hx hy ∈ f → orderedPair x y' hx hy' ∈ f → y = y'
+
+end MkLib</pre></details><details class="module"><summary>MkLib/SetTheory/Definitions/Functions/FunctionFrom.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/function.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.Function
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+
+namespace MkLib
+
+/--
+  `f` is a function between `X` and `Y`: `f` is a function and a relation between `X` and `Y`.
+  `dom(f)` may be a proper subclass of `X`.
+-/
+def IsFunctionInto (f X Y : Class) : Prop :=
+  IsRelationFrom f X Y ∧ IsFunction f
+
+/--
+  `f` is a function between `X` and `Y` whose domain is `X`: `f` is a relation between `X` and `Y`,
+  `f` is a function, and `dom(f) = X`. The note has no shorter name for this conjunction.
+  The second field remains `IsFunction`, so existing `hf.1` / `hf.2` projections stay a relation
+  and a function.
+-/
+structure IsFunctionFrom (f X Y : Class) : Prop where
+  toRelationFrom : IsRelationFrom f X Y
+  isFunction : IsFunction f
+  domain_eq : relationDomain f ⟨X, Y, toRelationFrom⟩ = X
+
+theorem IsFunctionFrom.toInto {f X Y : Class} (hf : IsFunctionFrom f X Y) :
+    IsFunctionInto f X Y :=
+  ⟨hf.1, hf.2⟩
+
+end MkLib</pre></details><details class="module"><summary>MkLib/SetTheory/Definitions/Functions/FunctionValue.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/function.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.Function
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+
+namespace MkLib
+
+theorem exists_output_of_mem_relationDomain (f : Class) (hR : ∃ X Y, IsRelationFrom f X Y)
+    (x : Class) (hx : IsElement x) (hxdom : x ∈ relationDomain f hR) :
+    ∃ y, ∃ (hy : IsElement y), orderedPair x y hx hy ∈ f := by
+  rcases (mem_relationDomain_iff' f hR x).mp hxdom with ⟨y, _, hy, hxy⟩
+  exact ⟨y, hy, hxy⟩
+
+/--
+  The value of a function `f` at `x ∈ dom(f)`: the unique second component of a pair in `f` whose first component is `x`.
+-/
+noncomputable def functionValue (f : Class) (hR : ∃ X Y, IsRelationFrom f X Y)
+    (x : Class) (hx : IsElement x) (_hf : IsFunction f)
+    (hxdom : x ∈ relationDomain f hR) : Class :=
+  Classical.choose (exists_output_of_mem_relationDomain f hR x hx hxdom)
+
+theorem mem_functionValue_iff (f : Class) (hR : ∃ X Y, IsRelationFrom f X Y)
+    (x : Class) (hx : IsElement x) (hf : IsFunction f)
+    (hxdom : x ∈ relationDomain f hR) :
+    ∃ (hy : IsElement (functionValue f hR x hx hf hxdom)),
+      orderedPair x (functionValue f hR x hx hf hxdom) hx hy ∈ f := by
+  obtain ⟨hy, hxy⟩ := Classical.choose_spec (exists_output_of_mem_relationDomain f hR x hx hxdom)
+  exact ⟨hy, hxy⟩
+
+theorem functionValue_eq_of_mem (f x y : Class) (hx : IsElement x) (hy : IsElement y)
+    (hR : ∃ X Y, IsRelationFrom f X Y) (hf : IsFunction f) (hxdom : x ∈ relationDomain f hR)
+    (hxy : orderedPair x y hx hy ∈ f) :
+    functionValue f hR x hx hf hxdom = y := by
+  obtain ⟨hz, hxy'⟩ := mem_functionValue_iff f hR x hx hf hxdom
+  exact (hf.2 (y := y) (y' := functionValue f hR x hx hf hxdom) hx hy hz hxy hxy').symm
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/opening.html" data-node="opening">Opening</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/order-isomorphism.html" data-node="order-isomorphism">Order Isomorphism</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li><li><a class="wl" href="../nodes/preorder.html" data-node="preorder">Preorder</a></li><li><a class="wl" href="../nodes/proper-restriction-of-an-order-isomorphism.html" data-node="proper-restriction-of-an-order-isomorphism">Proper Restriction of an Order Isomorphism</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li aria-current="page">Function</li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="equivalence-classes-are-equal.html" title="Previous (←)"><small>Previous</small>Equivalence Classes Are Equal</a><a class="next" rel="next" href="injective.html" title="Next (→)"><small>Next</small>Injective</a></nav>
+</main>
+</body>
+</html>

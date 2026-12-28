@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom Schema of Class-Comprehension · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#classes-and-membership">Classes and Membership</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Axiom Schema of Class-Comprehension</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Axiom</h2><div class="body"><p>Let \(\phi\) be a formula whose free variables are among \(v_0, \ldots, v_n\); not every \(v_i\) need occur free in \(\phi\). For any classes \(x, x_1, \ldots, x_n\), write \(\phi(x, x_1, \ldots, x_n)\) for the result of putting \(x\) for \(v_0\) and \(x_i\) for \(v_i\) in \(\phi\), for each \(i\) with \(1 \le i \le n\). Then, for any classes \(x_1, \ldots, x_n\), there exists a class \(Y\) whose members are exactly the sets \(x\) that satisfy \(\phi(x, x_1, \ldots, x_n)\). In symbols,
+\[\forall x_1 \ldots \forall x_n\, \exists Y\, \forall x\, \bigl(x \in Y \iff (\phi(x, x_1, \ldots, x_n) \land \IsElement(x))\bigr).\]</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p class="step"><span class="runin" role="heading" aria-level="4">The class provided.</span> For any classes \(x_1, \ldots, x_n\), the statement provides a class \(Y\) such that, for any class \(u\),
+\[u \in Y \iff \bigl(\phi(u, x_1, \ldots, x_n) \land \IsElement(u)\bigr).\]</p><p class="step"><span class="runin" role="heading" aria-level="4">The class-builder.</span> We write \(\Class{x : \phi(x, x_1, \ldots, x_n)}\), the <em>class-builder notation</em>, for this class; thus, for any classes \(x_1, \ldots, x_n\) and \(u\),
+\[u \in \Class{x : \phi(x, x_1, \ldots, x_n)} \iff \bigl(\phi(u, x_1, \ldots, x_n) \land \IsElement(u)\bigr).\]</p><p>When \(\phi\) has no parameters, that is, when \(n = 0\), we write \(\Class{x : \phi(x)}\).</p><p class="step"><span class="runin" role="heading" aria-level="4">Finite enumeration.</span> For any fixed \(k\), the finite enumeration \(\Class{a_1, \ldots, a_k}\) abbreviates \(\Class{x : x = a_1 \lor \cdots \lor x = a_k}\); thus \(\Class{a, b}\) is the case \(k = 2\). The case \(k = 1\), \(\Class{a}\), is the <em>singleton</em> of \(a\); its only member is \(a\) when \(a\) is a set, and it has no member when \(a\) is a proper class. A notation such as \(\Class{a_1, a_2, \ldots}\), with no fixed final term, is sometimes used informally, but only as a stand-in for some formula \(\phi\) that has not been written out. An infinite disjunction \(x = a_1 \lor x = a_2 \lor \cdots\) is not itself a formula, since formulas are finite strings of symbols, so infinite enumeration is not formally permitted.</p><p class="step"><span class="runin" role="heading" aria-level="4">The word define.</span> To <em>define</em> a class is to introduce it as the class this axiom provides for a formula. The introduction is an equation
+\[E := \Class{x : \phi(x)},\]
+with the parameters of \(\phi\) written in the formula when it has them. In a statement, the class is defined by that equation. The words may first say that it is defined as a class described in words, and the equation then follows. In a proof, one writes “we define \(E := \Class{x : \phi(x)}\)”, or “we define \(E\) by” the equation.</p></div></section>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>On the uniqueness of class-building</h3><p>The class-builder denotes one class by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>. For any classes \(x_1, \ldots, x_n\), there is at most one class \(Y\) such that, for any class \(u\),
+\[u \in Y \iff \bigl(\phi(u, x_1, \ldots, x_n) \land \IsElement(u)\bigr),\]
+and the statement provides one.</p><p>A formal proof can do without the class-builder and keep only an equivalence. The proof of <a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s paradox</a> can be written in that form. For any class \(x\),
+\[x \in R \iff (x \notin x \land \IsElement(x)).\]
+Where a proof is written in this form, the axiom of extensionality is not cited.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Axioms/SchemaOfClassComprehension.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md
+-/
+
+import MkLib.MemImpliesIsElement
+
+namespace MkLib
+
+/--
+  Class comprehension with parameters.
+
+  Textbook schema: `∀ x₁ … ∀ xₙ ∃ y ∀ x (x ∈ y ↔ (φ(x, x₁, …, xₙ) ∧ IsElement x))`.
+  Lean encodes `φ` second-order; `Fin.cases x params` supplies `(x, x₁, …, xₙ)`.
+-/
+axiom schemaOfClassComprehension {n : Nat} (φ : (Fin (n + 1) → Class) → Prop) :
+    ∀ (params : Fin n → Class),
+      ∃ Y : Class, ∀ x, x ∈ Y ↔ φ (Fin.cases x params) ∧ IsElement x
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">Equivalence Relation</a></li><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">Induced Relation</a></li><li><a class="wl" href="../nodes/strict-part.html" data-node="strict-part">Strict Part</a></li><li><a class="wl" href="../nodes/initial-segment.html" data-node="initial-segment">Initial Segment</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">Equivalence Class Contains Its Representative</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Classes and Membership</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li aria-current="page">Axiom Schema of Class-Comprehension</li><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/empty-class-subclass.html" data-node="empty-class-subclass">Empty Class Subclass</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/power-of-a-subclass.html" data-node="power-of-a-subclass">Power of a Subclass</a></li><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="axiom-of-extensionality.html" title="Previous (←)"><small>Previous</small>Axiom of Extensionality</a><a class="next" rel="next" href="russells-paradox.html" title="Next (→)"><small>Next</small>Russell’s Paradox</a></nav>
+</main>
+</body>
+</html>

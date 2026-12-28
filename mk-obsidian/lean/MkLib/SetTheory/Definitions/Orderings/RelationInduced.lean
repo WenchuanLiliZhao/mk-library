@@ -1,5 +1,5 @@
 /-
-  mklib:link node=wiki-nodes/set-theory/induced-ordering.md
+  mklib:link node=wiki-nodes/set-theory/induced-relation.md
 -/
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
@@ -10,32 +10,32 @@ import MkLib.SetTheory.Theorems.OrderedPairCharacterization
 
 namespace MkLib
 
-def relationInducedByFormulaFor (prec X : Class) (v : Fin 1 → Class) : Prop :=
+def relationInducedByFormulaFor (R X : Class) (v : Fin 1 → Class) : Prop :=
   ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
     v 0 = orderedPair x y hx hy ∧ x ∈ X ∧ y ∈ X ∧
-      (orderedPair x y hx hy ∈ prec ∨ x = y)
+      (orderedPair x y hx hy ∈ R ∨ x = y)
 
-theorem relationInducedByFormulaFor_iff (prec X p : Class) :
-    relationInducedByFormulaFor prec X (Fin.cases p Fin.elim0) ↔
+theorem relationInducedByFormulaFor_iff (R X p : Class) :
+    relationInducedByFormulaFor R X (Fin.cases p Fin.elim0) ↔
       ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
         p = orderedPair x y hx hy ∧ x ∈ X ∧ y ∈ X ∧
-          (orderedPair x y hx hy ∈ prec ∨ x = y) := by
+          (orderedPair x y hx hy ∈ R ∨ x = y) := by
   simp [relationInducedByFormulaFor]
 
-noncomputable def relationInducedBy (prec X : Class) : Class :=
+noncomputable def relationInducedBy (R X : Class) : Class :=
   Classical.choose
-    (schemaOfClassComprehension (n := 0) (relationInducedByFormulaFor prec X) Fin.elim0)
+    (schemaOfClassComprehension (n := 0) (relationInducedByFormulaFor R X) Fin.elim0)
 
-theorem mem_relationInducedBy_iff (prec X p : Class) :
-    p ∈ relationInducedBy prec X ↔
-      relationInducedByFormulaFor prec X (Fin.cases p Fin.elim0) ∧ IsElement p :=
+theorem mem_relationInducedBy_iff (R X p : Class) :
+    p ∈ relationInducedBy R X ↔
+      relationInducedByFormulaFor R X (Fin.cases p Fin.elim0) ∧ IsElement p :=
   Classical.choose_spec
-    (schemaOfClassComprehension (n := 0) (relationInducedByFormulaFor prec X) Fin.elim0) p
+    (schemaOfClassComprehension (n := 0) (relationInducedByFormulaFor R X) Fin.elim0) p
 
-theorem mem_relationInducedBy_iff' (prec X : Class) {x y : Class} (hxX : x ∈ X) (hyX : y ∈ X) :
+theorem mem_relationInducedBy_iff' (R X : Class) {x y : Class} (hxX : x ∈ X) (hyX : y ∈ X) :
     orderedPair x y (mem_implies_isElement x X hxX) (mem_implies_isElement y X hyX) ∈
-        relationInducedBy prec X ↔
-      orderedPair x y (mem_implies_isElement x X hxX) (mem_implies_isElement y X hyX) ∈ prec ∨
+        relationInducedBy R X ↔
+      orderedPair x y (mem_implies_isElement x X hxX) (mem_implies_isElement y X hyX) ∈ R ∨
         x = y := by
   have hx := mem_implies_isElement x X hxX
   have hy := mem_implies_isElement y X hyX

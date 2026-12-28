@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordered Pair · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#cartesian-product">Cartesian product</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Ordered Pair</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>For any sets \(x\) and \(y\), the <em>ordered pair</em> \(\Tuple{x, y}\) is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[\Tuple{x, y} := \Class{\Class{x}, \Class{x, y}}.\]</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p class="step"><span class="runin" role="heading" aria-level="4">The class-builder for ordered pairs.</span> Let \(\phi(x, y, x_1, \ldots, x_n)\) be a formula in which the variables \(x\), \(y\), \(x_1, \ldots, x_n\) may occur free. For any classes \(x_1, \ldots, x_n\), we write \(\Class{\Tuple{x, y} : \phi(x, y, x_1, \ldots, x_n)}\) for the class of all ordered pairs \(\Tuple{x, y}\) of sets \(x\) and \(y\) that satisfy \(\phi(x, y, x_1, \ldots, x_n)\); i.e., in the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">class-builder</a> notation,
+\[\begin{aligned}
+&amp;\Class{\Tuple{x, y} : \phi(x, y, x_1, \ldots, x_n)} \\
+&amp;\quad := \Class{p : \exists x\, \exists y\, \bigl(\IsElement(x) \land \IsElement(y) \land p = \Tuple{x, y} \land \phi(x, y, x_1, \ldots, x_n)\bigr)}.
+\end{aligned}\]
+The notation itself thus puts in force that \(x\) and \(y\) are sets, and \(\phi\) need not repeat it. The variables that it binds are those written in the pair. When an entry is an expression in the other entry, only the variable of that expression is bound; for example, for any class \(X\),
+\[\Class{\Tuple{x, \Class{x}} : x \in X} := \Class{p : \exists x\, \bigl(\IsElement(x) \land p = \Tuple{x, \Class{x}} \land x \in X\bigr)}.\]</p></div></section>
+<details class="part" id="verification" data-part="verification"><summary><h2 class="label">Verification</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>The definition has the parameters \(x\) and \(y\). We verify that, for any sets \(x\) and \(y\), the class it names exists, and we then determine its members.</p><p>For any sets \(x\) and \(y\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(w\), \(w \in Z\) if and only if \((w = \Class{x} \lor w = \Class{x, y})\) and \(w\) is a set. The ordered pair \(\Tuple{x, y}\) is such a \(Z\). Since \(x\) and \(y\) are sets, the <a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">axiom of pairing</a> gives that \(\Class{x, x}\) and \(\Class{x, y}\) are sets. By the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, \(\Class{x} = \Class{x, x}\), so \(\Class{x}\) is a set. The condition that \(w\) is a set therefore already follows from \(w = \Class{x} \lor w = \Class{x, y}\); thus, for any class \(w\),
+\[w \in \Tuple{x, y} \iff (w = \Class{x} \lor w = \Class{x, y}).\]<span class="qed" aria-hidden="true"></span></p></div></details>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>On the choice of definition</h3><p>For any sets \(x\) and \(y\), an ordered pair of \(x\) and \(y\) can be built as a set whose members tell its entries apart. Several such definitions were proposed within a few years of one another. Wiener, in 1914, took
+\[\Class{\Class{\Class{x}, \emptyset}, \Class{\Class{y}}}.\]</p><p>Hausdorff, in the same year, took \(\Class{\Class{x, 1}, \Class{y, 2}}\), where \(1\) and \(2\) are two distinct objects different from \(x\) and \(y\). Taking \(\emptyset\) and \(\Class{\emptyset}\) for them gives
+\[\Class{\Class{x, \emptyset}, \Class{y, \Class{\emptyset}}},\]
+which still tells the entries apart when \(x\) or \(y\) is one of these two sets. Kuratowski, in 1921, took \(\Class{\Class{x}, \Class{x, y}}\): the first entry is the one that lies in both members, and the second is whatever else \(\Class{x, y}\) contains, or \(x\) again when \(x = y\). This development adopts Kuratowski’s definition, which is built from the two entries by finite enumeration alone. Any of the three would serve, because a definition of the ordered pair is judged by one property only: two pairs are identical if and only if their first entries are identical and their second entries are identical. For Kuratowski’s definition this property is the <a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">ordered pair characterization</a>. What else the pair contains as a set is an artifact of the chosen definition, and nothing later depends on it.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/PairsAndProducts/OrderedPair.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/ordered-pair.md
+-/
+
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Axioms.Pairing
+
+namespace MkLib
+
+def pairClassFormula (v : Fin 3 → Class) : Prop :=
+  v 0 = v 1 ∨ v 0 = v 2
+
+def pairClassParams (x y : Class) : Fin 2 → Class :=
+  Fin.cases x (Fin.cases y Fin.elim0)
+
+theorem pairClassFormula_iff (x y w : Class) :
+    pairClassFormula (Fin.cases w (pairClassParams x y)) ↔ w = x ∨ w = y :=
+  Iff.rfl
+
+/--
+  Helper for `orderedPair`: comprehension for $\phi(w, x, y) := w = x \lor w = y$
+  with parameters $x$, $y$. Finite enumeration is notation of class-comprehension.
+  The $\IsElement$ guard comes from the comprehension schema, not from $\phi$.
+-/
+noncomputable def pairClass (x y : Class) : Class :=
+  Classical.choose
+    (schemaOfClassComprehension (n := 2) pairClassFormula (pairClassParams x y))
+
+theorem mem_pairClass_iff (x y w : Class) :
+    w ∈ pairClass x y ↔ pairClassFormula (Fin.cases w (pairClassParams x y)) ∧ IsElement w :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 2) pairClassFormula (pairClassParams x y)) w
+
+theorem mem_pairClass_iff' (x y w : Class) :
+    w ∈ pairClass x y ↔ (w = x ∨ w = y) ∧ IsElement w := by
+  rw [mem_pairClass_iff, pairClassFormula_iff]
+
+/-- `{x, y}` is an element when `x` and `y` are, by `pairing` and `mem_pairClass_iff'`. -/
+theorem isElement_pairClass (x y : Class) (hx : IsElement x) (hy : IsElement y) :
+    IsElement (pairClass x y) :=
+  pairing x y hx hy (pairClass x y) (mem_pairClass_iff' x y)
+
+theorem pairClass_unique {x y X : Class} (hX : ∀ w, w ∈ X ↔ w ∈ pairClass x y) : X = pairClass x y :=
+  extensionality hX
+
+theorem mem_pairClass_left (x y : Class) (hx : IsElement x) :
+    x ∈ pairClass x y := by
+  rw [mem_pairClass_iff']
+  exact ⟨Or.inl rfl, hx⟩
+
+theorem mem_pairClass_right (x y : Class) (hy : IsElement y) :
+    y ∈ pairClass x y := by
+  rw [mem_pairClass_iff']
+  exact ⟨Or.inr rfl, hy⟩
+
+/--
+  Kuratowski ordered pair `⟨x, y⟩ := {{x}, {x, y}}` for elements `x`, `y`.
+
+  Matches $\tuple{x,y} := \class{\class{x}, \class{x,y}}$ in its wiki-node.
+-/
+noncomputable def orderedPair (x y : Class) (_hx : IsElement x) (_hy : IsElement y) : Class :=
+  pairClass (pairClass x x) (pairClass x y)
+
+/--
+  The members of `⟨x, y⟩` are exactly `{x}` and `{x, y}`. The $\IsElement$ guard of
+  `mem_pairClass_iff'` is dropped, since both classes are elements by `isElement_pairClass`.
+-/
+theorem mem_orderedPair_iff {x y w : Class} (hx : IsElement x) (hy : IsElement y) :
+    w ∈ orderedPair x y hx hy ↔ w = pairClass x x ∨ w = pairClass x y := by
+  rw [orderedPair, mem_pairClass_iff']
+  constructor
+  · intro h
+    exact h.1
+  · intro h
+    refine ⟨h, ?_⟩
+    rcases h with rfl | rfl
+    · exact isElement_pairClass x x hx hx
+    · exact isElement_pairClass x y hx hy
+
+theorem eq_of_pairClass_singleton {x y : Class} (hx : IsElement x) (_hy : IsElement y)
+    (h : pairClass x x = pairClass y y) : x = y := by
+  have hxmem := mem_pairClass_left x x hx
+  rw [h] at hxmem
+  rw [mem_pairClass_iff'] at hxmem
+  cases hxmem.1 with
+  | inl h =&gt; exact h
+  | inr h =&gt; exact h
+
+theorem ne_pairClass_singleton_doubleton {x y : Class} (_hx : IsElement x) (hy : IsElement y)
+    (hne : x ≠ y) : pairClass x x ≠ pairClass x y := by
+  intro heq
+  have hyin := mem_pairClass_right x y hy
+  rw [← heq] at hyin
+  rw [mem_pairClass_iff'] at hyin
+  cases hyin.1 with
+  | inl h =&gt; exact hne h.symm
+  | inr h =&gt; exact hne h.symm
+
+theorem pairClass_eq_iff_swap {a b c d : Class} (ha : IsElement a) (hb : IsElement b)
+    (hc : IsElement c) (hd : IsElement d) (h : pairClass a b = pairClass c d) :
+    a = c ∧ b = d ∨ a = d ∧ b = c := by
+  have ha_mem : a = c ∨ a = d := by
+    have : a ∈ pairClass c d := by rw [← h]; exact mem_pairClass_left a b ha
+    rw [mem_pairClass_iff'] at this
+    exact this.1
+  have hb_mem : b = c ∨ b = d := by
+    have : b ∈ pairClass c d := by rw [← h]; exact mem_pairClass_right a b hb
+    rw [mem_pairClass_iff'] at this
+    exact this.1
+  cases ha_mem with
+  | inl hac =&gt;
+    cases hb_mem with
+    | inl hbc =&gt;
+      have hab : a = b := hac.trans hbc.symm
+      have hd_mem := mem_pairClass_right c d hd
+      rw [← h] at hd_mem
+      rw [mem_pairClass_iff'] at hd_mem
+      cases hd_mem.1 with
+      | inl hda =&gt; left; exact ⟨hac, hab.symm.trans hda.symm⟩
+      | inr hdb =&gt; left; exact ⟨hac, hdb.symm⟩
+    | inr hbd =&gt; left; exact ⟨hac, hbd⟩
+  | inr had =&gt;
+    cases hb_mem with
+    | inl hbc =&gt; right; exact ⟨had, hbc⟩
+    | inr hbd =&gt;
+      have hab : a = b := had.trans hbd.symm
+      have hc_mem := mem_pairClass_left c d hc
+      rw [← h] at hc_mem
+      rw [mem_pairClass_iff'] at hc_mem
+      cases hc_mem.1 with
+      | inl hca =&gt; left; exact ⟨hca.symm, hbd⟩
+      | inr hcb =&gt; right; exact ⟨had, hcb.symm⟩
+
+theorem orderedPair_eq_components {x y x' y' : Class} (hx : IsElement x) (hy : IsElement y)
+    (hx' : IsElement x') (hy' : IsElement y')
+    (h : orderedPair x y hx hy = orderedPair x' y' hx' hy') : x = x' ∧ y = y' := by
+  let A := pairClass x x
+  let B := pairClass x y
+  let A' := pairClass x' x'
+  let B' := pairClass x' y'
+  let hA : IsElement A := isElement_pairClass x x hx hx
+  let hB : IsElement B := isElement_pairClass x y hx hy
+  let hA' : IsElement A' := isElement_pairClass x' x' hx' hx'
+  let hB' : IsElement B' := isElement_pairClass x' y' hx' hy'
+  have houter : pairClass A B = pairClass A' B' := h
+  have cases_outer := pairClass_eq_iff_swap hA hB hA' hB' houter
+  cases cases_outer with
+  | inl hcase =&gt;
+    obtain ⟨hAA', hBB'⟩ := hcase
+    have hx_x' : x = x' := eq_of_pairClass_singleton hx hx' hAA'
+    have hpair_xy : pairClass x y = pairClass x' y' := hBB'
+    have cases_inner := pairClass_eq_iff_swap hx hy hx' hy' hpair_xy
+    cases cases_inner with
+    | inl h2 =&gt; exact ⟨h2.1, h2.2⟩
+    | inr h2 =&gt;
+      obtain ⟨hx_y', hy_x'⟩ := h2
+      exact ⟨hx_x', (hy_x'.trans hx_x'.symm).trans hx_y'⟩
+  | inr hcase =&gt;
+    obtain ⟨hAB', hBA'⟩ := hcase
+    have hinner := pairClass_eq_iff_swap hx hy hx' hx' hBA'
+    have hxx' : x = x' := by
+      cases hinner with
+      | inl h =&gt; exact h.1
+      | inr h =&gt; exact h.1
+    have hyx' : y = x' := by
+      cases hinner with
+      | inl h =&gt; exact h.2
+      | inr h =&gt; exact h.2
+    have key : pairClass x x = pairClass x' x' := by subst hxx'; rfl
+    have hdup : pairClass x' x' = pairClass x' y' := key.symm.trans hAB'
+    have hx'y' : x' = y' := by
+      have hsw := pairClass_eq_iff_swap hx' hx' hx' hy' hdup
+      cases hsw with
+      | inl h =&gt; exact h.2
+      | inr h =&gt; exact h.1
+    exact ⟨hxx', hyx'.trans hx'y'⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li></ul></dd></div><div class="row"><dt>Verification cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">Axiom of Pairing</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/inverse-relation-characterization.html" data-node="inverse-relation-characterization">Inverse Relation Characterization</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">Induced Relation</a></li><li><a class="wl" href="../nodes/strict-part.html" data-node="strict-part">Strict Part</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/relation-induced-by-a-strict-ordering-is-an-ordering.html" data-node="relation-induced-by-a-strict-ordering-is-an-ordering">Relation Induced by a Strict Ordering Is an Ordering</a></li><li><a class="wl" href="../nodes/strict-part-of-an-ordering-is-a-strict-ordering.html" data-node="strict-part-of-an-ordering-is-a-strict-ordering">Strict Part of an Ordering Is a Strict Ordering</a></li><li><a class="wl" href="../nodes/ordering-characterization.html" data-node="ordering-characterization">Ordering Characterization</a></li><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li><li><a class="wl" href="../nodes/initial-segment.html" data-node="initial-segment">Initial Segment</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li></ul></dd></div><div class="row"><dt>Cartesian product</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">Axiom of Pairing</a></li><li aria-current="page">Ordered Pair</li><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/axiom-of-union.html" data-node="axiom-of-union">Axiom of Union</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="axiom-of-pairing.html" title="Previous (←)"><small>Previous</small>Axiom of Pairing</a><a class="next" rel="next" href="ordered-pair-is-a-set.html" title="Next (→)"><small>Next</small>Ordered Pair Is a Set</a></nav>
+</main>
+</body>
+</html>

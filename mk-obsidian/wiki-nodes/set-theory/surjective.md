@@ -14,7 +14,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Functions
-update: 2026-12-13
+update: 2026-12-22
 ---
 
 ## _Statement_
@@ -30,4 +30,4 @@ $$
 
 - Form: “Let $f$ be a surjection onto $Y$”.
 - Form: “$f$ is a surjection onto $Y$”.
-- Expansion: For any $f$ and $Y$, each form puts in force that $f$ is a surjection onto $Y$, and hence that $f$ is a function.
+- Expansion: For any classes $f$ and $Y$, each form puts in force that $f$ is a surjection onto $Y$, and hence that $f$ is a function.

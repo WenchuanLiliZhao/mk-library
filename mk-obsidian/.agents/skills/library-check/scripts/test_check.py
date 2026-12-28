@@ -15,6 +15,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -330,6 +331,63 @@ DECLARATION_PAIR = [
 ]
 
 
+CHOOSING_DEF = """
+namespace MkLib
+
+noncomputable def witness : Class :=
+  Classical.choose h
+
+theorem law : True :=
+  Classical.choose_spec h
+
+end MkLib
+""".strip("\n")
+
+
+CHOOSING_ABBREV = """
+namespace MkLib
+
+abbrev witness : Class :=
+  Classical.choose h
+
+end MkLib
+""".strip("\n")
+
+
+NO_CHOOSE = """
+namespace MkLib
+
+def named : Class :=
+  -- Classical.choose
+  let shown := "Classical.choose"
+  Classical.choose_spec h
+
+/-
+def commented : Class :=
+  Classical.choose h
+-/
+
+/-- Classical.choose -/
+theorem picked : True :=
+  Classical.choose h
+
+noncomputable instance : Inhabited Class where
+  default := Classical.choose h
+
+end MkLib
+""".strip("\n")
+
+
+PLAIN_DEF = """
+namespace MkLib
+
+def named : Class :=
+  witness
+
+end MkLib
+""".strip("\n")
+
+
 def lean_module(marker: str, imports=()) -> str:
     lines = ["/-", f"  {marker}", "-/", ""]
     for name in imports:
@@ -337,6 +395,11 @@ def lean_module(marker: str, imports=()) -> str:
     if imports:
         lines.append("")
     return "\n".join(lines)
+
+
+def write_definition(root: Path, rel: str, alias: str, status: str, module: str, body: str, lean_body: str) -> None:
+    write(root, rel, node_text(alias, "definition", status, [module], body=body))
+    write(root, module, lean_module(f"mklib:link node={rel}") + "\n" + lean_body.strip("\n") + "\n")
 
 
 def paired(root: Path, rel: str, alias: str, type_: str, status: str, module: str, imports=(), body: str | None = None, extra_aliases=(), update: str = "2026-12-07", sub_category: str = "Section") -> None:
@@ -634,6 +697,62 @@ A skipped `[[Not A Note]]` reference.
         self.assert_only(findings, 3)
         self.assertIn("Proof", findings[0]["message"])
 
+    def test_check_3_verification_required(self) -> None:
+        def build(root: Path) -> None:
+            statement = "## _Statement_\n\nA statement.\n"
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/chosen.md",
+                "Chosen",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Chosen.lean",
+                statement,
+                CHOOSING_DEF,
+            )
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/abbreviated.md",
+                "Abbreviated",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Abbreviated.lean",
+                statement,
+                CHOOSING_ABBREV,
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 3)
+        self.assertEqual(
+            [item["message"] for item in findings],
+            [
+                "definition with status ready requires a Verification section",
+                "definition with status ready requires a Verification section",
+            ],
+        )
+
+    def test_check_3_drafted_definition_skips_verification(self) -> None:
+        def build(root: Path) -> None:
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/chosen.md",
+                "Chosen",
+                "drafted",
+                "lean/MkLib/SetTheory/Definitions/Chosen.lean",
+                "## _Statement_\n\nA statement.\n",
+                CHOOSING_DEF,
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertTrue(any("empty lean" in item["message"] for item in findings))
+        self.assertFalse(any("Verification" in item["message"] for item in findings))
+
+    def test_check_4_drafted_definition_without_modules_may_hold_verification(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nA statement.\n\n## _Verification_\n\nA draft verification.\n"
+            write(root, "wiki-nodes/set-theory/draft.md", node_text("Draft", "definition", "drafted", [], body=body))
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertFalse(any("Verification" in item["message"] for item in findings))
+
     def test_check_4_forbidden_proof(self) -> None:
         def build(root: Path) -> None:
             body = "## _Statement_\n\nA statement.\n\n## _Proof_\n\nA proof.\n"
@@ -734,6 +853,131 @@ A skipped `[[Not A Note]]` reference.
         findings, _inventory, _root = self.vault(build)
         self.assert_only(findings, 4)
         self.assertIn("out of order", findings[0]["message"])
+
+    def test_check_4_verification_order(self) -> None:
+        ordered = "\n".join(
+            [
+                "## _Statement_",
+                "",
+                "A statement.",
+                "",
+                "## _Convention_",
+                "",
+                "A convention.",
+                "",
+                "## _Declaration_",
+                "",
+                "### The union",
+                "",
+                "- Form: a class of sets",
+                "- Expansion: the class equals the union of its elements",
+                "",
+                "## _Verification_",
+                "",
+                "The class is chosen.",
+                "",
+                "## _Proof_",
+                "",
+                "A proof.",
+                "",
+                "## _Remark_",
+                "",
+                "### On the name",
+                "",
+                "A remark.",
+            ]
+        )
+        reversed_body = "\n".join(
+            [
+                "## _Statement_",
+                "",
+                "A statement.",
+                "",
+                "## _Proof_",
+                "",
+                "A proof.",
+                "",
+                "## _Verification_",
+                "",
+                "The class is chosen.",
+            ]
+        )
+
+        def build(root: Path) -> None:
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/ordered.md",
+                "Ordered",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Ordered.lean",
+                ordered,
+                CHOOSING_DEF,
+            )
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/reversed.md",
+                "Reversed",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Reversed.lean",
+                reversed_body,
+                CHOOSING_DEF,
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(
+            [(item["path"], item["message"]) for item in findings],
+            [("wiki-nodes/set-theory/reversed.md", "section Verification is out of order")],
+        )
+
+    def test_check_4_verification_forbidden(self) -> None:
+        def build(root: Path) -> None:
+            body = "## _Statement_\n\nA statement.\n\n## _Verification_\n\nA verification.\n"
+            write(root, "wiki-nodes/set-theory/claim.md", node_text("Claim", "theorem", "drafted", [], body=body))
+            write(root, "wiki-nodes/set-theory/ax.md", node_text("Ax", "axiom", "drafted", [], body=body))
+            write_opening(
+                root,
+                body="## _Statement_\n\nThe opening states the logic.\n\n## _Verification_\n\nA verification.\n",
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assert_only(findings, 4)
+        self.assertEqual(
+            sorted(item["message"] for item in findings),
+            [
+                "section Verification is not allowed on axiom",
+                "section Verification is not allowed on opening",
+                "section Verification is not allowed on theorem",
+            ],
+        )
+
+    def test_check_4_verification_without_choose(self) -> None:
+        def build(root: Path) -> None:
+            present = "## _Statement_\n\nA statement.\n\n## _Verification_\n\nThe class is chosen.\n"
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/present.md",
+                "Present",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Present.lean",
+                present,
+                NO_CHOOSE,
+            )
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/plain.md",
+                "Plain",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Plain.lean",
+                "## _Statement_\n\nA statement.\n",
+                PLAIN_DEF,
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(len(findings), 1, msg=json.dumps(findings, ensure_ascii=False, indent=2))
+        self.assertEqual(findings[0]["severity"], "error")
+        self.assertEqual(findings[0]["check"], 4)
+        self.assertEqual(findings[0]["path"], "wiki-nodes/set-theory/present.md")
+        self.assertEqual(findings[0]["message"], "section Verification is not allowed: no module chooses a class")
 
     def test_check_4_declaration_two_entries(self) -> None:
         body = declaration_body(
@@ -1054,6 +1298,46 @@ A skipped `[[Not A Note]]` reference.
                 "**Claim: No closing period**\n"
             )
             write(root, "wiki-nodes/set-theory/bad.md", node_text("Bad", "theorem", "drafted", [], body=bad))
+
+        findings, _inventory, _root = self.vault(build)
+        bold = [item for item in findings if "bold" in item["message"]]
+        self.assertEqual({item["path"] for item in bold}, {"wiki-nodes/set-theory/bad.md"})
+        self.assertEqual({item["check"] for item in bold}, {8})
+        self.assertTrue(all(item["severity"] == "warning" for item in bold))
+        self.assertGreaterEqual(len(bold), 4)
+
+    def test_check_8_claim_in_verification(self) -> None:
+        def build(root: Path) -> None:
+            good = (
+                "## _Statement_\n\nA statement.\n\n## _Verification_\n\n"
+                "**Claim: The union $f \\cup g$ is a function.** Let $x$ be a set.\n\n"
+                "**Claim: Its domain is $X$.**\n"
+            )
+            bad = (
+                "## _Statement_\n\nA statement.\n\n## _Verification_\n\n"
+                "A **strong** sentence.\n\n"
+                "Then **Claim: inline.** here.\n\n"
+                "**Claim:** The label alone.\n\n"
+                "**Claim: No closing period**\n"
+            )
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/good.md",
+                "Good",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Good.lean",
+                good,
+                CHOOSING_DEF,
+            )
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/bad.md",
+                "Bad",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Bad.lean",
+                bad,
+                CHOOSING_DEF,
+            )
 
         findings, _inventory, _root = self.vault(build)
         bold = [item for item in findings if "bold" in item["message"]]
@@ -2058,6 +2342,38 @@ $\foo$
         findings, _root = self.node_findings(body)
         self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
 
+    def test_check_13_comment_in_verification(self) -> None:
+        body = "\n".join(
+            [
+                "## _Statement_",
+                "",
+                "A statement.",
+                "",
+                "## _Verification_",
+                "",
+                "The class is chosen.",
+                "%%",
+                "This comment belongs to the nearest paragraph above, and what follows states that paragraph in full.",
+                "",
+                "The sentence states the existence.",
+                "%%",
+            ]
+        )
+
+        def build(root: Path) -> None:
+            write_definition(
+                root,
+                "wiki-nodes/set-theory/verified.md",
+                "Verified",
+                "ready",
+                "lean/MkLib/SetTheory/Definitions/Verified.lean",
+                body,
+                CHOOSING_DEF,
+            )
+
+        findings, _inventory, _root = self.vault(build)
+        self.assertEqual(findings, [], msg=json.dumps(findings, ensure_ascii=False, indent=2))
+
     def test_check_13_ignored_in_code(self) -> None:
         body = "\n".join(
             [
@@ -2211,7 +2527,10 @@ $\foo$
                 "%%",
             ]
         )
-        self.assert_correspondence(body, "a correspondence comment stands in ## _Statement_ or ## _Proof_")
+        self.assert_correspondence(
+            body,
+            "a correspondence comment stands in ## _Statement_, ## _Verification_, or ## _Proof_",
+        )
 
     def test_check_13_two_blank_lines(self) -> None:
         body = "\n".join(
@@ -2326,6 +2645,60 @@ $\foo$
         others = {number for number, line in enumerate(lines, start=1) if line.strip() == "<!-- -->" and number != item["line"]}
         reported = {found["line"] for found in findings}
         self.assertTrue(others.isdisjoint(reported), msg=json.dumps(findings, ensure_ascii=False, indent=2))
+
+    def width_findings(self, body: str, widths, kept: list[dict] | None = None) -> tuple[list[dict], list[dict]]:
+        """Run check 14 on one note with ``measure_widths`` replaced. Return the findings and the formulas measured."""
+        spec = json.loads(json.dumps(check.load_spec()))
+        spec["formulaWidth"] = {"display": 30, "inline": 12, "kept": kept or []}
+        measured: list[dict] = []
+
+        def fake(_root, _macros, formulas):
+            measured.extend(formulas)
+            if isinstance(widths, Exception):
+                raise widths
+            return [widths.get(item["tex"], 1.0) for item in formulas]
+
+        findings: list[dict] = []
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            write(root, "wiki-nodes/set-theory/wide.md", body)
+            with mock.patch.object(check, "measure_widths", fake):
+                check.check_formula_width(findings, root, spec)
+        return findings, measured
+
+    def test_check_14_limits(self) -> None:
+        body = "## _Statement_\n\nAn inline $a$ and $b$, and\n$$\nc\n$$\nand\n$$\nd\n$$\n"
+        findings, _ = self.width_findings(body, {"a": 12.0, "b": 12.1, "c": 30.0, "d": None})
+        self.assertEqual([(item["severity"], item["check"], item["line"]) for item in findings], [("warning", 14, 3)])
+        self.assertIn("inline formula is 12.1 em wide, over 12 em", findings[0]["message"])
+        findings, _ = self.width_findings(body, {"c": 30.1})
+        self.assertEqual([item["line"] for item in findings], [4])
+        self.assertIn("displayed formula", findings[0]["message"])
+
+    def test_check_14_formulas_not_measured(self) -> None:
+        body = (
+            "## _Proof_\n\nRead $a$ and `$b$`.\n\n%%\nThe comment says $c$.\n%%\n\n"
+            "> [!todo] Task\n> Write $d$.\n\nThen $e$.\n"
+        )
+        _, measured = self.width_findings(body, {})
+        self.assertEqual([item["tex"] for item in measured], ["a", "e"])
+
+    def test_check_14_kept(self) -> None:
+        body = "## _Statement_\n\nThus\n$$\nx   =\ny\n$$\n"
+        entry = {"node": "wiki-nodes/set-theory/wide.md", "formula": "x = y", "reason": "seen whole"}
+        self.assertEqual(self.width_findings(body, {"x = y": 40.0}, [entry])[0], [])
+        lapsed = dict(entry, formula="x = z")
+        self.assertEqual(len(self.width_findings(body, {"x = y": 40.0}, [lapsed])[0]), 1)
+
+    def test_check_14_unavailable(self) -> None:
+        findings, _ = self.width_findings("## _Statement_\n\nRead $a$.\n", FileNotFoundError("node"))
+        self.assertEqual([(item["severity"], item["check"]) for item in findings], [("warning", 14)])
+        self.assertIn("was not measured", findings[0]["message"])
+
+    def test_check_14_spec(self) -> None:
+        for bad in (None, {"display": 0, "inline": 12, "kept": []}, {"display": 30, "inline": 12, "kept": [{"node": "a"}]}):
+            with self.assertRaises(check.SetupError):
+                check.width_spec({"formulaWidth": bad})
 
     def test_setup_error(self) -> None:
         missing = Path(tempfile.gettempdir()) / "library-check-missing-root"

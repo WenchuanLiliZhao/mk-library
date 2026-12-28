@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Union of Bijections Is Bijective · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Union of Bijections Is Bijective</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>Let \(f\) be a <a class="wl" href="../nodes/bijective.html" data-node="bijective">bijection</a> between \(X\) and \(Y\), and let \(g\) be a bijection between \(X'\) and \(Y'\). If \(X\) and \(X'\) are <a class="wl" href="../nodes/intersection.html" data-node="intersection">disjoint</a>, and \(Y\) and \(Y'\) are disjoint, then the <a class="wl" href="../nodes/union.html" data-node="union">union</a> \(f \cup g\) is a bijection between \(X \cup X'\) and \(Y \cup Y'\).</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">1 paragraph</span></summary><div class="body"><p>By the definition of a <a class="wl" href="../nodes/bijective.html" data-node="bijective">bijection</a>, \(f\) is an injection between \(X\) and \(Y\) whose domain is \(X\) and a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq X \times Y\) whose domain is \(X\) and which is surjective onto \(Y\), and \(g\) is an injection between \(X'\) and \(Y'\) whose domain is \(X'\) and a function \(\subseteq X' \times Y'\) whose domain is \(X'\) and which is surjective onto \(Y'\). Since \(X\) and \(X'\) are disjoint and \(Y\) and \(Y'\) are disjoint, the <a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">union of injections is injective</a> gives that \(f \cup g\) is an injection between \(X \cup X'\) and \(Y \cup Y'\) whose domain is \(X \cup X'\). Since \(X\) and \(X'\) are disjoint, the <a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">union of surjections is surjective</a> gives that \(f \cup g\) is a function \(\subseteq (X \cup X') \times (Y \cup Y')\) whose domain is \(X \cup X'\) and which is surjective onto \(Y \cup Y'\). By the definition of a <a class="wl" href="../nodes/bijective.html" data-node="bijective">bijection</a>, \(f \cup g\) is a bijection between \(X \cup X'\) and \(Y \cup Y'\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/UnionOfBijectionsIsBijective.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/union-of-bijections-is-bijective.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.Bijective
+import MkLib.SetTheory.Theorems.UnionOfInjectionsIsInjective
+import MkLib.SetTheory.Theorems.UnionOfSurjectionsIsSurjective
+
+namespace MkLib
+
+/-- A union of bijections on disjoint classes, onto disjoint classes, is a bijection of the unions. -/
+theorem isBijectiveFrom_binaryUnion {f g X X' Y Y' : Class}
+    (hf : IsBijectiveFrom f X Y) (hg : IsBijectiveFrom g X' Y')
+    (hX : ∀ x, x ∈ X → x ∉ X')
+    (hY : ∀ y, y ∈ Y → y ∉ Y') :
+    IsBijectiveFrom (f ∪ g) (X ∪ X') (Y ∪ Y') := by
+  have hInj := isFunctionFrom_union_of_injective hf.1 hf.2.1 hg.1 hg.2.1 hX hY
+  have hSurj := isFunctionFrom_union_of_surjective hf.1 hf.2.2 hg.1 hg.2.2 hX
+  exact ⟨hInj.1, hInj.2, hSurj.2⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li aria-current="page">Union of Bijections Is Bijective</li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-13">13 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="union-of-surjections-is-surjective.html" title="Previous (←)"><small>Previous</small>Union of Surjections Is Surjective</a><a class="next" rel="next" href="schr%C3%B6der%E2%80%93bernstein-theorem.html" title="Next (→)"><small>Next</small>Schröder–Bernstein Theorem</a></nav>
+</main>
+</body>
+</html>

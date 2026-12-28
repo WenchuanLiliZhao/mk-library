@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equivalence Classes Are Equal · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#relations-and-functions">Relations and Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Equivalence Classes Are Equal</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>For any class \(X\), let \(R\) be an <a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">equivalence relation</a> on \(X\). Then, for each \(x, y \in X\), \(x\) and \(y\) have the same equivalence class if and only if \(xRy\); i.e.,
+\[\Eqclass{x}{R} = \Eqclass{y}{R} \iff xRy.\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">1 paragraph</span></summary><div class="body"><p>Let \(R\) be an equivalence relation on \(X\), and let \(x, y \in X\). By the <a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">singleton image criterion theorem</a>, \(R[\Class{x}] = R[\Class{y}]\) if and only if \(xRy\). By the notation for the <a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">equivalence class</a>, \(\Eqclass{x}{R} = R[\Class{x}]\) and \(\Eqclass{y}{R} = R[\Class{y}]\). Hence \(\Eqclass{x}{R} = \Eqclass{y}{R}\) if and only if \(xRy\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/EquivalenceClassCharacterization.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/equivalence-classes-are-equal.md
+-/
+
+import MkLib.SetTheory.Definitions.Relations.RelationImage
+import MkLib.SetTheory.Definitions.RelationProperties.EquivalenceRelation
+import MkLib.SetTheory.Theorems.SingletonImageCriterion
+
+namespace MkLib
+
+/--
+  For `x`, `y` in `X`, the images of `{x}` and `{y}` under `R`, which the note calls their
+  equivalence classes, are equal iff `x` is `R`-related to `y`.
+
+  Matches: for $x, y \in X$, $\eqclass{x}{R} = \eqclass{y}{R} \iff \tuple{x,y} \in R$
+  in `the theory-node`.
+-/
+theorem singletonImage_eq_iff {R X x y : Class} (hR : IsEquivalenceOn R X)
+    (hxX : x ∈ X) (hyX : y ∈ X) :
+    relationImage R X X hR.1 (pairClass x x) = relationImage R X X hR.1 (pairClass y y) ↔
+      orderedPair x y (mem_implies_isElement x X hxX) (mem_implies_isElement y X hyX) ∈ R :=
+  (equivalence_iff_singletonImage hR.1).mp hR hxX hyX
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">Equivalence Relation</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">Equivalence Relation</a></li></ul></dd></div><div class="row"><dt>Relations and Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/inverse-relation-characterization.html" data-node="inverse-relation-characterization">Inverse Relation Characterization</a></li><li><a class="wl" href="../nodes/reflexive.html" data-node="reflexive">Reflexive</a></li><li><a class="wl" href="../nodes/symmetric.html" data-node="symmetric">Symmetric</a></li><li><a class="wl" href="../nodes/transitive.html" data-node="transitive">Transitive</a></li><li><a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">Equivalence Relation</a></li><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">Equivalence Class Contains Its Representative</a></li><li aria-current="page">Equivalence Classes Are Equal</li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="equivalence-class-contains-its-representative.html" title="Previous (←)"><small>Previous</small>Equivalence Class Contains Its Representative</a><a class="next" rel="next" href="function.html" title="Next (→)"><small>Next</small>Function</a></nav>
+</main>
+</body>
+</html>

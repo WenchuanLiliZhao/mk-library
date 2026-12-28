@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schröder–Bernstein Theorem · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Schröder–Bernstein Theorem</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>For any classes \(X\) and \(Y\), if \(X\) <a class="wl" href="../nodes/injective.html" data-node="injective">embeds into</a> \(Y\) and \(Y\) embeds into \(X\), then \(X\) is <a class="wl" href="../nodes/bijective.html" data-node="bijective">equipotent</a> to \(Y\); i.e.,
+\[(X \Embedto Y \land Y \Embedto X) \implies X \Equipotent Y\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">17 paragraphs</span></summary><div class="body"><p>Since \(X\) <a class="wl" href="../nodes/injective.html" data-node="injective">embeds into</a> \(Y\) and \(Y\) embeds into \(X\), there is an <a class="wl" href="../nodes/injective.html" data-node="injective">injection</a> between \(X\) and \(Y\) whose domain is \(X\) and an injection between \(Y\) and \(X\) whose domain is \(Y\). Denote them by \(f\) and \(g\). The proof finds a subclass \(A\) of \(X\) such that the <a class="wl" href="../nodes/relation.html" data-node="relation">image</a> \(f[A]\) and the preimage \(g^{-1}[X \setminus A]\) are <a class="wl" href="../nodes/intersection.html" data-node="intersection">disjoint</a> and their <a class="wl" href="../nodes/union.html" data-node="union">union</a> is \(Y\). The bijection is then the union of the <a class="wl" href="../nodes/relation.html" data-node="relation">restriction</a> of \(f\) to \(A\), which is a <a class="wl" href="../nodes/bijective.html" data-node="bijective">bijection</a> between \(A\) and \(f[A]\), and the restriction of the inverse relation \(g^{-1}\) to \(X \setminus A\), which is a bijection between \(X \setminus A\) and \(g^{-1}[X \setminus A]\).</p><p class="step"><span class="runin" role="heading" aria-level="4">The intersection.</span> Define \(D\) by
+\[D := X \setminus \Ran(g).\]
+By the definition of the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a>, for any class \(x\),
+\[x \in D \iff (x \in X \land x \notin \Ran(g)).\]</p><p>Let \(\phi(C)\) be the formula \(D \subseteq C \land g[f[C]] \subseteq C\), where \(C\) is a class. Let \(A\) be the <a class="wl" href="../nodes/intersection.html" data-node="intersection">intersection</a> of the classes \(C\) for which \(\phi(C)\) holds; i.e.,
+\[A := \bigcap_{\phi(C)} C.\]
+By the definition of the <a class="wl" href="../nodes/intersection.html" data-node="intersection">intersection</a>, for any class \(x\), \(x \in A\) if and only if \(x\) is a set and \(x \in C\) for every class \(C\) such that \(\phi(C)\).</p><p>The description of \(A\) gives that \(A\) is a subclass of every class \(C\) such that \(\phi(C)\). If \(x \in D\), then the description of \(D\) gives \(x \in X\), so \(x\) is a set. Whenever \(\phi(C)\), \(D \subseteq C\), so \(x\) belongs to every such class, and the description of \(A\) gives \(x \in A\). Thus \(D \subseteq A\).</p><p>Let \(R\) be a relation. For any classes \(S\) and \(T\), if \(S \subseteq T\), then \(R[S] \subseteq R[T]\), since, by the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">image</a>, for any \(y \in R[S]\) there is an \(x \in S\) with \(xRy\), and \(S \subseteq T\) gives \(x \in T\), so \(y \in R[T]\). For every class \(C\) such that \(\phi(C)\), \(A \subseteq C\), and therefore \(f[A] \subseteq f[C]\) and \(g[f[A]] \subseteq g[f[C]]\); since \(\phi(C)\), \(g[f[C]] \subseteq C\), so \(g[f[A]] \subseteq C\). An element of \(g[f[A]]\) is a set and belongs to every class \(C\) such that \(\phi(C)\), and the description of \(A\) gives \(g[f[A]] \subseteq A\). Thus \(\phi(A)\).</p><p>The formula \(\phi(X)\) holds. The description of \(D\) gives \(D \subseteq X\), and \(g[f[X]] \subseteq X\) because \(g\) is a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq Y \times X\), so that every element of an image under \(g\) lies in \(X\). Since \(A\) is a subclass of every class \(C\) such that \(\phi(C)\), \(A \subseteq X\).</p><p class="step"><span class="runin" role="heading" aria-level="4">Every member of \(A\) outside \(D\) lies in \(g[f[A]]\).</span> Let \(B\) be the union of \(D\) and \(g[f[A]]\); i.e.,
+\[B := D \cup g[f[A]].\]
+By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, a class is an element of \(B\) if and only if it is an element of \(D\) or an element of \(g[f[A]]\). Since \(D \subseteq A\) and \(g[f[A]] \subseteq A\), every element of \(B\) belongs to \(A\), so \(B \subseteq A\). Since \(B \subseteq A\), \(f[B] \subseteq f[A]\) and \(g[f[B]] \subseteq g[f[A]]\). The definition of \(B\) gives \(D \subseteq B\) and \(g[f[A]] \subseteq B\), so \(g[f[B]] \subseteq B\). Thus \(\phi(B)\), and therefore \(A \subseteq B\). If \(x \in A\) and \(x \notin D\), then \(x \in B\), and therefore \(x \in g[f[A]]\).</p><p class="step"><span class="runin" role="heading" aria-level="4">The restriction of \(f\) to \(A\).</span> The restriction \(f \restriction_A\) is a <a class="wl" href="../nodes/bijective.html" data-node="bijective">bijection</a> between \(A\) and \(f[A]\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">restriction</a>, for any sets \(x\) and \(y\),
+\[\Tuple{x, y} \in f \restriction_A \iff (\Tuple{x, y} \in f \land x \in A).\]</p><p>Every element of \(f \restriction_A\) is an element of \(f\), and \(f\) is a <a class="wl" href="../nodes/function.html" data-node="function">function</a>; hence \(f \restriction_A\) is a function. For any sets \(x\) and \(y\), if \(\Tuple{x, y} \in f \restriction_A\), then \(x \in A\), and \(y \in f[A]\) by the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">image</a>; thus \(f \restriction_A\) is a relation \(\subseteq A \times f[A]\). If \(x \in A\), then \(x \in X\) because \(A \subseteq X\), so the <a class="wl" href="../nodes/function.html" data-node="function">value</a> \(f(x)\) is defined, and the pair of \(x\) with \(f(x)\) lies in \(f \restriction_A\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, \(x\) lies in the domain of \(f \restriction_A\). If \(x\) lies in that domain, the membership law of the restriction gives \(x \in A\). The domain and \(A\) have the same members, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal. Thus \(f \restriction_A\) takes the value \(f(x)\) at each \(x \in A\).</p><p>If \(x\) and \(x'\) lie in \(A\) and \(f \restriction_A\) takes the same value at both, then \(f(x) = f(x')\), and since \(f\) is <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a>, \(x = x'\). For each set \(y\), \(y\) lies in \(f[A]\) if and only if \(\Tuple{x, y} \in f\) for some \(x \in A\), that is, if and only if \(\Tuple{x, y} \in f \restriction_A\) for some set \(x\). The range of \(f \restriction_A\) and \(f[A]\) therefore have the same members, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal.</p><p class="step"><span class="runin" role="heading" aria-level="4">The restriction of \(g^{-1}\) to \(X \setminus A\).</span> Every member of \(X\) outside \(A\) lies in the range of \(g\). If \(x \in X\) and \(x \notin A\), and if \(x \notin \Ran(g)\), the description of \(D\) gives \(x \in D\), and \(D \subseteq A\) then gives \(x \in A\), which contradicts \(x \notin A\).</p><p>Since \(g\) is an injection between \(Y\) and \(X\) whose domain is \(Y\), the theorem on the <a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">inverse of an injective function</a> gives that \(g^{-1}\) is a function \(\subseteq \Ran(g) \times Y\) whose domain is \(\Ran(g)\). The restriction \(g^{-1} \restriction_{X \setminus A}\) is a bijection between \(X \setminus A\) and \(g^{-1}[X \setminus A]\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">restriction</a> and by the <a class="wl" href="../nodes/inverse-relation-characterization.html" data-node="inverse-relation-characterization">inverse relation characterization</a>, for any sets \(x\) and \(y\),
+\[\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A} \iff (\Tuple{y, x} \in g \land x \in X \setminus A).\]</p><p>Every element of \(g^{-1} \restriction_{X \setminus A}\) is an element of the function \(g^{-1}\); hence \(g^{-1} \restriction_{X \setminus A}\) is a function. For any sets \(x\) and \(y\), if \(\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}\), then \(x \in X \setminus A\), and \(y \in g^{-1}[X \setminus A]\) by the definition of the image; thus \(g^{-1} \restriction_{X \setminus A}\) is a relation \(\subseteq (X \setminus A) \times g^{-1}[X \setminus A]\). If \(x \in X \setminus A\), then \(x \in \Ran(g)\), so \(g(y) = x\) for some \(y \in Y\), and the pair of \(x\) with \(y\) lies in \(g^{-1} \restriction_{X \setminus A}\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, \(x\) lies in the domain of \(g^{-1} \restriction_{X \setminus A}\). If \(x\) lies in that domain, the membership law of the restriction gives \(x \in X \setminus A\). The domain and \(X \setminus A\) have the same members, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal. Thus \(g^{-1} \restriction_{X \setminus A}\) takes at each \(x \in X \setminus A\) the unique value \(y \in Y\) with \(g(y) = x\).</p><p>If \(x\) and \(x'\) lie in \(X \setminus A\) and \(g^{-1} \restriction_{X \setminus A}\) takes the same value \(y\) at both, then \(g(y) = x\) and \(g(y) = x'\), and since \(g\) is a function, \(x = x'\). For each set \(y\), \(y\) lies in \(g^{-1}[X \setminus A]\) if and only if \(\Tuple{x, y} \in g^{-1}\) for some \(x \in X \setminus A\), that is, if and only if \(\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}\) for some set \(x\). The range of \(g^{-1} \restriction_{X \setminus A}\) and \(g^{-1}[X \setminus A]\) therefore have the same members, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal.</p><p class="step"><span class="runin" role="heading" aria-level="4">\(f[A]\) and \(g^{-1}[X \setminus A]\) divide \(Y\).</span> The classes \(f[A]\) and \(g^{-1}[X \setminus A]\) are disjoint. Suppose that \(y \in f[A]\) and \(y \in g^{-1}[X \setminus A]\). Then \(f(x) = y\) for some \(x \in A\), and \(g(y) = x'\) for some \(x' \in X \setminus A\). Since \(g(y) = g(f(x))\), \(x'\) lies in \(g[f[A]]\), and \(g[f[A]] \subseteq A\) because \(\phi(A)\). Thus \(x' \in A\), which contradicts \(x' \in X \setminus A\).</p><p>The union of \(f[A]\) and \(g^{-1}[X \setminus A]\) is \(Y\). Since \(f\) is a relation \(\subseteq X \times Y\), \(f[A] \subseteq Y\). If \(y \in g^{-1}[X \setminus A]\), then \(\Tuple{y, x} \in g\) for some set \(x\), and \(y \in Y\) because \(g\) is a relation \(\subseteq Y \times X\). Conversely, let \(y \in Y\) with \(y \notin f[A]\). Since \(g\) is a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq Y \times X\) whose domain is \(Y\), \(y\) is a set, the value \(g(y)\) is defined, and \(g(y) \in X\). Let \(x = g(y)\), and suppose that \(x \in A\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">range</a>, \(x \in \Ran(g)\), so the description of \(D\) gives \(x \notin D\), and the step on the members of \(A\) outside \(D\) gives \(x \in g[f[A]]\). By the definition of the image, there is some \(z \in f[A]\) with \(g(z) = x\). Since \(g(z) = g(y)\) and \(g\) is <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a>, \(z = y\), and therefore \(y \in f[A]\), which contradicts \(y \notin f[A]\). Thus \(x \in X \setminus A\), and since \(g(y) = x\), \(y \in g^{-1}[X \setminus A]\). The two classes have the same members, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal.</p><p class="step"><span class="runin" role="heading" aria-level="4">The union of the two restrictions.</span> Let
+\[h := f \restriction_A \cup g^{-1} \restriction_{X \setminus A}.\]
+By the definition of the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a>, \(A\) and \(X \setminus A\) are disjoint, and the preceding step shows that \(f[A]\) and \(g^{-1}[X \setminus A]\) are disjoint. Since \(A \subseteq X\), \(A \cup (X \setminus A) = X\), and the preceding step gives \(f[A] \cup g^{-1}[X \setminus A] = Y\). By the <a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">union of bijections is bijective</a>, \(h\) is a bijection between \(X\) and \(Y\), so \(X\) is <a class="wl" href="../nodes/bijective.html" data-node="bijective">equipotent</a> to \(Y\).<span class="qed" aria-hidden="true"></span></p></div></details>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>The idea of the proof</h3><p>The proof turns on a bijection \(h\) between \(X\) and \(Y\), built from the injections \(f\) and \(g\). If \(f\) is already a bijection between \(X\) and \(Y\), then \(f\) meets the claim; if \(g\) is already a bijection between \(Y\) and \(X\), then \(g^{-1}\) meets the claim. What follows is the case in which neither \(f\) nor \(g\) is a bijection.</p><p>For a picture, take \(X\) and \(Y\) to be the closed intervals \([0, a]\) and \([0, b]\) for positive real numbers \(a\) and \(b\), and take \(f\) and \(g\) to be divisions by integers \(m, n \geq 1\); i.e.,
+\[f(x) := x/m \quad \text{and} \quad g(y) := y/n,\]
+where \(a/m &lt; b\) and \(b/n &lt; a\). The first inequality makes \(f\) a function \(\subseteq X \times Y\) whose domain is \(X\) and whose range misses \(b\), and the second does the same for \(g\), so that neither is a bijection.</p><p>The figure draws the case \(a = b\) and \(m = n = 2\). It marks \(0\) and \(a\) on \(X\), and \(0\) and \(b\) on \(Y\), and it sets the images \(f(a)\) and \(g(b)\) a little apart. In this picture \(D\) is the part of \(X\) from \(g(b)\) to \(a\), with the endpoint \(g(b)\) omitted; \(f[X]\) is the part of \(Y\) from \(0\) to \(f(a)\), and \(g[Y]\) is the part of \(X\) from \(0\) to \(g(b)\).</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="700" height="326" viewBox="0 0 700 326" role="img">
+  <title>X and Y with the two injections</title>
+  <path d="M 70 53 L 630 53" style="stroke: var(--mk-figure-ink-faint, #adadad); stroke-width: 0.85; stroke-linecap: butt; fill: none"/>
+  <path d="M 70 273 L 630 273" style="stroke: var(--mk-figure-ink-faint, #adadad); stroke-width: 0.85; stroke-linecap: butt; fill: none"/>
+  <path d="M 70 53 L 70 273" style="stroke: var(--mk-figure-ink-faint, #adadad); stroke-width: 0.85; stroke-linecap: butt; fill: none; stroke-dasharray: 2, 3.5"/>
+  <path d="M 630 53 L 630 273" style="stroke: var(--mk-figure-ink-faint, #adadad); stroke-width: 0.85; stroke-linecap: butt; fill: none; stroke-dasharray: 2, 3.5"/>
+  <path d="M 630 273 L 368.046 56.346" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 1.2; stroke-linecap: butt; fill: none"/>
+  <polygon points="364,53 371.436,55.776 368.122,59.784" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  <path d="M 630 53 L 343.246 267.578" style="stroke: var(--mk-figure-ink-muted, #858585); stroke-width: 0.85; stroke-linecap: butt; fill: none; stroke-dasharray: 4, 3; stroke-dashoffset: 1.05"/>
+  <polygon points="339.042,270.723 343.49,264.148 346.605,268.312" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  <path d="M 70 53 L 364 53" style="stroke: var(--mk-figure-ink-muted, #858585); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <path d="M 70 273 L 336 273" style="stroke: var(--mk-figure-ink-muted, #858585); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <path d="M 336 273 L 630 273" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <circle cx="336" cy="273" r="3.2" style="fill: var(--mk-figure-paper, #ffffff); stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 1.2"/>
+  <g transform="translate(195.315 69.25) scale(0.015)">
+    <path d="M118-162L127-157C146-148 162-129 162-103C162-75 144-61 118-61C81-61 55-92 55-132C55-177 92-205 139-205C164-205 188-194 212-173C252-135 279-75 303 32C311 66 322 122 349 263L372 385L428 385C490 385 488 385 491 391C492 394 498 417 498 423C498 431 494 431 435 431C383 431 380 431 380 433C383 436 402 563 419 630C424 650 437 668 457 668C466 668 478 665 487 662L478 657C459 648 443 629 443 603C443 575 461 561 487 561C523 561 550 592 550 630C550 676 510 702 465 705C428 705 406 692 382 672C351 645 334 608 319 540C315 525 298 434 298 432C298 431 279 431 250 431C197 431 198 431 195 425C194 424 192 416 190 409C186 393 187 390 192 387C195 385 198 385 242 385L289 385L289 382C285 378 210-63 187-126C178-148 165-168 147-168C137-168 127-164 118-162Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M118-250L255-250L255-210L158-210L158 710L255 710L255 750L118 750Z" transform="translate(550 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M42 0C64 2 101 2 142 2C182 2 223 1 261 1C278 1 278 3 282 19C284 26 285 32 285 36C285 43 282 46 273 46C270 46 264 47 261 47C243 51 232 61 232 72C232 78 237 87 240 90C241 93 428 299 429 299L476 181C501 117 522 64 523 64C523 63 515 58 506 54C494 50 481 47 468 46C452 45 451 45 446 25C443 11 442 10 445 6C447 2 448 1 461 1C498 1 534 2 589 2C645 2 676 1 711 1C723 1 725 2 727 6C728 9 734 32 734 38C734 45 728 46 699 46C658 47 646 49 638 56C629 65 505 383 505 384L592 480C640 533 680 577 682 579C684 580 686 582 687 584C689 585 694 590 698 594C731 621 770 635 824 637L840 637C844 641 852 661 852 672C852 677 848 680 845 683L837 683C825 680 760 680 738 680C713 680 633 681 618 683L606 683C600 677 600 678 596 664C592 647 592 645 596 641C599 638 600 637 609 637C613 636 620 635 622 635C635 631 644 623 646 614C647 603 644 598 615 567C604 554 571 517 541 485L488 426L411 620L413 621C422 629 445 635 465 637C477 637 480 638 482 642C485 645 489 665 489 673C489 681 486 682 473 682C432 682 390 681 347 681C303 681 260 681 226 683L212 683C206 677 207 680 202 664C197 644 199 644 206 637L234 637C276 636 290 633 297 625C302 620 411 342 411 342C412 341 202 110 190 98C158 66 115 48 55 46C34 45 34 46 29 27C27 19 26 14 26 11C26 3 31 0 42 0Z" transform="translate(828 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M22 710L119 710L119-210L22-210L22-250L159-250L159 750L22 750Z" transform="translate(1680 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(196.508 264.25) scale(0.015)">
+    <path d="M311 43C311 40 308 24 298-13C291-44 283-72 282-75C271-107 241-140 211-155C191-166 181-167 151-167C127-167 98-166 91-164L90-164C90-162 116-146 116-111C116-87 97-71 74-71C36-71 10-104 10-137C10-145 11-154 15-161C29-190 74-205 151-205C250-205 338-152 363-80C365-76 480 371 480 394C480 410 463 422 447 422C431 422 413 412 405 399C403 396 401 394 401 394C379 420 356 442 314 442C281 442 256 434 227 420C171 392 125 344 95 281C75 241 66 199 66 160C66 72 116 0 206 0C254 0 299 32 311 43M384 328L331 118L323 108C299 76 257 38 213 38C168 38 151 72 151 117C151 146 155 165 168 217C187 292 199 323 221 352C241 379 268 398 294 404C297 404 302 405 306 405C355 405 370 371 384 328Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M118-250L255-250L255-210L158-210L158 710L255 710L255 750L118 750Z" transform="translate(480 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M657 680C612 680 581 683 549 683C534 683 534 679 530 661C529 655 528 650 528 647C528 639 532 637 545 637C566 635 577 629 577 618C577 609 575 606 568 596C566 593 515 532 454 461C371 364 343 332 343 333C342 334 242 616 242 624C242 633 271 637 298 637L310 637C316 643 316 642 320 656C325 676 323 676 316 683L306 683C287 680 199 680 165 680C126 680 88 681 56 683C47 683 44 683 42 682C38 679 37 677 33 661C31 653 30 649 30 647C30 637 36 637 66 637C112 636 117 635 129 623L252 274L227 171C208 97 200 67 198 63C191 50 182 47 129 46C96 46 94 45 92 40C90 38 85 13 85 8C85 2 89 1 102 1C139 1 174 2 232 2C291 2 326 1 366 1C380 1 381 2 383 6C385 9 389 28 389 36C389 45 386 46 363 46C327 46 295 46 295 57C295 66 302 90 322 169L348 273L477 424C551 511 610 580 617 587C648 618 681 633 734 637C750 637 753 638 755 643C756 644 763 669 763 673C763 681 760 683 750 683C724 683 701 680 657 680Z" transform="translate(758 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M22 710L119 710L119-210L22-210L22-250L159-250L159 750L22 750Z" transform="translate(1521 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(483.79 268) scale(0.015)">
+    <path d="M287 628C287 605 149 65 146 61C142 54 137 51 127 49C116 48 89 46 67 46C41 46 41 46 36 25C34 17 33 13 33 11C33 9 34 8 35 6C37 1 28 0 125 0L236 0L430 1L444 3C529 17 607 59 674 128C731 187 772 257 791 333C800 369 803 393 803 431C803 563 733 652 630 676C603 683 618 682 403 683C238 683 206 683 204 682C200 680 199 675 195 661C192 648 192 647 193 644C196 638 197 637 230 637C260 636 287 637 287 628M703 469C703 432 697 394 683 339C657 234 629 176 581 128C538 85 484 58 421 48C411 47 402 47 330 47C244 47 242 47 242 52C242 56 384 622 386 627C389 632 394 635 404 636C409 636 444 637 479 637C514 637 549 636 555 636C646 627 703 570 703 469Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <rect x="454.035" y="123.775" width="11.45" height="16.85" style="fill: var(--mk-figure-paper, #ffffff)"/>
+  <g transform="translate(455.635 135.95) scale(0.015)">
+    <path d="M118-162L127-157C146-148 162-129 162-103C162-75 144-61 118-61C81-61 55-92 55-132C55-177 92-205 139-205C164-205 188-194 212-173C252-135 279-75 303 32C311 66 322 122 349 263L372 385L428 385C490 385 488 385 491 391C492 394 498 417 498 423C498 431 494 431 435 431C383 431 380 431 380 433C383 436 402 563 419 630C424 650 437 668 457 668C466 668 478 665 487 662L478 657C459 648 443 629 443 603C443 575 461 561 487 561C523 561 550 592 550 630C550 676 510 702 465 705C428 705 406 692 382 672C351 645 334 608 319 540C315 525 298 434 298 432C298 431 279 431 250 431C197 431 198 431 195 425C194 424 192 416 190 409C186 393 187 390 192 387C195 385 198 385 242 385L289 385L289 382C285 378 210-63 187-126C178-148 165-168 147-168C137-168 127-164 118-162Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <rect x="430.76" y="191.748" width="10.4" height="12.905" style="fill: var(--mk-figure-paper, #ffffff)"/>
+  <g transform="translate(432.36 199.978) scale(0.015)">
+    <path d="M311 43C311 40 308 24 298-13C291-44 283-72 282-75C271-107 241-140 211-155C191-166 181-167 151-167C127-167 98-166 91-164L90-164C90-162 116-146 116-111C116-87 97-71 74-71C36-71 10-104 10-137C10-145 11-154 15-161C29-190 74-205 151-205C250-205 338-152 363-80C365-76 480 371 480 394C480 410 463 422 447 422C431 422 413 412 405 399C403 396 401 394 401 394C379 420 356 442 314 442C281 442 256 434 227 420C171 392 125 344 95 281C75 241 66 199 66 160C66 72 116 0 206 0C254 0 299 32 311 43M384 328L331 118L323 108C299 76 257 38 213 38C168 38 151 72 151 117C151 146 155 165 168 217C187 292 199 323 221 352C241 379 268 398 294 404C297 404 302 405 306 405C355 405 370 371 384 328Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(53.555 58.13) scale(0.015)">
+    <path d="M657 680C612 680 581 683 549 683C534 683 534 679 530 661C529 655 528 650 528 647C528 639 532 637 545 637C566 635 577 629 577 618C577 609 575 606 568 596C566 593 515 532 454 461C371 364 343 332 343 333C342 334 242 616 242 624C242 633 271 637 298 637L310 637C316 643 316 642 320 656C325 676 323 676 316 683L306 683C287 680 199 680 165 680C126 680 88 681 56 683C47 683 44 683 42 682C38 679 37 677 33 661C31 653 30 649 30 647C30 637 36 637 66 637C112 636 117 635 129 623L252 274L227 171C208 97 200 67 198 63C191 50 182 47 129 46C96 46 94 45 92 40C90 38 85 13 85 8C85 2 89 1 102 1C139 1 174 2 232 2C291 2 326 1 366 1C380 1 381 2 383 6C385 9 389 28 389 36C389 45 386 46 363 46C327 46 295 46 295 57C295 66 302 90 322 169L348 273L477 424C551 511 610 580 617 587C648 618 681 633 734 637C750 637 753 638 755 643C756 644 763 669 763 673C763 681 760 683 750 683C724 683 701 680 657 680Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(52.22 278.123) scale(0.015)">
+    <path d="M42 0C64 2 101 2 142 2C182 2 223 1 261 1C278 1 278 3 282 19C284 26 285 32 285 36C285 43 282 46 273 46C270 46 264 47 261 47C243 51 232 61 232 72C232 78 237 87 240 90C241 93 428 299 429 299L476 181C501 117 522 64 523 64C523 63 515 58 506 54C494 50 481 47 468 46C452 45 451 45 446 25C443 11 442 10 445 6C447 2 448 1 461 1C498 1 534 2 589 2C645 2 676 1 711 1C723 1 725 2 727 6C728 9 734 32 734 38C734 45 728 46 699 46C658 47 646 49 638 56C629 65 505 383 505 384L592 480C640 533 680 577 682 579C684 580 686 582 687 584C689 585 694 590 698 594C731 621 770 635 824 637L840 637C844 641 852 661 852 672C852 677 848 680 845 683L837 683C825 680 760 680 738 680C713 680 633 681 618 683L606 683C600 677 600 678 596 664C592 647 592 645 596 641C599 638 600 637 609 637C613 636 620 635 622 635C635 631 644 623 646 614C647 603 644 598 615 567C604 554 571 517 541 485L488 426L411 620L413 621C422 629 445 635 465 637C477 637 480 638 482 642C485 645 489 665 489 673C489 681 486 682 473 682C432 682 390 681 347 681C303 681 260 681 226 683L212 683C206 677 207 680 202 664C197 644 199 644 206 637L234 637C276 636 290 633 297 625C302 620 411 342 411 342C412 341 202 110 190 98C158 66 115 48 55 46C34 45 34 46 29 27C27 19 26 14 26 11C26 3 31 0 42 0Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(66.75 36.714) scale(0.013)">
+    <path d="M96 585C53 516 39 442 39 320C39 210 51 142 82 83C112 24 167-22 250-22C279-22 307-15 335-1C372 17 397 42 417 83C448 142 460 210 460 320C460 423 449 490 423 548C410 577 396 598 377 616C342 648 296 666 249 666C182 666 129 633 96 585M321 597C350 567 358 535 361 427C361 409 362 372 362 333C362 278 361 218 360 199C355 106 347 76 318 46C301 27 282 16 250 16C218 16 198 27 181 46C152 76 144 106 139 199C138 218 137 278 137 333C137 372 138 409 138 427C141 535 149 567 178 597C198 618 224 629 250 629C281 629 303 617 321 597Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(351.93 33.75) scale(0.013)">
+    <path d="M118-162L127-157C146-148 162-129 162-103C162-75 144-61 118-61C81-61 55-92 55-132C55-177 92-205 139-205C164-205 188-194 212-173C252-135 279-75 303 32C311 66 322 122 349 263L372 385L428 385C490 385 488 385 491 391C492 394 498 417 498 423C498 431 494 431 435 431C383 431 380 431 380 433C383 436 402 563 419 630C424 650 437 668 457 668C466 668 478 665 487 662L478 657C459 648 443 629 443 603C443 575 461 561 487 561C523 561 550 592 550 630C550 676 510 702 465 705C428 705 406 692 382 672C351 645 334 608 319 540C315 525 298 434 298 432C298 431 279 431 250 431C197 431 198 431 195 425C194 424 192 416 190 409C186 393 187 390 192 387C195 385 198 385 242 385L289 385L289 382C285 378 210-63 187-126C178-148 165-168 147-168C137-168 127-164 118-162Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M333-241C333-237 332-236 322-226C217-115 167 37 167 250C167 463 217 615 322 726C332 736 333 737 333 741C333 743 332 745 330 747C327 750 327 750 315 750L302 750L274 726C205 663 153 575 123 473C103 403 94 342 94 250C94 39 160-122 274-226L302-250L315-250C328-250 333-249 333-241Z" transform="translate(550 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M487 153L483 153C468 153 469 152 463 131C449 77 438 50 422 35C415 30 410 27 402 26C379 26 374 44 374 68C374 102 449 367 449 394C449 411 432 422 416 422C395 422 379 409 370 392C349 418 323 441 280 441C233 441 193 423 158 396C97 350 44 267 34 179C33 173 33 165 33 157C33 109 42 76 63 45C87 14 118-10 172-10C182-10 191-10 197-9C229-2 261 17 292 46C299 52 299 53 300 51C300 49 303 44 305 39C320 10 351-10 393-10C408-10 409-10 417-8C429-3 438 2 449 13C471 35 488 71 503 129C505 137 506 141 506 144C506 153 502 153 487 153M118 106C118 114 119 122 119 129C124 165 146 255 160 293C178 343 219 405 277 405C307 405 327 388 340 362C344 354 351 337 351 328C351 317 301 115 298 110C293 100 258 61 241 50C219 34 198 26 179 26C137 26 118 60 118 106Z" transform="translate(939 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M60 749C57 747 55 742 55 738C56 737 61 731 66 725C172 615 221 462 221 250C221 38 172-115 66-225C61-231 56-237 55-238C55-249 59-250 74-250L86-250L114-226C183-163 235-75 265 28C285 96 294 159 294 250C294 461 228 622 114 726L86 750L74 750C66 750 62 749 60 749Z" transform="translate(1468 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(627.212 36.857) scale(0.013)">
+    <path d="M89 683C87 683 85 682 83 680C80 678 79 675 76 664C72 648 72 644 77 640C80 637 80 637 101 637C130 636 150 639 147 616C147 615 46 209 46 207C41 184 40 172 40 150C40 77 69 24 118 2C136-7 153-11 173-11C294-11 422 129 422 280C422 368 376 424 308 440C302 441 293 442 283 442C273 442 264 441 258 440C233 434 204 420 182 402C178 398 176 397 176 399C176 400 193 464 212 542C242 660 246 680 246 685C246 691 240 694 234 694C232 694 91 683 89 683M336 325C336 298 332 275 318 219C295 126 279 89 245 58C223 37 199 26 178 26C163 26 149 31 138 42C120 60 114 78 114 114C114 135 115 144 120 170C123 186 156 317 157 322C158 323 161 328 165 332C195 372 230 397 263 404C266 404 271 405 275 405C320 405 336 372 336 325Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(66.75 297.658) scale(0.013)">
+    <path d="M96 585C53 516 39 442 39 320C39 210 51 142 82 83C112 24 167-22 250-22C279-22 307-15 335-1C372 17 397 42 417 83C448 142 460 210 460 320C460 423 449 490 423 548C410 577 396 598 377 616C342 648 296 666 249 666C182 666 129 633 96 585M321 597C350 567 358 535 361 427C361 409 362 372 362 333C362 278 361 218 360 199C355 106 347 76 318 46C301 27 282 16 250 16C218 16 198 27 181 46C152 76 144 106 139 199C138 218 137 278 137 333C137 372 138 409 138 427C141 535 149 567 178 597C198 618 224 629 250 629C281 629 303 617 321 597Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(325.035 298.75) scale(0.013)">
+    <path d="M311 43C311 40 308 24 298-13C291-44 283-72 282-75C271-107 241-140 211-155C191-166 181-167 151-167C127-167 98-166 91-164L90-164C90-162 116-146 116-111C116-87 97-71 74-71C36-71 10-104 10-137C10-145 11-154 15-161C29-190 74-205 151-205C250-205 338-152 363-80C365-76 480 371 480 394C480 410 463 422 447 422C431 422 413 412 405 399C403 396 401 394 401 394C379 420 356 442 314 442C281 442 256 434 227 420C171 392 125 344 95 281C75 241 66 199 66 160C66 72 116 0 206 0C254 0 299 32 311 43M384 328L331 118L323 108C299 76 257 38 213 38C168 38 151 72 151 117C151 146 155 165 168 217C187 292 199 323 221 352C241 379 268 398 294 404C297 404 302 405 306 405C355 405 370 371 384 328Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M333-241C333-237 332-236 322-226C217-115 167 37 167 250C167 463 217 615 322 726C332 736 333 737 333 741C333 743 332 745 330 747C327 750 327 750 315 750L302 750L274 726C205 663 153 575 123 473C103 403 94 342 94 250C94 39 160-122 274-226L302-250L315-250C328-250 333-249 333-241Z" transform="translate(480 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M89 683C87 683 85 682 83 680C80 678 79 675 76 664C72 648 72 644 77 640C80 637 80 637 101 637C130 636 150 639 147 616C147 615 46 209 46 207C41 184 40 172 40 150C40 77 69 24 118 2C136-7 153-11 173-11C294-11 422 129 422 280C422 368 376 424 308 440C302 441 293 442 283 442C273 442 264 441 258 440C233 434 204 420 182 402C178 398 176 397 176 399C176 400 193 464 212 542C242 660 246 680 246 685C246 691 240 694 234 694C232 694 91 683 89 683M336 325C336 298 332 275 318 219C295 126 279 89 245 58C223 37 199 26 178 26C163 26 149 31 138 42C120 60 114 78 114 114C114 135 115 144 120 170C123 186 156 317 157 322C158 323 161 328 165 332C195 372 230 397 263 404C266 404 271 405 275 405C320 405 336 372 336 325Z" transform="translate(869 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M60 749C57 747 55 742 55 738C56 737 61 731 66 725C172 615 221 462 221 250C221 38 172-115 66-225C61-231 56-237 55-238C55-249 59-250 74-250L86-250L114-226C183-163 235-75 265 28C285 96 294 159 294 250C294 461 228 622 114 726L86 750L74 750C66 750 62 749 60 749Z" transform="translate(1298 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(626.562 294.733) scale(0.013)">
+    <path d="M487 153L483 153C468 153 469 152 463 131C449 77 438 50 422 35C415 30 410 27 402 26C379 26 374 44 374 68C374 102 449 367 449 394C449 411 432 422 416 422C395 422 379 409 370 392C349 418 323 441 280 441C233 441 193 423 158 396C97 350 44 267 34 179C33 173 33 165 33 157C33 109 42 76 63 45C87 14 118-10 172-10C182-10 191-10 197-9C229-2 261 17 292 46C299 52 299 53 300 51C300 49 303 44 305 39C320 10 351-10 393-10C408-10 409-10 417-8C429-3 438 2 449 13C471 35 488 71 503 129C505 137 506 141 506 144C506 153 502 153 487 153M118 106C118 114 119 122 119 129C124 165 146 255 160 293C178 343 219 405 277 405C307 405 327 388 340 362C344 354 351 337 351 328C351 317 301 115 298 110C293 100 258 61 241 50C219 34 198 26 179 26C137 26 118 60 118 106Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+</svg><figcaption>The intervals \(X\) and \(Y\), the injections \(f\) and \(g\), and the class \(D\)</figcaption></figure><p>Define \(D_0 := D\), and \(D_{i + 1} := g[f[D_i]]\) for each natural number \(i\). The union of these classes is
+\[A := \bigcup_{i = 0}^{\infty} D_i.\]</p><p>The class \(A\) of the proof is this union, described without induction.</p><p>On this choice of \(f\) and \(g\), \(A\) meets \(X\) in a sequence of dashes, and each dash is one \(D_i\). The image \(f[A]\) meets \(Y\) in a sequence of the same kind.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="700" height="326" viewBox="0 0 700 326" role="img">
+  <title>The pieces of A and of f[A]</title>
+  <path d="M 70 53 L 630 53" style="stroke: var(--mk-figure-ink-faint, #adadad); stroke-width: 0.85; stroke-linecap: butt; fill: none"/>
+  <path d="M 70 273 L 630 273" style="stroke: var(--mk-figure-ink-faint, #adadad); stroke-width: 0.85; stroke-linecap: butt; fill: none"/>
+  <path d="M 335.006 271.264 L 213.603 59.291" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 1.2; stroke-linecap: butt; fill: none"/>
+  <polygon points="210.994,54.736 216.978,59.952 212.465,62.536" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  <path d="M 628.459 271.725 L 369.587 57.621" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 1.2; stroke-linecap: butt; fill: none"/>
+  <polygon points="365.541,54.275 372.978,57.051 369.664,61.058" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  <path d="M 139.686 271.025 L 106.139 60.16" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 1.2; stroke-linecap: butt; fill: none"/>
+  <polygon points="105.314,54.975 109.06,61.974 103.925,62.791" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  <path d="M 209.394 271.094 L 142.198 59.909" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 1.2; stroke-linecap: butt; fill: none"/>
+  <polygon points="140.606,54.906 145.358,61.264 140.403,62.841" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  <path d="M 87.421 271.002 L 79.038 60.244" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 1.2; stroke-linecap: butt; fill: none"/>
+  <polygon points="78.829,54.998 81.725,62.389 76.53,62.596" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  <path d="M 104.841 271.006 L 88.075 60.227" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 1.2; stroke-linecap: butt; fill: none"/>
+  <polygon points="87.659,54.994 90.845,62.264 85.661,62.676" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  <path d="M 628.399 54.198 L 341.805 268.656" style="stroke: var(--mk-figure-ink-muted, #858585); stroke-width: 0.85; stroke-linecap: butt; fill: none; stroke-dasharray: 4, 3; stroke-dashoffset: 1.25"/>
+  <polygon points="337.601,271.802 342.048,265.227 345.164,269.39" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  <path d="M 362.853 54.638 L 214.158 267.061" style="stroke: var(--mk-figure-ink-muted, #858585); stroke-width: 0.85; stroke-linecap: butt; fill: none; stroke-dasharray: 4, 3; stroke-dashoffset: 1.906"/>
+  <polygon points="211.147,271.362 213.318,263.726 217.578,266.708" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  <path d="M 209.394 54.906 L 142.198 266.091" style="stroke: var(--mk-figure-ink-muted, #858585); stroke-width: 0.85; stroke-linecap: butt; fill: none; stroke-dasharray: 4, 3; stroke-dashoffset: 4.582"/>
+  <polygon points="140.606,271.094 140.403,263.159 145.358,264.736" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  <path d="M 139.686 54.975 L 106.139 265.84" style="stroke: var(--mk-figure-ink-muted, #858585); stroke-width: 0.85; stroke-linecap: butt; fill: none; stroke-dasharray: 4, 3; stroke-dashoffset: 5.683"/>
+  <polygon points="105.314,271.025 103.925,263.209 109.06,264.026" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  <path d="M 104.841 54.994 L 88.075 265.773" style="stroke: var(--mk-figure-ink-muted, #858585); stroke-width: 0.85; stroke-linecap: butt; fill: none; stroke-dasharray: 4, 3; stroke-dashoffset: 0.755"/>
+  <polygon points="87.659,271.006 85.661,263.324 90.845,263.736" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  <path d="M 336 273 L 630 273" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <path d="M 210 53 L 364 53" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <path d="M 140 273 L 210 273" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <path d="M 105 53 L 140 53" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <path d="M 87.5 273 L 105 273" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <path d="M 78.75 53 L 87.5 53" style="stroke: var(--mk-figure-ink, #1f1f1f); stroke-width: 2.5; stroke-linecap: butt; fill: none"/>
+  <rect x="454.035" y="123.775" width="11.45" height="16.85" style="fill: var(--mk-figure-paper, #ffffff)"/>
+  <g transform="translate(455.635 135.95) scale(0.015)">
+    <path d="M118-162L127-157C146-148 162-129 162-103C162-75 144-61 118-61C81-61 55-92 55-132C55-177 92-205 139-205C164-205 188-194 212-173C252-135 279-75 303 32C311 66 322 122 349 263L372 385L428 385C490 385 488 385 491 391C492 394 498 417 498 423C498 431 494 431 435 431C383 431 380 431 380 433C383 436 402 563 419 630C424 650 437 668 457 668C466 668 478 665 487 662L478 657C459 648 443 629 443 603C443 575 461 561 487 561C523 561 550 592 550 630C550 676 510 702 465 705C428 705 406 692 382 672C351 645 334 608 319 540C315 525 298 434 298 432C298 431 279 431 250 431C197 431 198 431 195 425C194 424 192 416 190 409C186 393 187 390 192 387C195 385 198 385 242 385L289 385L289 382C285 378 210-63 187-126C178-148 165-168 147-168C137-168 127-164 118-162Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <rect x="430.76" y="191.748" width="10.4" height="12.905" style="fill: var(--mk-figure-paper, #ffffff)"/>
+  <g transform="translate(432.36 199.978) scale(0.015)">
+    <path d="M311 43C311 40 308 24 298-13C291-44 283-72 282-75C271-107 241-140 211-155C191-166 181-167 151-167C127-167 98-166 91-164L90-164C90-162 116-146 116-111C116-87 97-71 74-71C36-71 10-104 10-137C10-145 11-154 15-161C29-190 74-205 151-205C250-205 338-152 363-80C365-76 480 371 480 394C480 410 463 422 447 422C431 422 413 412 405 399C403 396 401 394 401 394C379 420 356 442 314 442C281 442 256 434 227 420C171 392 125 344 95 281C75 241 66 199 66 160C66 72 116 0 206 0C254 0 299 32 311 43M384 328L331 118L323 108C299 76 257 38 213 38C168 38 151 72 151 117C151 146 155 165 168 217C187 292 199 323 221 352C241 379 268 398 294 404C297 404 302 405 306 405C355 405 370 371 384 328Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(477.375 268) scale(0.015)">
+    <path d="M42 0L50 0C70 2 104 2 141 2C178 2 217 0 251 0C265 0 266 4 270 22C272 28 273 33 273 36C273 44 268 46 254 46C230 48 208 57 208 75C208 79 209 84 212 90C213 94 230 123 249 155L283 213L521 213L533 63C523 48 497 47 469 46L449 46L445 43C443 40 442 37 439 27C434 7 436 7 443 0L455 0C484 2 531 2 578 2C626 2 666 0 704 0C719 0 719 4 723 22C725 30 726 34 726 36C726 46 720 46 701 46C677 46 640 48 636 57C632 62 579 703 578 706C578 710 574 713 572 716L555 716C532 716 530 716 523 704C514 691 174 106 164 96C142 64 110 48 62 46L48 46L44 43C42 40 35 17 35 11C35 6 39 3 42 0M516 260C516 259 469 259 413 259L310 260L400 412C481 550 490 565 490 562C491 561 516 276 516 260Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(273.08 69.25) scale(0.015)">
+    <path d="M118-162L127-157C146-148 162-129 162-103C162-75 144-61 118-61C81-61 55-92 55-132C55-177 92-205 139-205C164-205 188-194 212-173C252-135 279-75 303 32C311 66 322 122 349 263L372 385L428 385C490 385 488 385 491 391C492 394 498 417 498 423C498 431 494 431 435 431C383 431 380 431 380 433C383 436 402 563 419 630C424 650 437 668 457 668C466 668 478 665 487 662L478 657C459 648 443 629 443 603C443 575 461 561 487 561C523 561 550 592 550 630C550 676 510 702 465 705C428 705 406 692 382 672C351 645 334 608 319 540C315 525 298 434 298 432C298 431 279 431 250 431C197 431 198 431 195 425C194 424 192 416 190 409C186 393 187 390 192 387C195 385 198 385 242 385L289 385L289 382C285 378 210-63 187-126C178-148 165-168 147-168C137-168 127-164 118-162Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M118-250L255-250L255-210L158-210L158 710L255 710L255 750L118 750Z" transform="translate(550 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M42 0L50 0C70 2 104 2 141 2C178 2 217 0 251 0C265 0 266 4 270 22C272 28 273 33 273 36C273 44 268 46 254 46C230 48 208 57 208 75C208 79 209 84 212 90C213 94 230 123 249 155L283 213L521 213L533 63C523 48 497 47 469 46L449 46L445 43C443 40 442 37 439 27C434 7 436 7 443 0L455 0C484 2 531 2 578 2C626 2 666 0 704 0C719 0 719 4 723 22C725 30 726 34 726 36C726 46 720 46 701 46C677 46 640 48 636 57C632 62 579 703 578 706C578 710 574 713 572 716L555 716C532 716 530 716 523 704C514 691 174 106 164 96C142 64 110 48 62 46L48 46L44 43C42 40 35 17 35 11C35 6 39 3 42 0M516 260C516 259 469 259 413 259L310 260L400 412C481 550 490 565 490 562C491 561 516 276 516 260Z" transform="translate(828 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+    <path d="M22 710L119 710L119-210L22-210L22-250L159-250L159 750L22 750Z" transform="translate(1578 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(53.555 58.13) scale(0.015)">
+    <path d="M657 680C612 680 581 683 549 683C534 683 534 679 530 661C529 655 528 650 528 647C528 639 532 637 545 637C566 635 577 629 577 618C577 609 575 606 568 596C566 593 515 532 454 461C371 364 343 332 343 333C342 334 242 616 242 624C242 633 271 637 298 637L310 637C316 643 316 642 320 656C325 676 323 676 316 683L306 683C287 680 199 680 165 680C126 680 88 681 56 683C47 683 44 683 42 682C38 679 37 677 33 661C31 653 30 649 30 647C30 637 36 637 66 637C112 636 117 635 129 623L252 274L227 171C208 97 200 67 198 63C191 50 182 47 129 46C96 46 94 45 92 40C90 38 85 13 85 8C85 2 89 1 102 1C139 1 174 2 232 2C291 2 326 1 366 1C380 1 381 2 383 6C385 9 389 28 389 36C389 45 386 46 363 46C327 46 295 46 295 57C295 66 302 90 322 169L348 273L477 424C551 511 610 580 617 587C648 618 681 633 734 637C750 637 753 638 755 643C756 644 763 669 763 673C763 681 760 683 750 683C724 683 701 680 657 680Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(52.22 278.123) scale(0.015)">
+    <path d="M42 0C64 2 101 2 142 2C182 2 223 1 261 1C278 1 278 3 282 19C284 26 285 32 285 36C285 43 282 46 273 46C270 46 264 47 261 47C243 51 232 61 232 72C232 78 237 87 240 90C241 93 428 299 429 299L476 181C501 117 522 64 523 64C523 63 515 58 506 54C494 50 481 47 468 46C452 45 451 45 446 25C443 11 442 10 445 6C447 2 448 1 461 1C498 1 534 2 589 2C645 2 676 1 711 1C723 1 725 2 727 6C728 9 734 32 734 38C734 45 728 46 699 46C658 47 646 49 638 56C629 65 505 383 505 384L592 480C640 533 680 577 682 579C684 580 686 582 687 584C689 585 694 590 698 594C731 621 770 635 824 637L840 637C844 641 852 661 852 672C852 677 848 680 845 683L837 683C825 680 760 680 738 680C713 680 633 681 618 683L606 683C600 677 600 678 596 664C592 647 592 645 596 641C599 638 600 637 609 637C613 636 620 635 622 635C635 631 644 623 646 614C647 603 644 598 615 567C604 554 571 517 541 485L488 426L411 620L413 621C422 629 445 635 465 637C477 637 480 638 482 642C485 645 489 665 489 673C489 681 486 682 473 682C432 682 390 681 347 681C303 681 260 681 226 683L212 683C206 677 207 680 202 664C197 644 199 644 206 637L234 637C276 636 290 633 297 625C302 620 411 342 411 342C412 341 202 110 190 98C158 66 115 48 55 46C34 45 34 46 29 27C27 19 26 14 26 11C26 3 31 0 42 0Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink, #1f1f1f)"/>
+  </g>
+  <g transform="translate(66.75 36.714) scale(0.013)">
+    <path d="M96 585C53 516 39 442 39 320C39 210 51 142 82 83C112 24 167-22 250-22C279-22 307-15 335-1C372 17 397 42 417 83C448 142 460 210 460 320C460 423 449 490 423 548C410 577 396 598 377 616C342 648 296 666 249 666C182 666 129 633 96 585M321 597C350 567 358 535 361 427C361 409 362 372 362 333C362 278 361 218 360 199C355 106 347 76 318 46C301 27 282 16 250 16C218 16 198 27 181 46C152 76 144 106 139 199C138 218 137 278 137 333C137 372 138 409 138 427C141 535 149 567 178 597C198 618 224 629 250 629C281 629 303 617 321 597Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(351.93 33.75) scale(0.013)">
+    <path d="M118-162L127-157C146-148 162-129 162-103C162-75 144-61 118-61C81-61 55-92 55-132C55-177 92-205 139-205C164-205 188-194 212-173C252-135 279-75 303 32C311 66 322 122 349 263L372 385L428 385C490 385 488 385 491 391C492 394 498 417 498 423C498 431 494 431 435 431C383 431 380 431 380 433C383 436 402 563 419 630C424 650 437 668 457 668C466 668 478 665 487 662L478 657C459 648 443 629 443 603C443 575 461 561 487 561C523 561 550 592 550 630C550 676 510 702 465 705C428 705 406 692 382 672C351 645 334 608 319 540C315 525 298 434 298 432C298 431 279 431 250 431C197 431 198 431 195 425C194 424 192 416 190 409C186 393 187 390 192 387C195 385 198 385 242 385L289 385L289 382C285 378 210-63 187-126C178-148 165-168 147-168C137-168 127-164 118-162Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M333-241C333-237 332-236 322-226C217-115 167 37 167 250C167 463 217 615 322 726C332 736 333 737 333 741C333 743 332 745 330 747C327 750 327 750 315 750L302 750L274 726C205 663 153 575 123 473C103 403 94 342 94 250C94 39 160-122 274-226L302-250L315-250C328-250 333-249 333-241Z" transform="translate(550 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M487 153L483 153C468 153 469 152 463 131C449 77 438 50 422 35C415 30 410 27 402 26C379 26 374 44 374 68C374 102 449 367 449 394C449 411 432 422 416 422C395 422 379 409 370 392C349 418 323 441 280 441C233 441 193 423 158 396C97 350 44 267 34 179C33 173 33 165 33 157C33 109 42 76 63 45C87 14 118-10 172-10C182-10 191-10 197-9C229-2 261 17 292 46C299 52 299 53 300 51C300 49 303 44 305 39C320 10 351-10 393-10C408-10 409-10 417-8C429-3 438 2 449 13C471 35 488 71 503 129C505 137 506 141 506 144C506 153 502 153 487 153M118 106C118 114 119 122 119 129C124 165 146 255 160 293C178 343 219 405 277 405C307 405 327 388 340 362C344 354 351 337 351 328C351 317 301 115 298 110C293 100 258 61 241 50C219 34 198 26 179 26C137 26 118 60 118 106Z" transform="translate(939 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M60 749C57 747 55 742 55 738C56 737 61 731 66 725C172 615 221 462 221 250C221 38 172-115 66-225C61-231 56-237 55-238C55-249 59-250 74-250L86-250L114-226C183-163 235-75 265 28C285 96 294 159 294 250C294 461 228 622 114 726L86 750L74 750C66 750 62 749 60 749Z" transform="translate(1468 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(627.212 36.857) scale(0.013)">
+    <path d="M89 683C87 683 85 682 83 680C80 678 79 675 76 664C72 648 72 644 77 640C80 637 80 637 101 637C130 636 150 639 147 616C147 615 46 209 46 207C41 184 40 172 40 150C40 77 69 24 118 2C136-7 153-11 173-11C294-11 422 129 422 280C422 368 376 424 308 440C302 441 293 442 283 442C273 442 264 441 258 440C233 434 204 420 182 402C178 398 176 397 176 399C176 400 193 464 212 542C242 660 246 680 246 685C246 691 240 694 234 694C232 694 91 683 89 683M336 325C336 298 332 275 318 219C295 126 279 89 245 58C223 37 199 26 178 26C163 26 149 31 138 42C120 60 114 78 114 114C114 135 115 144 120 170C123 186 156 317 157 322C158 323 161 328 165 332C195 372 230 397 263 404C266 404 271 405 275 405C320 405 336 372 336 325Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(66.75 297.658) scale(0.013)">
+    <path d="M96 585C53 516 39 442 39 320C39 210 51 142 82 83C112 24 167-22 250-22C279-22 307-15 335-1C372 17 397 42 417 83C448 142 460 210 460 320C460 423 449 490 423 548C410 577 396 598 377 616C342 648 296 666 249 666C182 666 129 633 96 585M321 597C350 567 358 535 361 427C361 409 362 372 362 333C362 278 361 218 360 199C355 106 347 76 318 46C301 27 282 16 250 16C218 16 198 27 181 46C152 76 144 106 139 199C138 218 137 278 137 333C137 372 138 409 138 427C141 535 149 567 178 597C198 618 224 629 250 629C281 629 303 617 321 597Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(325.035 298.75) scale(0.013)">
+    <path d="M311 43C311 40 308 24 298-13C291-44 283-72 282-75C271-107 241-140 211-155C191-166 181-167 151-167C127-167 98-166 91-164L90-164C90-162 116-146 116-111C116-87 97-71 74-71C36-71 10-104 10-137C10-145 11-154 15-161C29-190 74-205 151-205C250-205 338-152 363-80C365-76 480 371 480 394C480 410 463 422 447 422C431 422 413 412 405 399C403 396 401 394 401 394C379 420 356 442 314 442C281 442 256 434 227 420C171 392 125 344 95 281C75 241 66 199 66 160C66 72 116 0 206 0C254 0 299 32 311 43M384 328L331 118L323 108C299 76 257 38 213 38C168 38 151 72 151 117C151 146 155 165 168 217C187 292 199 323 221 352C241 379 268 398 294 404C297 404 302 405 306 405C355 405 370 371 384 328Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M333-241C333-237 332-236 322-226C217-115 167 37 167 250C167 463 217 615 322 726C332 736 333 737 333 741C333 743 332 745 330 747C327 750 327 750 315 750L302 750L274 726C205 663 153 575 123 473C103 403 94 342 94 250C94 39 160-122 274-226L302-250L315-250C328-250 333-249 333-241Z" transform="translate(480 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M89 683C87 683 85 682 83 680C80 678 79 675 76 664C72 648 72 644 77 640C80 637 80 637 101 637C130 636 150 639 147 616C147 615 46 209 46 207C41 184 40 172 40 150C40 77 69 24 118 2C136-7 153-11 173-11C294-11 422 129 422 280C422 368 376 424 308 440C302 441 293 442 283 442C273 442 264 441 258 440C233 434 204 420 182 402C178 398 176 397 176 399C176 400 193 464 212 542C242 660 246 680 246 685C246 691 240 694 234 694C232 694 91 683 89 683M336 325C336 298 332 275 318 219C295 126 279 89 245 58C223 37 199 26 178 26C163 26 149 31 138 42C120 60 114 78 114 114C114 135 115 144 120 170C123 186 156 317 157 322C158 323 161 328 165 332C195 372 230 397 263 404C266 404 271 405 275 405C320 405 336 372 336 325Z" transform="translate(869 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+    <path d="M60 749C57 747 55 742 55 738C56 737 61 731 66 725C172 615 221 462 221 250C221 38 172-115 66-225C61-231 56-237 55-238C55-249 59-250 74-250L86-250L114-226C183-163 235-75 265 28C285 96 294 159 294 250C294 461 228 622 114 726L86 750L74 750C66 750 62 749 60 749Z" transform="translate(1298 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+  <g transform="translate(626.562 294.733) scale(0.013)">
+    <path d="M487 153L483 153C468 153 469 152 463 131C449 77 438 50 422 35C415 30 410 27 402 26C379 26 374 44 374 68C374 102 449 367 449 394C449 411 432 422 416 422C395 422 379 409 370 392C349 418 323 441 280 441C233 441 193 423 158 396C97 350 44 267 34 179C33 173 33 165 33 157C33 109 42 76 63 45C87 14 118-10 172-10C182-10 191-10 197-9C229-2 261 17 292 46C299 52 299 53 300 51C300 49 303 44 305 39C320 10 351-10 393-10C408-10 409-10 417-8C429-3 438 2 449 13C471 35 488 71 503 129C505 137 506 141 506 144C506 153 502 153 487 153M118 106C118 114 119 122 119 129C124 165 146 255 160 293C178 343 219 405 277 405C307 405 327 388 340 362C344 354 351 337 351 328C351 317 301 115 298 110C293 100 258 61 241 50C219 34 198 26 179 26C137 26 118 60 118 106Z" transform="translate(0 0) scale(1 -1)" style="fill: var(--mk-figure-ink-muted, #858585)"/>
+  </g>
+</svg><figcaption>The dashes of \(A\) on \(X\), and of \(f[A]\) on \(Y\)</figcaption></figure><p>Let
+\[h := f \restriction_A \cup g^{-1} \restriction_{X \setminus A}.\]</p><p>The restriction of \(f\) to \(A\) is a bijection between \(A\) and \(f[A]\), and the restriction of \(g^{-1}\) to \(X \setminus A\) is a bijection between \(X \setminus A\) and \(g^{-1}[X \setminus A]\). The classes \(A\) and \(X \setminus A\) are disjoint, and their union is \(X\); the classes \(f[A]\) and \(g^{-1}[X \setminus A]\) are disjoint, and their union is \(Y\). By the <a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">union of bijections is bijective</a>, \(h\) is a bijection between \(X\) and \(Y\).</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/SchroederBernstein.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/schröder–bernstein-theorem.md
+-/
+
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
+import MkLib.SetTheory.Definitions.Classes.Complement
+import MkLib.SetTheory.Definitions.Classes.Union
+import MkLib.SetTheory.Definitions.Functions.Bijective
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.FunctionValue
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Definitions.Relations.RelationImage
+import MkLib.SetTheory.Definitions.Relations.RelationInverse
+import MkLib.SetTheory.Definitions.Relations.RelationRange
+import MkLib.SetTheory.Definitions.Relations.RelationRestrictionToSubclass
+import MkLib.SetTheory.Theorems.InverseOfInjective
+import MkLib.SetTheory.Theorems.RelationComposeIsFunction
+import MkLib.SetTheory.Theorems.UnionOfBijectionsIsBijective
+
+namespace MkLib
+
+/-- The members of `X` that lie outside the range of `g`. -/
+noncomputable def sbD (g X Y : Class) (hg : IsRelationFrom g Y X) : Class :=
+  X \ relationRange g (isRelation g Y X hg)
+
+/-- The image of `C` under `g` after `f`. -/
+noncomputable def sbImage (f g X Y : Class) (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (C : Class) : Class :=
+  relationImage g Y X hg (relationImage f X Y hf C)
+
+/-- `C` contains `X \ ran(g)` and is closed under `g ∘ f`. -/
+def sbClosed (f g X Y : Class) (hf : IsRelationFrom f X Y) (hg : IsRelationFrom g Y X)
+    (C : Class) : Prop :=
+  sbD g X Y hg ⊆ C ∧ sbImage f g X Y hf hg C ⊆ C
+
+/-- The intersection of every closed class. -/
+noncomputable def sbChain (f g X Y : Class) (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) : Class :=
+  arbitraryInter (sbClosed f g X Y hf hg) (fun C =&gt; C)
+
+theorem mem_sbChain_iff' (f g X Y : Class) (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (x : Class) :
+    x ∈ sbChain f g X Y hf hg ↔
+      (∀ C, sbClosed f g X Y hf hg C → x ∈ C) ∧ IsElement x := by
+  rw [sbChain, mem_arbitraryInter_iff']
+
+theorem relationImage_mono {R X Y A B : Class} (hR : IsRelationFrom R X Y) (hAB : A ⊆ B) :
+    relationImage R X Y hR A ⊆ relationImage R X Y hR B := by
+  intro y hy
+  rcases (mem_relationImage_iff' R X Y hR A y).mp hy with ⟨x, hx, hyE, hxA, hxy⟩
+  exact (mem_relationImage_iff' R X Y hR B y).mpr ⟨x, hx, hyE, hAB x hxA, hxy⟩
+
+theorem sbChain_subset_closed {f g X Y C : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (hC : sbClosed f g X Y hf hg C) :
+    sbChain f g X Y hf hg ⊆ C := by
+  intro x hx
+  exact ((mem_sbChain_iff' f g X Y hf hg x).mp hx).1 C hC
+
+theorem sbD_subset_sbChain {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbD g X Y hg ⊆ sbChain f g X Y hf hg := by
+  intro x hx
+  have hxX : x ∈ X := ((mem_sdiff_iff' X (relationRange g (isRelation g Y X hg)) x).mp hx).1
+  refine (mem_sbChain_iff' f g X Y hf hg x).mpr
+    ⟨fun C hC =&gt; hC.1 x hx, mem_implies_isElement x X hxX⟩
+
+theorem sbChain_closed_step {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbImage f g X Y hf hg (sbChain f g X Y hf hg) ⊆ sbChain f g X Y hf hg := by
+  intro x hx
+  refine (mem_sbChain_iff' f g X Y hf hg x).mpr ⟨?_, mem_implies_isElement x _ hx⟩
+  intro C hC
+  exact hC.2 x (relationImage_mono hg (relationImage_mono hf (sbChain_subset_closed hf hg hC)) x hx)
+
+/-- The least closed class is itself closed. -/
+theorem sbChain_closed {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbClosed f g X Y hf hg (sbChain f g X Y hf hg) :=
+  ⟨sbD_subset_sbChain hf hg, sbChain_closed_step hf hg⟩
+
+/-- The class `X` is closed. -/
+theorem sbClosed_X {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) : sbClosed f g X Y hf hg X := by
+  refine ⟨?_, ?_⟩
+  · intro x hx
+    exact ((mem_sdiff_iff' X (relationRange g (isRelation g Y X hg)) x).mp hx).1
+  · intro x hx
+    rcases (mem_relationImage_iff' g Y X hg (relationImage f X Y hf X) x).mp hx with
+      ⟨y, hy, hxE, _, hyx⟩
+    exact mem_isRelationFrom_right hy hxE hg hyx
+
+/-- The least closed class is a subclass of `X`. -/
+theorem sbChain_subset {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) : sbChain f g X Y hf hg ⊆ X :=
+  sbChain_subset_closed hf hg (sbClosed_X hf hg)
+
+/-- `X \ ran(g)` together with one application of `g ∘ f` to the chain. -/
+noncomputable def sbCover (f g X Y : Class) (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) : Class :=
+  sbD g X Y hg ∪ sbImage f g X Y hf hg (sbChain f g X Y hf hg)
+
+theorem sbCover_subset_sbChain {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbCover f g X Y hf hg ⊆ sbChain f g X Y hf hg := by
+  intro x hx
+  rcases (mem_binaryUnion_iff' (sbD g X Y hg)
+      (sbImage f g X Y hf hg (sbChain f g X Y hf hg)) x).mp hx with h0 | himg
+  · exact sbD_subset_sbChain hf hg x h0
+  · exact sbChain_closed_step hf hg x himg
+
+theorem sbCover_closed {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) :
+    sbClosed f g X Y hf hg (sbCover f g X Y hf hg) := by
+  refine ⟨?_, ?_⟩
+  · intro x hx
+    exact (mem_binaryUnion_iff' (sbD g X Y hg)
+      (sbImage f g X Y hf hg (sbChain f g X Y hf hg)) x).mpr (Or.inl hx)
+  · intro x hx
+    have hmono : sbImage f g X Y hf hg (sbCover f g X Y hf hg) ⊆
+        sbImage f g X Y hf hg (sbChain f g X Y hf hg) :=
+      relationImage_mono hg (relationImage_mono hf (sbCover_subset_sbChain hf hg))
+    exact (mem_binaryUnion_iff' (sbD g X Y hg)
+      (sbImage f g X Y hf hg (sbChain f g X Y hf hg)) x).mpr (Or.inr (hmono x hx))
+
+theorem mem_image_of_mem_sbChain_not_sbD {f g X Y x : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (hx : x ∈ sbChain f g X Y hf hg) (h0 : x ∉ sbD g X Y hg) :
+    x ∈ sbImage f g X Y hf hg (sbChain f g X Y hf hg) := by
+  have hxB : x ∈ sbCover f g X Y hf hg := sbChain_subset_closed hf hg (sbCover_closed hf hg) x hx
+  rcases (mem_binaryUnion_iff' (sbD g X Y hg)
+      (sbImage f g X Y hf hg (sbChain f g X Y hf hg)) x).mp hxB with hbase | himg
+  · exact absurd hbase h0
+  · exact himg
+
+/-- The restriction of an injection to a subclass is a bijection onto its image. -/
+theorem isBijectiveFrom_relRestrict_of_injective {f X Y A : Class}
+    (hf : IsFunctionFrom f X Y) (hinj : IsInjective f) (hA : A ⊆ X) :
+    IsBijectiveFrom (relRestrict f (isRelation f X Y hf.1) A) A
+      (relationImage f X Y hf.1 A) := by
+  let hR := isRelation f X Y hf.1
+  let img := relationImage f X Y hf.1 A
+  let restr := relRestrict f hR A
+  have hrel : IsRelationFrom restr A img := by
+    intro p hp
+    rcases (mem_relRestrict_iff f hR A p).mp hp with ⟨hform, _⟩
+    rcases hform with ⟨x, y, hx, hy, rfl, hxy, hxA⟩
+    refine (mem_cartesianProduct_iff' A img (orderedPair x y hx hy)).mpr
+      ⟨x, y, hx, hy, rfl, hxA, ?_⟩
+    exact (mem_relationImage_iff' f X Y hf.1 A y).mpr ⟨x, hx, hy, hxA, hxy⟩
+  have hfun : IsFunction restr := by
+    refine ⟨isRelation restr A img hrel, ?_⟩
+    intro x y y' hx hy hy' hmem hmem'
+    rcases (mem_relRestrict_iff' f hR A hx hy).mp hmem with ⟨hxy, _⟩
+    rcases (mem_relRestrict_iff' f hR A hx hy').mp hmem' with ⟨hxy', _⟩
+    exact hf.2.2 hx hy hy' hxy hxy'
+  have hdom : relationDomain restr (isRelation restr A img hrel) = A := by
+    apply extensionality
+    intro x
+    constructor
+    · intro hxdom
+      rcases (mem_relationDomain_iff' restr (isRelation restr A img hrel) x).mp hxdom with
+        ⟨y, hx, hy, hxy⟩
+      exact ((mem_relRestrict_iff' f hR A hx hy).mp hxy).2
+    · intro hxA
+      have hxX : x ∈ X := hA x hxA
+      have hx : IsElement x := mem_implies_isElement x A hxA
+      have hxdomf : x ∈ relationDomain f hR := hf.domain_eq.symm ▸ hxX
+      obtain ⟨hy, hxy⟩ := mem_functionValue_iff f hR x hx hf.2 hxdomf
+      exact (mem_relationDomain_iff' restr (isRelation restr A img hrel) x).mpr
+        ⟨functionValue f hR x hx hf.2 hxdomf, hx, hy,
+          (mem_relRestrict_iff' f hR A hx hy).mpr ⟨hxy, hxA⟩⟩
+  have hinjR : IsInjective restr := by
+    refine ⟨hfun, ?_⟩
+    intro hfun' x x' hx hx' hxdom hx'dom hval
+    obtain ⟨hy, hmem⟩ := mem_functionValue_iff restr hfun'.1 x hx hfun' hxdom
+    obtain ⟨hy', hmem'⟩ := mem_functionValue_iff restr hfun'.1 x' hx' hfun' hx'dom
+    have hmem' :=
+      orderedPair_mem_right (x := x')
+        (y := functionValue restr hfun'.1 x' hx' hfun' hx'dom)
+        (y' := functionValue restr hfun'.1 x hx hfun' hxdom)
+        hx' hy' hy hval.symm hmem'
+    rcases (mem_relRestrict_iff' f hR A hx hy).mp hmem with ⟨hxy, _⟩
+    rcases (mem_relRestrict_iff' f hR A hx' hy).mp hmem' with ⟨hxy', _⟩
+    exact IsInjective.eq_of_mem hinj hx hx' hy hxy hxy'
+  have hsurj : IsSurjectiveOnto restr img := by
+    refine ⟨hfun, ?_⟩
+    apply extensionality
+    intro y
+    constructor
+    · intro hyRan
+      rcases (mem_relationRange_iff' restr hfun.1 y).mp hyRan with ⟨x, hx, hy, hxy⟩
+      rcases (mem_relRestrict_iff' f hR A hx hy).mp hxy with ⟨hxyf, hxA⟩
+      exact (mem_relationImage_iff' f X Y hf.1 A y).mpr ⟨x, hx, hy, hxA, hxyf⟩
+    · intro hyImg
+      rcases (mem_relationImage_iff' f X Y hf.1 A y).mp hyImg with ⟨x, hx, hy, hxyA⟩
+      rcases hxyA with ⟨hxA, hxy⟩
+      exact (mem_relationRange_iff' restr hfun.1 y).mpr
+        ⟨x, hx, hy, (mem_relRestrict_iff' f hR A hx hy).mpr ⟨hxy, hxA⟩⟩
+  exact ⟨⟨hrel, hfun, hdom⟩, hinjR, hsurj⟩
+
+theorem mem_range_of_not_mem_sbChain {f g X Y x : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsRelationFrom g Y X) (hxX : x ∈ X) (hxA : x ∉ sbChain f g X Y hf hg) :
+    x ∈ relationRange g (isRelation g Y X hg) := by
+  by_cases hr : x ∈ relationRange g (isRelation g Y X hg)
+  · exact hr
+  · exact absurd (sbD_subset_sbChain hf hg x
+      ((mem_sdiff_iff' X (relationRange g (isRelation g Y X hg)) x).mpr ⟨hxX, hr⟩)) hxA
+
+/-- The restriction of the inverse of an injection to a subclass of the range is a bijection
+onto the preimage. -/
+theorem isBijectiveFrom_inverse_relRestrict {g X Y A : Class}
+    (hg : IsFunctionFrom g Y X) (hinj : IsInjective g)
+    (hcomp : (X \ A) ⊆ relationRange g (isRelation g Y X hg.1)) :
+    IsBijectiveFrom
+      (relRestrict (relationInverse g Y X hg.1)
+        (isRelation (relationInverse g Y X hg.1)
+          (relationRange g (isRelation g Y X hg.1)) Y
+          (isFunctionFrom_relationInverse_of_injective hg hinj).1)
+        (X \ A))
+      (X \ A)
+      (relationImage (relationInverse g Y X hg.1)
+        (relationRange g (isRelation g Y X hg.1)) Y
+        (isFunctionFrom_relationInverse_of_injective hg hinj).1
+        (X \ A)) := by
+  let hInv := isFunctionFrom_relationInverse_of_injective hg hinj
+  let ran := relationRange g (isRelation g Y X hg.1)
+  let inv := relationInverse g Y X hg.1
+  let hR := isRelation inv ran Y hInv.1
+  let S := X \ A
+  let img := relationImage inv ran Y hInv.1 S
+  let restr := relRestrict inv hR S
+  have hrel : IsRelationFrom restr S img := by
+    intro p hp
+    rcases (mem_relRestrict_iff inv hR S p).mp hp with ⟨hform, _⟩
+    rcases hform with ⟨x, y, hx, hy, rfl, hxy, hxS⟩
+    refine (mem_cartesianProduct_iff' S img (orderedPair x y hx hy)).mpr
+      ⟨x, y, hx, hy, rfl, hxS, ?_⟩
+    exact (mem_relationImage_iff' inv ran Y hInv.1 S y).mpr ⟨x, hx, hy, hxS, hxy⟩
+  have hfun : IsFunction restr := by
+    refine ⟨isRelation restr S img hrel, ?_⟩
+    intro x y y' hx hy hy' hmem hmem'
+    rcases (mem_relRestrict_iff' inv hR S hx hy).mp hmem with ⟨hxy, _⟩
+    rcases (mem_relRestrict_iff' inv hR S hx hy').mp hmem' with ⟨hxy', _⟩
+    exact hInv.2.2 hx hy hy' hxy hxy'
+  have hdom : relationDomain restr (isRelation restr S img hrel) = S := by
+    apply extensionality
+    intro x
+    constructor
+    · intro hxdom
+      rcases (mem_relationDomain_iff' restr (isRelation restr S img hrel) x).mp hxdom with
+        ⟨y, hx, hy, hxy⟩
+      exact ((mem_relRestrict_iff' inv hR S hx hy).mp hxy).2
+    · intro hxS
+      have hxRan : x ∈ ran := hcomp x hxS
+      have hx : IsElement x := mem_implies_isElement x S hxS
+      have hxdomInv : x ∈ relationDomain inv hR := hInv.domain_eq.symm ▸ hxRan
+      obtain ⟨hy, hxy⟩ := mem_functionValue_iff inv hR x hx hInv.2 hxdomInv
+      exact (mem_relationDomain_iff' restr (isRelation restr S img hrel) x).mpr
+        ⟨functionValue inv hR x hx hInv.2 hxdomInv, hx, hy,
+          (mem_relRestrict_iff' inv hR S hx hy).mpr ⟨hxy, hxS⟩⟩
+  have hinjR : IsInjective restr := by
+    refine ⟨hfun, ?_⟩
+    intro hfun' x x' hx hx' hxdom hx'dom hval
+    obtain ⟨hy, hmem⟩ := mem_functionValue_iff restr hfun'.1 x hx hfun' hxdom
+    obtain ⟨hy', hmem'⟩ := mem_functionValue_iff restr hfun'.1 x' hx' hfun' hx'dom
+    have hmem' :=
+      orderedPair_mem_right (x := x')
+        (y := functionValue restr hfun'.1 x' hx' hfun' hx'dom)
+        (y' := functionValue restr hfun'.1 x hx hfun' hxdom)
+        hx' hy' hy hval.symm hmem'
+    rcases (mem_relRestrict_iff' inv hR S hx hy).mp hmem with ⟨hinv, _⟩
+    rcases (mem_relRestrict_iff' inv hR S hx' hy).mp hmem' with ⟨hinv', _⟩
+    let y := functionValue restr hfun'.1 x hx hfun' hxdom
+    have hgx : orderedPair y x hy hx ∈ g :=
+      (mem_relationInverse_iff'' g Y X hg.1 hx hy).mp hinv
+    have hgx' : orderedPair y x' hy hx' ∈ g :=
+      (mem_relationInverse_iff'' g Y X hg.1 hx' hy).mp hinv'
+    exact hg.2.2 hy hx hx' hgx hgx'
+  have hsurj : IsSurjectiveOnto restr img := by
+    refine ⟨hfun, ?_⟩
+    apply extensionality
+    intro y
+    constructor
+    · intro hyRan
+      rcases (mem_relationRange_iff' restr hfun.1 y).mp hyRan with ⟨x, hx, hy, hxy⟩
+      rcases (mem_relRestrict_iff' inv hR S hx hy).mp hxy with ⟨hxyInv, hxS⟩
+      exact (mem_relationImage_iff' inv ran Y hInv.1 S y).mpr ⟨x, hx, hy, hxS, hxyInv⟩
+    · intro hyImg
+      rcases (mem_relationImage_iff' inv ran Y hInv.1 S y).mp hyImg with ⟨x, hx, hy, hxyS⟩
+      rcases hxyS with ⟨hxS, hxy⟩
+      exact (mem_relationRange_iff' restr hfun.1 y).mpr
+        ⟨x, hx, hy, (mem_relRestrict_iff' inv hR S hx hy).mpr ⟨hxy, hxS⟩⟩
+  exact ⟨⟨hrel, hfun, hdom⟩, hinjR, hsurj⟩
+
+theorem sb_mem_domain {g X Y y : Class} (hg : IsFunctionFrom g Y X) (hyY : y ∈ Y) :
+    y ∈ relationDomain g (isRelation g Y X hg.1) :=
+  hg.domain_eq.symm ▸ hyY
+
+theorem not_mem_sbChain_of_not_mem_image {f g X Y : Class} (hf : IsRelationFrom f X Y)
+    (hg : IsFunctionFrom g Y X) (hInj : IsInjective g) {y : Class} (hyY : y ∈ Y)
+    (hy : IsElement y) (hnot : y ∉ relationImage f X Y hf (sbChain f g X Y hf hg.1)) :
+    functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY) ∉
+      sbChain f g X Y hf hg.1 := by
+  intro hxA
+  obtain ⟨hx, hyx⟩ :=
+    mem_functionValue_iff g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY)
+  have hx0 : functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY) ∉
+      sbD g X Y hg.1 := by
+    intro hbase
+    exact ((mem_sdiff_iff' X (relationRange g (isRelation g Y X hg.1))
+        (functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY))).mp hbase).2
+      ((mem_relationRange_iff' g (isRelation g Y X hg.1)
+        (functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY))).mpr
+        ⟨y, hy, hx, hyx⟩)
+  have hxImg := mem_image_of_mem_sbChain_not_sbD hf hg.1 hxA hx0
+  rcases (mem_relationImage_iff' g Y X hg.1 (relationImage f X Y hf (sbChain f g X Y hf hg.1))
+      (functionValue g (isRelation g Y X hg.1) y hy hg.2 (sb_mem_domain hg hyY))).mp hxImg with
+    ⟨z, hz, hx', hzF, hzx⟩
+  have hzy : z = y :=
+    IsInjective.eq_of_mem hInj hz hy hx (orderedPair_mem_right hz hx' hx rfl hzx) hyx
+  rw [hzy] at hzF
+  exact hnot hzF
+
+/-- The image of the least closed class and the preimage of its complement share no member. -/
+theorem sbImage_disjoint_inverseImage {f g X Y : Class}
+    (hf : IsFunctionFrom f X Y) (hg : IsFunctionFrom g Y X) (hgInj : IsInjective g)
+    {y : Class} (hy : y ∈ relationImage f X Y hf.1 (sbChain f g X Y hf.1 hg.1)) :
+    y ∉ relationImage (relationInverse g Y X hg.1)
+      (relationRange g (isRelation g Y X hg.1)) Y
+      (isFunctionFrom_relationInverse_of_injective hg hgInj).1
+      (X \ sbChain f g X Y hf.1 hg.1) := by
+  intro hyPre
+  let A := sbChain f g X Y hf.1 hg.1
+  let hInv := isFunctionFrom_relationInverse_of_injective hg hgInj
+  rcases (mem_relationImage_iff' (relationInverse g Y X hg.1)
+      (relationRange g (isRelation g Y X hg.1)) Y hInv.1 (X \ A) y).mp hyPre with
+    ⟨x', hx', hy', hx'comp, hinv⟩
+  have hyx' : orderedPair y x' hy' hx' ∈ g :=
+    (mem_relationInverse_iff'' g Y X hg.1 hx' hy').mp hinv
+  have hx'img : x' ∈ sbImage f g X Y hf.1 hg.1 A :=
+    (mem_relationImage_iff' g Y X hg.1 (relationImage f X Y hf.1 A) x').mpr
+      ⟨y, hy', hx', hy, hyx'⟩
+  have hx'A : x' ∈ A := (sbChain_closed hf.1 hg.1).2 x' hx'img
+  exact ((mem_sdiff_iff' X A x').mp hx'comp).2 hx'A
+
+/-- The union of that image and that preimage is the codomain. -/
+theorem sbImage_union_inverseImage {f g X Y : Class}
+    (hf : IsFunctionFrom f X Y) (hg : IsFunctionFrom g Y X) (hgInj : IsInjective g) :
+    relationImage f X Y hf.1 (sbChain f g X Y hf.1 hg.1) ∪
+      relationImage (relationInverse g Y X hg.1)
+        (relationRange g (isRelation g Y X hg.1)) Y
+        (isFunctionFrom_relationInverse_of_injective hg hgInj).1
+        (X \ sbChain f g X Y hf.1 hg.1) = Y := by
+  let A := sbChain f g X Y hf.1 hg.1
+  let hInv := isFunctionFrom_relationInverse_of_injective hg hgInj
+  let ran := relationRange g (isRelation g Y X hg.1)
+  let inv := relationInverse g Y X hg.1
+  let img := relationImage f X Y hf.1 A
+  let pre := relationImage inv ran Y hInv.1 (X \ A)
+  apply extensionality
+  intro y
+  constructor
+  · intro hyU
+    rcases (mem_binaryUnion_iff' img pre y).mp hyU with hyImg | hyPre
+    · rcases (mem_relationImage_iff' f X Y hf.1 A y).mp hyImg with ⟨x, hx, hy, _, hxy⟩
+      exact mem_isRelationFrom_right hx hy hf.1 hxy
+    · rcases (mem_relationImage_iff' inv ran Y hInv.1 (X \ A) y).mp hyPre with
+        ⟨x, hx, hy, _, hinv⟩
+      have hgy : orderedPair y x hy hx ∈ g :=
+        (mem_relationInverse_iff'' g Y X hg.1 hx hy).mp hinv
+      exact mem_isRelationFrom_left hy hx hg.1 hgy
+  · intro hyY
+    by_cases hyImg : y ∈ img
+    · exact (mem_binaryUnion_iff' img pre y).mpr (Or.inl hyImg)
+    · have hyE : IsElement y := mem_implies_isElement y Y hyY
+      have hgv : functionValue g (isRelation g Y X hg.1) y hyE hg.2 (sb_mem_domain hg hyY) ∉ A :=
+        not_mem_sbChain_of_not_mem_image hf.1 hg hgInj hyY hyE hyImg
+      obtain ⟨hx, hxy⟩ :=
+        mem_functionValue_iff g (isRelation g Y X hg.1) y hyE hg.2 (sb_mem_domain hg hyY)
+      let x := functionValue g (isRelation g Y X hg.1) y hyE hg.2 (sb_mem_domain hg hyY)
+      have hxX : x ∈ X := mem_isRelationFrom_right hyE hx hg.1 hxy
+      have hxComp : x ∈ X \ A := (mem_sdiff_iff' X A x).mpr ⟨hxX, hgv⟩
+      have hinv : orderedPair x y hx hyE ∈ inv :=
+        (mem_relationInverse_iff'' g Y X hg.1 hx hyE).mpr hxy
+      exact (mem_binaryUnion_iff' img pre y).mpr (Or.inr
+        ((mem_relationImage_iff' inv ran Y hInv.1 (X \ A) y).mpr ⟨x, hx, hyE, hxComp, hinv⟩))
+
+theorem schroeder_bernstein {X Y : Class}
+    (hXY : ∃ f, IsFunctionFrom f X Y ∧ IsInjective f)
+    (hYX : ∃ g, IsFunctionFrom g Y X ∧ IsInjective g) :
+    ∃ h, IsBijectiveFrom h X Y := by
+  rcases hXY with ⟨f, hf, hfInj⟩
+  rcases hYX with ⟨g, hg, hgInj⟩
+  let A := sbChain f g X Y hf.1 hg.1
+  have hSub : A ⊆ X := sbChain_subset hf.1 hg.1
+  have hF := isBijectiveFrom_relRestrict_of_injective hf hfInj hSub
+  have hOut : (X \ A) ⊆ relationRange g (isRelation g Y X hg.1) := by
+    intro x hx
+    rcases (mem_sdiff_iff' X A x).mp hx with ⟨hxX, hxA⟩
+    exact mem_range_of_not_mem_sbChain hf.1 hg.1 hxX hxA
+  have hG := isBijectiveFrom_inverse_relRestrict hg hgInj hOut
+  have hdisjS : ∀ x, x ∈ A → x ∉ X \ A := by
+    intro x hxA hxC
+    exact ((mem_sdiff_iff' X A x).mp hxC).2 hxA
+  have hdisjT : ∀ y, y ∈ relationImage f X Y hf.1 A →
+      y ∉ relationImage (relationInverse g Y X hg.1)
+        (relationRange g (isRelation g Y X hg.1)) Y
+        (isFunctionFrom_relationInverse_of_injective hg hgInj).1 (X \ A) :=
+    fun y hyImg =&gt; sbImage_disjoint_inverseImage hf hg hgInj hyImg
+  have hUnion := isBijectiveFrom_binaryUnion hF hG hdisjS hdisjT
+  have hDom : A ∪ (X \ A) = X := by
+    apply extensionality
+    intro x
+    constructor
+    · intro hx
+      rcases (mem_binaryUnion_iff' A (X \ A) x).mp hx with hxA | hxC
+      · exact hSub x hxA
+      · exact ((mem_sdiff_iff' X A x).mp hxC).1
+    · intro hxX
+      by_cases hxA : x ∈ A
+      · exact (mem_binaryUnion_iff' A (X \ A) x).mpr (Or.inl hxA)
+      · exact (mem_binaryUnion_iff' A (X \ A) x).mpr
+          (Or.inr ((mem_sdiff_iff' X A x).mpr ⟨hxX, hxA⟩))
+  have hCod := sbImage_union_inverseImage hf hg hgInj
+  let h := relRestrict f (isRelation f X Y hf.1) A ∪
+    relRestrict (relationInverse g Y X hg.1)
+      (isRelation (relationInverse g Y X hg.1)
+        (relationRange g (isRelation g Y X hg.1)) Y
+        (isFunctionFrom_relationInverse_of_injective hg hgInj).1)
+      (X \ A)
+  have hrel : IsRelationFrom h X Y := by
+    intro p hp
+    have hp' := hUnion.1.1 hp
+    rw [hDom, hCod] at hp'
+    exact hp'
+  have hdom : relationDomain h (isRelation h X Y hrel) = X :=
+    hUnion.1.domain_eq.trans hDom
+  have hsurj : IsSurjectiveOnto h Y := by
+    rcases hUnion.2.2 with ⟨hfun, hran⟩
+    exact ⟨hUnion.1.2, hran.trans hCod⟩
+  exact ⟨h, ⟨⟨hrel, hUnion.1.2, hdom⟩, hUnion.2.1, hsurj⟩⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/inverse-relation-characterization.html" data-node="inverse-relation-characterization">Inverse Relation Characterization</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li aria-current="page">Schröder–Bernstein Theorem</li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="union-of-bijections-is-bijective.html" title="Previous (←)"><small>Previous</small>Union of Bijections Is Bijective</a><a class="next" rel="next" href="antisymmetric.html" title="Next (→)"><small>Next</small>Antisymmetric</a></nav>
+</main>
+</body>
+</html>

@@ -16,12 +16,12 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Functions
-update: 2026-12-18
+update: 2026-12-22
 ---
 
 ## _Statement_
 
-For any $X$ and $Y$, if $X$ [[injective|embeds into]] $Y$ and $Y$ embeds into $X$, then $X$ is [[bijective|equipotent]] to $Y$; i.e.,
+For any classes $X$ and $Y$, if $X$ [[injective|embeds into]] $Y$ and $Y$ embeds into $X$, then $X$ is [[bijective|equipotent]] to $Y$; i.e.,
 $$
 (X \Embedto Y \land Y \Embedto X) \implies X \Equipotent Y
 $$
@@ -36,7 +36,7 @@ Define $D$ by
 $$
 D := X \setminus \Ran(g).
 $$
-By the definition of the [[complement|complement]], for any $x$,
+By the definition of the [[complement|complement]], for any class $x$,
 $$
 x \in D \iff (x \in X \land x \notin \Ran(g)).
 $$
@@ -45,13 +45,13 @@ Let $\phi(C)$ be the formula $D \subseteq C \land g[f[C]] \subseteq C$, where $C
 $$
 A := \bigcap_{\phi(C)} C.
 $$
-By the definition of the [[intersection|intersection]], for any $x$, $x \in A$ if and only if $x$ is a set and $x \in C$ for every $C$ such that $\phi(C)$.
+By the definition of the [[intersection|intersection]], for any class $x$, $x \in A$ if and only if $x$ is a set and $x \in C$ for every class $C$ such that $\phi(C)$.
 
-The description of $A$ gives that $A$ is a subclass of every $C$ such that $\phi(C)$. If $x \in D$, then the description of $D$ gives $x \in X$, so $x$ is a set. Whenever $\phi(C)$, $D \subseteq C$, so $x$ belongs to every such class, and the description of $A$ gives $x \in A$. Thus $D \subseteq A$.
+The description of $A$ gives that $A$ is a subclass of every class $C$ such that $\phi(C)$. If $x \in D$, then the description of $D$ gives $x \in X$, so $x$ is a set. Whenever $\phi(C)$, $D \subseteq C$, so $x$ belongs to every such class, and the description of $A$ gives $x \in A$. Thus $D \subseteq A$.
 
-Let $R$ be a relation. For any $S$ and $T$, if $S \subseteq T$, then $R[S] \subseteq R[T]$, since, by the definition of the [[relation|image]], for any $y \in R[S]$ there is an $x \in S$ with $xRy$, and $S \subseteq T$ gives $x \in T$, so $y \in R[T]$. For every $C$ such that $\phi(C)$, $A \subseteq C$, and therefore $f[A] \subseteq f[C]$ and $g[f[A]] \subseteq g[f[C]]$; since $\phi(C)$, $g[f[C]] \subseteq C$, so $g[f[A]] \subseteq C$. An element of $g[f[A]]$ is a set and belongs to every $C$ such that $\phi(C)$, and the description of $A$ gives $g[f[A]] \subseteq A$. Thus $\phi(A)$.
+Let $R$ be a relation. For any classes $S$ and $T$, if $S \subseteq T$, then $R[S] \subseteq R[T]$, since, by the definition of the [[relation|image]], for any $y \in R[S]$ there is an $x \in S$ with $xRy$, and $S \subseteq T$ gives $x \in T$, so $y \in R[T]$. For every class $C$ such that $\phi(C)$, $A \subseteq C$, and therefore $f[A] \subseteq f[C]$ and $g[f[A]] \subseteq g[f[C]]$; since $\phi(C)$, $g[f[C]] \subseteq C$, so $g[f[A]] \subseteq C$. An element of $g[f[A]]$ is a set and belongs to every class $C$ such that $\phi(C)$, and the description of $A$ gives $g[f[A]] \subseteq A$. Thus $\phi(A)$.
 
-The formula $\phi(X)$ holds. The description of $D$ gives $D \subseteq X$, and $g[f[X]] \subseteq X$ because $g$ is a [[relation|relation]] $\subseteq Y \times X$, so that every element of an image under $g$ lies in $X$. Since $A$ is a subclass of every $C$ such that $\phi(C)$, $A \subseteq X$.
+The formula $\phi(X)$ holds. The description of $D$ gives $D \subseteq X$, and $g[f[X]] \subseteq X$ because $g$ is a [[relation|relation]] $\subseteq Y \times X$, so that every element of an image under $g$ lies in $X$. Since $A$ is a subclass of every class $C$ such that $\phi(C)$, $A \subseteq X$.
 
 #### Every member of $A$ outside $D$ lies in $g[f[A]]$
 
@@ -63,33 +63,33 @@ By the definition of the [[union|union]], a class is an element of $B$ if and on
 
 #### The restriction of $f$ to $A$
 
-The restriction $f \restriction_A$ is a [[bijective|bijection]] between $A$ and $f[A]$. By the definition of the [[relation|restriction]], for each $x$ and $y$,
+The restriction $f \restriction_A$ is a [[bijective|bijection]] between $A$ and $f[A]$. By the definition of the [[relation|restriction]], for any sets $x$ and $y$,
 $$
 \Tuple{x, y} \in f \restriction_A \iff (\Tuple{x, y} \in f \land x \in A).
 $$
 
-Every element of $f \restriction_A$ is an element of $f$, and $f$ is a [[function|function]]; hence $f \restriction_A$ is a function. If $\Tuple{x, y} \in f \restriction_A$, then $x \in A$, and $y \in f[A]$ by the definition of the [[relation|image]]; thus $f \restriction_A$ is a relation $\subseteq A \times f[A]$. If $x \in A$, then $x \in X$ because $A \subseteq X$, so the [[function|value]] $f(x)$ is defined, and the pair of $x$ with $f(x)$ lies in $f \restriction_A$. By the definition of the [[relation|domain]], $x$ lies in the domain of $f \restriction_A$. If $x$ lies in that domain, the membership law of the restriction gives $x \in A$. The domain and $A$ have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal. Thus $f \restriction_A$ takes the value $f(x)$ at each $x \in A$.
+Every element of $f \restriction_A$ is an element of $f$, and $f$ is a [[function|function]]; hence $f \restriction_A$ is a function. For any sets $x$ and $y$, if $\Tuple{x, y} \in f \restriction_A$, then $x \in A$, and $y \in f[A]$ by the definition of the [[relation|image]]; thus $f \restriction_A$ is a relation $\subseteq A \times f[A]$. If $x \in A$, then $x \in X$ because $A \subseteq X$, so the [[function|value]] $f(x)$ is defined, and the pair of $x$ with $f(x)$ lies in $f \restriction_A$. By the definition of the [[relation|domain]], $x$ lies in the domain of $f \restriction_A$. If $x$ lies in that domain, the membership law of the restriction gives $x \in A$. The domain and $A$ have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal. Thus $f \restriction_A$ takes the value $f(x)$ at each $x \in A$.
 
-If $x$ and $x'$ lie in $A$ and $f \restriction_A$ takes the same value at both, then $f(x) = f(x')$, and since $f$ is [[injective|injective]], $x = x'$. For each $y$, $y$ lies in $f[A]$ if and only if $\Tuple{x, y} \in f$ for some $x \in A$, that is, if and only if $\Tuple{x, y} \in f \restriction_A$ for some $x$. The range of $f \restriction_A$ and $f[A]$ therefore have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
+If $x$ and $x'$ lie in $A$ and $f \restriction_A$ takes the same value at both, then $f(x) = f(x')$, and since $f$ is [[injective|injective]], $x = x'$. For each set $y$, $y$ lies in $f[A]$ if and only if $\Tuple{x, y} \in f$ for some $x \in A$, that is, if and only if $\Tuple{x, y} \in f \restriction_A$ for some set $x$. The range of $f \restriction_A$ and $f[A]$ therefore have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
 
 #### The restriction of $g^{-1}$ to $X \setminus A$
 
 Every member of $X$ outside $A$ lies in the range of $g$. If $x \in X$ and $x \notin A$, and if $x \notin \Ran(g)$, the description of $D$ gives $x \in D$, and $D \subseteq A$ then gives $x \in A$, which contradicts $x \notin A$.
 
-Since $g$ is an injection between $Y$ and $X$ whose domain is $Y$, the theorem on the [[inverse-of-an-injective-function|inverse of an injective function]] gives that $g^{-1}$ is a function $\subseteq \Ran(g) \times Y$ whose domain is $\Ran(g)$. The restriction $g^{-1} \restriction_{X \setminus A}$ is a bijection between $X \setminus A$ and $g^{-1}[X \setminus A]$. By the definition of the [[relation|restriction]] and by the [[inverse-relation-characterization|inverse relation characterization]], for each $x$ and $y$,
+Since $g$ is an injection between $Y$ and $X$ whose domain is $Y$, the theorem on the [[inverse-of-an-injective-function|inverse of an injective function]] gives that $g^{-1}$ is a function $\subseteq \Ran(g) \times Y$ whose domain is $\Ran(g)$. The restriction $g^{-1} \restriction_{X \setminus A}$ is a bijection between $X \setminus A$ and $g^{-1}[X \setminus A]$. By the definition of the [[relation|restriction]] and by the [[inverse-relation-characterization|inverse relation characterization]], for any sets $x$ and $y$,
 $$
 \Tuple{x, y} \in g^{-1} \restriction_{X \setminus A} \iff (\Tuple{y, x} \in g \land x \in X \setminus A).
 $$
 
-Every element of $g^{-1} \restriction_{X \setminus A}$ is an element of the function $g^{-1}$; hence $g^{-1} \restriction_{X \setminus A}$ is a function. If $\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}$, then $x \in X \setminus A$, and $y \in g^{-1}[X \setminus A]$ by the definition of the image; thus $g^{-1} \restriction_{X \setminus A}$ is a relation $\subseteq (X \setminus A) \times g^{-1}[X \setminus A]$. If $x \in X \setminus A$, then $x \in \Ran(g)$, so $g(y) = x$ for some $y \in Y$, and the pair of $x$ with $y$ lies in $g^{-1} \restriction_{X \setminus A}$. By the definition of the [[relation|domain]], $x$ lies in the domain of $g^{-1} \restriction_{X \setminus A}$. If $x$ lies in that domain, the membership law of the restriction gives $x \in X \setminus A$. The domain and $X \setminus A$ have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal. Thus $g^{-1} \restriction_{X \setminus A}$ takes at each $x \in X \setminus A$ the unique value $y \in Y$ with $g(y) = x$.
+Every element of $g^{-1} \restriction_{X \setminus A}$ is an element of the function $g^{-1}$; hence $g^{-1} \restriction_{X \setminus A}$ is a function. For any sets $x$ and $y$, if $\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}$, then $x \in X \setminus A$, and $y \in g^{-1}[X \setminus A]$ by the definition of the image; thus $g^{-1} \restriction_{X \setminus A}$ is a relation $\subseteq (X \setminus A) \times g^{-1}[X \setminus A]$. If $x \in X \setminus A$, then $x \in \Ran(g)$, so $g(y) = x$ for some $y \in Y$, and the pair of $x$ with $y$ lies in $g^{-1} \restriction_{X \setminus A}$. By the definition of the [[relation|domain]], $x$ lies in the domain of $g^{-1} \restriction_{X \setminus A}$. If $x$ lies in that domain, the membership law of the restriction gives $x \in X \setminus A$. The domain and $X \setminus A$ have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal. Thus $g^{-1} \restriction_{X \setminus A}$ takes at each $x \in X \setminus A$ the unique value $y \in Y$ with $g(y) = x$.
 
-If $x$ and $x'$ lie in $X \setminus A$ and $g^{-1} \restriction_{X \setminus A}$ takes the same value $y$ at both, then $g(y) = x$ and $g(y) = x'$, and since $g$ is a function, $x = x'$. For each $y$, $y$ lies in $g^{-1}[X \setminus A]$ if and only if $\Tuple{x, y} \in g^{-1}$ for some $x \in X \setminus A$, that is, if and only if $\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}$ for some $x$. The range of $g^{-1} \restriction_{X \setminus A}$ and $g^{-1}[X \setminus A]$ therefore have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
+If $x$ and $x'$ lie in $X \setminus A$ and $g^{-1} \restriction_{X \setminus A}$ takes the same value $y$ at both, then $g(y) = x$ and $g(y) = x'$, and since $g$ is a function, $x = x'$. For each set $y$, $y$ lies in $g^{-1}[X \setminus A]$ if and only if $\Tuple{x, y} \in g^{-1}$ for some $x \in X \setminus A$, that is, if and only if $\Tuple{x, y} \in g^{-1} \restriction_{X \setminus A}$ for some set $x$. The range of $g^{-1} \restriction_{X \setminus A}$ and $g^{-1}[X \setminus A]$ therefore have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
 
 #### $f[A]$ and $g^{-1}[X \setminus A]$ divide $Y$
 
 The classes $f[A]$ and $g^{-1}[X \setminus A]$ are disjoint. Suppose that $y \in f[A]$ and $y \in g^{-1}[X \setminus A]$. Then $f(x) = y$ for some $x \in A$, and $g(y) = x'$ for some $x' \in X \setminus A$. Since $g(y) = g(f(x))$, $x'$ lies in $g[f[A]]$, and $g[f[A]] \subseteq A$ because $\phi(A)$. Thus $x' \in A$, which contradicts $x' \in X \setminus A$.
 
-The union of $f[A]$ and $g^{-1}[X \setminus A]$ is $Y$. Since $f$ is a relation $\subseteq X \times Y$, $f[A] \subseteq Y$. If $y \in g^{-1}[X \setminus A]$, then $\Tuple{y, x} \in g$ for some $x$, and $y \in Y$ because $g$ is a relation $\subseteq Y \times X$. Conversely, let $y \in Y$ with $y \notin f[A]$. Since $g$ is a [[function|function]] $\subseteq Y \times X$ whose domain is $Y$, $y$ is a set, the value $g(y)$ is defined, and $g(y) \in X$. Let $x = g(y)$, and suppose that $x \in A$. By the definition of the [[relation|range]], $x \in \Ran(g)$, so the description of $D$ gives $x \notin D$, and the step on the members of $A$ outside $D$ gives $x \in g[f[A]]$. By the definition of the image, there is some $z \in f[A]$ with $g(z) = x$. Since $g(z) = g(y)$ and $g$ is [[injective|injective]], $z = y$, and therefore $y \in f[A]$, which contradicts $y \notin f[A]$. Thus $x \in X \setminus A$, and since $g(y) = x$, $y \in g^{-1}[X \setminus A]$. The two classes have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
+The union of $f[A]$ and $g^{-1}[X \setminus A]$ is $Y$. Since $f$ is a relation $\subseteq X \times Y$, $f[A] \subseteq Y$. If $y \in g^{-1}[X \setminus A]$, then $\Tuple{y, x} \in g$ for some set $x$, and $y \in Y$ because $g$ is a relation $\subseteq Y \times X$. Conversely, let $y \in Y$ with $y \notin f[A]$. Since $g$ is a [[function|function]] $\subseteq Y \times X$ whose domain is $Y$, $y$ is a set, the value $g(y)$ is defined, and $g(y) \in X$. Let $x = g(y)$, and suppose that $x \in A$. By the definition of the [[relation|range]], $x \in \Ran(g)$, so the description of $D$ gives $x \notin D$, and the step on the members of $A$ outside $D$ gives $x \in g[f[A]]$. By the definition of the image, there is some $z \in f[A]$ with $g(z) = x$. Since $g(z) = g(y)$ and $g$ is [[injective|injective]], $z = y$, and therefore $y \in f[A]$, which contradicts $y \notin f[A]$. Thus $x \in X \setminus A$, and since $g(y) = x$, $y \in g^{-1}[X \setminus A]$. The two classes have the same members, and by the [[axiom-of-extensionality|axiom of extensionality]] they are equal.
 
 #### The union of the two restrictions
 

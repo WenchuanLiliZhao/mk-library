@@ -2,9 +2,9 @@
   "fields": ["aliases", "type", "lean", "status", "category", "sub-category", "update"],
   "types": ["axiom", "definition", "theorem", "opening"],
   "statuses": ["drafted", "ready", "reviewed"],
-  "sections": ["Statement", "Convention", "Declaration", "Proof", "Remark"],
+  "sections": ["Statement", "Convention", "Declaration", "Verification", "Proof", "Remark"],
   "requiredSections": ["Statement"],
-  "forbiddenSections": {"axiom": ["Proof"], "theorem": ["Declaration"], "opening": ["Proof"]},
+  "forbiddenSections": {"axiom": ["Proof", "Verification"], "theorem": ["Declaration", "Verification"], "opening": ["Proof", "Verification"]},
   "declaration": {"labels": [
     {"label": "Form", "min": 1, "max": null},
     {"label": "Expansion", "min": 1, "max": 1},
@@ -13,10 +13,13 @@
     {"label": "Not used", "min": 0, "max": null}
   ]},
   "proofRequiredFor": ["theorem"],
+  "verificationRequiredFor": ["definition"],
+  "verificationChoose": "Classical.choose",
   "definitionLicense": {"macro": "\\Class{", "node": "wiki-nodes/set-theory/axiom-schema-of-class-comprehension.md"},
   "vaultModules": ["lean/MkLib/Primitives.lean", "lean/MkLib/IsElement.lean", "lean/MkLib/MemImpliesIsElement.lean"],
   "barrel": "lean/MkLib.lean",
   "opening": {"path": "wiki-nodes/opening.md", "type": "opening"},
+  "formulaWidth": {"display": 30, "inline": 12, "kept": []},
   "review": {"path": "review/node-review.base", "layout": "bases-manual-order", "overview": "Overview"},
   "notation": {
     "macrosFile": ".obsidian/plugins/latex-macros-preamble/data.json",

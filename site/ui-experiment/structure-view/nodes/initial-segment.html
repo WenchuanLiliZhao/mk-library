@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Initial Segment · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#ordering">Ordering</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Initial Segment</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>For any class \(X\), let \(R\) be a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> on \(X\). For any set \(a\), the <em>initial segment</em> of \(X\) determined by \(a\) under \(R\), written \(\Seg_{R}(a)\), is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> as the class of those elements \(x\) of \(X\) for which \(xRa\); i.e.,
+\[\Seg_{R}(a) := \Class{x : x \in X \land xRa}.\]</p></div></section>
+<details class="part" id="verification" data-part="verification"><summary><h2 class="label">Verification</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>The definition has the parameters \(R\), \(X\), and \(a\), although the notation \(\Seg_{R}(a)\) leaves \(X\) unwritten. We verify that, for any class \(X\), any relation \(R\) on \(X\), and any set \(a\), the class it names exists, and we then determine its members.</p><p>For any class \(X\), let \(R\) be a relation on \(X\). For any set \(a\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Y\) such that, for any class \(x\), \(x \in Y\) if and only if \(x\) is a set, \(x \in X\), and the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a> \(\Tuple{x, a}\) belongs to \(R\). The initial segment \(\Seg_{R}(a)\) is such a \(Y\), so, for any class \(x\), \(x \in \Seg_{R}(a)\) if and only if \(x\) is a set, \(x \in X\), and \(\Tuple{x, a} \in R\). For any \(x \in X\), the condition \(x \in X\) already holds, and \(x\) is a set, since every member of a class is a set; thus
+\[x \in \Seg_{R}(a) \iff xRa.\]<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/Orderings/InitialSegment.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/initial-segment.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+
+namespace MkLib
+
+def initialSegmentFormulaFor (R X a : Class) (ha : IsElement a) (v : Fin 1 → Class) : Prop :=
+  v 0 ∈ X ∧ ∃ hx : IsElement (v 0), orderedPair (v 0) a hx ha ∈ R
+
+theorem initialSegmentFormulaFor_iff (R X a : Class) (ha : IsElement a) (x : Class) :
+    initialSegmentFormulaFor R X a ha (Fin.cases x Fin.elim0) ↔
+      x ∈ X ∧ ∃ hx : IsElement x, orderedPair x a hx ha ∈ R := by
+  simp [initialSegmentFormulaFor]
+
+noncomputable def initialSegment (R X a : Class) (_hR : IsRelationFrom R X X)
+    (ha : IsElement a) : Class :=
+  Classical.choose
+    (schemaOfClassComprehension (n := 0) (initialSegmentFormulaFor R X a ha) Fin.elim0)
+
+theorem mem_initialSegment_iff (R X a : Class) (hR : IsRelationFrom R X X)
+    (ha : IsElement a) (x : Class) :
+    x ∈ initialSegment R X a hR ha ↔
+      initialSegmentFormulaFor R X a ha (Fin.cases x Fin.elim0) ∧ IsElement x :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 0) (initialSegmentFormulaFor R X a ha) Fin.elim0) x
+
+theorem mem_initialSegment_iff' (R X a : Class) (hR : IsRelationFrom R X X)
+    (ha : IsElement a) {x : Class} (hxX : x ∈ X) :
+    x ∈ initialSegment R X a hR ha ↔
+      orderedPair x a (mem_implies_isElement x X hxX) ha ∈ R := by
+  rw [mem_initialSegment_iff, initialSegmentFormulaFor_iff]
+  refine Iff.intro (fun h =&gt; ?_) (fun h =&gt; ?_)
+  · obtain ⟨_, hxa⟩ := h.1.2
+    exact hxa
+  · exact ⟨⟨hxX, mem_implies_isElement x X hxX, h⟩, mem_implies_isElement x X hxX⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li></ul></dd></div><div class="row"><dt>Verification cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li></ul></dd></div><div class="row"><dt>Ordering</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/antisymmetric.html" data-node="antisymmetric">Antisymmetric</a></li><li><a class="wl" href="../nodes/asymmetric.html" data-node="asymmetric">Asymmetric</a></li><li><a class="wl" href="../nodes/antireflexive.html" data-node="antireflexive">Antireflexive</a></li><li><a class="wl" href="../nodes/preorder.html" data-node="preorder">Preorder</a></li><li><a class="wl" href="../nodes/strict-ordering.html" data-node="strict-ordering">Strict Ordering</a></li><li><a class="wl" href="../nodes/strict-ordering-is-antireflexive-and-transitive.html" data-node="strict-ordering-is-antireflexive-and-transitive">Strict Ordering Is Antireflexive and Transitive</a></li><li><a class="wl" href="../nodes/ordering.html" data-node="ordering">Ordering</a></li><li><a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">Induced Relation</a></li><li><a class="wl" href="../nodes/relation-induced-by-a-strict-ordering-is-an-ordering.html" data-node="relation-induced-by-a-strict-ordering-is-an-ordering">Relation Induced by a Strict Ordering Is an Ordering</a></li><li><a class="wl" href="../nodes/strict-part.html" data-node="strict-part">Strict Part</a></li><li><a class="wl" href="../nodes/strict-part-of-an-ordering-is-a-strict-ordering.html" data-node="strict-part-of-an-ordering-is-a-strict-ordering">Strict Part of an Ordering Is a Strict Ordering</a></li><li><a class="wl" href="../nodes/ordering-characterization.html" data-node="ordering-characterization">Ordering Characterization</a></li><li><a class="wl" href="../nodes/strict-ordering-characterization.html" data-node="strict-ordering-characterization">Strict Ordering Characterization</a></li><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li><li><a class="wl" href="../nodes/total-ordering.html" data-node="total-ordering">Total Ordering</a></li><li><a class="wl" href="../nodes/well-founded.html" data-node="well-founded">Well-Founded</a></li><li><a class="wl" href="../nodes/well-ordering.html" data-node="well-ordering">Well-Ordering</a></li><li aria-current="page">Initial Segment</li><li><a class="wl" href="../nodes/order-isomorphism.html" data-node="order-isomorphism">Order Isomorphism</a></li><li><a class="wl" href="../nodes/proper-restriction-of-an-order-isomorphism.html" data-node="proper-restriction-of-an-order-isomorphism">Proper Restriction of an Order Isomorphism</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Ready. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="well-ordering.html" title="Previous (←)"><small>Previous</small>Well-Ordering</a><a class="next" rel="next" href="order-isomorphism.html" title="Next (→)"><small>Next</small>Order Isomorphism</a></nav>
+</main>
+</body>
+</html>

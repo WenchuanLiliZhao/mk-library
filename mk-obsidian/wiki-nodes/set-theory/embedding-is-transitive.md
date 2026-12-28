@@ -8,7 +8,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Functions
-update: 2026-12-13
+update: 2026-12-27
 ---
 
 ## _Statement_
@@ -20,4 +20,4 @@ $$
 
 ## _Proof_
 
-Since $X \Embedto Y$ and $Y \Embedto Z$, there is an [[injective|injection]] between $X$ and $Y$ whose domain is $X$ and an injection between $Y$ and $Z$ whose domain is $Y$. Denote them by $f$ and $g$. By [[composition-of-functions|composition of functions]], $g \circ f$ is a function $\subseteq X \times Z$ whose domain is $X$. By [[composition-preserves-injectivity|composition preserves injectivity]], $g \circ f$ is injective. Hence $X \Embedto Z$.
+Since $X \Embedto Y$ and $Y \Embedto Z$, there is an [[injective|injection]] between $X$ and $Y$ whose domain is $X$ and an injection between $Y$ and $Z$ whose domain is $Y$. Denote them by $f$ and $g$. By [[composition-of-functions|composition of functions]], $f \circ g$ is a function $\subseteq X \times Z$ whose domain is $X$. By [[composition-preserves-injectivity|composition preserves injectivity]], $f \circ g$ is injective. Hence $X \Embedto Z$.

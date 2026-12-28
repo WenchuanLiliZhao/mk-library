@@ -4,7 +4,7 @@ This rule states when an example is checked in Lean and how the check is kept ap
 
 ## Where examples stand
 
-The structure of a wiki-node, as `wiki-node.md` states it, has no section for examples, and the human has not yet decided where an example stands or how a note marks it as verified or out of scope. Until the human decides, no verification module is written, and an example met during the migration is reported to the human rather than carried over. The rules below bind verification modules once they exist.
+The structure of a wiki-node, as `wiki-node.md` states it, has no section for examples, and the human has not yet decided where an example stands or how a note marks it as verified or out of scope. Until the human decides, no verification module is written, and an example that a note seems to need is reported to the human rather than written. The rules below bind verification modules once they exist.
 
 ## Status
 

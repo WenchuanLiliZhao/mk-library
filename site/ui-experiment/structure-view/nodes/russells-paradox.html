@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Russell’s Paradox · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#classes-and-membership">Classes and Membership</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Russell’s Paradox</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>We <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">define</a> \(R := \Class{x : x \notin x}\). Then, \(R\) is not a set; namely, \(\lnot \IsElement(R)\).</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">4 paragraphs</span></summary><div class="body"><p>By the construction of \(R\), for any class \(x\),
+\[x \in R \iff (x \notin x \land \IsElement(x)).\]</p><p>For \(R\) itself,
+\[R \in R \iff (R \notin R \land \IsElement(R)).\]</p><p>Suppose that \(R\) is a set. Then the preceding equivalence yields
+\[R \in R \iff R \notin R.\]</p><p>No statement is equivalent to its negation, so the supposition is false. Hence \(R\) is not a set.<span class="qed" aria-hidden="true"></span></p></div></details>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>On the restriction to sets</h3><p>The proof shows why the schema admits only sets as members of the class it produces. If the conjunct \(\IsElement(x)\) were absent, the membership law of \(R\) would read, for any class \(x\),
+\[x \in R \iff x \notin x,\]
+and its case \(x = R\) would be \(R \in R \iff R \notin R\), which is impossible. With the conjunct present, \(R \in R \iff R \notin R\) follows only from the assumption that \(R\) is a set, and the proof refutes that assumption.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/RussellClassNotElement.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/russells-paradox.md
+-/
+
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+
+namespace MkLib
+
+def russellFormula (v : Fin 1 → Class) : Prop :=
+  v 0 ∉ v 0
+
+theorem russellFormula_iff (x : Class) :
+    russellFormula (Fin.cases x Fin.elim0) ↔ x ∉ x := by
+  simp [russellFormula]
+
+/-- The Russell class `{x : x ∉ x}`, built via comprehension, is not itself an element:
+    the `IsElement` guard in the schema is exactly what blocks the paradox. -/
+theorem russellClass_not_element :
+    ∃ R : Class, (∀ x, x ∈ R ↔ x ∉ x ∧ IsElement x) ∧ ¬ IsElement R := by
+  obtain ⟨R, hR⟩ := schemaOfClassComprehension (n := 0) russellFormula Fin.elim0
+  have hR' : ∀ x, x ∈ R ↔ x ∉ x ∧ IsElement x := fun x =&gt; by
+    simpa [russellFormula_iff] using hR x
+  refine ⟨R, hR', fun hElem =&gt; ?_⟩
+  have hRR : R ∈ R ↔ R ∉ R := by simpa [hElem] using hR' R
+  have hnp : R ∉ R := fun h =&gt; hRR.mp h h
+  exact hnp (hRR.mpr hnp)
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li></ul></dd></div><div class="row"><dt>Classes and Membership</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li aria-current="page">Russell’s Paradox</li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/empty-class-subclass.html" data-node="empty-class-subclass">Empty Class Subclass</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/power-of-a-subclass.html" data-node="power-of-a-subclass">Power of a Subclass</a></li><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="axiom-schema-of-class-comprehension.html" title="Previous (←)"><small>Previous</small>Axiom Schema of Class-Comprehension</a><a class="next" rel="next" href="empty-class.html" title="Next (→)"><small>Next</small>Empty Class</a></nav>
+</main>
+</body>
+</html>

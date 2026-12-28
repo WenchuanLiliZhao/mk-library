@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relation Induced by a Strict Ordering Is an Ordering · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#ordering">Ordering</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Relation Induced by a Strict Ordering Is an Ordering</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>For any class \(X\), let \({\prec}\) be a <a class="wl" href="../nodes/strict-ordering.html" data-node="strict-ordering">strict ordering</a> on \(X\). Then the <a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">relation induced by</a> \({\prec}\) on \(X\) is an <a class="wl" href="../nodes/ordering.html" data-node="ordering">ordering</a> on \(X\).</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p>By this theorem, for any classes \({\prec}\) and \(X\), if \({\prec}\) is a strict ordering on \(X\), the relation induced by \({\prec}\) on \(X\) is an ordering on \(X\); it is called the <em>ordering induced by</em> \({\prec}\) on \(X\), or the <em>induced ordering</em> when \({\prec}\) and \(X\) are understood, and it is written \({\preceq}\). In the same way, for any class \(X\), when a strict ordering on \(X\) is written \({&lt;}\), the ordering induced by it on \(X\) is written \({\le}\).</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">6 paragraphs</span></summary><div class="body"><p>Let \(R\) be the relation induced by \({\prec}\) on \(X\). By the definition of the <a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">relation induced by</a> \({\prec}\) and by the notation \(xRy\) of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a>, every member of \(R\) is an <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a> \(\Tuple{x, y}\) with \(x \in X\) and \(y \in X\), and for each \(x, y \in X\),
+\[xRy \iff (x \prec y \lor x = y).\]
+Call this the inducing equivalence.</p><p><strong>Claim: \(R\) is a relation on \(X\).</strong> Every member of \(R\) is an ordered pair of elements of \(X\), so, by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, it lies in \(X \times X\). Thus \(R \subseteq X \times X\). By the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a>, \(R\) is a relation, and a relation \(\subseteq X \times X\) is a relation on \(X\).</p><p><strong>Claim: \(R\) is <a class="wl" href="../nodes/reflexive.html" data-node="reflexive">reflexive</a> on \(X\).</strong> For each \(x \in X\), \(x = x\), so the inducing equivalence gives \(xRx\).</p><p><strong>Claim: \(R\) is <a class="wl" href="../nodes/transitive.html" data-node="transitive">transitive</a>.</strong> For any sets \(x\), \(y\), and \(z\), suppose \(xRy\) and \(yRz\). Since \(R\) is a relation on \(X\), by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a> and by the <a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">ordered pair characterization</a>, \(x\), \(y\), and \(z\) are elements of \(X\). The inducing equivalence divides the hypothesis into four cases. If \(x \prec y\) and \(y \prec z\), then, by the definition of a <a class="wl" href="../nodes/strict-ordering.html" data-node="strict-ordering">strict ordering</a>, \({\prec}\) is transitive, so \(x \prec z\), and the inducing equivalence gives \(xRz\). If \(x \prec y\) and \(y = z\), then \(x \prec z\), and the inducing equivalence gives \(xRz\). If \(x = y\) and \(y \prec z\), then \(x \prec z\), and the inducing equivalence gives \(xRz\). If \(x = y\) and \(y = z\), then \(x = z\), and the inducing equivalence gives \(xRz\).</p><p><strong>Claim: \(R\) is <a class="wl" href="../nodes/antisymmetric.html" data-node="antisymmetric">antisymmetric</a> on \(X\).</strong> Suppose \(x, y \in X\), \(xRy\), and \(yRx\). The inducing equivalence applied to \(xRy\) gives \(x \prec y\) or \(x = y\). If \(x = y\), the claim holds. If \(x \prec y\), the same equivalence applied to \(yRx\) gives \(y \prec x\) or \(y = x\). By the definition of a <a class="wl" href="../nodes/strict-ordering.html" data-node="strict-ordering">strict ordering</a>, \({\prec}\) is <a class="wl" href="../nodes/asymmetric.html" data-node="asymmetric">asymmetric</a> on \(X\). By the definition of <a class="wl" href="../nodes/asymmetric.html" data-node="asymmetric">asymmetric</a>, \(y \prec x\) is excluded, and hence \(y = x\).</p><p>By the definition of a <a class="wl" href="../nodes/preorder.html" data-node="preorder">preorder</a>, \(R\) is a preorder on \(X\), and by the definition of an <a class="wl" href="../nodes/ordering.html" data-node="ordering">ordering</a>, \(R\) is an ordering on \(X\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/RelationInducedByStrictOrderingIsOrdering.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/relation-induced-by-a-strict-ordering-is-an-ordering.md
+-/
+
+import MkLib.SetTheory.Definitions.RelationProperties.Antisymmetric
+import MkLib.SetTheory.Definitions.RelationProperties.Reflexive
+import MkLib.SetTheory.Definitions.RelationProperties.Transitive
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.Orderings.Ordering
+import MkLib.SetTheory.Definitions.Orderings.RelationInduced
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.SetTheory.Definitions.Orderings.StrictOrdering
+import MkLib.SetTheory.Theorems.OrderedPairCharacterization
+
+namespace MkLib
+
+private theorem mem_left_of_pair_in {R X : Class} (hfrom : IsRelationFrom R X X) {x y : Class}
+    (hx : IsElement x) (hy : IsElement y) (hxy : orderedPair x y hx hy ∈ R) : x ∈ X := by
+  obtain ⟨x', y', hx', hy', heq, hxX, _⟩ := (mem_cartesianProduct_iff' X X _).mp (hfrom hxy)
+  obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hx hy hx' hy').mp heq
+  exact hxX
+
+private theorem mem_right_of_pair_in {R X : Class} (hfrom : IsRelationFrom R X X) {x y : Class}
+    (hx : IsElement x) (hy : IsElement y) (hxy : orderedPair x y hx hy ∈ R) : y ∈ X := by
+  obtain ⟨x', y', hx', hy', heq, _, hyX⟩ := (mem_cartesianProduct_iff' X X _).mp (hfrom hxy)
+  obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hx hy hx' hy').mp heq
+  exact hyX
+
+theorem isRelationFrom_relationInducedBy (prec X : Class) :
+    IsRelationFrom (relationInducedBy prec X) X X := by
+  intro p hp
+  rcases (mem_relationInducedBy_iff prec X p).mp hp with ⟨hform, _⟩
+  rcases hform with ⟨_, _, _, _, rfl, hxX, hyX, _⟩
+  exact (mem_cartesianProduct_iff' X X _).mpr ⟨_, _, _, _, rfl, hxX, hyX⟩
+
+private theorem isReflexiveOn_relationInducedBy (prec X : Class) :
+    IsReflexiveOn (relationInducedBy prec X) X := by
+  refine ⟨isRelationFrom_relationInducedBy prec X, ?_⟩
+  intro x hxX
+  exact (mem_relationInducedBy_iff' prec X hxX hxX).mpr (Or.inr rfl)
+
+private theorem isTransitive_relationInducedBy {prec X : Class}
+    (hstrict : IsStrictOrderingOn prec X) :
+    IsTransitive (relationInducedBy prec X) X := by
+  refine ⟨isRelationFrom_relationInducedBy prec X, ?_⟩
+  intro x y z hx hy hz hxy hyz
+  have hxX : x ∈ X :=
+    mem_left_of_pair_in (isRelationFrom_relationInducedBy prec X) hx hy hxy
+  have hyX : y ∈ X :=
+    mem_right_of_pair_in (isRelationFrom_relationInducedBy prec X) hx hy hxy
+  have hzX : z ∈ X :=
+    mem_right_of_pair_in (isRelationFrom_relationInducedBy prec X) hy hz hyz
+  rcases (mem_relationInducedBy_iff' prec X hxX hyX).mp hxy with hxyPrec | hxyEq
+  · rcases (mem_relationInducedBy_iff' prec X hyX hzX).mp hyz with hyzPrec | hyzEq
+    · have hxzPrec : orderedPair x z hx hz ∈ prec :=
+        hstrict.2.2.2 hx hy hz hxyPrec hyzPrec
+      exact (mem_relationInducedBy_iff' prec X hxX hzX).mpr (Or.inl hxzPrec)
+    · subst hyzEq
+      exact (mem_relationInducedBy_iff' prec X hxX hyX).mpr (Or.inl hxyPrec)
+  · rcases (mem_relationInducedBy_iff' prec X hyX hzX).mp hyz with hyzPrec | hyzEq
+    · subst hxyEq
+      exact (mem_relationInducedBy_iff' prec X hyX hzX).mpr (Or.inl hyzPrec)
+    · subst hxyEq hyzEq
+      exact (mem_relationInducedBy_iff' prec X hxX hxX).mpr (Or.inr rfl)
+
+private theorem isAntisymmetricOn_relationInducedBy {prec X : Class}
+    (hstrict : IsStrictOrderingOn prec X) :
+    IsAntisymmetricOn (relationInducedBy prec X) X := by
+  refine ⟨isRelationFrom_relationInducedBy prec X, ?_⟩
+  intro x y hxX hyX hx hy hxy hyx
+  rcases (mem_relationInducedBy_iff' prec X hxX hyX).mp hxy with hxyPrec | heq
+  · rcases (mem_relationInducedBy_iff' prec X hyX hxX).mp hyx with hyxPrec | heq'
+    · exact (hstrict.2.1.2 hxX hyX hxyPrec hyxPrec).elim
+    · exact heq'.symm
+  · exact heq
+
+theorem isOrderingOn_relationInducedBy {prec X : Class} (hstrict : IsStrictOrderingOn prec X) :
+    IsOrderingOn (relationInducedBy prec X) X :=
+  ⟨⟨isRelationFrom_relationInducedBy prec X, isReflexiveOn_relationInducedBy prec X,
+      isTransitive_relationInducedBy hstrict⟩,
+    isAntisymmetricOn_relationInducedBy hstrict⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/strict-ordering.html" data-node="strict-ordering">Strict Ordering</a></li><li><a class="wl" href="../nodes/ordering.html" data-node="ordering">Ordering</a></li><li><a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">Induced Relation</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/reflexive.html" data-node="reflexive">Reflexive</a></li><li><a class="wl" href="../nodes/transitive.html" data-node="transitive">Transitive</a></li><li><a class="wl" href="../nodes/antisymmetric.html" data-node="antisymmetric">Antisymmetric</a></li><li><a class="wl" href="../nodes/asymmetric.html" data-node="asymmetric">Asymmetric</a></li><li><a class="wl" href="../nodes/preorder.html" data-node="preorder">Preorder</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordering-characterization.html" data-node="ordering-characterization">Ordering Characterization</a></li><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/strict-ordering-characterization.html" data-node="strict-ordering-characterization">Strict Ordering Characterization</a></li></ul></dd></div><div class="row"><dt>Ordering</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/antisymmetric.html" data-node="antisymmetric">Antisymmetric</a></li><li><a class="wl" href="../nodes/asymmetric.html" data-node="asymmetric">Asymmetric</a></li><li><a class="wl" href="../nodes/antireflexive.html" data-node="antireflexive">Antireflexive</a></li><li><a class="wl" href="../nodes/preorder.html" data-node="preorder">Preorder</a></li><li><a class="wl" href="../nodes/strict-ordering.html" data-node="strict-ordering">Strict Ordering</a></li><li><a class="wl" href="../nodes/strict-ordering-is-antireflexive-and-transitive.html" data-node="strict-ordering-is-antireflexive-and-transitive">Strict Ordering Is Antireflexive and Transitive</a></li><li><a class="wl" href="../nodes/ordering.html" data-node="ordering">Ordering</a></li><li><a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">Induced Relation</a></li><li aria-current="page">Relation Induced by a Strict Ordering Is an Ordering</li><li><a class="wl" href="../nodes/strict-part.html" data-node="strict-part">Strict Part</a></li><li><a class="wl" href="../nodes/strict-part-of-an-ordering-is-a-strict-ordering.html" data-node="strict-part-of-an-ordering-is-a-strict-ordering">Strict Part of an Ordering Is a Strict Ordering</a></li><li><a class="wl" href="../nodes/ordering-characterization.html" data-node="ordering-characterization">Ordering Characterization</a></li><li><a class="wl" href="../nodes/strict-ordering-characterization.html" data-node="strict-ordering-characterization">Strict Ordering Characterization</a></li><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li><li><a class="wl" href="../nodes/total-ordering.html" data-node="total-ordering">Total Ordering</a></li><li><a class="wl" href="../nodes/well-founded.html" data-node="well-founded">Well-Founded</a></li><li><a class="wl" href="../nodes/well-ordering.html" data-node="well-ordering">Well-Ordering</a></li><li><a class="wl" href="../nodes/initial-segment.html" data-node="initial-segment">Initial Segment</a></li><li><a class="wl" href="../nodes/order-isomorphism.html" data-node="order-isomorphism">Order Isomorphism</a></li><li><a class="wl" href="../nodes/proper-restriction-of-an-order-isomorphism.html" data-node="proper-restriction-of-an-order-isomorphism">Proper Restriction of an Order Isomorphism</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="induced-relation.html" title="Previous (←)"><small>Previous</small>Induced Relation</a><a class="next" rel="next" href="strict-part.html" title="Next (→)"><small>Next</small>Strict Part</a></nav>
+</main>
+</body>
+</html>

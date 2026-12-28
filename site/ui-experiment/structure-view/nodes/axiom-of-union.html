@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom of Union · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#cartesian-product">Cartesian product</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Axiom of Union</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Axiom</h2><div class="body"><p>If \(\mathcal{A}\) is a set, then every class identical to the <a class="wl" href="../nodes/union.html" data-node="union">union</a> \(\bigcup \mathcal{A}\) of the members of \(\mathcal{A}\) is itself a set. In symbols,
+\[\IsElement(\mathcal{A}) \implies \forall U \left(U = \bigcup \mathcal{A} \implies \IsElement(U) \right).\]</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Axioms/Union.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/axiom-of-union.md
+-/
+
+import MkLib.SetTheory.Definitions.Classes.ArbitraryUnion
+
+namespace MkLib
+
+/--
+  Union: if `A` is an element, every class with the same members as
+  the union of the members of `A` is an element.
+-/
+axiom union (A : Class) (hA : IsElement A) :
+    ∀ U, (∀ w, w ∈ U ↔ w ∈ arbitraryUnion (fun X =&gt; X ∈ A) id) → IsElement U
+
+/-- The union of the members of `A` is an element when `A` is. -/
+theorem isElement_arbitraryUnionOfMembers (A : Class) (hA : IsElement A) :
+    IsElement (arbitraryUnion (fun X =&gt; X ∈ A) id) :=
+  union A hA (arbitraryUnion (fun X =&gt; X ∈ A) id) fun _ =&gt; Iff.rfl
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li></ul></dd></div><div class="row"><dt>Cartesian product</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">Axiom of Pairing</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li aria-current="page">Axiom of Union</li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-08">8 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="cartesian-product.html" title="Previous (←)"><small>Previous</small>Cartesian Product</a><a class="next" rel="next" href="relation.html" title="Next (→)"><small>Next</small>Relation</a></nav>
+</main>
+</body>
+</html>

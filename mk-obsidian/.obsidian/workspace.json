@@ -4,116 +4,60 @@
     "type": "split",
     "children": [
       {
-        "id": "f03b90e8c1ed316e",
-        "type": "tabs",
-        "dimension": 48.29157175398634,
-        "children": [
-          {
-            "id": "f1bc4b463debef65",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "review/node-review.base",
-                "viewName": "Set Theory"
-              },
-              "icon": "lucide-grip-vertical",
-              "title": "node-review"
-            }
-          },
-          {
-            "id": "4a5c7edabda85d06",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "review/node-review.base",
-                "viewName": "Set Theory"
-              },
-              "icon": "lucide-grip-vertical",
-              "title": "node-review"
-            }
-          },
-          {
-            "id": "ed4f343764e73090",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki-nodes/set-theory/relation.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "relation"
-            }
-          },
-          {
-            "id": "e355233e1cf0b44b",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki-nodes/set-theory/total-ordering.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "total-ordering"
-            }
-          }
-        ],
-        "currentTab": 2
-      },
-      {
         "id": "927750818dd8ef5f",
         "type": "tabs",
-        "dimension": 51.70842824601366,
+        "dimension": 32.15686274509804,
         "children": [
           {
-            "id": "860a28ea1465c691",
+            "id": "4f6d9a3bc3d046db",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "review/node-review.base",
+                "viewName": "Set Theory"
+              },
+              "icon": "lucide-grip-vertical",
+              "title": "node-review"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ff180bdd1afdb9f2",
+        "type": "tabs",
+        "dimension": 67.84313725490196,
+        "children": [
+          {
+            "id": "a5d2488a1a8ab6ae",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki-nodes/set-theory/ordering.md",
+                "file": "wiki-nodes/set-theory/function.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ordering"
+              "title": "function"
             }
           },
           {
-            "id": "0cc878ccdc0252e9",
+            "id": "050f1a2c59adf959",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki-nodes/set-theory/total-ordering.md",
+                "file": "wiki-nodes/set-theory/initial-segment.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "total-ordering"
-            }
-          },
-          {
-            "id": "3f196d176d2ecc1d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki-nodes/set-theory/relation.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "relation"
+              "title": "initial-segment"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -264,44 +208,43 @@
       "bases:Create new base": false
     }
   },
-  "active": "3f196d176d2ecc1d",
+  "active": "050f1a2c59adf959",
   "lastOpenFiles": [
-    "wiki-nodes/set-theory/equivalence-classes-are-equal.md",
-    "wiki-nodes/set-theory/total-ordering.md",
-    "wiki-nodes/set-theory/relation.md",
-    "wiki-nodes/set-theory/related.md",
     "review/node-review.base",
-    "wiki-nodes/set-theory/ordering.md",
-    "lean/MkLib/SetTheory/Definitions/Relations/Related.lean",
-    "wiki-nodes/set-theory/strict-ordering-is-antireflexive-and-transitive.md",
-    "wiki-nodes/set-theory/strict-ordering.md",
-    "wiki-nodes/set-theory/preorder.md",
-    "draft/Untitled.md",
-    "wiki-nodes/set-theory/antisymmetric.md",
-    "wiki-nodes/set-theory/axiom-of-extensionality.md",
-    "review/set-theory.md",
-    "node-review.base",
-    "wiki-nodes/opening.md",
-    "README.md",
-    "wiki-nodes/classes-and-sets.md",
-    "zz-compare-tmp.base",
-    "Untitled.md",
-    "wiki-nodes/set-theory/antireflexive.md",
-    "wiki-nodes/set-theory/asymmetric.md",
-    "wiki-nodes/set-theory/schröder–bernstein-theorem.md",
-    "wiki-nodes/set-theory/composition.md",
-    "wiki-nodes/set-theory/universal-class.md",
-    "draft/schon.md",
-    "wiki-nodes/set-theory/induced-ordering.md",
-    "wiki-nodes/set-theory/Untitled.md",
+    "wiki-nodes/set-theory/well-ordering.md",
+    "wiki-nodes/set-theory/well-founded.md",
+    "wiki-nodes/set-theory/total-ordering.md",
+    "wiki-nodes/set-theory/uniqueness-of-an-induced-ordering.md",
     "wiki-nodes/set-theory/strict-ordering-characterization.md",
+    "wiki-nodes/set-theory/ordering-characterization.md",
+    "wiki-nodes/set-theory/strict-part-of-an-ordering-is-a-strict-ordering.md",
+    "wiki-nodes/set-theory/strict-part.md",
+    "wiki-nodes/set-theory/relation-induced-by-a-strict-ordering-is-an-ordering.md",
+    "wiki-nodes/set-theory/embedding-is-transitive.md",
+    "wiki-nodes/set-theory/composition-preserves-injectivity.md",
+    "wiki-nodes/set-theory/induced-relation.md",
+    "wiki-nodes/set-theory/composition.md",
+    "wiki-nodes/set-theory/function.md",
+    "wiki-nodes/set-theory/equivalence-relation.md",
+    "wiki-nodes/set-theory/power-class.md",
+    "wiki-nodes/set-theory/equivalence-class.md",
+    "wiki-nodes/set-theory/relation.md",
+    "wiki-nodes/opening.md",
+    "wiki-nodes/set-theory/cartesian-product.md",
+    "wiki-nodes/set-theory/axiom-of-extensionality.md",
+    "wiki-nodes/set-theory/complement.md",
+    "wiki-nodes/set-theory/empty-class.md",
+    "wiki-nodes/set-theory/ordered-pair.md",
+    "wiki-nodes/set-theory/intersection.md",
+    "lean/MkLib/SetTheory/Theorems/RelationInducedByStrictOrderingIsOrdering.lean",
+    "lean/MkLib/SetTheory/Theorems/StrictPartOfOrderingIsStrictOrdering.lean",
+    "lean/MkLib/SetTheory/Theorems/InducedStrictOrderingIsStrictOrdering.lean",
+    "lean/MkLib/SetTheory/Definitions/Orderings/StrictOrderingInduced.lean",
+    "lean/MkLib/SetTheory/Definitions/Orderings/OrderingStrictPart.lean",
+    "lean/MkLib/SetTheory/Definitions/Relations/Related.lean",
+    "node-review.base",
+    "zz-compare-tmp.base",
     "lean/MkLib/SetTheory/Theorems/StrictOrderingCharacterization.lean",
-    "lean/MkLib/SetTheory/Definitions/Orderings/RelationInduced.lean",
-    "wiki-nodes/set-theory/transitive.md",
-    "planned",
-    "lean/MkLib/SetTheory/Theorems/SingletonImageCriterion.lean",
-    "lean/MkLib/SetTheory/Theorems/RelationInverseCharacterization.lean",
-    "reports",
     "figures/set-theory/schroeder-bernstein/schroeder-bernstein-iterates.svg",
     "figures/set-theory/schroeder-bernstein/schroeder-bernstein-segments.svg",
     "figures/set-theory/schroeder-bernstein-chains/schroeder-bernstein-chains.svg",

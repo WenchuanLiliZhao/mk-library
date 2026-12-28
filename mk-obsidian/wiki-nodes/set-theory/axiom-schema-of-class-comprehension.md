@@ -32,12 +32,12 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Classes and Membership
-update: 2026-12-13
+update: 2026-12-22
 ---
 
 ## _Statement_
 
-Let $\phi$ be a formula whose free variables are among $v_0, \ldots, v_n$; not every $v_i$ need occur free in $\phi$. For any $x, x_1, \ldots, x_n$, write $\phi(x, x_1, \ldots, x_n)$ for the result of putting $x$ for $v_0$ and $x_i$ for $v_i$ in $\phi$, for each $i$ with $1 \le i \le n$. Then, for any $x_1, \ldots, x_n$, there exists a $Y$ whose members are exactly the sets $x$ that satisfy $\phi(x, x_1, \ldots, x_n)$. In symbols,
+Let $\phi$ be a formula whose free variables are among $v_0, \ldots, v_n$; not every $v_i$ need occur free in $\phi$. For any classes $x, x_1, \ldots, x_n$, write $\phi(x, x_1, \ldots, x_n)$ for the result of putting $x$ for $v_0$ and $x_i$ for $v_i$ in $\phi$, for each $i$ with $1 \le i \le n$. Then, for any classes $x_1, \ldots, x_n$, there exists a class $Y$ whose members are exactly the sets $x$ that satisfy $\phi(x, x_1, \ldots, x_n)$. In symbols,
 $$
 \forall x_1 \ldots \forall x_n\, \exists Y\, \forall x\, \bigl(x \in Y \iff (\phi(x, x_1, \ldots, x_n) \land \IsElement(x))\bigr).
 $$
@@ -46,14 +46,14 @@ $$
 
 #### The class provided
 
-For any $x_1, \ldots, x_n$, the statement provides a $Y$ such that, for any $u$,
+For any classes $x_1, \ldots, x_n$, the statement provides a class $Y$ such that, for any class $u$,
 $$
 u \in Y \iff \bigl(\phi(u, x_1, \ldots, x_n) \land \IsElement(u)\bigr).
 $$
 
 #### The class-builder
 
-We write $\Class{x : \phi(x, x_1, \ldots, x_n)}$, the _class-builder notation_, for this class; thus, for any $x_1, \ldots, x_n$ and any $u$,
+We write $\Class{x : \phi(x, x_1, \ldots, x_n)}$, the _class-builder notation_, for this class; thus, for any classes $x_1, \ldots, x_n$ and $u$,
 $$
 u \in \Class{x : \phi(x, x_1, \ldots, x_n)} \iff \bigl(\phi(u, x_1, \ldots, x_n) \land \IsElement(u)\bigr).
 $$
@@ -76,13 +76,13 @@ with the parameters of $\phi$ written in the formula when it has them. In a stat
 
 ### On the uniqueness of class-building
 
-The class-builder denotes one class by the [[axiom-of-extensionality|axiom of extensionality]]. For any $x_1, \ldots, x_n$, there is at most one $Y$ such that, for any $u$,
+The class-builder denotes one class by the [[axiom-of-extensionality|axiom of extensionality]]. For any classes $x_1, \ldots, x_n$, there is at most one class $Y$ such that, for any class $u$,
 $$
 u \in Y \iff \bigl(\phi(u, x_1, \ldots, x_n) \land \IsElement(u)\bigr),
 $$
 and the statement provides one.
 
-A formal proof can do without the class-builder and keep only an equivalence. The proof of [[russells-paradox|Russell’s paradox]] can be written in that form. For any $x$,
+A formal proof can do without the class-builder and keep only an equivalence. The proof of [[russells-paradox|Russell’s paradox]] can be written in that form. For any class $x$,
 $$
 x \in R \iff (x \notin x \land \IsElement(x)).
 $$

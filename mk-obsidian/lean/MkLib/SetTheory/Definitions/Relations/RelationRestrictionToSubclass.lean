@@ -44,45 +44,4 @@ theorem mem_relRestrict_iff' (f : Class) (hf : ∃ X Y, IsRelationFrom f X Y) (S
     exact ⟨hmem, hS⟩
   · exact ⟨⟨_, _, _, _, rfl, h.1, h.2⟩, isElement_orderedPair _ _ _ _⟩
 
-/-! ### Square intersection $R \cap (Y \times Y)$ (not written with $\restriction$) -/
-
-def relCapSquareFormula (R Y : Class) (v : Fin 1 → Class) : Prop :=
-  ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
-    v 0 = orderedPair x y hx hy ∧ orderedPair x y hx hy ∈ R ∧ x ∈ Y ∧ y ∈ Y
-
-theorem relCapSquareFormula_iff (R Y p : Class) :
-    relCapSquareFormula R Y (Fin.cases p Fin.elim0) ↔
-      ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
-        p = orderedPair x y hx hy ∧ orderedPair x y hx hy ∈ R ∧ x ∈ Y ∧ y ∈ Y := by
-  simp [relCapSquareFormula]
-
-/-- Class-level $R \cap (Y \times Y)$. Manuscript notation is intersection, not $\restriction$. -/
-noncomputable def relCapSquare (R Y : Class) : Class :=
-  Classical.choose
-    (schemaOfClassComprehension (n := 0) (relCapSquareFormula R Y) Fin.elim0)
-
-theorem mem_relCapSquare_iff (R Y p : Class) :
-    p ∈ relCapSquare R Y ↔
-      relCapSquareFormula R Y (Fin.cases p Fin.elim0) ∧ IsElement p :=
-  Classical.choose_spec
-    (schemaOfClassComprehension (n := 0) (relCapSquareFormula R Y) Fin.elim0) p
-
-theorem mem_relCapSquare_iff' (R Y : Class) {x y : Class} (hx : IsElement x) (hy : IsElement y) :
-    orderedPair x y hx hy ∈ relCapSquare R Y ↔
-      orderedPair x y hx hy ∈ R ∧ x ∈ Y ∧ y ∈ Y := by
-  rw [mem_relCapSquare_iff, relCapSquareFormula_iff]
-  refine Iff.intro (fun h => ?_) (fun h => ?_)
-  · obtain ⟨x', y', hx', hy', heq, hmem, hxY, hyY⟩ := h.1
-    obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hx hy hx' hy').mp heq
-    exact ⟨hmem, hxY, hyY⟩
-  · exact ⟨⟨_, _, _, _, rfl, h.1, h.2.1, h.2.2⟩, isElement_orderedPair _ _ _ _⟩
-
-theorem isRelationFrom_relCapSquare {R Y : Class} :
-    IsRelationFrom (relCapSquare R Y) Y Y := by
-  intro p hp
-  rcases (mem_relCapSquare_iff R Y p).mp hp with ⟨hform, _⟩
-  rcases hform with ⟨x, y, hx, hy, rfl, _, hxY, hyY⟩
-  exact (mem_cartesianProduct_iff' Y Y (orderedPair x y hx hy)).mpr
-    ⟨x, y, hx, hy, rfl, hxY, hyY⟩
-
 end MkLib

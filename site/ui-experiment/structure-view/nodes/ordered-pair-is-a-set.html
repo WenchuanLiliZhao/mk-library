@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordered Pair Is a Set · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#cartesian-product">Cartesian product</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Ordered Pair Is a Set</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>For any sets \(x\) and \(y\), the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a> \(\Tuple{x, y}\) is a set; i.e.,
+\[(\IsElement(x) \land \IsElement(y)) \implies \IsElement(\Tuple{x, y}).\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">1 paragraph</span></summary><div class="body"><p>The <a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">axiom of pairing</a> gives that \(\Class{x, y}\) is a set. By the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, \(\Class{x} = \Class{x, x}\), so the <a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">axiom of pairing</a> gives that \(\Class{x}\) is a set, and therefore that \(\Class{\Class{x}, \Class{x, y}}\) is a set. Hence \(\Tuple{x, y}\) is a set, by the definition of the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a>,
+\[\Tuple{x, y} = \Class{\Class{x}, \Class{x, y}}.\]<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/OrderedPairIsElement.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/ordered-pair-is-a-set.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Axioms.Pairing
+
+namespace MkLib
+
+/-- If `x` and `y` are elements, then `⟨x, y⟩` is an element.
+
+  Matches: if $\isElement(x) \land \isElement(y)$ then $\isElement(\tuple{x,y})$
+  in `the theory-node`. Uses `isElement_pairClass` for the inner classes `{x}` and `{x, y}`. -/
+theorem isElement_orderedPair (x y : Class) (hx : IsElement x) (hy : IsElement y) :
+    IsElement (orderedPair x y hx hy) :=
+  isElement_pairClass (pairClass x x) (pairClass x y)
+    (isElement_pairClass x x hx hx) (isElement_pairClass x y hx hy)
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">Axiom of Pairing</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">Induced Relation</a></li><li><a class="wl" href="../nodes/strict-part.html" data-node="strict-part">Strict Part</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li></ul></dd></div><div class="row"><dt>Cartesian product</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">Axiom of Pairing</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li aria-current="page">Ordered Pair Is a Set</li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/axiom-of-union.html" data-node="axiom-of-union">Axiom of Union</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="ordered-pair.html" title="Previous (←)"><small>Previous</small>Ordered Pair</a><a class="next" rel="next" href="ordered-pair-characterization.html" title="Next (→)"><small>Next</small>Ordered Pair Characterization</a></nav>
+</main>
+</body>
+</html>

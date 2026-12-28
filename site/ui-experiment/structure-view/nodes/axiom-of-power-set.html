@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom of Power Set · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#classes-and-membership">Classes and Membership</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Axiom of Power Set</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Axiom</h2><div class="body"><p>If \(X\) is a set, then every class identical to its <a class="wl" href="../nodes/power-class.html" data-node="power-class">power class</a> \(\Power{X}\) is itself a set. In symbols,
+\[\IsElement(X) \implies \forall Y\, (Y = \Power{X} \implies \IsElement(Y)).\]</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Axioms/PowerSet.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/axiom-of-power-set.md
+-/
+
+import MkLib.SetTheory.Definitions.Classes.PowerClass
+
+namespace MkLib
+
+/--
+  Power set: if $X$ is an element and $Y$ has the same members as $\power{X}$, then $Y$ is an element.
+
+  Matches the axiom of power set in `the theory-node`.
+-/
+axiom powerSet (X : Class) (hX : IsElement X) :
+    ∀ Y, (∀ z, z ∈ Y ↔ z ∈ powerClass X) → IsElement Y
+
+theorem isElement_powerClass (X : Class) (hX : IsElement X) : IsElement (powerClass X) :=
+  powerSet X hX (powerClass X) fun _ =&gt; Iff.rfl
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li></ul></dd></div><div class="row"><dt>Classes and Membership</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/empty-class-subclass.html" data-node="empty-class-subclass">Empty Class Subclass</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li aria-current="page">Axiom of Power Set</li><li><a class="wl" href="../nodes/power-of-a-subclass.html" data-node="power-of-a-subclass">Power of a Subclass</a></li><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-07">7 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="power-class.html" title="Previous (←)"><small>Previous</small>Power Class</a><a class="next" rel="next" href="power-of-a-subclass.html" title="Next (→)"><small>Next</small>Power of a Subclass</a></nav>
+</main>
+</body>
+</html>

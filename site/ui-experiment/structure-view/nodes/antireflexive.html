@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antireflexive · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#ordering">Ordering</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Antireflexive</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>For any class \(X\), let \(R\) be a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> on \(X\). Then \(R\) is <em>antireflexive</em> on \(X\) if and only if, for each \(x \in X\), it is not the case that \(xRx\); i.e.,
+\[\forall x\,(x \in X \implies \neg(xRx)).\]</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/RelationProperties/Antireflexive.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/antireflexive.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.MemImpliesIsElement
+
+namespace MkLib
+
+def IsAntireflexiveOn (R X : Class) : Prop :=
+  IsRelationFrom R X X ∧
+    ∀ ⦃x⦄ (hxX : x ∈ X),
+    let hx := mem_implies_isElement x X hxX
+    orderedPair x x hx hx ∉ R
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/strict-ordering-is-antireflexive-and-transitive.html" data-node="strict-ordering-is-antireflexive-and-transitive">Strict Ordering Is Antireflexive and Transitive</a></li><li><a class="wl" href="../nodes/strict-ordering-characterization.html" data-node="strict-ordering-characterization">Strict Ordering Characterization</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li></ul></dd></div><div class="row"><dt>Ordering</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/antisymmetric.html" data-node="antisymmetric">Antisymmetric</a></li><li><a class="wl" href="../nodes/asymmetric.html" data-node="asymmetric">Asymmetric</a></li><li aria-current="page">Antireflexive</li><li><a class="wl" href="../nodes/preorder.html" data-node="preorder">Preorder</a></li><li><a class="wl" href="../nodes/strict-ordering.html" data-node="strict-ordering">Strict Ordering</a></li><li><a class="wl" href="../nodes/strict-ordering-is-antireflexive-and-transitive.html" data-node="strict-ordering-is-antireflexive-and-transitive">Strict Ordering Is Antireflexive and Transitive</a></li><li><a class="wl" href="../nodes/ordering.html" data-node="ordering">Ordering</a></li><li><a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">Induced Relation</a></li><li><a class="wl" href="../nodes/relation-induced-by-a-strict-ordering-is-an-ordering.html" data-node="relation-induced-by-a-strict-ordering-is-an-ordering">Relation Induced by a Strict Ordering Is an Ordering</a></li><li><a class="wl" href="../nodes/strict-part.html" data-node="strict-part">Strict Part</a></li><li><a class="wl" href="../nodes/strict-part-of-an-ordering-is-a-strict-ordering.html" data-node="strict-part-of-an-ordering-is-a-strict-ordering">Strict Part of an Ordering Is a Strict Ordering</a></li><li><a class="wl" href="../nodes/ordering-characterization.html" data-node="ordering-characterization">Ordering Characterization</a></li><li><a class="wl" href="../nodes/strict-ordering-characterization.html" data-node="strict-ordering-characterization">Strict Ordering Characterization</a></li><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li><li><a class="wl" href="../nodes/total-ordering.html" data-node="total-ordering">Total Ordering</a></li><li><a class="wl" href="../nodes/well-founded.html" data-node="well-founded">Well-Founded</a></li><li><a class="wl" href="../nodes/well-ordering.html" data-node="well-ordering">Well-Ordering</a></li><li><a class="wl" href="../nodes/initial-segment.html" data-node="initial-segment">Initial Segment</a></li><li><a class="wl" href="../nodes/order-isomorphism.html" data-node="order-isomorphism">Order Isomorphism</a></li><li><a class="wl" href="../nodes/proper-restriction-of-an-order-isomorphism.html" data-node="proper-restriction-of-an-order-isomorphism">Proper Restriction of an Order Isomorphism</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="asymmetric.html" title="Previous (←)"><small>Previous</small>Asymmetric</a><a class="next" rel="next" href="preorder.html" title="Next (→)"><small>Next</small>Preorder</a></nav>
+</main>
+</body>
+</html>

@@ -18,7 +18,7 @@
 
 /* The page.
 
-   Smoothing matches the Phereclus reset. The body is the sans unless a page asks for the serif. */
+   Smoothing is antialiased. The body is the sans unless a page asks for the serif. */
 
 html {
   -webkit-font-smoothing: antialiased;
@@ -150,7 +150,7 @@ body.faces figcaption b {
 
 /* Alpha.
 
-   The published Bonum file, and the file the editor substitutes for italic alpha.
+   The published Bonum file, and the file the frontend substitutes for italic alpha.
    Italic a is drawn from both, so the page shows that only the alphas moved. */
 
 @font-face {

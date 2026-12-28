@@ -26,7 +26,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Functions
-update: 2026-12-13
+update: 2026-12-22
 ---
 
 ## _Statement_
@@ -41,9 +41,9 @@ A [[function|function]] $f$ is _bijective_ (or a *bijection*) between $X$ and $Y
 
 ## _Convention_
 
-For any $X$ and $Y$, a bijection between $X$ and $Y$ is also called a _one-to-one correspondence_ between $X$ and $Y$, and a _one-one correspondence_ between $X$ and $Y$.
+For any classes $X$ and $Y$, a bijection between $X$ and $Y$ is also called a _one-to-one correspondence_ between $X$ and $Y$, and a _one-one correspondence_ between $X$ and $Y$.
 
-For any $X$ and $Y$, $X$ and $Y$ are _equipotent_, written $X \Equipotent Y$, when there is a bijection between $X$ and $Y$. The symbol reads that existence, and it adds no further assertion.
+For any classes $X$ and $Y$, $X$ and $Y$ are _equipotent_, written $X \Equipotent Y$, when there is a bijection between $X$ and $Y$. The symbol reads that existence, and it adds no further assertion.
 
 ## _Declaration_
 
@@ -51,10 +51,10 @@ For any $X$ and $Y$, $X$ and $Y$ are _equipotent_, written $X \Equipotent Y$, wh
 
 - Form: “Let $f$ be a bijection”.
 - Form: “$f$ is a bijection”.
-- Expansion: For any $f$, each form puts in force that $f$ is a bijection, and hence that $f$ is a function.
+- Expansion: For any class $f$, each form puts in force that $f$ is a bijection, and hence that $f$ is a function.
 
 ### A bijection between two classes
 
 - Form: “Let $f$ be a bijection between $X$ and $Y$”.
 - Form: “$f$ is a bijection between $X$ and $Y$”.
-- Expansion: For any $f$, $X$, and $Y$, each form puts in force that $f$ is a bijection between $X$ and $Y$, and hence that $f$ is a function.
+- Expansion: For any classes $f$, $X$, and $Y$, each form puts in force that $f$ is a bijection between $X$ and $Y$, and hence that $f$ is a function.

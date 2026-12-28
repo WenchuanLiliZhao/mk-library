@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relation · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#relations-and-functions">Relations and Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Relation</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>A class \(R\) is a <em>relation</em> if and only if there are classes \(X\) and \(Y\) such that \(R\) is a subclass of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a> \(X \times Y\); i.e.,
+\[\exists X\, \exists Y\,(R \subseteq X \times Y).\]</p><p>Let \(R\) be a relation. The <em>domain</em> of \(R\) is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[\Dom(R) := \Class{x : \exists y\,(\IsElement(y) \land \Tuple{x, y} \in R)}.\]</p><p>The <em>range</em> of \(R\) is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[\Ran(R) := \Class{y : \exists x\,(\IsElement(x) \land \Tuple{x, y} \in R)}.\]</p><p>For any class \(A\), the <em>image</em> of \(A\) under \(R\) is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[R[A] := \Class{y : \exists x\,(x \in A \land xRy)}.\]</p><p>The <em>inverse relation</em> \(R^{-1}\) is the class of <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pairs</a> \(\Tuple{y, x}\) of sets \(y\) and \(x\) for which \(xRy\); i.e., it is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[R^{-1} := \Class{\Tuple{y, x} : xRy}.\]</p><p>For any class \(S\), the <em>restriction</em> of \(R\) to \(S\) is the class of ordered pairs \(\Tuple{x, y}\) of sets \(x\) and \(y\) for which \(xRy\) and \(x \in S\); i.e., it is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[R \restriction_S := \Class{\Tuple{x, y} : xRy \land x \in S}.\]</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p class="step"><span class="runin" role="heading" aria-level="4">The notation \(xRy\).</span> For any sets \(x\) and \(y\), and a relation \(R\), write \(xRy\) for \(\Tuple{x, y} \in R\), where \(\Tuple{x, y}\) is the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a> of \(x\) and \(y\). In the same way, the ordering of the real numbers is written \(x \le y\), and parallelism of lines in the plane is written \(\ell \parallel m\).</p><p>To avoid introducing too many terms, we do not use the readings “related”, “is related by”, and “are related”. We state the condition directly, as in “for all sets \(x\) and \(y\), \(xRy\)”.</p><p class="step"><span class="runin" role="heading" aria-level="4">Relations on a class.</span> For any class \(X\), a relation \(\subseteq X \times X\) is called a <em>relation on</em> \(X\).</p><p class="step"><span class="runin" role="heading" aria-level="4">The preimage.</span> For a relation \(R\) and any class \(A\), the image \(R^{-1}[A]\) of \(A\) under the inverse relation \(R^{-1}\) is called the <em>preimage</em> of \(A\) under \(R\).</p></div></section>
+<details class="part" id="declaration" data-part="declaration"><summary><h2 class="label">Declaration</h2><span class="hint">A relation contained in a Cartesian product</span></summary><div class="body"><h3>A relation contained in a Cartesian product</h3><dl class="decl"><dt>Form</dt><dd class="form">“Let \(R \subseteq X \times Y\) be a relation”.</dd><dd class="form">“If \(R \subseteq X \times Y\) is a relation”.</dd><dd class="form">“\(R\) is a relation \(\subseteq X \times Y\)”.</dd><dt>Expansion</dt><dd class="expansion">For any classes \(R\), \(X\), and \(Y\), each form puts in force that \(R\) is a relation and that \(R \subseteq X \times Y\), where \(X \times Y\) is the Cartesian product of \(X\) and \(Y\). Where a note links the definition of a relation, a passage that uses one of these forms need not also read \(X \times Y\) as the Cartesian product, and need not link that note.</dd><dt>Applies when</dt><dd class="applies-when">The classes \(X\) and \(Y\) need not be sets.</dd><dt>Does not include</dt><dd class="does-not-include">For a relation \(R \subseteq X \times Y\), the conditions \(\Dom(R) = X\) and \(\Ran(R) = Y\) are not required. A passage that requires either of them writes it.</dd><dt>Not used</dt><dd class="not-used">“\(R\) is a relation between \(X\) and \(Y\)”; a form of this entry is written instead.</dd><dd class="not-used">“\(R\) is a relation from \(X\) to \(Y\)”; a form of this entry is written instead. The reason is given in the remark “On between and from”.</dd></dl></div></details>
+<details class="part" id="verification" data-part="verification"><summary><h2 class="label">Verification</h2><span class="hint">6 paragraphs</span></summary><div class="body"><p>The definitions of the domain, the range, and the inverse relation have the parameter \(R\), the definition of the image \(R[A]\) has the parameters \(R\) and \(A\), and the definition of the restriction \(R \restriction_S\) has the parameters \(R\) and \(S\). For each of these definitions in turn, we verify that, if \(R\) is a relation, then, for any classes \(A\) and \(S\), the class it names exists, and we then determine its members.</p><p>For any class \(R\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(x\), \(x \in Z\) if and only if \(x\) is a set and
+\[\exists y\,\bigl(\IsElement(x) \land \IsElement(y) \land \Tuple{x, y} \in R\bigr).\]
+If \(R\) is a relation, the domain \(\Dom(R)\) is such a \(Z\). Since the displayed condition implies that \(x\) is a set, the condition that \(x\) is a set already follows from it; thus, for any class \(x\), \(x \in \Dom(R)\) if and only if the displayed condition holds of \(x\).</p><p>For any class \(R\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(y\), \(y \in Z\) if and only if \(y\) is a set and
+\[\exists x\,\bigl(\IsElement(x) \land \IsElement(y) \land \Tuple{x, y} \in R\bigr).\]
+If \(R\) is a relation, the range \(\Ran(R)\) is such a \(Z\). Since the displayed condition implies that \(y\) is a set, the condition that \(y\) is a set already follows from it; thus, for any class \(y\), \(y \in \Ran(R)\) if and only if the displayed condition holds of \(y\).</p><p>For any class \(R\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(p\), \(p \in Z\) if and only if \(p\) is a set and there are sets \(x\) and \(y\) such that \(p = \Tuple{y, x}\) and \(\Tuple{x, y} \in R\). For any classes \(X\) and \(Y\), if \(R \subseteq X \times Y\) is a relation, the inverse relation \(R^{-1}\) is such a \(Z\). Since an <a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">ordered pair is a set</a>, the condition that \(p\) is a set already follows from the existence of such sets \(x\) and \(y\); thus, for any class \(p\),
+\[p \in R^{-1} \iff \exists x\,\exists y\,\bigl(\IsElement(x) \land \IsElement(y) \land p = \Tuple{y, x} \land \Tuple{x, y} \in R\bigr).\]</p><p>For any classes \(R\) and \(A\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(y\), \(y \in Z\) if and only if \(y\) is a set and
+\[\exists x\,\bigl(\IsElement(x) \land \IsElement(y) \land x \in A \land \Tuple{x, y} \in R\bigr).\]
+For any classes \(X\) and \(Y\), if \(R \subseteq X \times Y\) is a relation, the image \(R[A]\) is such a \(Z\). Since the displayed condition implies that \(y\) is a set, the condition that \(y\) is a set already follows from it; thus, for any class \(y\), \(y \in R[A]\) if and only if the displayed condition holds of \(y\).</p><p>For any classes \(R\) and \(S\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(p\), \(p \in Z\) if and only if \(p\) is a set and there are sets \(x\) and \(y\) such that \(p = \Tuple{x, y}\), \(\Tuple{x, y} \in R\), and \(x \in S\). If \(R\) is a relation, the restriction \(R \restriction_S\) is such a \(Z\). For any sets \(x\) and \(y\), if \(\Tuple{x, y} \in R \restriction_S\), then there are sets \(x'\) and \(y'\) such that \(\Tuple{x, y} = \Tuple{x', y'}\), \(\Tuple{x', y'} \in R\), and \(x' \in S\), and the <a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">ordered pair characterization</a> gives \(x = x'\) and \(y = y'\), so \(\Tuple{x, y} \in R\) and \(x \in S\). If instead \(\Tuple{x, y} \in R\) and \(x \in S\), then \(x\) and \(y\) are such sets for \(p = \Tuple{x, y}\), and since an <a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">ordered pair is a set</a>, \(\Tuple{x, y}\) is a set, so \(\Tuple{x, y} \in R \restriction_S\). Thus, for any sets \(x\) and \(y\),
+\[\Tuple{x, y} \in R \restriction_S \iff \bigl(\Tuple{x, y} \in R \land x \in S\bigr).\]<span class="qed" aria-hidden="true"></span></p></div></details>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>On between and from</h3><p>The forms “Let \(R \subseteq X \times Y\) be a relation” and “If \(R \subseteq X \times Y\) is a relation” say both that \(R \subseteq X \times Y\) and that \(R\) is a relation. For any classes \(R\), \(X\), and \(Y\), if \(R \subseteq X \times Y\), then \(R\) is a relation, by the statement of this node, so the wording repeats a consequence of the subclass. It is kept because that is the ordinary way of introducing such a relation. Where the prose leans on natural language, this library writes “\(R\) is a relation \(\subseteq X \times Y\)”. It does not write “\(R\) is a relation between \(X\) and \(Y\)”, and it does not write “\(R\) is a relation from \(X\) to \(Y\)”. For any classes \(X\) and \(Y\), the class written first in the Cartesian product \(X \times Y\) is its first factor. A reading by “from … to” is declined for the reason given in <a class="wl" href="../nodes/function.html" data-node="function">Function</a>, under the remark on the arrow notation: for any classes \(R\), \(X\), and \(Y\), that reading is taken to put in force that the domain of \(R\) is \(X\), which \(R \subseteq X \times Y\) does not give.</p><h3>On equality and membership</h3><p>In exposition, equality and membership are often called relations as well. Intuitively, equality is pictured as the class of ordered pairs \(\Tuple{x, y}\) of sets \(x\) and \(y\) for which \(x = y\), and membership as the class of ordered pairs \(\Tuple{x, y}\) of sets \(x\) and \(y\) for which \(x \in y\); i.e.,
+\[\Class{\Tuple{x, y} : x = y} \text{ and } \Class{\Tuple{x, y} : x \in y}.\]
+In that picture, where the context does not confuse the predicate with the class, the text treats them as the same relation.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/Relations/RelationFrom.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/relation.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+
+namespace MkLib
+
+/--
+  `R` is a relation between `X` and `Y` iff `R ⊆ X × Y`.
+  `R` is a relation on `X` iff `IsRelationFrom R X X`.
+-/
+def IsRelationFrom (R X Y : Class) : Prop :=
+  ∀ ⦃p⦄, p ∈ R → p ∈ X × Y
+
+/--
+  `R` is a relation iff there are classes `X` and `Y` such that `R ⊆ X × Y`.
+
+  Matches: $R$ is a relation iff $\exists X\, \exists Y\,(R \subseteq X \times Y)$.
+-/
+abbrev IsRelation (R : Class) : Prop :=
+  ∃ X Y, IsRelationFrom R X Y
+
+abbrev isRelation (R X Y : Class) (h : IsRelationFrom R X Y) : IsRelation R :=
+  ⟨X, Y, h⟩
+
+end MkLib</pre></details><details class="module"><summary>MkLib/SetTheory/Definitions/Relations/RelationDomain.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/relation.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+
+namespace MkLib
+
+def domainFormulaFor (R : Class) (v : Fin 1 → Class) : Prop :=
+  ∃ y, ∃ (hx : IsElement (v 0)) (hy : IsElement y),
+    orderedPair (v 0) y hx hy ∈ R
+
+theorem domainFormulaFor_iff (R x : Class) :
+    domainFormulaFor R (Fin.cases x Fin.elim0) ↔
+      ∃ y, ∃ (hx : IsElement x) (hy : IsElement y), orderedPair x y hx hy ∈ R := by
+  simp [domainFormulaFor, Fin.cases]
+
+/--
+  Domain: comprehension for $\psi(x) := \exists y\,(\tuple{x,y} \in R)$.
+
+  Matches $\dom(R) := \class{x : \exists y\,(\tuple{x,y} \in R)}$ in `the theory-node`.
+-/
+noncomputable def relationDomain (R : Class) (_hR : ∃ X Y, IsRelationFrom R X Y) : Class :=
+  Classical.choose (schemaOfClassComprehension (n := 0) (domainFormulaFor R) Fin.elim0)
+
+theorem mem_relationDomain_iff (R : Class) (hR : ∃ X Y, IsRelationFrom R X Y) (x : Class) :
+    x ∈ relationDomain R hR ↔ domainFormulaFor R (Fin.cases x Fin.elim0) ∧ IsElement x :=
+  Classical.choose_spec (schemaOfClassComprehension (n := 0) (domainFormulaFor R) Fin.elim0) x
+
+theorem mem_relationDomain_iff' (R : Class) (hR : ∃ X Y, IsRelationFrom R X Y) (x : Class) :
+    x ∈ relationDomain R hR ↔ ∃ y, ∃ (hx : IsElement x) (hy : IsElement y), orderedPair x y hx hy ∈ R := by
+  rw [mem_relationDomain_iff, domainFormulaFor_iff]
+  refine Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, ?_⟩)
+  obtain ⟨_, hx, _, _⟩ := h
+  exact hx
+
+end MkLib</pre></details><details class="module"><summary>MkLib/SetTheory/Definitions/Relations/RelationRange.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/relation.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+
+namespace MkLib
+
+def rangeFormulaFor (R : Class) (v : Fin 1 → Class) : Prop :=
+  ∃ x, ∃ (hx : IsElement x) (hy : IsElement (v 0)),
+    orderedPair x (v 0) hx hy ∈ R
+
+theorem rangeFormulaFor_iff (R y : Class) :
+    rangeFormulaFor R (Fin.cases y Fin.elim0) ↔
+      ∃ x, ∃ (hx : IsElement x) (hy : IsElement y), orderedPair x y hx hy ∈ R := by
+  simp [rangeFormulaFor, Fin.cases]
+
+/--
+  Range: comprehension for $\psi(y) := \exists x\,(\tuple{x,y} \in R)$.
+
+  Matches $\ran(R) := \class{y : \exists x\,(\tuple{x,y} \in R)}$ in `the theory-node`.
+-/
+noncomputable def relationRange (R : Class) (_hR : ∃ X Y, IsRelationFrom R X Y) : Class :=
+  Classical.choose (schemaOfClassComprehension (n := 0) (rangeFormulaFor R) Fin.elim0)
+
+theorem mem_relationRange_iff (R : Class) (hR : ∃ X Y, IsRelationFrom R X Y) (y : Class) :
+    y ∈ relationRange R hR ↔ rangeFormulaFor R (Fin.cases y Fin.elim0) ∧ IsElement y :=
+  Classical.choose_spec (schemaOfClassComprehension (n := 0) (rangeFormulaFor R) Fin.elim0) y
+
+theorem mem_relationRange_iff' (R : Class) (hR : ∃ X Y, IsRelationFrom R X Y) (y : Class) :
+    y ∈ relationRange R hR ↔ ∃ x, ∃ (hx : IsElement x) (hy : IsElement y), orderedPair x y hx hy ∈ R := by
+  rw [mem_relationRange_iff, rangeFormulaFor_iff]
+  refine Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, ?_⟩)
+  obtain ⟨_, _, hy, _⟩ := h
+  exact hy
+
+end MkLib</pre></details><details class="module"><summary>MkLib/SetTheory/Definitions/Relations/RelationInverse.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/relation.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Theorems.OrderedPairIsElement
+import MkLib.SetTheory.Theorems.OrderedPairCharacterization
+
+namespace MkLib
+
+def relationInverseFormulaFor (R : Class) (v : Fin 1 → Class) : Prop :=
+  ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
+    v 0 = orderedPair y x hy hx ∧ orderedPair x y hx hy ∈ R
+
+theorem relationInverseFormulaFor_iff (R p : Class) :
+    relationInverseFormulaFor R (Fin.cases p Fin.elim0) ↔
+      ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
+        p = orderedPair y x hy hx ∧ orderedPair x y hx hy ∈ R := by
+  simp [relationInverseFormulaFor, Fin.cases]
+
+/--
+  Inverse of a relation between `X` and `Y`: comprehension for
+  $\psi(p) := \exists x\,\exists y\,(p = \tuple{y,x} \land \tuple{x,y} \in R)$.
+  The hypothesis is not used by the class-builder; it records that `R` is a relation.
+
+  Matches $R^{-1} := \class{\tuple{y, x} : xRy}$, for $R$ a relation between $X$ and $Y$,
+  in its theory-node.
+-/
+noncomputable def relationInverse (R X Y : Class) (_hR : IsRelationFrom R X Y) : Class :=
+  Classical.choose (schemaOfClassComprehension (n := 0) (relationInverseFormulaFor R) Fin.elim0)
+
+theorem mem_relationInverse_iff (R X Y : Class) (hR : IsRelationFrom R X Y) (p : Class) :
+    p ∈ relationInverse R X Y hR ↔
+      relationInverseFormulaFor R (Fin.cases p Fin.elim0) ∧ IsElement p :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 0) (relationInverseFormulaFor R) Fin.elim0) p
+
+theorem mem_relationInverse_iff' (R X Y : Class) (hR : IsRelationFrom R X Y) (p : Class) :
+    p ∈ relationInverse R X Y hR ↔
+      ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
+        p = orderedPair y x hy hx ∧ orderedPair x y hx hy ∈ R := by
+  rw [mem_relationInverse_iff, relationInverseFormulaFor_iff]
+  refine Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, ?_⟩)
+  obtain ⟨_, _, _, _, rfl, _⟩ := h
+  exact isElement_orderedPair _ _ _ _
+
+end MkLib</pre></details><details class="module"><summary>MkLib/SetTheory/Definitions/Relations/RelationImage.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/relation.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+
+namespace MkLib
+
+def relationImageFormulaFor (f A : Class) (v : Fin 1 → Class) : Prop :=
+  ∃ x, ∃ (hx : IsElement x) (hy : IsElement (v 0)),
+    x ∈ A ∧ orderedPair x (v 0) hx hy ∈ f
+
+theorem relationImageFormulaFor_iff (f A y : Class) :
+    relationImageFormulaFor f A (Fin.cases y Fin.elim0) ↔
+      ∃ x, ∃ (hx : IsElement x) (hy : IsElement y), x ∈ A ∧ orderedPair x y hx hy ∈ f := by
+  simp [relationImageFormulaFor]
+
+/--
+  Image of `A` under a relation `R` between `X` and `Y`:
+  comprehension for $\psi(y) := \exists x\,(x \in A \land xRy)$.
+  The hypothesis is not used by the class-builder; it records that `R` is a relation.
+
+  Matches $R[A] := \class{y : \exists x\,(x \in A \land xRy)}$ in its theory-node.
+-/
+noncomputable def relationImage (R X Y : Class) (_hR : IsRelationFrom R X Y) (A : Class) : Class :=
+  Classical.choose
+    (schemaOfClassComprehension (n := 0) (relationImageFormulaFor R A) Fin.elim0)
+
+theorem mem_relationImage_iff (R X Y : Class) (hR : IsRelationFrom R X Y) (A y : Class) :
+    y ∈ relationImage R X Y hR A ↔
+      relationImageFormulaFor R A (Fin.cases y Fin.elim0) ∧ IsElement y :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 0) (relationImageFormulaFor R A) Fin.elim0) y
+
+theorem mem_relationImage_iff' (R X Y : Class) (hR : IsRelationFrom R X Y) (A y : Class) :
+    y ∈ relationImage R X Y hR A ↔
+      ∃ x, ∃ (hx : IsElement x) (hy : IsElement y), x ∈ A ∧ orderedPair x y hx hy ∈ R := by
+  rw [mem_relationImage_iff, relationImageFormulaFor_iff]
+  refine Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, ?_⟩)
+  obtain ⟨_, _, hy, _, _⟩ := h
+  exact hy
+
+end MkLib</pre></details><details class="module"><summary>MkLib/SetTheory/Definitions/Relations/RelationRestrictionToSubclass.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/relation.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Theorems.OrderedPairCharacterization
+import MkLib.SetTheory.Theorems.OrderedPairIsElement
+
+namespace MkLib
+
+/-! ### Domain restriction $R \restriction_S := R \cap (S \times Y)$ -/
+
+def relRestrictFormulaFor (f S : Class) (v : Fin 1 → Class) : Prop :=
+  ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
+    v 0 = orderedPair x y hx hy ∧ orderedPair x y hx hy ∈ f ∧ x ∈ S
+
+theorem relRestrictFormulaFor_iff (f S p : Class) :
+    relRestrictFormulaFor f S (Fin.cases p Fin.elim0) ↔
+      ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
+        p = orderedPair x y hx hy ∧ orderedPair x y hx hy ∈ f ∧ x ∈ S := by
+  simp [relRestrictFormulaFor]
+
+/-- Domain restriction: $R \restriction_S := R \cap (S \times \mathbf{U})$. -/
+noncomputable def relRestrict (f : Class) (_hf : ∃ X Y, IsRelationFrom f X Y) (S : Class) : Class :=
+  Classical.choose
+    (schemaOfClassComprehension (n := 0) (relRestrictFormulaFor f S) Fin.elim0)
+
+theorem mem_relRestrict_iff (f : Class) (hf : ∃ X Y, IsRelationFrom f X Y) (S p : Class) :
+    p ∈ relRestrict f hf S ↔ relRestrictFormulaFor f S (Fin.cases p Fin.elim0) ∧ IsElement p :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 0) (relRestrictFormulaFor f S) Fin.elim0) p
+
+theorem mem_relRestrict_iff' (f : Class) (hf : ∃ X Y, IsRelationFrom f X Y) (S : Class)
+    {x y : Class} (hx : IsElement x) (hy : IsElement y) :
+    orderedPair x y hx hy ∈ relRestrict f hf S ↔ orderedPair x y hx hy ∈ f ∧ x ∈ S := by
+  rw [mem_relRestrict_iff, relRestrictFormulaFor_iff]
+  refine Iff.intro (fun h =&gt; ?_) (fun h =&gt; ?_)
+  · obtain ⟨x', y', hx', hy', heq, hmem, hS⟩ := h.1
+    obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hx hy hx' hy').mp heq
+    exact ⟨hmem, hS⟩
+  · exact ⟨⟨_, _, _, _, rfl, h.1, h.2⟩, isElement_orderedPair _ _ _ _⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li></ul></dd></div><div class="row"><dt>Verification cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/inverse-relation-characterization.html" data-node="inverse-relation-characterization">Inverse Relation Characterization</a></li><li><a class="wl" href="../nodes/reflexive.html" data-node="reflexive">Reflexive</a></li><li><a class="wl" href="../nodes/symmetric.html" data-node="symmetric">Symmetric</a></li><li><a class="wl" href="../nodes/transitive.html" data-node="transitive">Transitive</a></li><li><a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">Equivalence Relation</a></li><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/antisymmetric.html" data-node="antisymmetric">Antisymmetric</a></li><li><a class="wl" href="../nodes/asymmetric.html" data-node="asymmetric">Asymmetric</a></li><li><a class="wl" href="../nodes/antireflexive.html" data-node="antireflexive">Antireflexive</a></li><li><a class="wl" href="../nodes/preorder.html" data-node="preorder">Preorder</a></li><li><a class="wl" href="../nodes/strict-ordering.html" data-node="strict-ordering">Strict Ordering</a></li><li><a class="wl" href="../nodes/strict-ordering-is-antireflexive-and-transitive.html" data-node="strict-ordering-is-antireflexive-and-transitive">Strict Ordering Is Antireflexive and Transitive</a></li><li><a class="wl" href="../nodes/ordering.html" data-node="ordering">Ordering</a></li><li><a class="wl" href="../nodes/strict-ordering-characterization.html" data-node="strict-ordering-characterization">Strict Ordering Characterization</a></li><li><a class="wl" href="../nodes/total-ordering.html" data-node="total-ordering">Total Ordering</a></li><li><a class="wl" href="../nodes/well-founded.html" data-node="well-founded">Well-Founded</a></li><li><a class="wl" href="../nodes/well-ordering.html" data-node="well-ordering">Well-Ordering</a></li><li><a class="wl" href="../nodes/initial-segment.html" data-node="initial-segment">Initial Segment</a></li><li><a class="wl" href="../nodes/proper-restriction-of-an-order-isomorphism.html" data-node="proper-restriction-of-an-order-isomorphism">Proper Restriction of an Order Isomorphism</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">Equivalence Class Contains Its Representative</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li><li><a class="wl" href="../nodes/relation-induced-by-a-strict-ordering-is-an-ordering.html" data-node="relation-induced-by-a-strict-ordering-is-an-ordering">Relation Induced by a Strict Ordering Is an Ordering</a></li><li><a class="wl" href="../nodes/strict-part-of-an-ordering-is-a-strict-ordering.html" data-node="strict-part-of-an-ordering-is-a-strict-ordering">Strict Part of an Ordering Is a Strict Ordering</a></li><li><a class="wl" href="../nodes/ordering-characterization.html" data-node="ordering-characterization">Ordering Characterization</a></li><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Relations and Functions</dt><dd><ul class="inline"><li aria-current="page">Relation</li><li><a class="wl" href="../nodes/inverse-relation-characterization.html" data-node="inverse-relation-characterization">Inverse Relation Characterization</a></li><li><a class="wl" href="../nodes/reflexive.html" data-node="reflexive">Reflexive</a></li><li><a class="wl" href="../nodes/symmetric.html" data-node="symmetric">Symmetric</a></li><li><a class="wl" href="../nodes/transitive.html" data-node="transitive">Transitive</a></li><li><a class="wl" href="../nodes/equivalence-relation.html" data-node="equivalence-relation">Equivalence Relation</a></li><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">Equivalence Class Contains Its Representative</a></li><li><a class="wl" href="../nodes/equivalence-classes-are-equal.html" data-node="equivalence-classes-are-equal">Equivalence Classes Are Equal</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="axiom-of-union.html" title="Previous (←)"><small>Previous</small>Axiom of Union</a><a class="next" rel="next" href="inverse-relation-characterization.html" title="Next (→)"><small>Next</small>Inverse Relation Characterization</a></nav>
+</main>
+</body>
+</html>

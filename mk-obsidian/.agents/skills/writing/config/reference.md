@@ -10,4 +10,4 @@ Across the whole vault, do not restore a parenthetical definition link in a late
 
 Cite an axiom or a famous theorem as `.agents/rules/prose.md` § Links states. The display text is its traditional name, whatever the type of its node here.
 
-The parameters of such a citation are as `.agents/rules/prose.md` § Links states.
+The classes at which such a citation is applied are written as `.agents/rules/prose.md` § Links states.

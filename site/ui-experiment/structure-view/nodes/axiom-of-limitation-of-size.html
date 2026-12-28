@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom of Limitation of Size · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#limitation-of-size">Limitation of size</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Axiom of Limitation of Size</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Axiom</h2><div class="body"><p>A class is not a set if and only if the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a> <a class="wl" href="../nodes/injective.html" data-node="injective">embeds into</a> it; i.e.,
+\[\forall C\, \bigl( \lnot \IsElement(C) \iff \Universe \Embedto C \bigr).\]</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Axioms/LimitationOfSize.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/axiom-of-limitation-of-size.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Definitions.Classes.UniversalClass
+
+namespace MkLib
+
+/--
+  Axiom of Limitation of Size (von Neumann): a class is a proper class iff there is an
+  injection between the universal class and it whose domain is the universal class.
+  In the note this is “the universal class embeds into it”.
+-/
+axiom limitationOfSize_iff (C : Class) :
+    (¬IsElement C) ↔ ∃ f, IsFunctionFrom f universeClass C ∧ IsInjective f
+
+theorem not_isElement_of_injection_from_universe {C : Class}
+    (h : ∃ f, IsFunctionFrom f universeClass C ∧ IsInjective f) : ¬IsElement C :=
+  (limitationOfSize_iff C).mpr h
+
+theorem injection_from_universe_of_not_isElement {C : Class}
+    (h : ¬IsElement C) : ∃ f, IsFunctionFrom f universeClass C ∧ IsInjective f :=
+  (limitationOfSize_iff C).mp h
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li></ul></dd></div><div class="row"><dt>Limitation of size</dt><dd><ul class="inline"><li aria-current="page">Axiom of Limitation of Size</li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Ready. Last changed on <time datetime="2026-12-08">8 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="proper-restriction-of-an-order-isomorphism.html" title="Previous (←)"><small>Previous</small>Proper Restriction of an Order Isomorphism</a><a class="next" rel="next" href="subset-of-a-set.html" title="Next (→)"><small>Next</small>Subset of a Set</a></nav>
+</main>
+</body>
+</html>

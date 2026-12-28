@@ -1,6 +1,6 @@
 # Style
 
-The frame, the inks, the marks, and the letters of a figure. The values come from the Phereclus guide, `mathematical-drawing/config/color.md`, `marks.md`, and `letters.md`, turned into pixels of a column 700 px wide. They are the values the first figures were drawn with, and the user may change them here; a change holds for every figure, and every figure is then run again.
+The frame, the inks, the marks, and the letters of a figure. The values are in pixels of a column 700 px wide. The user may change them here; a change holds for every figure, and every figure is then run again.
 
 ## The frame
 
@@ -15,14 +15,14 @@ A figure of two classes and maps between them, as the figures of the Schr√∂der‚Ä
 
 ## The inks
 
-A figure takes the inks of the text and no hue. Each ink is an inline style that reads a custom property of `mk-figure` and falls back to the Phereclus value on white:
+A figure takes the inks of the text and no hue. Each ink is an inline style that reads a custom property of `mk-figure` and falls back to a fixed value on white:
 
-| Ink | Custom property | In Obsidian | Phereclus name | Fallback on white |
-| --- | --- | --- | --- | --- |
-| Reading ink | `--mk-figure-ink` | `--text-normal` | `--color-text-primary`, 88 % | `#1f1f1f` |
-| Muted ink | `--mk-figure-ink-muted` | `--text-muted` | `--color-text-secondary`, 48 % | `#858585` |
-| Faint ink | `--mk-figure-ink-faint` | `--text-faint` | `--color-text-tertiary`, 32 % | `#adadad` |
-| Paper | `--mk-figure-paper` | `--background-primary` | `--color-bg-primary` | `#ffffff` |
+| Ink | Custom property | In Obsidian | Fallback on white |
+| --- | --- | --- | --- |
+| Reading ink | `--mk-figure-ink` | `--text-normal` | `#1f1f1f` |
+| Muted ink | `--mk-figure-ink-muted` | `--text-muted` | `#858585` |
+| Faint ink | `--mk-figure-ink-faint` | `--text-faint` | `#adadad` |
+| Paper | `--mk-figure-paper` | `--background-primary` | `#ffffff` |
 
 A stroke is written `style="stroke: var(--mk-figure-ink, #1f1f1f)"`, a fill `style="fill: var(--mk-figure-ink, #1f1f1f)"`. A presentation attribute cannot read a custom property, so the ink is never a bare `stroke=` or `fill=` attribute, and no `<style>` element is written, since an inlined figure would carry its rules into the page.
 
@@ -39,7 +39,7 @@ Where a figure needs one more step between two inks, it takes the form first: a 
 
 ## The marks
 
-In pixels at the full width. The Phereclus weights are in tenths of the caption step, 1.7 px.
+In pixels at the full width.
 
 | Mark | Width or size |
 | --- | --- |

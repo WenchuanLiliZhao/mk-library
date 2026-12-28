@@ -1,11 +1,11 @@
 ---
 name: figures
-description: Draws a still figure for a note of this vault and places it in a figure callout. Adapted from the Phereclus skills mathematical-drawing and tex-figures. Use it when adding or changing a figure, a figure callout, or a script under figures/.
+description: Draws a still figure for a note of this vault and places it in a figure callout. Use it when adding or changing a figure, a figure callout, or a script under figures/.
 ---
 
 # Figures
 
-A figure of this vault is one SVG file that a script writes. The note embeds it in a figure callout, and the plugin `mk-figure` inlines it, so that it takes the inks of the Obsidian theme, and sets its width. The method is that of the Phereclus guide, `design-system/.cursor/skills/mathematical-drawing` and `design-system/.cursor/skills/tex-figures`, cut down to what a still figure in a column of text needs: there is no canvas, no reader's hand, and no shaded sheet.
+A figure of this vault is one SVG file that a script writes. The note embeds it in a figure callout, and the plugin `mk-figure` inlines it, so that it takes the inks of the Obsidian theme, and sets its width. The method holds only what a still figure in a column of text needs: there is no canvas, no reader's hand, and no shaded sheet.
 
 Draw what the note asks for, and nothing more. A figure illustrates a claim the prose has already made; it adds no subject, no unit, and no caption the prose does not support. A figure of an argument about classes draws one instance of it, and the prose says which instance.
 

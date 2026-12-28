@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De Morgan’s Laws · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#classes-and-membership">Classes and Membership</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>De Morgan’s Laws</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>Let \(\phi(X)\) be a formula in which the variable \(X\) may occur free, and let \(E(X)\) be a class-valued expression. For any class \(Y\), the following hold.</p><p>(i) If some class satisfies \(\phi\), then the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a> of the <a class="wl" href="../nodes/union.html" data-node="union">union</a> in \(Y\) equals the <a class="wl" href="../nodes/intersection.html" data-node="intersection">intersection</a> of the complements of the classes \(E(X)\) in \(Y\); i.e.,
+\[Y \setminus \bigcup_{\phi(X)} E(X) = \bigcap_{\phi(X)} \bigl(Y \setminus E(X)\bigr).\]</p><p>(ii) The complement of the intersection in \(Y\) equals the union of the complements of the classes \(E(X)\) in \(Y\); i.e.,
+\[Y \setminus \bigcap_{\phi(X)} E(X) = \bigcup_{\phi(X)} \bigl(Y \setminus E(X)\bigr).\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>Consider first the complement of the union in \(Y\). Suppose that some class satisfies \(\phi\). For any class \(x\), membership in \(Y\) yields that \(x\) is a set, and the supposition lets the condition \(x \in Y\) pass into and out of the quantifier over those \(X\) that satisfy \(\phi\). By the definitions of the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a>, the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, and the <a class="wl" href="../nodes/intersection.html" data-node="intersection">intersection</a>,
+\[\begin{aligned}
+&amp;x \in Y \setminus \bigcup_{\phi(X)} E(X) \\
+&amp;\quad \iff (x \in Y \land x \notin \bigcup_{\phi(X)} E(X)) \\
+&amp;\quad \iff (x \in Y \land \lnot\exists X\,(\phi(X) \land x \in E(X))) \\
+&amp;\quad \iff (x \in Y \land \forall X\,(\phi(X) \implies x \notin E(X))) \\
+&amp;\quad \iff \forall X\,\bigl(\phi(X) \implies (x \in Y \land x \notin E(X))\bigr) \\
+&amp;\quad \iff \forall X\,\bigl(\phi(X) \implies x \in Y \setminus E(X)\bigr) \\
+&amp;\quad \iff x \in \bigcap_{\phi(X)} \bigl(Y \setminus E(X)\bigr).
+\end{aligned}\]
+The two classes have the same members, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal.</p><p>Consider next the complement of the intersection in \(Y\). For any class \(x\), membership in \(Y\) again yields that \(x\) is a set, so the set-hood required by the intersection is already at hand. By the definitions of the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a>, the <a class="wl" href="../nodes/intersection.html" data-node="intersection">intersection</a>, and the <a class="wl" href="../nodes/union.html" data-node="union">union</a>,
+\[\begin{aligned}
+&amp;x \in Y \setminus \bigcap_{\phi(X)} E(X) \\
+&amp;\quad \iff (x \in Y \land x \notin \bigcap_{\phi(X)} E(X)) \\
+&amp;\quad \iff (x \in Y \land \lnot\bigl((\forall X\,(\phi(X) \implies x \in E(X))) \land \IsElement(x)\bigr)) \\
+&amp;\quad \iff (x \in Y \land \lnot\forall X\,(\phi(X) \implies x \in E(X))) \\
+&amp;\quad \iff (x \in Y \land \exists X\,(\phi(X) \land x \notin E(X))) \\
+&amp;\quad \iff \exists X\,\bigl(\phi(X) \land (x \in Y \land x \notin E(X))\bigr) \\
+&amp;\quad \iff \exists X\,\bigl(\phi(X) \land x \in Y \setminus E(X)\bigr) \\
+&amp;\quad \iff x \in \bigcup_{\phi(X)} \bigl(Y \setminus E(X)\bigr).
+\end{aligned}\]
+The two classes have the same members, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal.<span class="qed" aria-hidden="true"></span></p></div></details>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>When no class satisfies \(\phi\)</h3><p>Suppose that no class satisfies \(\phi\). By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, the formula \(\exists X\,(\phi(X) \land x \in E(X))\) fails for any class \(x\), so no class belongs to the union. By the definition of the <a class="wl" href="../nodes/empty-class.html" data-node="empty-class">empty class</a> and the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>,
+\[\bigcup_{\phi(X)} E(X) = \emptyset.\]
+By the definition of the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a>,
+\[Y \setminus \emptyset = \Class{x : x \in Y \land x \notin \emptyset}.\]
+The condition \(x \notin \emptyset\) holds for any class \(x\), and every member of \(Y\) is a set. The classes \(Y \setminus \emptyset\) and \(Y\) therefore have the same members, and the complement of the union in \(Y\) equals \(Y\).</p><p>By the definition of the <a class="wl" href="../nodes/intersection.html" data-node="intersection">intersection</a>,
+\[\bigcap_{\phi(X)} \bigl(Y \setminus E(X)\bigr) = \Class{x : \forall X\,\bigl(\phi(X) \implies x \in Y \setminus E(X)\bigr)}.\]
+The quantified formula holds for any class \(x\), and the class-builder retains the sets. By the definition of the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a> and the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, the intersection equals the universal class. Hence, under this supposition,
+\[Y \setminus \bigcup_{\phi(X)} E(X) = \bigcap_{\phi(X)} \bigl(Y \setminus E(X)\bigr) \iff Y = \Universe.\]</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/DeMorgan.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/de-morgans-laws.md
+-/
+
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Definitions.Classes.ArbitraryUnion
+import MkLib.SetTheory.Definitions.Classes.ArbitraryIntersection
+import MkLib.SetTheory.Definitions.Classes.Complement
+
+namespace MkLib
+
+/-- De Morgan (i): complementing a union of an inhabited arbitrary family gives the
+    intersection of the complements. The existence hypothesis is genuinely needed:
+    if no `X` satisfies `φ`, the left side is `Y` while the right side is `𝐔`. -/
+theorem sdiff_arbitraryUnion (φ : Class → Prop) (E : Class → Class) (Y : Class)
+    (h : ∃ X, φ X) :
+    Y \ arbitraryUnion φ E = arbitraryInter φ (fun X =&gt; Y \ E X) := by
+  apply extensionality
+  intro x
+  rw [mem_sdiff_iff', mem_arbitraryUnion_iff', mem_arbitraryInter_iff']
+  constructor
+  · rintro ⟨hxY, hxU⟩
+    refine ⟨?_, mem_implies_isElement x Y hxY⟩
+    intro X hφ
+    rw [mem_sdiff_iff']
+    exact ⟨hxY, fun hxE =&gt; hxU ⟨X, hφ, hxE⟩⟩
+  · rintro ⟨hAll, -⟩
+    obtain ⟨X₀, hφ₀⟩ := h
+    have hx0 := (mem_sdiff_iff' Y (E X₀) x).mp (hAll X₀ hφ₀)
+    refine ⟨hx0.1, ?_⟩
+    rintro ⟨X, hφ, hxE⟩
+    exact ((mem_sdiff_iff' Y (E X) x).mp (hAll X hφ)).2 hxE
+
+/-- De Morgan (ii): complementing an intersection always gives the union of the
+    complements, no existence hypothesis needed. -/
+theorem sdiff_arbitraryInter (φ : Class → Prop) (E : Class → Class) (Y : Class) :
+    Y \ arbitraryInter φ E = arbitraryUnion φ (fun X =&gt; Y \ E X) := by
+  apply extensionality
+  intro x
+  rw [mem_sdiff_iff', mem_arbitraryInter_iff', mem_arbitraryUnion_iff']
+  constructor
+  · rintro ⟨hxY, hNot⟩
+    have hNotAll : ¬ ∀ X, φ X → x ∈ E X :=
+      fun hAll =&gt; hNot ⟨hAll, mem_implies_isElement x Y hxY⟩
+    obtain ⟨X, hnImp⟩ := Classical.not_forall.mp hNotAll
+    rcases (not_imp.mp hnImp) with ⟨hφ, hnE⟩
+    exact ⟨X, hφ, (mem_sdiff_iff' Y (E X) x).mpr ⟨hxY, hnE⟩⟩
+  · rintro ⟨X, hφ, hx⟩
+    have hx' := (mem_sdiff_iff' Y (E X) x).mp hx
+    refine ⟨hx'.1, ?_⟩
+    rintro ⟨hAll, -⟩
+    exact hx'.2 (hAll X hφ)
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li></ul></dd></div><div class="row"><dt>Classes and Membership</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/empty-class-subclass.html" data-node="empty-class-subclass">Empty Class Subclass</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li aria-current="page">De Morgan’s Laws</li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/power-of-a-subclass.html" data-node="power-of-a-subclass">Power of a Subclass</a></li><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="intersection.html" title="Previous (←)"><small>Previous</small>Intersection</a><a class="next" rel="next" href="axiom-of-foundation.html" title="Next (→)"><small>Next</small>Axiom of Foundation</a></nav>
+</main>
+</body>
+</html>

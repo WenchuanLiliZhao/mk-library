@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Injective · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Injective</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>A <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(f\) is <em>injective</em> (or an <em>injection</em>) if and only if
+\[f(x) = f(x') \implies x = x'.\]
+for each \(x, x' \in \Dom(f)\), where \(\Dom(f)\) is the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> of \(f\).</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p>For any classes \(X\) and \(Y\), \(X\) <em>embeds into</em> \(Y\), written \(X \Embedto Y\), when there is an injection between \(X\) and \(Y\) whose domain is \(X\). The phrase reads that existence, and it adds no further assertion.</p></div></section>
+<details class="part" id="declaration" data-part="declaration"><summary><h2 class="label">Declaration</h2><span class="hint">An injection</span></summary><div class="body"><h3>An injection</h3><dl class="decl"><dt>Form</dt><dd class="form">“Let \(f\) be an injection”.</dd><dd class="form">“\(f\) is an injection”.</dd><dt>Expansion</dt><dd class="expansion">For any class \(f\), each form puts in force that \(f\) is an injection, and hence that \(f\) is a function.</dd></dl></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/Functions/Injective.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/injective.md
+
+  In the note, a class `X` embeds into a class `Y`, written `X ↪ Y`,
+  when there is an injection between `X` and `Y` whose domain is `X`.
+  The phrase is not defined here. It is read as
+  `∃ f, IsFunctionFrom f X Y ∧ IsInjective f`.
+-/
+
+import MkLib.SetTheory.Definitions.Functions.FunctionValue
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+
+namespace MkLib
+
+/-- A function `f` is injective iff `f(x) = f(x')` implies `x = x'` for elements of the domain. -/
+def IsInjective (f : Class) : Prop :=
+  IsFunction f ∧
+    ∀ (hf : IsFunction f) ⦃x x' : Class⦄ (hx : IsElement x) (hx' : IsElement x')
+      (hxdom : x ∈ relationDomain f hf.1) (hx'dom : x' ∈ relationDomain f hf.1),
+      functionValue f hf.1 x hx hf hxdom = functionValue f hf.1 x' hx' hf hx'dom → x = x'
+
+/-- Transport membership of a pair along equality of its second entry. -/
+theorem orderedPair_mem_right {R x y y' : Class} (hx : IsElement x) (hy : IsElement y)
+    (hy' : IsElement y') (h : y = y') (hmem : orderedPair x y hx hy ∈ R) :
+    orderedPair x y' hx hy' ∈ R := by
+  have heq : orderedPair x y hx hy = orderedPair x y' hx hy' := by
+    cases h
+    rfl
+  exact heq ▸ hmem
+
+/-- Pair form of injectivity, for a step that cites a relation defined by membership of pairs. -/
+theorem IsInjective.eq_of_mem {f x x' y : Class} (h : IsInjective f)
+    (hx : IsElement x) (hx' : IsElement x') (hy : IsElement y)
+    (hxy : orderedPair x y hx hy ∈ f) (hx'y : orderedPair x' y hx' hy ∈ f) : x = x' := by
+  have hxdom : x ∈ relationDomain f h.1.1 :=
+    (mem_relationDomain_iff' f h.1.1 x).mpr ⟨y, hx, hy, hxy⟩
+  have hx'dom : x' ∈ relationDomain f h.1.1 :=
+    (mem_relationDomain_iff' f h.1.1 x').mpr ⟨y, hx', hy, hx'y⟩
+  have hvx : functionValue f h.1.1 x hx h.1 hxdom = y :=
+    functionValue_eq_of_mem f x y hx hy h.1.1 h.1 hxdom hxy
+  have hvx' : functionValue f h.1.1 x' hx' h.1 hx'dom = y :=
+    functionValue_eq_of_mem f x' y hx' hy h.1.1 h.1 hx'dom hx'y
+  exact h.2 h.1 hx hx' hxdom hx'dom (hvx.trans hvx'.symm)
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li><li><a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">Axiom of Limitation of Size</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/proper-restriction-of-an-order-isomorphism.html" data-node="proper-restriction-of-an-order-isomorphism">Proper Restriction of an Order Isomorphism</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li aria-current="page">Injective</li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="function.html" title="Previous (←)"><small>Previous</small>Function</a><a class="next" rel="next" href="surjective.html" title="Next (→)"><small>Next</small>Surjective</a></nav>
+</main>
+</body>
+</html>

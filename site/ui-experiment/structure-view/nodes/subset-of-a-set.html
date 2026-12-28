@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subset of a Set · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#limitation-of-size">Limitation of size</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Subset of a Set</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>A subclass of a set is a set; i.e.,
+\[\forall X \forall Y\, \bigl( (\IsElement(X) \land Y \subseteq X) \implies \IsElement(Y) \bigr).\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">4 paragraphs</span></summary><div class="body"><p>Suppose that \(X\) is a set, that \(Y \subseteq X\), and that \(Y\) is not a set. By the <a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">axiom of limitation of size</a>, the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a> <a class="wl" href="../nodes/injective.html" data-node="injective">embeds into</a> \(Y\), so there is an <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a> <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(I \subseteq \Universe \times Y\) whose domain is \(\Universe\).</p><p>By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq \Universe \times Y\), the class \(I\) is a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq \Universe \times Y\), so \(I\) is contained in the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a> \(\Universe \times Y\). Let \(p \in I\). Then \(p \in \Universe \times Y\), so, by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, there are sets \(x\) and \(y\) such that \(p = \Tuple{x, y}\), \(x \in \Universe\), and \(y \in Y\). Since \(Y \subseteq X\), one has \(y \in X\), and, by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, \(p \in \Universe \times X\). Thus \(I\) is a relation \(\subseteq \Universe \times X\).</p><p>Since \(I\) is a function \(\subseteq \Universe \times Y\) whose domain is \(\Universe\), the class \(I\) is a function and the domain of \(I\) is \(\Universe\). The class \(I\) is a relation \(\subseteq \Universe \times X\). By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq \Universe \times X\) whose domain is \(\Universe\), one has that \(I\) is a function \(\subseteq \Universe \times X\) whose domain is \(\Universe\). The class \(I\) is still injective, so, by the definition of an <a class="wl" href="../nodes/injective.html" data-node="injective">embedding</a>, the universal class embeds into \(X\).</p><p>By the <a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">axiom of limitation of size</a>, \(X\) is not a set. This contradicts the hypothesis that \(X\) is a set, so \(Y\) is a set.<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/SubsetOfElement.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/subset-of-a-set.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.SetTheory.Definitions.Classes.UniversalClass
+import MkLib.SetTheory.Axioms.LimitationOfSize
+
+namespace MkLib
+
+/-- A relation between `A` and `B` remains a relation between `A` and any superclass of `B`. -/
+theorem isRelationFrom_of_codomain_subset {R A B C : Class}
+    (hR : IsRelationFrom R A B) (hBC : B ⊆ C) : IsRelationFrom R A C := by
+  intro p hp
+  obtain ⟨x, y, hx, hy, heq, hxA, hyB⟩ := (mem_cartesianProduct_iff' A B p).mp (hR hp)
+  exact (mem_cartesianProduct_iff' A C p).mpr ⟨x, y, hx, hy, heq, hxA, hBC y hyB⟩
+
+/-- Widening the codomain leaves the function and its domain unchanged. -/
+theorem isFunctionFrom_of_codomain_subset {f A B C : Class}
+    (hf : IsFunctionFrom f A B) (hBC : B ⊆ C) : IsFunctionFrom f A C :=
+  ⟨isRelationFrom_of_codomain_subset hf.toRelationFrom hBC, hf.isFunction, hf.domain_eq⟩
+
+/-- If there is an injection between `A` and `Y` whose domain is `A` and `Y ⊆ X`, the same injection is an injection between `A` and `X` whose domain is `A`. In the note, `A` embeds into `Y`. -/
+theorem injection_of_codomain_subset {A Y X : Class} (hYX : Y ⊆ X)
+    (h : ∃ f, IsFunctionFrom f A Y ∧ IsInjective f) :
+    ∃ f, IsFunctionFrom f A X ∧ IsInjective f := by
+  obtain ⟨I, hI, hInj⟩ := h
+  exact ⟨I, isFunctionFrom_of_codomain_subset hI hYX, hInj⟩
+
+/--
+  Subset theorem (separation): every subclass of a set is a set.
+-/
+theorem subset_of_element {X Y : Class} (hX : IsElement X) (hY : Y ⊆ X) : IsElement Y := by
+  apply Classical.byContradiction
+  intro hYnot
+  exact not_isElement_of_injection_from_universe
+      (injection_of_codomain_subset hY (injection_from_universe_of_not_isElement hYnot)) hX
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">Axiom of Limitation of Size</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Limitation of size</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">Axiom of Limitation of Size</a></li><li aria-current="page">Subset of a Set</li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Ready. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="axiom-of-limitation-of-size.html" title="Previous (←)"><small>Previous</small>Axiom of Limitation of Size</a><a class="next" rel="next" href="replacement-theorem.html" title="Next (→)"><small>Next</small>Replacement Theorem</a></nav>
+</main>
+</body>
+</html>

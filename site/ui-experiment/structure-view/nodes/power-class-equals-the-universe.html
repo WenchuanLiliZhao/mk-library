@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Class Equals the Universe · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#classes-and-membership">Classes and Membership</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Power Class Equals the Universe</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>For any class \(X\), the <a class="wl" href="../nodes/power-class.html" data-node="power-class">power class</a> \(\Power{X} = X\) if and only if \(X\) is the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a>; i.e.,
+\[\Power{X} = X \iff X = \Universe.\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">8 paragraphs</span></summary><div class="body"><p>By the definition of the <a class="wl" href="../nodes/power-class.html" data-node="power-class">power class</a>, for any classes \(X\) and \(S\),
+\[S \in \Power{X} \iff (S \subseteq X \land \IsElement(S)).\]
+This is the membership law of the power class.</p><p>By the definition of the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a>, a class belongs to \(\Universe\) if and only if it is a set. This is the membership law of the universal class.</p><p>(\(\Rightarrow\)) Assume \(\Power{X} = X\). Let \(C = X^{\complement}\), namely, the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a> of \(X\).</p><details class="full"><summary title="This paragraph, with every step written out">In full</summary><div class="full-body"><p>(\(\Rightarrow\)) Assume \(\Power{X} = X\). Let \(C\) be the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a> of \(X\) in the universal class, that is, \(C = X^{\complement}\). By the definition of the <a class="wl" href="../nodes/complement.html" data-node="complement">complement</a>, for any class \(x\), \(x \in C\) if and only if \(x \in \Universe\), \(x \notin X\), and \(\IsElement(x)\). By the membership law of the universal class, for any class \(x\), \(x \in \Universe\) if and only if \(x\) is a set, that is, if and only if \(\IsElement(x)\). Therefore, for any class \(x\), \(x \in C\) if and only if \(x \in \Universe\) and \(x \notin X\). This is the membership law of \(C\).</p></div></details><p>We claim that \(C = \emptyset\), the <a class="wl" href="../nodes/empty-class.html" data-node="empty-class">empty class</a>. Suppose, for a contradiction, that \(C \ne \emptyset\). By the <a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">axiom of foundation</a>, some \(y \in C\) is such that \(y\) and \(C\) are <a class="wl" href="../nodes/intersection.html" data-node="intersection">disjoint</a>, i.e., \(y \cap C = \emptyset\).</p><p>\(y \notin X\) since \(y \in C\). For each \(w \in y\), we have \(w \in \Universe\) by the definition of the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a>. \(w \in X\), for if \(w \notin X\), then \(w \in C\) by the membership law of \(C\), so \(w \in y \cap C\), which contradicts \(y \cap C = \emptyset\). Since \(w\) is arbitrary, \(y \subseteq X\). Since \(y\) is a set and \(y \subseteq X\), the definition of the <a class="wl" href="../nodes/power-class.html" data-node="power-class">power class</a> gives \(y \in \Power{X}\), and the hypothesis gives \(y \in X\), which contradicts \(y \notin X\). Therefore \(C = \emptyset\).</p><details class="full"><summary title="This paragraph, with every step written out">In full</summary><div class="full-body"><p>The paragraph that begins “We claim that \(C = \emptyset\)”, together with the paragraph above this comment, states the following. We claim that \(C = \emptyset\), the <a class="wl" href="../nodes/empty-class.html" data-node="empty-class">empty class</a>. Suppose, for a contradiction, that \(C \ne \emptyset\). By the <a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">axiom of foundation</a>, some \(y \in C\) is such that \(y\) and \(C\) are <a class="wl" href="../nodes/intersection.html" data-node="intersection">disjoint</a>, that is, \(y \cap C = \emptyset\). By the membership law of \(C\), \(y \in \Universe\) and \(y \notin X\). By the membership law of the universal class, \(y\) is a set. Let \(w \in y\). Then \(w\) is a set, since it is a member of a class, and the membership law of the universal class gives \(w \in \Universe\). Then \(w \in X\), for if \(w \notin X\), the membership law of \(C\) gives \(w \in C\), so \(w \in y \cap C\) by the definition of <a class="wl" href="../nodes/intersection.html" data-node="intersection">intersection</a>. Since \(y \cap C = \emptyset\), it follows that \(w \in \emptyset\). No class belongs to the <a class="wl" href="../nodes/empty-class.html" data-node="empty-class">empty class</a>, and this is impossible. Since \(w\) is arbitrary, \(y \subseteq X\). Since \(y\) is a set and \(y \subseteq X\), the membership law of the power class gives \(y \in \Power{X}\). The hypothesis \(\Power{X} = X\) gives \(y \in X\), which contradicts \(y \notin X\). Therefore \(C = \emptyset\).</p></div></details><p>For any class \(z\), if \(z \in X\), then \(z \in \Universe\) by the <a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">universal class superclass</a>. If \(z \in \Universe\) and \(z \notin X\), then \(z\) is a set by the definition of the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a>, so \(z \in C\) by the membership law of \(C\). Since \(C = \emptyset\) and no class belongs to \(\emptyset\), this is impossible. Therefore \(z \in \Universe\) implies \(z \in X\). Thus \(X\) and \(\Universe\) have the same members. By the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, \(X = \Universe\).</p><details class="full"><summary title="This paragraph, with every step written out">In full</summary><div class="full-body"><p>For any class \(z\), if \(z \in X\), then \(z \in \Universe\) by the <a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">universal class superclass</a>. If \(z \in \Universe\) and \(z \notin X\), then \(z\) is a set by the membership law of the universal class, and the membership law of \(C\) gives \(z \in C\). Since \(C = \emptyset\), \(z \in \emptyset\). No class belongs to the <a class="wl" href="../nodes/empty-class.html" data-node="empty-class">empty class</a>, so this is impossible. Therefore \(z \in \Universe\) implies \(z \in X\). Thus \(X\) and \(\Universe\) have the same members. By the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, \(X = \Universe\).</p></div></details><p>(\(\Leftarrow\)) Assume \(X = \Universe\). For any class \(z\), if \(z \in \Power{\Universe}\), then the membership law of the power class gives that \(z\) is a set, and the membership law of the universal class gives \(z \in \Universe\). If \(z \in \Universe\), then the membership law of the universal class gives that \(z\) is a set. Let \(w \in z\). Then \(w\) is a set, since it is a member of a class, and the membership law of the universal class gives \(w \in \Universe\). Hence \(z \subseteq \Universe\). Since \(z\) is a set, the membership law of the power class gives \(z \in \Power{\Universe}\).</p><p>Thus \(\Power{\Universe}\) and \(\Universe\) have the same members. By the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, \(\Power{\Universe} = \Universe\), and so \(\Power{X} = X\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/PowerIsIdenticalIffUniverse.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/power-class-equals-the-universe.md
+-/
+
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Axioms.Foundation
+import MkLib.SetTheory.Definitions.Classes.Complement
+import MkLib.SetTheory.Definitions.Classes.EmptyClass
+import MkLib.SetTheory.Definitions.Classes.Intersection
+import MkLib.SetTheory.Definitions.Classes.PowerClass
+import MkLib.SetTheory.Definitions.Classes.UniversalClass
+import MkLib.SetTheory.Definitions.Classes.UniversalClassSuperclass
+
+namespace MkLib
+
+theorem powerClass_eq_universeClass : powerClass universeClass = universeClass := by
+  apply extensionality
+  intro z
+  rw [mem_powerClass_iff', mem_universeClass_iff_isElement]
+  refine Iff.intro (fun ⟨hs, _⟩ =&gt; hs) fun hs =&gt; ?_
+  refine ⟨hs, fun w hw =&gt; mem_universeClass_iff_isElement w |&gt;.mpr (mem_implies_isElement w z hw)⟩
+
+theorem powerClass_eq_self_iff_universe (X : Class) :
+    powerClass X = X ↔ X = universeClass := by
+  constructor
+  · intro heq
+    have hC : universeClass \ X = emptyClass := by
+      apply Classical.byContradiction
+      intro hne
+      obtain ⟨y, hy, hdisj⟩ := foundation (universeClass \ X) hne
+      have hyUX : y ∈ universeClass ∧ y ∉ X := (mem_sdiff_iff' universeClass X y).mp hy
+      have hySet : IsElement y := (mem_universeClass_iff_isElement y).mp hyUX.1
+      have hySub : y ⊆ X := by
+        intro w hw
+        apply Classical.byContradiction
+        intro hwX
+        have hwU : w ∈ universeClass :=
+          (mem_universeClass_iff_isElement w).mpr (mem_implies_isElement w y hw)
+        have hwC : w ∈ universeClass \ X := (mem_sdiff_iff' universeClass X w).mpr ⟨hwU, hwX⟩
+        have hwI : w ∈ y ∩ (universeClass \ X) := (mem_binaryIntersection_iff' y _ w).mpr ⟨hw, hwC⟩
+        rw [hdisj] at hwI
+        exact not_mem_emptyClass w hwI
+      have hyX : y ∈ X := by
+        rw [← heq]
+        exact (mem_powerClass_iff' X y).mpr ⟨hySet, hySub⟩
+      exact hyUX.2 hyX
+    apply extensionality
+    intro z
+    constructor
+    · intro hz
+      exact subset_universeClass X z hz
+    · intro hz
+      apply Classical.byContradiction
+      intro hzX
+      have hzC : z ∈ universeClass \ X := (mem_sdiff_iff' universeClass X z).mpr ⟨hz, hzX⟩
+      rw [hC] at hzC
+      exact not_mem_emptyClass z hzC
+  · intro heq
+    rw [heq]
+    exact powerClass_eq_universeClass
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li></ul></dd></div><div class="row"><dt>Classes and Membership</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/empty-class-subclass.html" data-node="empty-class-subclass">Empty Class Subclass</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li><a class="wl" href="../nodes/complement.html" data-node="complement">Complement</a></li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/power-of-a-subclass.html" data-node="power-of-a-subclass">Power of a Subclass</a></li><li aria-current="page">Power Class Equals the Universe</li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="power-of-a-subclass.html" title="Previous (←)"><small>Previous</small>Power of a Subclass</a><a class="next" rel="next" href="axiom-of-pairing.html" title="Next (→)"><small>Next</small>Axiom of Pairing</a></nav>
+</main>
+</body>
+</html>

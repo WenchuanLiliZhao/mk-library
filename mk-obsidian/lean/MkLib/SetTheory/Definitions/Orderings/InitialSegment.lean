@@ -3,40 +3,40 @@
 -/
 
 import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
 import MkLib.MemImpliesIsElement
 import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
-import MkLib.SetTheory.Theorems.OrderedPairIsElement
 
 namespace MkLib
 
-def initialSegmentFormulaFor (prec X a : Class) (v : Fin 1 → Class) : Prop :=
-  v 0 ∈ X ∧
-    ∃ (hx : IsElement (v 0)) (ha : IsElement a),
-      orderedPair (v 0) a hx ha ∈ prec
+def initialSegmentFormulaFor (R X a : Class) (ha : IsElement a) (v : Fin 1 → Class) : Prop :=
+  v 0 ∈ X ∧ ∃ hx : IsElement (v 0), orderedPair (v 0) a hx ha ∈ R
 
-theorem initialSegmentFormulaFor_iff (prec X a x : Class) :
-    initialSegmentFormulaFor prec X a (Fin.cases x Fin.elim0) ↔
-      x ∈ X ∧
-        ∃ (hx : IsElement x) (ha : IsElement a), orderedPair x a hx ha ∈ prec := by
+theorem initialSegmentFormulaFor_iff (R X a : Class) (ha : IsElement a) (x : Class) :
+    initialSegmentFormulaFor R X a ha (Fin.cases x Fin.elim0) ↔
+      x ∈ X ∧ ∃ hx : IsElement x, orderedPair x a hx ha ∈ R := by
   simp [initialSegmentFormulaFor]
 
-noncomputable def initialSegment (prec X a : Class) : Class :=
+noncomputable def initialSegment (R X a : Class) (_hR : IsRelationFrom R X X)
+    (ha : IsElement a) : Class :=
   Classical.choose
-    (schemaOfClassComprehension (n := 0) (initialSegmentFormulaFor prec X a) Fin.elim0)
+    (schemaOfClassComprehension (n := 0) (initialSegmentFormulaFor R X a ha) Fin.elim0)
 
-theorem mem_initialSegment_iff (prec X a x : Class) :
-    x ∈ initialSegment prec X a ↔
-      initialSegmentFormulaFor prec X a (Fin.cases x Fin.elim0) ∧ IsElement x :=
+theorem mem_initialSegment_iff (R X a : Class) (hR : IsRelationFrom R X X)
+    (ha : IsElement a) (x : Class) :
+    x ∈ initialSegment R X a hR ha ↔
+      initialSegmentFormulaFor R X a ha (Fin.cases x Fin.elim0) ∧ IsElement x :=
   Classical.choose_spec
-    (schemaOfClassComprehension (n := 0) (initialSegmentFormulaFor prec X a) Fin.elim0) x
+    (schemaOfClassComprehension (n := 0) (initialSegmentFormulaFor R X a ha) Fin.elim0) x
 
-theorem mem_initialSegment_iff' (prec X a : Class) {x : Class} (hxX : x ∈ X) :
-    x ∈ initialSegment prec X a ↔
-      ∃ (hx : IsElement x) (ha : IsElement a), orderedPair x a hx ha ∈ prec := by
+theorem mem_initialSegment_iff' (R X a : Class) (hR : IsRelationFrom R X X)
+    (ha : IsElement a) {x : Class} (hxX : x ∈ X) :
+    x ∈ initialSegment R X a hR ha ↔
+      orderedPair x a (mem_implies_isElement x X hxX) ha ∈ R := by
   rw [mem_initialSegment_iff, initialSegmentFormulaFor_iff]
   refine Iff.intro (fun h => ?_) (fun h => ?_)
-  · exact h.1.2
-  · exact ⟨⟨hxX, h⟩, mem_implies_isElement x X hxX⟩
+  · obtain ⟨_, hxa⟩ := h.1.2
+    exact hxa
+  · exact ⟨⟨hxX, mem_implies_isElement x X hxX, h⟩, mem_implies_isElement x X hxX⟩
 
 end MkLib
-

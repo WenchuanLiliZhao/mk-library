@@ -5,37 +5,31 @@ aliases:
 type: theorem
 lean:
   - lean/MkLib/SetTheory/Theorems/OrderingCharacterization.lean
-status: ready
+status: reviewed
 category: Set Theory
 sub-category: Ordering
-update: 2026-12-18
+update: 2026-12-22
 ---
 
 ## _Statement_
 
-For any $R$ and $X$, $R$ is an [[ordering|ordering]] on $X$ if and only if there is a [[strict-ordering|strict ordering]] ${\prec}$ on $X$ such that $R$ is the [[induced-ordering|ordering induced by]] ${\prec}$ on $X$.
+For any classes $R$ and $X$, $R$ is an [[ordering|ordering]] on $X$ if and only if there is a [[strict-ordering|strict ordering]] ${\prec}$ on $X$ such that $R$ is the [[relation-induced-by-a-strict-ordering-is-an-ordering|ordering induced by]] ${\prec}$ on $X$.
 
 ## _Proof_
 
-($\Rightarrow$) Suppose $R$ is an ordering on $X$. Let ${\prec}$ be the [[induced-ordering|strict part]] of $R$ on $X$. By the definition of the [[induced-ordering|strict part]] and by the notation $xRy$ of a [[relation|relation]], for each $x, y \in X$, the membership law of ${\prec}$ is
+($\Rightarrow$) Suppose $R$ is an ordering on $X$. Let ${\prec}$ be the [[strict-part|strict part]] of $R$ on $X$, and let $S$ be the [[induced-relation|relation induced by]] ${\prec}$ on $X$. By the definition of the [[strict-part|strict part]] and by the notation $xRy$ of a [[relation|relation]], for each $x, y \in X$, the membership law of ${\prec}$ is
 $$
-x \prec y \iff (xRy \land x \ne y).
+\Tuple{x, y} \in {\prec} \iff (xRy \land x \ne y).
+$$
+By the definition of the [[induced-relation|relation induced by]] ${\prec}$, every member of $S$ is an [[ordered-pair|ordered pair]] $\Tuple{x, y}$ with $x \in X$ and $y \in X$, and for each $x, y \in X$, the membership law of $S$ is
+$$
+\Tuple{x, y} \in S \iff (\Tuple{x, y} \in {\prec} \lor x = y).
 $$
 
-Every member of ${\prec}$ is an ordered pair of elements of $X$, so ${\prec}$ is a [[relation|relation]] on $X$.
+By [[strict-part-of-an-ordering-is-a-strict-ordering|strict part of an ordering is a strict ordering]], ${\prec}$ is a strict ordering on $X$.
 
-The relation ${\prec}$ is [[asymmetric|asymmetric]] on $X$. Let $x, y \in X$, and suppose $x \prec y$ and $y \prec x$. The membership law gives $xRy$, $yRx$, and $x \ne y$. Since $R$ is [[antisymmetric|antisymmetric]], $x = y$, which contradicts $x \ne y$.
+Let $p \in R$. By the definition of an [[ordering|ordering]], $R$ is a relation on $X$, so $p \in X \times X$, and by the definition of the [[cartesian-product|Cartesian product]], $p = \Tuple{x, y}$ for some $x \in X$ and some $y \in X$. If $x = y$, the membership law of $S$ gives $\Tuple{x, y} \in S$. If $x \ne y$, the membership law of ${\prec}$ gives $\Tuple{x, y} \in {\prec}$, because $xRy$, and the membership law of $S$ then gives $\Tuple{x, y} \in S$. Conversely, let $p \in S$. Then $p = \Tuple{x, y}$ for some $x \in X$ and some $y \in X$, and the membership law of $S$ gives $\Tuple{x, y} \in {\prec}$ or $x = y$. In the first case, the membership law of ${\prec}$ gives $xRy$. In the second case, $x = y$. By the definition of an [[ordering|ordering]], $R$ is a [[preorder|preorder]] on $X$, and by the definition of a [[preorder|preorder]], $R$ is reflexive on $X$. By the definition of [[reflexive|reflexive]], $xRx$. Thus $p \in R$ in both cases. By the [[axiom-of-extensionality|axiom of extensionality]], $R = S$.
 
-The relation ${\prec}$ is [[transitive|transitive]]. Suppose $x \prec y$ and $y \prec z$. Then $x, y, z \in X$, the membership law gives $xRy$ and $yRz$, and $x \ne y$. Since $R$ is [[transitive|transitive]], $xRz$. If $x = z$, then $yRx$, because $yRz$. Thus $xRy$ and $yRx$, and since $R$ is [[antisymmetric|antisymmetric]], $x = y$, contradicting $x \ne y$. Hence $x \ne z$, and the membership law gives $x \prec z$.
+Since ${\prec}$ is a strict ordering on $X$ and $R$ is the relation induced by ${\prec}$ on $X$, $R$ is the ordering induced by ${\prec}$ on $X$.
 
-Therefore ${\prec}$ is a [[strict-ordering|strict ordering]] on $X$. Let $x, y \in X$. If $xRy$, then $x = y$ or $x \ne y$. If $x = y$, the disjunction $x \prec y \lor x = y$ holds. If $x \ne y$, the membership law gives $x \prec y$. Conversely, if $x \prec y$, then $xRy$ by the membership law. If $x = y$, then $xRx$, because $R$ is [[reflexive|reflexive]] on $X$. Thus $xRy$ if and only if $x \prec y$ or $x = y$. Since $R$ is a relation on $X$ and ${\prec}$ is a relation on $X$, $R$ is the [[induced-ordering|ordering induced by]] ${\prec}$ on $X$.
-
-($\Leftarrow$) Suppose ${\prec}$ is a strict ordering on $X$ and $R$ is the ordering induced by ${\prec}$ on $X$. Then $R$ is a relation on $X$, and for $x, y \in X$ one has $xRy$ if and only if $x \prec y$ or $x = y$.
-
-The relation $R$ is reflexive on $X$. If $x \in X$, then $x = x$, so the inducing equivalence gives $xRx$.
-
-The relation $R$ is transitive. Suppose $xRy$ and $yRz$. Since $R$ is a [[relation|relation]] on $X$, one has $x, y, z \in X$. The inducing equivalence divides the hypothesis into four cases. If $x \prec y$ and $y \prec z$, then, since ${\prec}$ is [[transitive|transitive]], $x \prec z$, and therefore $xRz$. If $x \prec y$ and $y = z$, then $x \prec z$, and the inducing equivalence gives $xRz$. If $x = y$ and $y \prec z$, then $x \prec z$, and the inducing equivalence gives $xRz$. If $x = y$ and $y = z$, then $x = x$, so the inducing equivalence gives $xRx$, which is $xRz$.
-
-The relation $R$ is antisymmetric. Suppose $x, y \in X$, $xRy$, and $yRx$. The inducing equivalence applied to $xRy$ gives $x \prec y$ or $x = y$. If $x = y$, the elements are equal. If $x \prec y$, the same equivalence applied to $yRx$ gives $y \prec x$ or $y = x$. Since ${\prec}$ is [[asymmetric|asymmetric]] on $X$, $y \prec x$ is excluded, so $y = x$.
-
-Therefore $R$ is an ordering on $X$.
+($\Leftarrow$) Suppose ${\prec}$ is a strict ordering on $X$ and $R$ is the ordering induced by ${\prec}$ on $X$, that is, the relation induced by ${\prec}$ on $X$. By [[relation-induced-by-a-strict-ordering-is-an-ordering|relation induced by a strict ordering is an ordering]], $R$ is an ordering on $X$.

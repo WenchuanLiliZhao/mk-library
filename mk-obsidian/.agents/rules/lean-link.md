@@ -44,7 +44,7 @@ The barrel `lean/MkLib.lean` only imports, and it has no marker.
 
 ## Comments on revisions by the human
 
-When the human revises the proof of a wiki-node so that it leaves out, merges, or reorders a part of the Lean proof, the note records the correspondence as `prose.md` § Correspondence comments states. Readability, which that section states once, needs no further record.
+When the human revises the proof or the verification of a wiki-node so that it leaves out, merges, or reorders a part of the Lean proof, the note records the correspondence as `prose.md` § Correspondence comments states. Readability, which that section states once, needs no further record.
 
 When the human asks that the correspondence stand in the module instead, or gives a reason other than readability, it is recorded in the paired module by one line comment directly above the `have`, the helper lemma, or the case concerned:
 

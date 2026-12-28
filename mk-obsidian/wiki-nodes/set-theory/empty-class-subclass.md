@@ -8,7 +8,7 @@ lean:
 status: reviewed
 category: Set Theory
 sub-category: Classes and Membership
-update: 2026-12-13
+update: 2026-12-22
 ---
 
 ## _Statement_
@@ -20,9 +20,9 @@ $$
 
 ## _Proof_
 
-By the definition of the [[empty-class|empty class]], for any $x$,
+By the definition of the [[empty-class|empty class]], for any class $x$,
 $$
 x \in \emptyset \iff (x \ne x \land \IsElement(x)).
 $$
 
-No class $x$ satisfies $x \ne x$, so no class belongs to $\emptyset$. For any $X$, $\emptyset \subseteq X$.
+No class $x$ satisfies $x \ne x$, so no class belongs to $\emptyset$. For any class $X$, $\emptyset \subseteq X$.

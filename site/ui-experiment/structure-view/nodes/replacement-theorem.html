@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replacement Theorem · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#limitation-of-size">Limitation of size</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Replacement Theorem</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>If \(F\) is a <a class="wl" href="../nodes/function.html" data-node="function">function</a> and the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> of \(F\) is a set, then the range of \(F\) is a set; i.e.,
+\[\begin{aligned}
+&amp;\forall F\, \Bigl( (\bigl( \forall x \forall y \forall y'\, \bigl( (\IsElement(x) \land \IsElement(y) \land \IsElement(y') \land \Tuple{x, y} \in F \land \Tuple{x, y'} \in F) \\
+&amp;\quad \quad \quad \implies y = y' \bigr) \bigr) \\
+&amp;\quad \quad {} \land \IsElement(\Dom(F))) \\
+&amp;\quad \implies \IsElement(\Ran(F)) \Bigr).
+\end{aligned}\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">10 paragraphs</span></summary><div class="body"><p>Let \(F\) be a function whose domain is a set. Suppose that \(\Ran(F)\) is not a set. By the <a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">axiom of limitation of size</a>, the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a> <a class="wl" href="../nodes/injective.html" data-node="injective">embeds into</a> \(\Ran(F)\), so there is an <a class="wl" href="../nodes/injective.html" data-node="injective">injection</a> \(I\) between \(\Universe\) and \(\Ran(F)\) whose domain is \(\Universe\).</p><p>By the definition of the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a>, a class belongs to \(\Universe\) if and only if it is a set. By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq \Universe \times \Ran(F)\) whose domain is \(\Universe\), the domain of \(I\) is \(\Universe\). For each set \(v\), one therefore has \(v \in \Universe\), so \(I(v)\) is defined, and we <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">define</a> \(S_v\), the fibre of \(I(v)\), by
+\[S_v := \Class{x : x \in \Dom(F) \land F(x) = I(v)}.\]
+For any class \(x\),
+\[x \in S_v \iff \bigl( x \in \Dom(F) \land F(x) = I(v) \bigr).\]</p><p>The membership law gives \(S_v \subseteq \Dom(F)\). Since \(\Dom(F)\) is a set, the <a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">subset theorem</a> gives that \(S_v\) is a set.</p><p>We <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">define</a> \(G\) by
+\[G := \Class{\Tuple{v, S} : \IsElement(v) \land \IsElement(S) \land \forall x\, \bigl( x \in S \iff x \in S_v \bigr)}.\]
+For any sets \(v\) and \(S\),
+\[\Tuple{v, S} \in G \iff \forall x\, \bigl( x \in S \iff x \in S_v \bigr).\]</p><p>By the definition of \(G\), every element of \(G\) is an ordered pair \(\Tuple{v, S}\) of sets \(v\) and \(S\), and the membership law of \(G\) gives that \(S\) and \(S_v\) have the same members. Since \(S_v \subseteq \Dom(F)\), one has \(S \subseteq \Dom(F)\). By the definition of the <a class="wl" href="../nodes/power-class.html" data-node="power-class">power class</a>, \(S \in \Power{\Dom(F)}\). Since \(v\) is a set, \(v \in \Universe\). By the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, \(\Tuple{v, S} \in \Universe \times \Power{\Dom(F)}\). Thus \(G\) is a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq \Universe \times \Power{\Dom(F)}\).</p><p>For any sets \(v\), \(S\), and \(S'\), suppose \(\Tuple{v, S} \in G\) and \(\Tuple{v, S'} \in G\). The membership law of \(G\) gives that \(S\) and \(S'\) have the same members as \(S_v\), and therefore the same members as one another. By the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>, \(S = S'\). For each set \(v\), there is therefore at most one set \(S\) such that \(\Tuple{v, S} \in G\). The class \(G\) is a relation. By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a>, \(G\) is a function.</p><p>The domain of \(G\) is \(\Universe\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, for any class \(v\), \(v \in \Dom(G)\) if and only if \(v\) is a set and \(\Tuple{v, S} \in G\) for some set \(S\). If \(v \in \Dom(G)\), then \(v\) is a set, so \(v \in \Universe\). If \(v \in \Universe\), then \(v\) is a set and \(S_v\) is a set, so the membership law of \(G\) gives \(\Tuple{v, S_v} \in G\), and therefore \(v \in \Dom(G)\). The two classes have the same members, and the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> gives \(\Dom(G) = \Universe\).</p><p>By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq \Universe \times \Power{\Dom(F)}\) whose domain is \(\Universe\), \(G\) is a function \(\subseteq \Universe \times \Power{\Dom(F)}\) whose domain is \(\Universe\).</p><p>The class \(G\) is injective. For any sets \(v\) and \(v'\), suppose \(G(v) = G(v')\). Since \(\Dom(G) = \Universe\), both sets lie in \(\Dom(G)\). By the definition of the <a class="wl" href="../nodes/function.html" data-node="function">value</a>, \(\Tuple{v, G(v)} \in G\) and \(\Tuple{v', G(v)} \in G\), so the membership law of \(G\) gives that \(G(v)\) has the same members as \(S_v\) and as \(S_{v'}\). Since \(I\) is a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq \Universe \times \Ran(F)\), one has \(I(v) \in \Ran(F)\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">range</a>, there is a set \(x\) with \(\Tuple{x, I(v)} \in F\); then \(x \in \Dom(F)\), and \(F(x) = I(v)\) by the definition of the value. The membership law of \(S_v\) therefore gives \(x \in S_v\). Since \(x \in S_v\) and \(G(v)\) has the same members as \(S_v\), one has \(x \in G(v)\). Since \(G(v)\) has the same members as \(S_{v'}\), one has \(x \in S_{v'}\), and therefore \(F(x) = I(v')\). Hence \(I(v) = F(x) = I(v')\). Since \(I\) is <a class="wl" href="../nodes/injective.html" data-node="injective">injective</a>, \(v = v'\).</p><p>Thus \(G\) is an <a class="wl" href="../nodes/injective.html" data-node="injective">injection</a> between \(\Universe\) and \(\Power{\Dom(F)}\) whose domain is \(\Universe\), and the universal class <a class="wl" href="../nodes/injective.html" data-node="injective">embeds into</a> \(\Power{\Dom(F)}\). By the <a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">axiom of limitation of size</a>, \(\Power{\Dom(F)}\) is not a set. Since \(\Dom(F)\) is a set, the <a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">axiom of power set</a> gives that \(\Power{\Dom(F)}\) is a set. This contradiction shows that \(\Ran(F)\) is a set.<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/Replacement.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/replacement-theorem.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.Classes.PowerClass
+import MkLib.SetTheory.Definitions.Functions.Function
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.FunctionValue
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.SetTheory.Definitions.Relations.RelationRange
+import MkLib.SetTheory.Definitions.Classes.UniversalClass
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Axioms.LimitationOfSize
+import MkLib.SetTheory.Axioms.PowerSet
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+import MkLib.SetTheory.Theorems.OrderedPairCharacterization
+import MkLib.SetTheory.Theorems.OrderedPairIsElement
+import MkLib.SetTheory.Theorems.SubsetOfElement
+
+namespace MkLib
+
+/-- The value at a set of an injection between the universal class and `C` whose domain is the universal class. -/
+noncomputable def embeddedAt (I C : Class) (hI : IsFunctionFrom I universeClass C)
+    (v : Class) (hv : IsElement v) : Class :=
+  functionValue I (isRelation I universeClass C hI.toRelationFrom) v hv hI.isFunction
+    (hI.domain_eq.symm ▸ (mem_universeClass_iff_isElement v).mpr hv)
+
+theorem mem_embeddedAt {I C v : Class} (hI : IsFunctionFrom I universeClass C) (hv : IsElement v) :
+    ∃ hy : IsElement (embeddedAt I C hI v hv),
+      orderedPair v (embeddedAt I C hI v hv) hv hy ∈ I := by
+  unfold embeddedAt
+  exact mem_functionValue_iff I (isRelation I universeClass C hI.toRelationFrom) v hv hI.isFunction
+    (hI.domain_eq.symm ▸ (mem_universeClass_iff_isElement v).mpr hv)
+
+theorem embeddedAt_mem_codomain {I C v : Class} (hI : IsFunctionFrom I universeClass C)
+    (hv : IsElement v) : embeddedAt I C hI v hv ∈ C := by
+  obtain ⟨hy, hmem⟩ := mem_embeddedAt hI hv
+  rcases (mem_cartesianProduct_iff' universeClass C
+      (orderedPair v (embeddedAt I C hI v hv) hv hy)).mp (hI.toRelationFrom hmem) with
+    ⟨_, _, _, hy', heq, _, hyC⟩
+  obtain ⟨_, rfl⟩ := (orderedPair_eq_iff hv hy _ hy').mp heq
+  exact hyC
+
+def replacementFibreFormula (F y : Class) (w : Fin 1 → Class) : Prop :=
+  ∃ (hx : IsElement (w 0)) (hy : IsElement y), orderedPair (w 0) y hx hy ∈ F
+
+theorem replacementFibreFormula_iff (F y x : Class) :
+    replacementFibreFormula F y (Fin.cases x Fin.elim0) ↔
+      ∃ (hx : IsElement x) (hy : IsElement y), orderedPair x y hx hy ∈ F := by
+  simp [replacementFibreFormula, Fin.cases]
+
+theorem subset_relationDomain_of_fibre {F y S : Class} (hf : IsFunction F)
+    (hfib : ∀ x, x ∈ S ↔
+      ∃ (hx : IsElement x) (hy : IsElement y), orderedPair x y hx hy ∈ F) :
+    S ⊆ relationDomain F hf.1 := by
+  intro x hxS
+  obtain ⟨hx, hy, hxy⟩ := (hfib x).mp hxS
+  exact (mem_relationDomain_iff' F hf.1 x).mpr ⟨y, hx, hy, hxy⟩
+
+theorem exists_element_fibre {F I v : Class} (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1))
+    (hdom : IsElement (relationDomain F hf.1)) (hv : IsElement v) :
+    ∃ S, IsElement S ∧
+      ∀ x, x ∈ S ↔
+        ∃ (hx : IsElement x)
+          (hy : IsElement (embeddedAt I (relationRange F hf.1) hI v hv)),
+          orderedPair x (embeddedAt I (relationRange F hf.1) hI v hv) hx hy ∈ F := by
+  let y := embeddedAt I (relationRange F hf.1) hI v hv
+  obtain ⟨S, hS⟩ :=
+    schemaOfClassComprehension (n := 0) (replacementFibreFormula F y) Fin.elim0
+  have hfib :
+      ∀ x, x ∈ S ↔
+        ∃ (hx : IsElement x) (hy : IsElement y), orderedPair x y hx hy ∈ F := by
+    intro x
+    constructor
+    · intro hxS
+      have hform := (hS x).mp hxS
+      rw [replacementFibreFormula_iff] at hform
+      exact hform.1
+    · intro hpair
+      obtain ⟨hx, hy, hxy⟩ := hpair
+      exact (hS x).mpr ⟨(replacementFibreFormula_iff F y x).mpr ⟨hx, hy, hxy⟩, hx⟩
+  have hSub : S ⊆ relationDomain F hf.1 := subset_relationDomain_of_fibre hf hfib
+  exact ⟨S, subset_of_element hdom hSub, hfib⟩
+
+def replacementFibreGraphFormula (F I : Class) (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1))
+    (v : Fin 1 → Class) : Prop :=
+  ∃ v₀ S, ∃ (hv₀ : IsElement v₀) (hS : IsElement S),
+    v 0 = orderedPair v₀ S hv₀ hS ∧
+      ∀ x, x ∈ S ↔
+        ∃ (hx : IsElement x)
+          (hy : IsElement (embeddedAt I (relationRange F hf.1) hI v₀ hv₀)),
+          orderedPair x (embeddedAt I (relationRange F hf.1) hI v₀ hv₀) hx hy ∈ F
+
+theorem replacementFibreGraphFormula_iff (F I p : Class) (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1)) :
+    replacementFibreGraphFormula F I hf hI (Fin.cases p Fin.elim0) ↔
+      ∃ v₀ S, ∃ (hv₀ : IsElement v₀) (hS : IsElement S),
+        p = orderedPair v₀ S hv₀ hS ∧
+          ∀ x, x ∈ S ↔
+            ∃ (hx : IsElement x)
+              (hy : IsElement (embeddedAt I (relationRange F hf.1) hI v₀ hv₀)),
+              orderedPair x (embeddedAt I (relationRange F hf.1) hI v₀ hv₀) hx hy ∈ F := by
+  simp [replacementFibreGraphFormula, Fin.cases]
+
+noncomputable def replacementFibreGraph (F I : Class) (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1)) : Class :=
+  Classical.choose
+    (schemaOfClassComprehension (n := 0) (replacementFibreGraphFormula F I hf hI) Fin.elim0)
+
+theorem mem_replacementFibreGraph_iff (F I p : Class) (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1)) :
+    p ∈ replacementFibreGraph F I hf hI ↔
+      replacementFibreGraphFormula F I hf hI (Fin.cases p Fin.elim0) ∧ IsElement p :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 0) (replacementFibreGraphFormula F I hf hI) Fin.elim0) p
+
+theorem mem_replacementFibreGraph_iff' (F I p : Class) (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1)) :
+    p ∈ replacementFibreGraph F I hf hI ↔
+      ∃ v₀ S, ∃ (hv₀ : IsElement v₀) (hS : IsElement S),
+        p = orderedPair v₀ S hv₀ hS ∧
+          ∀ x, x ∈ S ↔
+            ∃ (hx : IsElement x)
+              (hy : IsElement (embeddedAt I (relationRange F hf.1) hI v₀ hv₀)),
+              orderedPair x (embeddedAt I (relationRange F hf.1) hI v₀ hv₀) hx hy ∈ F := by
+  rw [mem_replacementFibreGraph_iff, replacementFibreGraphFormula_iff]
+  refine Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, ?_⟩)
+  obtain ⟨_, _, hv₀, hS, rfl, _⟩ := h
+  exact isElement_orderedPair _ _ hv₀ hS
+
+theorem isRelationFrom_replacementFibreGraph {F I : Class} (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1)) :
+    IsRelationFrom (replacementFibreGraph F I hf hI) universeClass
+      (powerClass (relationDomain F hf.1)) := by
+  intro p hp
+  obtain ⟨v, S, hv, hS, rfl, hfib⟩ := (mem_replacementFibreGraph_iff' F I p hf hI).mp hp
+  have hPow : S ∈ powerClass (relationDomain F hf.1) := by
+    rw [mem_powerClass_iff']
+    exact ⟨hS, subset_relationDomain_of_fibre hf hfib⟩
+  exact (mem_cartesianProduct_iff' universeClass (powerClass (relationDomain F hf.1)) _).mpr
+    ⟨v, S, hv, hS, rfl, (mem_universeClass_iff_isElement v).mpr hv, hPow⟩
+
+theorem isFunction_replacementFibreGraph {F I : Class} (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1)) :
+    IsFunction (replacementFibreGraph F I hf hI) := by
+  refine ⟨⟨universeClass, powerClass (relationDomain F hf.1),
+      isRelationFrom_replacementFibreGraph hf hI⟩, ?_⟩
+  intro v S S' hv hS hS' hmem hmem'
+  obtain ⟨v₁, S₁, hv₁, hS₁, heq₁, hfib₁⟩ :=
+    (mem_replacementFibreGraph_iff' F I (orderedPair v S hv hS) hf hI).mp hmem
+  obtain ⟨v₂, S₂, hv₂, hS₂, heq₂, hfib₂⟩ :=
+    (mem_replacementFibreGraph_iff' F I (orderedPair v S' hv hS') hf hI).mp hmem'
+  obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hv hS hv₁ hS₁).mp heq₁
+  obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hv hS' hv₂ hS₂).mp heq₂
+  apply extensionality
+  intro x
+  exact (hfib₁ x).trans (hfib₂ x).symm
+
+theorem relationDomain_replacementFibreGraph_eq {F I : Class} (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1))
+    (hdom : IsElement (relationDomain F hf.1)) :
+    relationDomain (replacementFibreGraph F I hf hI)
+        (isFunction_replacementFibreGraph (F := F) (I := I) hf hI).1 =
+      universeClass := by
+  apply extensionality
+  intro v
+  rw [mem_relationDomain_iff' (replacementFibreGraph F I hf hI)
+      (isFunction_replacementFibreGraph (F := F) (I := I) hf hI).1,
+    mem_universeClass_iff_isElement]
+  constructor
+  · rintro ⟨_, hv, _, _⟩
+    exact hv
+  · intro hv
+    obtain ⟨S, hS, hfib⟩ := exists_element_fibre hf hI hdom hv
+    refine ⟨S, hv, hS, ?_⟩
+    rw [mem_replacementFibreGraph_iff']
+    exact ⟨v, S, hv, hS, rfl, hfib⟩
+
+theorem isFunctionFrom_replacementFibreGraph {F I : Class} (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1))
+    (hdom : IsElement (relationDomain F hf.1)) :
+    IsFunctionFrom (replacementFibreGraph F I hf hI) universeClass
+      (powerClass (relationDomain F hf.1)) :=
+  ⟨isRelationFrom_replacementFibreGraph hf hI,
+    isFunction_replacementFibreGraph hf hI,
+    relationDomain_replacementFibreGraph_eq hf hI hdom⟩
+
+theorem isInjective_replacementFibreGraph {F I : Class} (hf : IsFunction F)
+    (hI : IsFunctionFrom I universeClass (relationRange F hf.1)) (hIinj : IsInjective I) :
+    IsInjective (replacementFibreGraph F I hf hI) := by
+  have hG : IsFunction (replacementFibreGraph F I hf hI) :=
+    isFunction_replacementFibreGraph hf hI
+  refine ⟨hG, ?_⟩
+  intro _ v v' hv hv' hvdom hv'dom hval
+  obtain ⟨hS, hmem⟩ :=
+    mem_functionValue_iff (replacementFibreGraph F I hf hI) hG.1 v hv hG hvdom
+  obtain ⟨hS', hmem'⟩ :=
+    mem_functionValue_iff (replacementFibreGraph F I hf hI) hG.1 v' hv' hG hv'dom
+  have hmemSame : orderedPair v'
+      (functionValue (replacementFibreGraph F I hf hI) hG.1 v hv hG hvdom) hv' hS ∈
+        replacementFibreGraph F I hf hI :=
+    orderedPair_mem_right hv' hS' hS hval.symm hmem'
+  let S := functionValue (replacementFibreGraph F I hf hI) hG.1 v hv hG hvdom
+  obtain ⟨_, _, _, _, heq, hfib⟩ :=
+    (mem_replacementFibreGraph_iff' F I (orderedPair v S hv hS) hf hI).mp hmem
+  obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hv hS _ _).mp heq
+  obtain ⟨_, _, _, _, heq', hfib'⟩ :=
+    (mem_replacementFibreGraph_iff' F I (orderedPair v' S hv' hS) hf hI).mp hmemSame
+  obtain ⟨rfl, rfl⟩ := (orderedPair_eq_iff hv' hS _ _).mp heq'
+  have hyRan : embeddedAt I (relationRange F hf.1) hI v hv ∈ relationRange F hf.1 :=
+    embeddedAt_mem_codomain hI hv
+  obtain ⟨x, hx, hy, hxy⟩ :=
+    (mem_relationRange_iff' F hf.1 (embeddedAt I (relationRange F hf.1) hI v hv)).mp hyRan
+  have hxS : x ∈ S := (hfib x).mpr ⟨hx, hy, hxy⟩
+  obtain ⟨hx', hy', hxy'⟩ := (hfib' x).mp hxS
+  have hyeq :
+      embeddedAt I (relationRange F hf.1) hI v hv =
+        embeddedAt I (relationRange F hf.1) hI v' hv' :=
+    hf.2 hx hy hy' hxy hxy'
+  obtain ⟨hyI, hIv⟩ := mem_embeddedAt hI hv
+  obtain ⟨hyI', hIv'⟩ := mem_embeddedAt hI hv'
+  have hIvSame : orderedPair v' (embeddedAt I (relationRange F hf.1) hI v hv) hv' hyI ∈ I :=
+    orderedPair_mem_right hv' hyI' hyI hyeq.symm hIv'
+  exact IsInjective.eq_of_mem hIinj hv hv' hyI hIv hIvSame
+
+/--
+  Replacement: the range of a function with set domain is a set.
+-/
+theorem replacement {F : Class} (hf : IsFunction F) (hdom : IsElement (relationDomain F hf.1)) :
+    IsElement (relationRange F hf.1) := by
+  apply Classical.byContradiction
+  intro hran
+  obtain ⟨I, hI, hIinj⟩ := injection_from_universe_of_not_isElement hran
+  exact not_isElement_of_injection_from_universe
+      ⟨replacementFibreGraph F I hf hI,
+        isFunctionFrom_replacementFibreGraph hf hI hdom,
+        isInjective_replacementFibreGraph hf hI hIinj⟩
+      (isElement_powerClass (relationDomain F hf.1) hdom)
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">Axiom of Limitation of Size</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li></ul></dd></div><div class="row"><dt>Limitation of size</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">Axiom of Limitation of Size</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li aria-current="page">Replacement Theorem</li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Ready. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="subset-of-a-set.html" title="Previous (←)"><small>Previous</small>Subset of a Set</a><a class="next" rel="next" href="cartesian-product-is-a-set.html" title="Next (→)"><small>Next</small>Cartesian Product Is a Set</a></nav>
+</main>
+</body>
+</html>

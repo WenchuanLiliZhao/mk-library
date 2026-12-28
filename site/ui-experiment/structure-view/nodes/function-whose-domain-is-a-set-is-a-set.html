@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function Whose Domain Is a Set Is a Set · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#limitation-of-size">Limitation of size</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Function Whose Domain Is a Set Is a Set</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>Let \(f \subseteq X \times Y\) be a <a class="wl" href="../nodes/function.html" data-node="function">function</a> whose <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> is \(X\). If \(X\) is a set, then \(f\) is a set.</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>Let \(f \subseteq X \times Y\) be a function whose domain is \(X\), where \(X\) is a set. By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq X \times Y\) whose domain is \(X\), \(f\) is a function, the domain of \(f\) is \(X\), and \(f\) is a relation \(\subseteq X \times Y\). The <a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">replacement theorem</a> therefore gives that the range of \(f\) is a set. Since \(X\) and \(\Ran(f)\) are sets, the theorem that a <a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian product is a set</a> gives that \(X \times \Ran(f)\) is a set.</p><p>Let \(p \in f\). Since \(f\) is a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X \times Y\), one has \(p \in X \times Y\). By the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, \(p = \Tuple{x, y}\) for \(x \in X\) and \(y \in Y\). Since \(p \in f\), the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a> \(\Tuple{x, y}\) lies in \(f\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">range</a>, \(y \in \Ran(f)\), so \(p \in X \times \Ran(f)\). Thus \(f\) is a subclass of \(X \times \Ran(f)\). The <a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">subset theorem</a> gives that \(f\) is a set.<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/FunctionOnSetIsElement.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/function-whose-domain-is-a-set-is-a-set.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Definitions.Relations.RelationRange
+import MkLib.SetTheory.Theorems.CartesianProductIsElement
+import MkLib.SetTheory.Theorems.Replacement
+import MkLib.SetTheory.Theorems.SubsetOfElement
+
+namespace MkLib
+
+theorem subset_cartesianProduct_relationRange {f X Y : Class} (hf : IsFunctionFrom f X Y) :
+    f ⊆ cartesianProduct X (relationRange f (isRelation f X Y hf.1)) := by
+  intro p hp
+  obtain ⟨x, y, hx, hy, heq, hxX, _⟩ := (mem_cartesianProduct_iff' X Y p).mp (hf.toRelationFrom hp)
+  have hpair : orderedPair x y hx hy ∈ f := heq ▸ hp
+  have hyRan : y ∈ relationRange f (isRelation f X Y hf.1) :=
+    (mem_relationRange_iff' f (isRelation f X Y hf.1) y).mpr ⟨x, hx, hy, hpair⟩
+  exact (mem_cartesianProduct_iff' X (relationRange f (isRelation f X Y hf.1)) p).mpr
+    ⟨x, y, hx, hy, heq, hxX, hyRan⟩
+
+/--
+  If `f` is a function between `X` and `Y` whose domain is `X` and `X` is a set, then `f` is a set.
+-/
+theorem isElement_of_isFunctionFrom {f X Y : Class}
+    (hf : IsFunctionFrom f X Y) (hX : IsElement X) : IsElement f := by
+  have hDom : IsElement (relationDomain f (isRelation f X Y hf.1)) := by
+    rw [hf.domain_eq]
+    exact hX
+  have hRan : IsElement (relationRange f (isRelation f X Y hf.1)) :=
+    replacement hf.isFunction hDom
+  exact subset_of_element (isElement_cartesianProduct X (relationRange f (isRelation f X Y hf.1)) hX hRan)
+    (subset_cartesianProduct_relationRange hf)
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li></ul></dd></div><div class="row"><dt>Limitation of size</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-limitation-of-size.html" data-node="axiom-of-limitation-of-size">Axiom of Limitation of Size</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li><li aria-current="page">Function Whose Domain Is a Set Is a Set</li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Ready. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="cartesian-product-is-a-set.html" title="Previous (←)"><small>Previous</small>Cartesian Product Is a Set</a><a class="next" rel="next" href="cantors-theorem.html" title="Next (→)"><small>Next</small>Cantor’s Theorem</a></nav>
+</main>
+</body>
+</html>

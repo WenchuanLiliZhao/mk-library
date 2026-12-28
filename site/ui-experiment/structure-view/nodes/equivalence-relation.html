@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equivalence Relation · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#relations-and-functions">Relations and Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Equivalence Relation</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>For any class \(X\), let \(R\) be a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> on \(X\). Then \(R\) is an <em>equivalence relation</em> on \(X\) if and only if \(R\) is <a class="wl" href="../nodes/reflexive.html" data-node="reflexive">reflexive</a> on \(X\), <a class="wl" href="../nodes/symmetric.html" data-node="symmetric">symmetric</a>, and <a class="wl" href="../nodes/transitive.html" data-node="transitive">transitive</a>.</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p class="step"><span class="runin" role="heading" aria-level="4">The equivalence class.</span> For any class \(X\), let \(R\) be an equivalence relation on \(X\). For any class \(x\), the <a class="wl" href="../nodes/relation.html" data-node="relation">image</a> under \(R\) of the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">singleton</a> \(\Class{x}\) is called the <em>equivalence class</em> of \(x\) under \(R\), and we write
+\[\Eqclass{x}{R} := R[\Class{x}].\]
+For any sets \(x\) and \(y\), by the definition of the image, \(y \in R[\Class{x}]\) if and only if there is an \(x' \in \Class{x}\) such that \(x'Ry\). Since \(x\) is a set, \(x\) is the only member of \(\Class{x}\), and therefore
+\[y \in \Eqclass{x}{R} \iff xRy.\]
+For any class \(x\), if \(x\) is a proper class, then \(\Class{x}\) has no member, and therefore \(\Eqclass{x}{R}\) has no member.</p><p class="step"><span class="runin" role="heading" aria-level="4">Representatives.</span> A <em>representative</em> of an equivalence class is an element of that class. When one element is chosen from each equivalence class, the chosen element is also called the representative of its class.</p><p>For any class \(X\), let \(R\) be an equivalence relation on \(X\). For an element \(x\) of \(X\), the class \(x\) is the one used to form \(\Eqclass{x}{R}\), and it is called the representative of \(\Eqclass{x}{R}\). It is a representative in the first sense as well, since \(x \in \Eqclass{x}{R}\): this is the theorem that an <a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">equivalence class contains its representative</a>, whose ground is that \(R\) is reflexive on \(X\), so that \(xRx\). The statement of that theorem does not use the word, which stands only in its name. The equivalence class is also the class named in the theorem on <a class="wl" href="../nodes/equivalence-classes-are-equal.html" data-node="equivalence-classes-are-equal">equivalence classes are equal</a>.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/RelationProperties/EquivalenceRelation.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/equivalence-relation.md
+
+  In the note, for an equivalence relation `R` on `X`, the equivalence class of `x` under `R`,
+  written `[x]_R`, is the image of the singleton `{x}` under `R`.
+  The phrase is not defined here. For `hR : IsEquivalenceOn R X` it is read as
+  `relationImage R X X hR.1 (pairClass x x)`.
+-/
+
+import MkLib.SetTheory.Definitions.Relations.RelationFrom
+import MkLib.SetTheory.Definitions.RelationProperties.Reflexive
+import MkLib.SetTheory.Definitions.RelationProperties.Symmetric
+import MkLib.SetTheory.Definitions.RelationProperties.Transitive
+
+namespace MkLib
+
+/--
+  `R` is an equivalence relation on `X` iff `R` is a relation on `X`
+  (i.e. between `X` and `X`) that is reflexive on `X`, symmetric, and transitive.
+
+  Matches Definition ``equivalence relation'' in `the theory-node`.
+-/
+def IsEquivalenceOn (R X : Class) : Prop :=
+  IsRelationFrom R X X ∧ IsReflexiveOn R X ∧ IsSymmetric R X ∧ IsTransitive R X
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/reflexive.html" data-node="reflexive">Reflexive</a></li><li><a class="wl" href="../nodes/symmetric.html" data-node="symmetric">Symmetric</a></li><li><a class="wl" href="../nodes/transitive.html" data-node="transitive">Transitive</a></li><li><a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">Equivalence Class Contains Its Representative</a></li><li><a class="wl" href="../nodes/equivalence-classes-are-equal.html" data-node="equivalence-classes-are-equal">Equivalence Classes Are Equal</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">Equivalence Class Contains Its Representative</a></li><li><a class="wl" href="../nodes/equivalence-classes-are-equal.html" data-node="equivalence-classes-are-equal">Equivalence Classes Are Equal</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/preorder.html" data-node="preorder">Preorder</a></li></ul></dd></div><div class="row"><dt>Relations and Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/inverse-relation-characterization.html" data-node="inverse-relation-characterization">Inverse Relation Characterization</a></li><li><a class="wl" href="../nodes/reflexive.html" data-node="reflexive">Reflexive</a></li><li><a class="wl" href="../nodes/symmetric.html" data-node="symmetric">Symmetric</a></li><li><a class="wl" href="../nodes/transitive.html" data-node="transitive">Transitive</a></li><li aria-current="page">Equivalence Relation</li><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/equivalence-class-contains-its-representative.html" data-node="equivalence-class-contains-its-representative">Equivalence Class Contains Its Representative</a></li><li><a class="wl" href="../nodes/equivalence-classes-are-equal.html" data-node="equivalence-classes-are-equal">Equivalence Classes Are Equal</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="transitive.html" title="Previous (←)"><small>Previous</small>Transitive</a><a class="next" rel="next" href="singleton-image-criterion-theorem.html" title="Next (→)"><small>Next</small>Singleton Image Criterion Theorem</a></nav>
+</main>
+</body>
+</html>

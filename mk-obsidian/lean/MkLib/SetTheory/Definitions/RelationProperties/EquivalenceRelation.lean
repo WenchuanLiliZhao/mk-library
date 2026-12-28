@@ -1,5 +1,10 @@
 /-
   mklib:link node=wiki-nodes/set-theory/equivalence-relation.md
+
+  In the note, for an equivalence relation `R` on `X`, the equivalence class of `x` under `R`,
+  written `[x]_R`, is the image of the singleton `{x}` under `R`.
+  The phrase is not defined here. For `hR : IsEquivalenceOn R X` it is read as
+  `relationImage R X X hR.1 (pairClass x x)`.
 -/
 
 import MkLib.SetTheory.Definitions.Relations.RelationFrom

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedding Is Transitive · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Embedding Is Transitive</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>If \(X\) <a class="wl" href="../nodes/injective.html" data-node="injective">embeds into</a> \(Y\) and \(Y\) embeds into \(Z\), then \(X\) embeds into \(Z\); i.e.,
+\[(X \Embedto Y \land Y \Embedto Z) \implies X \Embedto Z.\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">1 paragraph</span></summary><div class="body"><p>Since \(X \Embedto Y\) and \(Y \Embedto Z\), there is an <a class="wl" href="../nodes/injective.html" data-node="injective">injection</a> between \(X\) and \(Y\) whose domain is \(X\) and an injection between \(Y\) and \(Z\) whose domain is \(Y\). Denote them by \(f\) and \(g\). By <a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">composition of functions</a>, \(f \circ g\) is a function \(\subseteq X \times Z\) whose domain is \(X\). By <a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">composition preserves injectivity</a>, \(f \circ g\) is injective. Hence \(X \Embedto Z\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/EmbedsIntoTransitive.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/embedding-is-transitive.md
+-/
+
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.Injective
+import MkLib.SetTheory.Theorems.RelationComposeInjective
+import MkLib.SetTheory.Theorems.RelationComposeIsFunction
+
+namespace MkLib
+
+/-- If there is an injection between `X` and `Y` whose domain is `X` and an injection between `Y` and `Z` whose domain is `Y`, there is an injection between `X` and `Z` whose domain is `X`. In the note, `X` embeds into `Y`. -/
+theorem exists_injection_trans {X Y Z : Class}
+    (hXY : ∃ f, IsFunctionFrom f X Y ∧ IsInjective f)
+    (hYZ : ∃ g, IsFunctionFrom g Y Z ∧ IsInjective g) :
+    ∃ f, IsFunctionFrom f X Z ∧ IsInjective f := by
+  rcases hXY with ⟨f, hfXY, hfInj⟩
+  rcases hYZ with ⟨g, hgYZ, hgInj⟩
+  refine ⟨relationCompose f g (isRelation f X Y hfXY.1) (isRelation g Y Z hgYZ.1),
+    isFunctionFrom_relationCompose hfXY hgYZ,
+    isInjective_relationCompose hfInj hgInj⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li aria-current="page">Embedding Is Transitive</li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="composition-preserves-injectivity.html" title="Previous (←)"><small>Previous</small>Composition Preserves Injectivity</a><a class="next" rel="next" href="union-of-injections-is-injective.html" title="Next (→)"><small>Next</small>Union of Injections Is Injective</a></nav>
+</main>
+</body>
+</html>

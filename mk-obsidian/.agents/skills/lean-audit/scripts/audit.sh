@@ -40,7 +40,6 @@ echo "(nothing above means OK)"
 section "5. private declarations (candidates for companion API files)"
 grep -rn --include="*.lean" -E "^private (theorem|def|noncomputable def)" "$LEAN_DIR" | sed 's/ :=.*//' || echo "OK: none"
 
-# The source script's section 6 inventoried `mk-tex:link` markers against TeX files.
-# Link agreement is checked by a separate checker and is not part of this audit.
+# Link agreement is checked by the library check and is not part of this audit.
 
-printf '\nDone. Classify findings per SKILL.md (new-file violation / legacy-recorded / companion-API candidate).\n'
+printf '\nDone. Classify findings per SKILL.md (new-file violation / old and recorded / companion-API candidate).\n'

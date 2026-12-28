@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axiom of Pairing · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#cartesian-product">Cartesian product</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Axiom of Pairing</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Axiom</h2><div class="body"><p>If \(x\) and \(y\) are sets, then every class identical to \(\Class{x, y}\) is itself a set. In symbols,
+\[(\IsElement(x) \land \IsElement(y)) \implies \forall X\, (X = \Class{x, y} \implies \IsElement(X)).\]</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Axioms/Pairing.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/axiom-of-pairing.md
+-/
+
+import MkLib.MemImpliesIsElement
+
+namespace MkLib
+
+/--
+  Pairing: if `x` and `y` are elements, every class whose members are exactly
+  the elements equal to `x` or to `y` is an element.
+
+  Matches the axiom of pairing in its wiki-node.
+-/
+axiom pairing (x y : Class) (hx : IsElement x) (hy : IsElement y) :
+    ∀ X, (∀ w, w ∈ X ↔ (w = x ∨ w = y) ∧ IsElement w) → IsElement X
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Cartesian product</dt><dd><ul class="inline"><li aria-current="page">Axiom of Pairing</li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/axiom-of-union.html" data-node="axiom-of-union">Axiom of Union</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-08">8 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="power-class-equals-the-universe.html" title="Previous (←)"><small>Previous</small>Power Class Equals the Universe</a><a class="next" rel="next" href="ordered-pair.html" title="Next (→)"><small>Next</small>Ordered Pair</a></nav>
+</main>
+</body>
+</html>

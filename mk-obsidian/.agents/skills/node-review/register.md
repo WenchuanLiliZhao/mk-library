@@ -10,7 +10,7 @@ Judge only the passages an agent drafted. A passage that `.agents/rules/wiki-nod
 
 ## The bar
 
-Classify each region as statement (`## _Statement_`), proof (`## _Proof_`), declaration (`## _Declaration_`), or exposition (`## _Convention_`, `## _Remark_`), and judge it against `.agents/rules/prose.md` § Default style. Fail a passage that departs from it, or from a convention it should follow. A departure from § Requirements other than agreement with Lean, as a formula delimiter or the form of a link, is also a finding; agreement with Lean belongs to the coverage review.
+Classify each region as statement (`## _Statement_`), proof (`## _Proof_`, `## _Verification_`), declaration (`## _Declaration_`), or exposition (`## _Convention_`, `## _Remark_`), and judge it against `.agents/rules/prose.md` § Default style. Fail a passage that departs from it, or from a convention it should follow. A departure from § Requirements other than agreement with Lean, as a formula delimiter or the form of a link, is also a finding; agreement with Lean belongs to the coverage review.
 
 ## What to do
 

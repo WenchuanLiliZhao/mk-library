@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartesian Product · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#cartesian-product">Cartesian product</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Cartesian Product</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>For any classes \(X\) and \(Y\), the <em>Cartesian product</em> \(X \times Y\) is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> as the class of all <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pairs</a> \(\Tuple{x, y}\) with \(x \in X\) and \(y \in Y\); i.e.,
+\[X \times Y := \Class{\Tuple{x, y} : x \in X \land y \in Y}.\]</p></div></section>
+<details class="part" id="verification" data-part="verification"><summary><h2 class="label">Verification</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>The definition has the parameters \(X\) and \(Y\). We verify that, for any classes \(X\) and \(Y\), the class it names exists, and we then determine its members.</p><p>For any classes \(X\) and \(Y\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(p\), \(p \in Z\) if and only if \(p\) is a set and there are sets \(x\) and \(y\) such that \(p = \Tuple{x, y}\), \(x \in X\), and \(y \in Y\). The Cartesian product \(X \times Y\) is such a \(Z\). Since an <a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">ordered pair is a set</a>, the condition that \(p\) is a set already follows from the existence of such sets \(x\) and \(y\); thus, for any class \(p\),
+\[p \in X \times Y \iff \exists x\, \exists y\, \bigl(\IsElement(x) \land \IsElement(y) \land p = \Tuple{x, y} \land x \in X \land y \in Y\bigr).\]<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/PairsAndProducts/CartesianProduct.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/cartesian-product.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+import MkLib.SetTheory.Theorems.OrderedPairIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+
+namespace MkLib
+
+def cartesianProductFormula (X Y : Class) (v : Fin 1 → Class) : Prop :=
+  ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
+    v 0 = orderedPair x y hx hy ∧ x ∈ X ∧ y ∈ Y
+
+theorem cartesianProductFormula_iff (X Y p : Class) :
+    cartesianProductFormula X Y (Fin.cases p Fin.elim0) ↔
+      ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
+        p = orderedPair x y hx hy ∧ x ∈ X ∧ y ∈ Y := by
+  simp [cartesianProductFormula]
+
+/--
+  Cartesian product: comprehension for
+  $\psi(p) := \exists x\, \exists y\,(p = \tuple{x,y} \land x \in X \land y \in Y)$ with $n = 0$.
+
+  Matches $X \times Y := \class{\tuple{x,y} : x \in X \land y \in Y}$ in `the theory-node`.
+-/
+noncomputable def cartesianProduct (X Y : Class) : Class :=
+  Classical.choose
+    (schemaOfClassComprehension (n := 0) (cartesianProductFormula X Y) Fin.elim0)
+
+theorem mem_cartesianProduct_iff (X Y p : Class) :
+    p ∈ cartesianProduct X Y ↔
+      cartesianProductFormula X Y (Fin.cases p Fin.elim0) ∧ IsElement p :=
+  Classical.choose_spec
+    (schemaOfClassComprehension (n := 0) (cartesianProductFormula X Y) Fin.elim0) p
+
+theorem mem_cartesianProduct_iff' (X Y p : Class) :
+    p ∈ cartesianProduct X Y ↔
+      ∃ x y, ∃ (hx : IsElement x) (hy : IsElement y),
+        p = orderedPair x y hx hy ∧ x ∈ X ∧ y ∈ Y := by
+  rw [mem_cartesianProduct_iff, cartesianProductFormula_iff]
+  refine Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, ?_⟩)
+  obtain ⟨x, y, hx, hy, rfl, _, _⟩ := h
+  exact isElement_orderedPair x y hx hy
+
+end MkLib
+
+notation:50 X " × " Y =&gt; MkLib.cartesianProduct X Y</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li></ul></dd></div><div class="row"><dt>Verification cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/opening.html" data-node="opening">Opening</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/cartesian-product-is-a-set.html" data-node="cartesian-product-is-a-set">Cartesian Product Is a Set</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li><a class="wl" href="../nodes/union-of-surjections-is-surjective.html" data-node="union-of-surjections-is-surjective">Union of Surjections Is Surjective</a></li><li><a class="wl" href="../nodes/relation-induced-by-a-strict-ordering-is-an-ordering.html" data-node="relation-induced-by-a-strict-ordering-is-an-ordering">Relation Induced by a Strict Ordering Is an Ordering</a></li><li><a class="wl" href="../nodes/strict-part-of-an-ordering-is-a-strict-ordering.html" data-node="strict-part-of-an-ordering-is-a-strict-ordering">Strict Part of an Ordering Is a Strict Ordering</a></li><li><a class="wl" href="../nodes/ordering-characterization.html" data-node="ordering-characterization">Ordering Characterization</a></li><li><a class="wl" href="../nodes/strict-ordering-characterization.html" data-node="strict-ordering-characterization">Strict Ordering Characterization</a></li><li><a class="wl" href="../nodes/uniqueness-of-an-induced-ordering.html" data-node="uniqueness-of-an-induced-ordering">Uniqueness of an Induced Ordering</a></li><li><a class="wl" href="../nodes/subset-of-a-set.html" data-node="subset-of-a-set">Subset of a Set</a></li><li><a class="wl" href="../nodes/replacement-theorem.html" data-node="replacement-theorem">Replacement Theorem</a></li><li><a class="wl" href="../nodes/function-whose-domain-is-a-set-is-a-set.html" data-node="function-whose-domain-is-a-set-is-a-set">Function Whose Domain Is a Set Is a Set</a></li><li><a class="wl" href="../nodes/cantors-theorem.html" data-node="cantors-theorem">Cantor’s Theorem</a></li></ul></dd></div><div class="row"><dt>Cartesian product</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">Axiom of Pairing</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li><a class="wl" href="../nodes/ordered-pair-characterization.html" data-node="ordered-pair-characterization">Ordered Pair Characterization</a></li><li aria-current="page">Cartesian Product</li><li><a class="wl" href="../nodes/axiom-of-union.html" data-node="axiom-of-union">Axiom of Union</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="ordered-pair-characterization.html" title="Previous (←)"><small>Previous</small>Ordered Pair Characterization</a><a class="next" rel="next" href="axiom-of-union.html" title="Next (→)"><small>Next</small>Axiom of Union</a></nav>
+</main>
+</body>
+</html>

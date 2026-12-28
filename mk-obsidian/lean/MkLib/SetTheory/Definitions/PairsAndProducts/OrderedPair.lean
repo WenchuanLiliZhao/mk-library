@@ -62,6 +62,22 @@ theorem mem_pairClass_right (x y : Class) (hy : IsElement y) :
 noncomputable def orderedPair (x y : Class) (_hx : IsElement x) (_hy : IsElement y) : Class :=
   pairClass (pairClass x x) (pairClass x y)
 
+/--
+  The members of `⟨x, y⟩` are exactly `{x}` and `{x, y}`. The $\IsElement$ guard of
+  `mem_pairClass_iff'` is dropped, since both classes are elements by `isElement_pairClass`.
+-/
+theorem mem_orderedPair_iff {x y w : Class} (hx : IsElement x) (hy : IsElement y) :
+    w ∈ orderedPair x y hx hy ↔ w = pairClass x x ∨ w = pairClass x y := by
+  rw [orderedPair, mem_pairClass_iff']
+  constructor
+  · intro h
+    exact h.1
+  · intro h
+    refine ⟨h, ?_⟩
+    rcases h with rfl | rfl
+    · exact isElement_pairClass x x hx hx
+    · exact isElement_pairClass x y hx hy
+
 theorem eq_of_pairClass_singleton {x y : Class} (hx : IsElement x) (_hy : IsElement y)
     (h : pairClass x x = pairClass y y) : x = y := by
   have hxmem := mem_pairClass_left x x hx

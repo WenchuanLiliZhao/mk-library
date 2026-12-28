@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Union of Surjections Is Surjective · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#functions">Functions</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Union of Surjections Is Surjective</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>Let \(f \subseteq X \times Y\) be a <a class="wl" href="../nodes/function.html" data-node="function">function</a> whose domain is \(X\) and which is <a class="wl" href="../nodes/surjective.html" data-node="surjective">surjective</a> onto \(Y\), and let \(g \subseteq X' \times Y'\) be a function whose domain is \(X'\) and which is surjective onto \(Y'\). If \(X\) and \(X'\) are <a class="wl" href="../nodes/intersection.html" data-node="intersection">disjoint</a>, then the <a class="wl" href="../nodes/union.html" data-node="union">union</a> \(f \cup g\) is a function \(\subseteq (X \cup X') \times (Y \cup Y')\) whose domain is \(X \cup X'\) and which is surjective onto \(Y \cup Y'\).</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">6 paragraphs</span></summary><div class="body"><p>The hypothesis that \(X\) and \(X'\) are disjoint is used only in the proof that \(f \cup g\) is a <a class="wl" href="../nodes/function.html" data-node="function">function</a>.</p><p><strong>Claim: The union \(f \cup g\) is a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq (X \cup X') \times (Y \cup Y')\).</strong> Let \(p \in f \cup g\). By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, \(p \in f\) or \(p \in g\). Suppose \(p \in f\). Since \(f\) is a function \(\subseteq X \times Y\) whose domain is \(X\) and which is <a class="wl" href="../nodes/surjective.html" data-node="surjective">surjective</a> onto \(Y\), \(f\) is a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq X \times Y\) whose domain is \(X\), and so a relation \(\subseteq X \times Y\). By the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X \times Y\), \(p \in X \times Y\). By the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, there are sets \(x\) and \(y\) such that \(p = \Tuple{x, y}\), \(x \in X\), and \(y \in Y\). By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, \(x \in X \cup X'\) and \(y \in Y \cup Y'\), and therefore \(p \in (X \cup X') \times (Y \cup Y')\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>. If \(p \in g\), the same reasoning, with \(g\), \(X'\), and \(Y'\) in place of \(f\), \(X\), and \(Y\), yields \(p \in (X \cup X') \times (Y \cup Y')\).</p><p><strong>Claim: The union \(f \cup g\) is a <a class="wl" href="../nodes/function.html" data-node="function">function</a>.</strong> Since \(f \cup g\) is a relation \(\subseteq (X \cup X') \times (Y \cup Y')\), it is a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a>. For any sets \(x\), \(y\), and \(y'\), suppose \(\Tuple{x, y} \in f \cup g\) and \(\Tuple{x, y'} \in f \cup g\). By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, each pair lies in \(f\) or in \(g\). If \(\Tuple{x, y} \in f\) and \(\Tuple{x, y'} \in g\), then, since \(f\) is a function \(\subseteq X \times Y\) whose domain is \(X\), \(\Tuple{x, y} \in X \times Y\) by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X \times Y\), so \(x \in X\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>, and, since \(g\) is a function \(\subseteq X' \times Y'\) whose domain is \(X'\), \(\Tuple{x, y'} \in X' \times Y'\) by the definition of a <a class="wl" href="../nodes/relation.html" data-node="relation">relation</a> \(\subseteq X' \times Y'\), so \(x \in X'\) by the definition of the <a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian product</a>. Then \(x \in X\) and \(x \in X'\), contrary to the hypothesis that \(X\) and \(X'\) are <a class="wl" href="../nodes/intersection.html" data-node="intersection">disjoint</a>. The case in which \(\Tuple{x, y} \in g\) and \(\Tuple{x, y'} \in f\) is the same. Thus both pairs lie in \(f\), or both lie in \(g\). If both lie in \(f\), then \(f\) is a function by the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq X \times Y\) whose domain is \(X\), and \(y = y'\) by the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a>. If both lie in \(g\), then \(g\) is a function by the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq X' \times Y'\) whose domain is \(X'\), and \(y = y'\) by the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a>.</p><p><strong>Claim: The <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a> of \(f \cup g\) is \(X \cup X'\).</strong> Since \(f\) is a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq X \times Y\) whose domain is \(X\), \(\Dom(f) = X\), and since \(g\) is a function \(\subseteq X' \times Y'\) whose domain is \(X'\), \(\Dom(g) = X'\). Suppose \(x \in \Dom(f \cup g)\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, \(\Tuple{x, y} \in f \cup g\) for some set \(y\), and by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, \(\Tuple{x, y} \in f\) or \(\Tuple{x, y} \in g\). If \(\Tuple{x, y} \in f\), then \(x \in \Dom(f)\) by the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, and \(\Dom(f) = X\), so \(x \in X\), and therefore \(x \in X \cup X'\) by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>. If \(\Tuple{x, y} \in g\), then \(x \in \Dom(g)\) by the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>, and \(\Dom(g) = X'\), so \(x \in X'\), and therefore \(x \in X \cup X'\) by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>. Suppose, conversely, that \(x \in X \cup X'\). By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, \(x \in X\) or \(x \in X'\). If \(x \in X\), then \(x\) is a set, and \(x \in \Dom(f)\) since \(\Dom(f) = X\). Let \(y = f(x)\). By the definition of the <a class="wl" href="../nodes/function.html" data-node="function">value</a>, \(\Tuple{x, y} \in f\), so \(\Tuple{x, y} \in f \cup g\) by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, and therefore \(x \in \Dom(f \cup g)\) by the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">domain</a>. If \(x \in X'\), the same reasoning, with \(g\) and \(X'\) in place of \(f\) and \(X\), yields \(x \in \Dom(f \cup g)\). The classes \(\Dom(f \cup g)\) and \(X \cup X'\) consist of the same elements, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal.</p><p><strong>Claim: The union \(f \cup g\) is <a class="wl" href="../nodes/surjective.html" data-node="surjective">surjective</a> onto \(Y \cup Y'\).</strong> The union \(f \cup g\) is a function. Since \(f\) is a <a class="wl" href="../nodes/surjective.html" data-node="surjective">surjection</a> onto \(Y\), \(\Ran(f) = Y\), and since \(g\) is a surjection onto \(Y'\), \(\Ran(g) = Y'\). Suppose \(y \in \Ran(f \cup g)\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">range</a>, \(\Tuple{x, y} \in f \cup g\) for some set \(x\), and by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, \(\Tuple{x, y} \in f\) or \(\Tuple{x, y} \in g\). If \(\Tuple{x, y} \in f\), then \(y \in \Ran(f)\) by the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">range</a>, and \(\Ran(f) = Y\), so \(y \in Y\), and therefore \(y \in Y \cup Y'\) by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>. If \(\Tuple{x, y} \in g\), then \(y \in \Ran(g)\) by the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">range</a>, and \(\Ran(g) = Y'\), so \(y \in Y'\), and therefore \(y \in Y \cup Y'\) by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>. Suppose, conversely, that \(y \in Y \cup Y'\). By the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, \(y \in Y\) or \(y \in Y'\). If \(y \in Y\), then \(y \in \Ran(f)\), since \(\Ran(f) = Y\). By the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">range</a>, \(\Tuple{x, y} \in f\) for some set \(x\), so \(\Tuple{x, y} \in f \cup g\) by the definition of the <a class="wl" href="../nodes/union.html" data-node="union">union</a>, and therefore \(y \in \Ran(f \cup g)\) by the definition of the <a class="wl" href="../nodes/relation.html" data-node="relation">range</a>. If \(y \in Y'\), the same reasoning, with \(g\) and \(Y'\) in place of \(f\) and \(Y\), yields \(y \in \Ran(f \cup g)\). The classes \(\Ran(f \cup g)\) and \(Y \cup Y'\) consist of the same elements, and by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a> they are equal.</p><p>By the definition of a <a class="wl" href="../nodes/function.html" data-node="function">function</a> \(\subseteq (X \cup X') \times (Y \cup Y')\) whose domain is \(X \cup X'\), the union \(f \cup g\) is a function \(\subseteq (X \cup X') \times (Y \cup Y')\) whose domain is \(X \cup X'\). Since it is surjective onto \(Y \cup Y'\), it is a function \(\subseteq (X \cup X') \times (Y \cup Y')\) whose domain is \(X \cup X'\) and which is <a class="wl" href="../nodes/surjective.html" data-node="surjective">surjective</a> onto \(Y \cup Y'\).<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/UnionOfSurjectionsIsSurjective.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/union-of-surjections-is-surjective.md
+-/
+
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.Extensionality
+import MkLib.SetTheory.Definitions.Classes.Union
+import MkLib.SetTheory.Definitions.Functions.FunctionFrom
+import MkLib.SetTheory.Definitions.Functions.FunctionValue
+import MkLib.SetTheory.Definitions.Functions.Surjective
+import MkLib.SetTheory.Definitions.PairsAndProducts.CartesianProduct
+import MkLib.SetTheory.Definitions.Relations.RelationDomain
+import MkLib.SetTheory.Definitions.Relations.RelationRange
+import MkLib.SetTheory.Theorems.RelationComposeIsFunction
+
+namespace MkLib
+
+theorem isFunctionFrom_union_of_surjective {f g X X' Y Y' : Class}
+    (hf : IsFunctionFrom f X Y) (hfSurj : IsSurjectiveOnto f Y)
+    (hg : IsFunctionFrom g X' Y') (hgSurj : IsSurjectiveOnto g Y')
+    (hX : ∀ x, x ∈ X → x ∉ X') :
+    IsFunctionFrom (f ∪ g) (X ∪ X') (Y ∪ Y') ∧ IsSurjectiveOnto (f ∪ g) (Y ∪ Y') := by
+  have hrel : IsRelationFrom (f ∪ g) (X ∪ X') (Y ∪ Y') := by
+    intro p hp
+    rcases (mem_binaryUnion_iff' f g p).mp hp with hpf | hpg
+    · rcases (mem_cartesianProduct_iff' X Y p).mp (hf.1 hpf) with
+        ⟨x, y, hx, hy, rfl, hxX, hyY⟩
+      exact (mem_cartesianProduct_iff' (X ∪ X') (Y ∪ Y') (orderedPair x y hx hy)).mpr
+        ⟨x, y, hx, hy, rfl,
+          (mem_binaryUnion_iff' X X' x).mpr (Or.inl hxX),
+          (mem_binaryUnion_iff' Y Y' y).mpr (Or.inl hyY)⟩
+    · rcases (mem_cartesianProduct_iff' X' Y' p).mp (hg.1 hpg) with
+        ⟨x, y, hx, hy, rfl, hxX, hyY⟩
+      exact (mem_cartesianProduct_iff' (X ∪ X') (Y ∪ Y') (orderedPair x y hx hy)).mpr
+        ⟨x, y, hx, hy, rfl,
+          (mem_binaryUnion_iff' X X' x).mpr (Or.inr hxX),
+          (mem_binaryUnion_iff' Y Y' y).mpr (Or.inr hyY)⟩
+  have hfun : IsFunction (f ∪ g) := by
+    refine ⟨isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel, ?_⟩
+    intro x y y' hx hy hy' hxy hxy'
+    rcases (mem_binaryUnion_iff' f g (orderedPair x y hx hy)).mp hxy with hpf | hpg
+    · rcases (mem_binaryUnion_iff' f g (orderedPair x y' hx hy')).mp hxy' with hpf' | hpg'
+      · exact hf.2.2 hx hy hy' hpf hpf'
+      · exact False.elim ((hX x (mem_isRelationFrom_left hx hy hf.1 hpf))
+          (mem_isRelationFrom_left hx hy' hg.1 hpg'))
+    · rcases (mem_binaryUnion_iff' f g (orderedPair x y' hx hy')).mp hxy' with hpf' | hpg'
+      · exact False.elim ((hX x (mem_isRelationFrom_left hx hy' hf.1 hpf'))
+          (mem_isRelationFrom_left hx hy hg.1 hpg))
+      · exact hg.2.2 hx hy hy' hpg hpg'
+  have hdom : relationDomain (f ∪ g) (isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel) =
+      X ∪ X' := by
+    apply extensionality
+    intro x
+    constructor
+    · intro hxdom
+      rcases (mem_relationDomain_iff' (f ∪ g)
+          (isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel) x).mp hxdom with ⟨y, hx, hy, hxy⟩
+      rcases (mem_binaryUnion_iff' f g (orderedPair x y hx hy)).mp hxy with hpf | hpg
+      · have hxdomf : x ∈ relationDomain f (isRelation f X Y hf.1) :=
+          (mem_relationDomain_iff' f (isRelation f X Y hf.1) x).mpr ⟨y, hx, hy, hpf⟩
+        exact (mem_binaryUnion_iff' X X' x).mpr (Or.inl (hf.domain_eq ▸ hxdomf))
+      · have hxdomg : x ∈ relationDomain g (isRelation g X' Y' hg.1) :=
+          (mem_relationDomain_iff' g (isRelation g X' Y' hg.1) x).mpr ⟨y, hx, hy, hpg⟩
+        exact (mem_binaryUnion_iff' X X' x).mpr (Or.inr (hg.domain_eq ▸ hxdomg))
+    · intro hx
+      rcases (mem_binaryUnion_iff' X X' x).mp hx with hxX | hxX'
+      · have hxE : IsElement x := mem_implies_isElement x X hxX
+        have hxdomf : x ∈ relationDomain f (isRelation f X Y hf.1) :=
+          hf.domain_eq.symm ▸ hxX
+        obtain ⟨hy, hxy⟩ :=
+          mem_functionValue_iff f (isRelation f X Y hf.1) x hxE hf.2 hxdomf
+        exact (mem_relationDomain_iff' (f ∪ g)
+            (isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel) x).mpr
+          ⟨functionValue f (isRelation f X Y hf.1) x hxE hf.2 hxdomf, hxE, hy,
+            (mem_binaryUnion_iff' f g
+              (orderedPair x (functionValue f (isRelation f X Y hf.1) x hxE hf.2 hxdomf)
+                hxE hy)).mpr (Or.inl hxy)⟩
+      · have hxE : IsElement x := mem_implies_isElement x X' hxX'
+        have hxdomg : x ∈ relationDomain g (isRelation g X' Y' hg.1) :=
+          hg.domain_eq.symm ▸ hxX'
+        obtain ⟨hy, hxy⟩ :=
+          mem_functionValue_iff g (isRelation g X' Y' hg.1) x hxE hg.2 hxdomg
+        exact (mem_relationDomain_iff' (f ∪ g)
+            (isRelation (f ∪ g) (X ∪ X') (Y ∪ Y') hrel) x).mpr
+          ⟨functionValue g (isRelation g X' Y' hg.1) x hxE hg.2 hxdomg, hxE, hy,
+            (mem_binaryUnion_iff' f g
+              (orderedPair x (functionValue g (isRelation g X' Y' hg.1) x hxE hg.2 hxdomg)
+                hxE hy)).mpr (Or.inr hxy)⟩
+  have hsurj : IsSurjectiveOnto (f ∪ g) (Y ∪ Y') := by
+    refine ⟨hfun, ?_⟩
+    apply extensionality
+    intro y
+    constructor
+    · intro hyRan
+      rcases (mem_relationRange_iff' (f ∪ g) hfun.1 y).mp hyRan with ⟨x, hx, hy, hxy⟩
+      rcases (mem_binaryUnion_iff' f g (orderedPair x y hx hy)).mp hxy with hfxy | hgxy
+      · rcases hfSurj with ⟨hFf, hFr⟩
+        exact (mem_binaryUnion_iff' Y Y' y).mpr (Or.inl
+          (hFr ▸ (mem_relationRange_iff' f hFf.1 y).mpr ⟨x, hx, hy, hfxy⟩))
+      · rcases hgSurj with ⟨hGf, hGr⟩
+        exact (mem_binaryUnion_iff' Y Y' y).mpr (Or.inr
+          (hGr ▸ (mem_relationRange_iff' g hGf.1 y).mpr ⟨x, hx, hy, hgxy⟩))
+    · intro hyU
+      rcases (mem_binaryUnion_iff' Y Y' y).mp hyU with hyY | hyY'
+      · rcases hfSurj with ⟨hFf, hFr⟩
+        have hyF : y ∈ relationRange f hFf.1 := hFr.symm ▸ hyY
+        rcases (mem_relationRange_iff' f hFf.1 y).mp hyF with ⟨x, hx, hy, hxy⟩
+        exact (mem_relationRange_iff' (f ∪ g) hfun.1 y).mpr
+          ⟨x, hx, hy, (mem_binaryUnion_iff' f g (orderedPair x y hx hy)).mpr (Or.inl hxy)⟩
+      · rcases hgSurj with ⟨hGf, hGr⟩
+        have hyG : y ∈ relationRange g hGf.1 := hGr.symm ▸ hyY'
+        rcases (mem_relationRange_iff' g hGf.1 y).mp hyG with ⟨x, hx, hy, hxy⟩
+        exact (mem_relationRange_iff' (f ∪ g) hfun.1 y).mpr
+          ⟨x, hx, hy, (mem_binaryUnion_iff' f g (orderedPair x y hx hy)).mpr (Or.inr hxy)⟩
+  exact ⟨⟨hrel, hfun, hdom⟩, hsurj⟩
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li></ul></dd></div><div class="row"><dt>Functions</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/function.html" data-node="function">Function</a></li><li><a class="wl" href="../nodes/injective.html" data-node="injective">Injective</a></li><li><a class="wl" href="../nodes/surjective.html" data-node="surjective">Surjective</a></li><li><a class="wl" href="../nodes/bijective.html" data-node="bijective">Bijective</a></li><li><a class="wl" href="../nodes/inverse-of-an-injective-function.html" data-node="inverse-of-an-injective-function">Inverse of an Injective Function</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/composition-of-functions.html" data-node="composition-of-functions">Composition of Functions</a></li><li><a class="wl" href="../nodes/composition-preserves-injectivity.html" data-node="composition-preserves-injectivity">Composition Preserves Injectivity</a></li><li><a class="wl" href="../nodes/embedding-is-transitive.html" data-node="embedding-is-transitive">Embedding Is Transitive</a></li><li><a class="wl" href="../nodes/union-of-injections-is-injective.html" data-node="union-of-injections-is-injective">Union of Injections Is Injective</a></li><li aria-current="page">Union of Surjections Is Surjective</li><li><a class="wl" href="../nodes/union-of-bijections-is-bijective.html" data-node="union-of-bijections-is-bijective">Union of Bijections Is Bijective</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="union-of-injections-is-injective.html" title="Previous (←)"><small>Previous</small>Union of Injections Is Injective</a><a class="next" rel="next" href="union-of-bijections-is-bijective.html" title="Next (→)"><small>Next</small>Union of Bijections Is Bijective</a></nav>
+</main>
+</body>
+</html>

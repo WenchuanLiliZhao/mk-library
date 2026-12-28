@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordered Pair Characterization · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#cartesian-product">Cartesian product</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Ordered Pair Characterization</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Theorem</h2><div class="body"><p>For any sets \(x\) and \(y\), and any sets \(x'\) and \(y'\), the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pairs</a> \(\Tuple{x, y}\) and \(\Tuple{x', y'}\) are identical if and only if \(x = x'\) and \(y = y'\); i.e.,
+\[\Tuple{x, y} = \Tuple{x', y'} \iff (x = x' \land y = y').\]</p></div></section>
+<details class="part" id="proof" data-part="proof" open><summary><h2 class="label">Proof</h2><span class="hint">5 paragraphs</span></summary><div class="body"><p>(\(\Leftarrow\)) If \(x = x'\) and \(y = y'\), then \(\Class{x} = \Class{x'}\) and \(\Class{x, y} = \Class{x', y'}\), and hence \(\Tuple{x, y} = \Tuple{x', y'}\), by the definition of the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a>.</p><p>(\(\Rightarrow\)) Suppose \(\Tuple{x, y} = \Tuple{x', y'}\). By the definition of the <a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">ordered pair</a>,
+\[\Class{\Class{x}, \Class{x, y}} = \Class{\Class{x'}, \Class{x', y'}}.\]
+By the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">class-builder</a>, a set that belongs to \(\Class{a, b}\) equals \(a\) or \(b\). Call this the membership law of a pair. Since \(\Class{x} \in \Tuple{x, y}\), one has \(\Class{x} \in \Tuple{x', y'}\), and the membership law gives \(\Class{x} = \Class{x'}\) or \(\Class{x} = \Class{x', y'}\).</p><p>If \(\Class{x} = \Class{x'}\), then \(x = x'\), because the only member of a <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">singleton</a> is its element. Also \(\Class{x, y} \in \Tuple{x, y}\), so \(\Class{x, y} \in \Tuple{x', y'}\), and the membership law gives \(\Class{x, y} = \Class{x'}\) or \(\Class{x, y} = \Class{x', y'}\). Suppose \(\Class{x, y} = \Class{x'}\). If \(y \ne x'\), then \(y \ne x\), so \(\Class{x, y}\) contains two distinct elements while \(\Class{x'}\) contains only one, and this alternative is impossible. Thus \(y = x'\), and hence \(y = x\). It follows that \(\Tuple{x', y'} = \Tuple{x, y} = \Class{\Class{x}}\), since \(\Class{x, x} = \Class{x}\) by the <a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">axiom of extensionality</a>. Since \(\Class{x} = \Class{x'}\), this gives \(\Tuple{x', y'} = \Class{\Class{x'}}\). Therefore \(\Class{x', y'} \in \Class{\Class{x'}}\), so \(\Class{x', y'} = \Class{x'}\), and hence \(x' = y'\). Thus \(y = y'\).</p><p>Suppose \(\Class{x, y} = \Class{x', y'}\), still under \(\Class{x} = \Class{x'}\). Then \(y \in \Class{x', y'}\), so \(y = x'\) or \(y = y'\). If \(y = y'\), then \(x = x'\) and \(y = y'\). If \(y = x'\), then \(y = x\), so \(\Class{x, y} = \Class{x'}\), and therefore \(\Class{x', y'} = \Class{x'}\), and hence \(y' = y\).</p><p>If \(\Class{x} = \Class{x', y'}\), then \(x'\) and \(y'\) are members of \(\Class{x}\), which contains only one element, so \(x' = y'\). Hence \(\Class{x', y'} = \Class{x'}\), and therefore \(\Class{x} = \Class{x'}\). The preceding case then yields \(x = x'\) and \(y = y'\).<span class="qed" aria-hidden="true"></span></p></div></details>
+<section class="part" id="remark" data-part="remark"><h2 class="label">Remark</h2><div class="body"><h3>On counting elements</h3><p>In the proof, alternatives are set aside by comparing numbers of elements. Under the assumptions \(\Class{x} = \Class{x'}\) and hence \(x = x'\), the equality \(\Class{x, y} = \Class{x'}\) is declared impossible when \(y \ne x'\), because \(\Class{x, y}\) then contains two distinct elements while \(\Class{x'}\) contains only one. The equality \(\Class{x} = \Class{x', y'}\) is read in the same way, and yields \(x' = y'\) at once. These comparisons are intuitive steps. The language of the development gives them no formal support: nothing yet says of a class that it has two elements, or one, and the resources in force are membership and identity.</p><p>The same exclusion is proved from those resources. For any sets \(x\), \(y\), and \(x'\), assume \(x = x'\) and \(y \ne x'\). Suppose \(\Class{x, y} = \Class{x'}\). By the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">class-builder</a>, \(y \in \Class{x, y}\), since \(y = y\) and \(\IsElement(y)\). Identical classes have the same members, so \(y \in \Class{x'}\). Reading the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">class-builder</a> at \(\Class{x'}\) gives
+\[\forall w\,(w \in \Class{x'} \iff (w = x' \land \IsElement(w))).\]
+Hence \(y = x'\), which contradicts \(y \ne x'\). Therefore \(\Class{x, y} \ne \Class{x'}\), and the alternative \(\Class{x, y} = \Class{x'}\) forces \(y = x'\). Similarly, \(\Class{x} = \Class{x', y'}\) forces \(x' = y'\).</p><p>The same reliance is ordinary in a mathematical proof. A written proof may use an intuition that the language of its system does not underwrite, and a formalized proof is the later check.</p></div></section>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Theorems/OrderedPairCharacterization.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/ordered-pair-characterization.md
+-/
+
+import MkLib.SetTheory.Definitions.PairsAndProducts.OrderedPair
+
+namespace MkLib
+
+/--
+  Ordered pairs of elements determine their components.
+
+  The borderline case is `orderedPair x x`: the Kuratowski encoding collapses to
+  `pairClass (pairClass x x) (pairClass x x)`. This theorem shows that
+  extensional equality still recovers both coordinates---including when they agree.
+-/
+theorem orderedPair_eq_iff {x y x' y' : Class} (hx : IsElement x) (hy : IsElement y)
+    (hx' : IsElement x') (hy' : IsElement y') :
+    orderedPair x y hx hy = orderedPair x' y' hx' hy' ↔ x = x' ∧ y = y' := by
+  constructor
+  · intro h
+    exact orderedPair_eq_components hx hy hx' hy' h
+  · rintro ⟨rfl, rfl⟩
+    rfl
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li></ul></dd></div><div class="row"><dt>Proof cites</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/relation.html" data-node="relation">Relation</a></li><li><a class="wl" href="../nodes/inverse-relation-characterization.html" data-node="inverse-relation-characterization">Inverse Relation Characterization</a></li><li><a class="wl" href="../nodes/singleton-image-criterion-theorem.html" data-node="singleton-image-criterion-theorem">Singleton Image Criterion Theorem</a></li><li><a class="wl" href="../nodes/composition.html" data-node="composition">Composition</a></li><li><a class="wl" href="../nodes/induced-relation.html" data-node="induced-relation">Induced Relation</a></li><li><a class="wl" href="../nodes/relation-induced-by-a-strict-ordering-is-an-ordering.html" data-node="relation-induced-by-a-strict-ordering-is-an-ordering">Relation Induced by a Strict Ordering Is an Ordering</a></li><li><a class="wl" href="../nodes/strict-part.html" data-node="strict-part">Strict Part</a></li><li><a class="wl" href="../nodes/strict-part-of-an-ordering-is-a-strict-ordering.html" data-node="strict-part-of-an-ordering-is-a-strict-ordering">Strict Part of an Ordering Is a Strict Ordering</a></li><li><a class="wl" href="../nodes/strict-ordering-characterization.html" data-node="strict-ordering-characterization">Strict Ordering Characterization</a></li></ul></dd></div><div class="row"><dt>Cartesian product</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-pairing.html" data-node="axiom-of-pairing">Axiom of Pairing</a></li><li><a class="wl" href="../nodes/ordered-pair.html" data-node="ordered-pair">Ordered Pair</a></li><li><a class="wl" href="../nodes/ordered-pair-is-a-set.html" data-node="ordered-pair-is-a-set">Ordered Pair Is a Set</a></li><li aria-current="page">Ordered Pair Characterization</li><li><a class="wl" href="../nodes/cartesian-product.html" data-node="cartesian-product">Cartesian Product</a></li><li><a class="wl" href="../nodes/axiom-of-union.html" data-node="axiom-of-union">Axiom of Union</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-27">27 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="ordered-pair-is-a-set.html" title="Previous (←)"><small>Previous</small>Ordered Pair Is a Set</a><a class="next" rel="next" href="cartesian-product.html" title="Next (→)"><small>Next</small>Cartesian Product</a></nav>
+</main>
+</body>
+</html>

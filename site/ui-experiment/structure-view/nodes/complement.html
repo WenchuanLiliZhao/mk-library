@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complement · mklib</title>
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    document.documentElement.classList.add("typesetting");
+    setTimeout(function () { document.documentElement.classList.remove("typesetting"); }, 3000);
+  </script>
+  <script src="../mathjax.js"></script>
+  <script src="../data.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" defer></script>
+</head>
+<body class="node">
+<header class="head">
+  <nav class="where" aria-label="Position">
+    <a class="mark" href="../contents.html">mklib</a>
+    <ol><li><a href="../contents.html#set-theory">Set Theory</a></li><li><a href="../contents.html#classes-and-membership">Classes and Membership</a></li></ol>
+  </nav>
+  <nav class="tools" aria-label="Library">
+    <a href="../contents.html">Contents</a><a href="../statements.html">Statements</a>
+    <button type="button" data-search aria-keyshortcuts="/">Search <kbd>/</kbd></button>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Complement</h1>
+<section class="part" id="statement" data-part="statement"><h2 class="label">Definition</h2><div class="body"><p>For any classes \(X\) and \(Y\), the <em>complement</em> of \(X\) in \(Y\) is <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">defined</a> by
+\[Y \setminus X := \Class{x : x \in Y \land x \notin X}.\]</p></div></section>
+<section class="part" id="convention" data-part="convention"><h2 class="label">Convention</h2><div class="body"><p>For any class \(Y\) and any formula \(\psi(x)\), the notation \(\Class{x \in Y : \psi(x)}\) abbreviates \(\Class{x : x \in Y \land \psi(x)}\).</p><p>For any class \(X\), we write \(X^{\complement}\) for the complement of \(X\) in the <a class="wl" href="../nodes/universal-class.html" data-node="universal-class">universal class</a>, that is, for \(\Universe \setminus X\).</p></div></section>
+<details class="part" id="verification" data-part="verification"><summary><h2 class="label">Verification</h2><span class="hint">2 paragraphs</span></summary><div class="body"><p>The definition has the parameters \(X\) and \(Y\). We verify that, for any classes \(X\) and \(Y\), the class it names exists, and we then determine its members.</p><p>For any classes \(X\) and \(Y\), by the <a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">axiom schema of class-comprehension</a>, there exists a class \(Z\) such that, for any class \(x\), \(x \in Z\) if and only if \(x \in Y\), \(x \notin X\), and \(x\) is a set. The complement \(Y \setminus X\) is such a \(Z\). Since every member of a class is a set, the condition that \(x\) is a set already follows from \(x \in Y\); thus, for any class \(x\),
+\[x \in Y \setminus X \iff (x \in Y \land x \notin X).\]<span class="qed" aria-hidden="true"></span></p></div></details>
+  </article>
+  <dl class="apparatus"><div class="row"><dt>Checked in Lean</dt><dd><details class="module"><summary>MkLib/SetTheory/Definitions/Classes/Complement.lean</summary><pre class="lean">/-
+  mklib:link node=wiki-nodes/set-theory/complement.md
+-/
+
+import MkLib.MemImpliesIsElement
+import MkLib.SetTheory.Axioms.SchemaOfClassComprehension
+
+namespace MkLib
+
+def complementFormula (X Y : Class) (v : Fin 1 → Class) : Prop :=
+  v 0 ∈ Y ∧ v 0 ∉ X
+
+theorem complementFormula_iff (X Y x : Class) :
+    complementFormula X Y (Fin.cases x Fin.elim0) ↔ x ∈ Y ∧ x ∉ X := by
+  simp [complementFormula]
+
+/--
+  Complement of `X` in `Y`: comprehension for $\psi(x) := x \in Y \land x \notin X$ with $n = 0$.
+
+  Matches $Y \setminus X := \class{x \in Y : x \notin X}$ in its theory-node.
+-/
+noncomputable def classSDiff (Y X : Class) : Class :=
+  Classical.choose (schemaOfClassComprehension (n := 0) (complementFormula X Y) Fin.elim0)
+
+noncomputable instance : SDiff Class where
+  sdiff := classSDiff
+
+theorem mem_sdiff_iff (Y X x : Class) :
+    x ∈ Y \ X ↔ complementFormula X Y (Fin.cases x Fin.elim0) ∧ IsElement x :=
+  Classical.choose_spec (schemaOfClassComprehension (n := 0) (complementFormula X Y) Fin.elim0) x
+
+/-- Membership in a complement, with the redundant `IsElement` guard discharged:
+    `x ∈ Y` already forces `IsElement x` (`mem_implies_isElement`). -/
+theorem mem_sdiff_iff' (Y X x : Class) : x ∈ Y \ X ↔ x ∈ Y ∧ x ∉ X := by
+  rw [mem_sdiff_iff, complementFormula_iff]
+  exact Iff.intro (fun h =&gt; h.1) (fun h =&gt; ⟨h, mem_implies_isElement x Y h.1⟩)
+
+end MkLib</pre></details></dd></div><div class="row"><dt>Statement uses</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li></ul></dd></div><div class="row"><dt>Used in statements</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li></ul></dd></div><div class="row"><dt>Cited in proofs</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li><li><a class="wl" href="../nodes/schr%C3%B6der%E2%80%93bernstein-theorem.html" data-node="schröder–bernstein-theorem">Schröder–Bernstein Theorem</a></li></ul></dd></div><div class="row"><dt>Classes and Membership</dt><dd><ul class="inline"><li><a class="wl" href="../nodes/axiom-of-extensionality.html" data-node="axiom-of-extensionality">Axiom of Extensionality</a></li><li><a class="wl" href="../nodes/axiom-schema-of-class-comprehension.html" data-node="axiom-schema-of-class-comprehension">Axiom Schema of Class-Comprehension</a></li><li><a class="wl" href="../nodes/russells-paradox.html" data-node="russells-paradox">Russell’s Paradox</a></li><li><a class="wl" href="../nodes/empty-class.html" data-node="empty-class">Empty Class</a></li><li><a class="wl" href="../nodes/empty-class-subclass.html" data-node="empty-class-subclass">Empty Class Subclass</a></li><li><a class="wl" href="../nodes/universal-class.html" data-node="universal-class">Universal Class</a></li><li><a class="wl" href="../nodes/universal-class-superclass.html" data-node="universal-class-superclass">Universal Class Superclass</a></li><li aria-current="page">Complement</li><li><a class="wl" href="../nodes/union.html" data-node="union">Union</a></li><li><a class="wl" href="../nodes/intersection.html" data-node="intersection">Intersection</a></li><li><a class="wl" href="../nodes/de-morgans-laws.html" data-node="de-morgans-laws">De Morgan’s Laws</a></li><li><a class="wl" href="../nodes/axiom-of-foundation.html" data-node="axiom-of-foundation">Axiom of Foundation</a></li><li><a class="wl" href="../nodes/power-class.html" data-node="power-class">Power Class</a></li><li><a class="wl" href="../nodes/axiom-of-power-set.html" data-node="axiom-of-power-set">Axiom of Power Set</a></li><li><a class="wl" href="../nodes/power-of-a-subclass.html" data-node="power-of-a-subclass">Power of a Subclass</a></li><li><a class="wl" href="../nodes/power-class-equals-the-universe.html" data-node="power-class-equals-the-universe">Power Class Equals the Universe</a></li></ul></dd></div><div class="row"><dt>Record</dt><dd>Reviewed. Last changed on <time datetime="2026-12-22">22 December 2026</time>.</dd></div></dl>
+  <nav class="turn" aria-label="Reading order"><a class="prev" rel="prev" href="universal-class-superclass.html" title="Previous (←)"><small>Previous</small>Universal Class Superclass</a><a class="next" rel="next" href="union.html" title="Next (→)"><small>Next</small>Union</a></nav>
+</main>
+</body>
+</html>
